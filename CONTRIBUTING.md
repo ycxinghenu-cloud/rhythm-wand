@@ -43,7 +43,7 @@
 
 1. 接受仓库邀请。
 2. 在Desktop中选择 File → Clone repository，找到仓库，选择本地目录。
-3. 阅读 README，通过Unity Hub安装小组统一的 **Unity 6.3 LTS（6000.3.26f1）**，具体补丁版本与正式工程的 `ProjectSettings/ProjectVersion.txt` 一致；同时安装规定版本的Node.js及依赖。
+3. 阅读 README，通过Unity Hub安装小组统一的 **Unity 6.3 LTS**，具体补丁版本与正式工程的 `ProjectSettings/ProjectVersion.txt` 一致；同时安装规定版本的Node.js及依赖。
 4. 在Unity Hub中添加仓库内实际Unity工程目录，包含 `Assets`、`Packages`、`ProjectSettings` 的那一级才是工程根目录。
 5. 按 README 启动网关、连接手机、打开指定场景。
 6. 如果失败，记录完整报错、设备与操作步骤，在Issue中反馈。
