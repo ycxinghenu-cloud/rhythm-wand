@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music Game · Host</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="host-card">
+    <p class="eyebrow">MUSIC GAME · MOTION DEMO</p>
+    <h1>双人手机控制器</h1>
+    <p id="status">正在创建房间…</p>
+    <section id="room-panel" hidden>
+      <p class="label">房间码</p>
+      <strong id="room-code" class="room-code"></strong>
+      <img id="qr" alt="手机控制器二维码">
+      <p class="url" id="controller-url"></p>
+      <p class="hint" id="network-addresses"></p>
+      <div class="players">
+        <div id="P1" class="player">P1：等待连接</div>
+        <div id="P2" class="player">P2：等待连接</div>
+      </div>
+    </section>
+    <p class="hint">两台手机连接同一 Wi-Fi 后扫描二维码。Unity 会自动接收首个房间的数据。</p>
+  </main>
+  <script type="module" src="/host.js"></script>
+</body>
+</html>

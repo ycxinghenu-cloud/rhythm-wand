@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Motion Controller</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="controller-body">
+  <main class="controller-card">
+    <p class="eyebrow">MUSIC GAME · CONTROLLER</p>
+    <h1 id="title">正在连接…</h1>
+    <p id="status">请稍候</p>
+    <button id="enable" disabled>启用体感控制</button>
+    <button id="calibrate" disabled>以当前姿势校准</button>
+    <dl class="telemetry">
+      <div><dt>帧率</dt><dd id="fps">0 Hz</dd></div>
+      <div><dt>姿态</dt><dd id="orientation">-</dd></div>
+      <div><dt>角速度</dt><dd id="rotation-rate">-</dd></div>
+      <div><dt>线性加速度</dt><dd id="acceleration">等待数据</dd></div>
+    </dl>
+    <p class="hint">请竖直握住手机，屏幕朝向自己；手机顶部对应柱体上端。</p>
+    <p class="hint" id="sensor-support"></p>
+  </main>
+  <script type="module" src="/controller.js"></script>
+</body>
+</html>
