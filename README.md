@@ -1,6 +1,8 @@
-# MusicGame · 手机体感柱体映射 Demo
+# MusicGame · 手机体感魔杖 Demo
 
-本仓库当前实现第一阶段的联调底座：两台手机浏览器将姿态、角速度与线性加速度发送到本机 Node 网关；网关只保留每位玩家的最新帧，经本机 UDP 转发给 Unity。Unity 左右半屏分别呈现 P1/P2 第一人称视角：柱体初始在视野下方，在以相机为球心的前方球面上做虚拟平移，同时独立旋转；上下端对应手机顶部和底部。
+本仓库当前实现手机体感音游的第一阶段联调底座：两台 Android 手机浏览器通过 WebSocket 将姿态和角速度发送到本机 Node 网关，网关只保留每位玩家的最新帧，再通过本机 UDP 转发给 Unity。Unity 左右半屏分别呈现 P1/P2 第一人称视角，并在各自视角右下方生成一条由手机姿态驱动的虚拟右臂和魔杖。
+
+当前 Unity 映射使用“姿态角度 + 两段手臂 IK + 角速度”方案。手机姿态决定手腕在受限球面上的方向，肩膀、肘部和手腕通过两段 IK 求解，魔杖作为手部子物体沿前臂方向延伸；角速度用于挥动速度、颜色和拖尾。位置不依赖加速度积分，因此不会把手机的短时加速度当作现实世界的精确定位。
 
 ## 团队协作与上传规范
 
@@ -10,19 +12,21 @@
 
 ```powershell
 cd gateway
-npm install
-npm run dev
+npm.cmd install
+npm.cmd run dev
 ```
 
-浏览器打开命令行显示的 `http://电脑局域网IP:8080`。页面会创建房间码与二维码；两台手机加入相同房间后自动分别获得 P1、P2 槽位。
+浏览器打开启动日志显示的地址。网关会根据当前网络接口动态选择电脑地址，不要复用上一次网络生成的旧二维码；两台手机加入相同房间后自动分别获得 P1、P2 槽位。
 
 > iPhone/iPad 通常要求 HTTPS 才能读取姿态/运动传感器。网关支持通过 `HTTPS_CERT`、`HTTPS_KEY` 环境变量启用 HTTPS；局域网证书的创建与信任需要在真实设备上确认后单独配置。
 
 ## Unity
 
-详细导入步骤见 [unity/Assets/MusicGameMotionDemo/README.md](unity/Assets/MusicGameMotionDemo/README.md)。
+详细操作步骤见 [unity/Assets/MusicGameMotionDemo/README.md](unity/Assets/MusicGameMotionDemo/README.md)。
 
-当前课程项目已经包含同一套脚本，目录为 `Unity_Project_MusicGame/Assets/MusicGameMotionDemo`。在 Unity 菜单中选择 `MusicGame > Motion Demo > Create or Open Demo Scene` 可自动生成并保存 `Assets/Scenes/MotionMappingDemo.unity`，然后点击 Play。
+当前课程项目已经包含同一套脚本，目录为 `Unity_Project_MusicGame/Assets/MusicGameMotionDemo`；仓库中的 `unity/Assets/MusicGameMotionDemo` 保留同步副本。打开 `Unity_Project_MusicGame` 后，在 Unity 菜单中选择 `MusicGame > Motion Demo > Create or Open Demo Scene` 可自动生成并保存 `Assets/Scenes/MotionMappingDemo.unity`，然后点击 Play。
+
+方向箭头判定 HUD 目前默认关闭，后续重新设计判定系统时再启用 `MotionDemoBootstrap.enableDirectionHud`。
 
 ## Android 真机联调
 
@@ -30,10 +34,10 @@ npm run dev
 2. 在电脑运行 `cd gateway; npm.cmd run dev`（Windows PowerShell 若阻止 `npm.ps1`，使用 `npm.cmd`）。
 3. 用电脑浏览器打开启动日志中自动检测的地址；不要复用上一次网络环境生成的旧二维码或旧 IP。
 4. 手机扫描二维码；两台手机会依次成为 P1、P2。
-5. 使用 Android Chrome 打开页面，点击“启用体感控制”，保持准备姿势后点击“以当前姿势校准”。微信内置浏览器通常会屏蔽 DeviceMotion/DeviceOrientation，请从右上角选择“在浏览器中打开”。
-6. Unity Play Mode 中观察对应柱体；柱体变色/拖尾表示速度数据正在生效。
+5. 使用 Android Chrome 打开页面，点击“启用体感控制”，保持“手持魔杖置于面前竖直向上”的准备姿势后点击“以当前姿势校准”。微信内置浏览器可能屏蔽传感器权限，请选择“在浏览器中打开”。
+6. Unity Play Mode 中观察对应的右臂和魔杖；速度变色与拖尾表示角速度数据正在生效。
 
-手机控制页中的“线性加速度”必须显示数值（而非“仅映射姿态”）才能启用虚拟位移效果。它不是现实空间的精确定位：Unity 会把短时加速度积分为虚拟速度和原点位移，并以死区、阻尼及视角前方的球面约束限制漂移；当前暂时不自动回中，需重新校准才能回到起始位置。平移范围/惯性可在场景中 `MotionDemoBootstrap` Inspector 调整，详见 Unity 使用说明。
+手机只需要持续提供姿态和角速度。当前版本不要求线性加速度，也不把加速度积分为位置；魔杖的位置由手机相对校准姿态驱动的手腕目标和右臂 IK 计算得到。静止后保留当前姿态，不会自动回中；需要回到起手姿态时重新校准。手臂和魔杖参数可在场景中 `MotionDemoBootstrap` 运行时生成的 `VirtualArmController` 默认值中调整，详见 Unity 使用说明。
 
 若手机无法打开地址，先确认 Windows 防火墙允许 Node.js 通过“专用网络”。网关会在每次启动时重新检测网络接口；切换校园网、手机热点或 Wi-Fi 后，应重启网关并重新生成二维码。若自动选择的接口仍不正确，才使用可选的 `$env:HOST_IP` 临时覆盖，不要把它写入项目文件。
 
@@ -43,7 +47,7 @@ npm run dev
 
 需要自动重启时才使用 `npm.cmd run dev:watch`；它只监控 `server.mjs` 和 `public`，不会监控 `node_modules`。
 
-如果 Android 浏览器打开页面但没有传感器数据，请改用 Chrome 并通过 HTTPS 打开；现代浏览器可能将局域网 HTTP 页面视为不安全上下文。微信内置浏览器不作为体感控制器测试环境。
+如果 Android 浏览器打开页面但没有传感器数据，请改用 Chrome 并通过 HTTPS 打开；现代浏览器可能将局域网 HTTP 页面视为不安全上下文。确认页面已点击“启用体感控制”，并在系统权限提示中允许传感器访问。微信内置浏览器不作为体感控制器测试环境。
 
 项目提供动态 HTTPS 启动脚本，会按当前 WLAN 地址生成本地证书，不会写死 IP：
 
@@ -54,7 +58,7 @@ npm.cmd run start:https
 
 手机首次打开 `https://当前WLAN地址:8443` 时会看到自签名证书警告，选择继续访问后再点击“启用体感控制”。切换网络后重新运行该脚本，它会为新的 WLAN 地址生成/选择证书。
 
-如果姿态方向左右或前后相反，先记录具体动作，再修改 `CylinderMotionController.DeviceOrientationToQuaternion` 中的轴映射，不要修改网关协议。
+如果姿态方向左右或前后相反，先记录具体动作，再修改 `VirtualArmController.DeviceOrientationToQuaternion` 中的轴映射，不要修改网关协议。
 
 无手机时可在另一个 PowerShell 窗口执行下列命令，验证双玩家房间和 UDP 转发：
 
@@ -62,6 +66,16 @@ npm.cmd run start:https
 $env:GATEWAY_URL = "ws://127.0.0.1:8080/ws"
 npm run simulate
 ```
+
+## 当前 Unity 映射
+
+- 每个玩家使用独立的第一人称相机和右臂，P1 位于左半屏，P2 位于右半屏。
+- 校准姿态对应手持魔杖在面前竖直向上的起手礼；肩关节位于视角右下方，肘部向右侧弯曲。
+- 手机姿态映射到受限的手腕方向，手腕位置保持在视角前方的固定半径范围内，避免手臂跑到相机后方。
+- 魔杖是手部子物体，方向来自肘部到手腕的前臂方向，不再单独叠加一套旋转。
+- 角速度只用于挥动反馈和 `IMotionGestureSource` 的动作数据；箭头判定 HUD 默认关闭。
+
+Unity 编辑器中按 `C` 可校准 P1，按 `V` 可校准 P2；手机页面的校准按钮会校准对应玩家。
 
 ## 网络边界
 
