@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unity 手机陀螺仪</title>
+<style>body{background:#101a29;color:#edf5ff;font:18px system-ui;margin:24px auto;max-width:540px;padding:18px}p{line-height:1.7;color:#bfd0e5}button{font:600 19px system-ui;padding:16px;background:#79e1cd;border:0;border-radius:12px;margin:10px 0;width:100%}#readings{font-family:monospace;white-space:pre-line}#status{background:#21334c;padding:16px;border-radius:12px}small{color:#a9c3de}</style>
+<h1>手机 → Unity 体感魔杖</h1><p>竖屏握持，手机顶部朝上、屏幕朝自己。启用后先保持静止，再轻轻左右挥动、上下挥动或向前推。旋转控制朝向，挥动带动魔杖柄移动，停止后自动回位。握稳手机，留出活动空间。</p>
+<button id="start">启用动作传感器并连接</button><button id="calibrate">校准朝向并让魔杖回位</button><button id="stop">暂停连接</button><p id="status" role="status">等待启用</p><p id="readings">等待方向传感器</p><p id="network"></p><small>位移为有限范围的游戏效果，不对应现实距离。无加速度数据时仍可用转动产生挥舞效果。网络往返时间不等于完整动作到画面的延迟。切换到后台会暂停；返回后请重新启用。</small>
+<p id="transport">动作仅走局域网直连。请先让电脑连接本手机热点；网页加载需要公网。直连失败会暂停，不回退公网。</p>
+<p id="diagnostics">连接诊断：尚未启用</p>
+<script type="module" src="/orientation.mjs?v=wand4-rtc-diagnostics"></script></html>
