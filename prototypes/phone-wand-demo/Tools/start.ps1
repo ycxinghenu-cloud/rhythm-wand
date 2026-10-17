@@ -18,8 +18,9 @@ if (-not (Test-Path (Join-Path $PSScriptRoot 'vendor\aiohttp')) -or -not (Test-P
     if ($LASTEXITCODE -ne 0) { throw 'Python dependency installation failed.' }
 }
 $started = @()
-function Remember-Process($process) {
-    $script:started += [pscustomobject]@{Id=$process.Id;StartTime=$process.StartTime.ToUniversalTime().ToString('o');Path=$process.Path}
+function Remember-Process($process, [string]$executablePath) {
+    # Process.Path can be null immediately after Start-Process; keep the known launch path.
+    $script:started += [pscustomobject]@{Id=$process.Id;StartTime=$process.StartTime.ToUniversalTime().ToString('o');Path=[System.IO.Path]::GetFullPath($executablePath)}
     $script:started | ConvertTo-Json | Set-Content (Join-Path $runtimeDir 'processes.json') -Encoding utf8
 }
 try {
@@ -29,10 +30,10 @@ try {
         $env:WAND_LAN_IP = $selectedLan.Address
         $relay = Start-Process -FilePath $pythonPath -ArgumentList @('-u',('"' + (Join-Path $PSScriptRoot 'relay.py') + '"')) -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $runtimeDir 'relay.log') -RedirectStandardError (Join-Path $runtimeDir 'relay-error.log')
     } finally { $env:WAND_LAN_IP = $previousLanSetting }
-    Remember-Process $relay
+    Remember-Process $relay $pythonPath
     if (-not $NoTunnel) {
         $tunnel = Start-Process -FilePath $tunnelPath -ArgumentList @('tunnel','--url','http://127.0.0.1:8765','--no-autoupdate','--protocol',$TunnelProtocol,'--edge-ip-version','4') -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $runtimeDir 'tunnel-output.log') -RedirectStandardError (Join-Path $runtimeDir 'tunnel.log')
-        Remember-Process $tunnel
+        Remember-Process $tunnel $tunnelPath
         $publicAddress = $null
         for ($attempt=0; $attempt -lt 45; $attempt++) {
             Start-Sleep -Seconds 1

@@ -8,14 +8,18 @@ public class SwordOrbGame : MonoBehaviour
     public Vector2 orbSpeedRange=new Vector2(2.4f,2.8f);
     public Vector2 spawnIntervalRange=new Vector2(1.75f,2.5f);
     [Min(1)] public float approachDistance=3.9f;
-    [Range(.2f,2)] public float hitWindow=1.4f;
-    [Range(.1f,.6f)] public float orbRadius=.30f;
-    [Min(0)] public float minimumForwardSpeed=.06f;
+    [Range(.2f,2)] public float hitWindow=1.6f;
+    [Range(.1f,.6f)] public float orbRadius=.34f;
+    [Min(0)] public float minimumForwardSpeed=.035f;
+    [Range(0,.5f)] public float hitAssistance=.22f;
     public int Score { get; private set; }
     public int Hits { get; private set; }
     public int Misses { get; private set; }
-    const float BladeStart=.5f, BladeEnd=3.2f, BladeRadius=.14f;
-    const float SwingGrace=.35f;
+    public const float BladeEnd=3.2f;
+    const float BladeStart=.5f, BladeRadius=.14f;
+    const float SwingGrace=.6f;
+    const float RingSuccessSeconds=.65f;
+    const float CameraDistance=12.5f, FieldCenterHeight=1.25f;
     PhoneGyroDemo receiver;
     Transform sword;
     readonly List<Orb> orbs=new List<Orb>();
@@ -28,26 +32,44 @@ public class SwordOrbGame : MonoBehaviour
     float clock, nextSpawn, lastForward=-100, messageUntil;
     int calibration=-1, spawnIndex;
     bool wasActive, paused;
+    bool automaticRings=true;
+    readonly RingSequence sequence=new RingSequence();
+    readonly CircleProgress circle = new CircleProgress();
+    LineRenderer incomingRing;
+    Material ringMaterial;
+    int ringsPassed, ringsMissed, lastCirclePose;
+    bool ringArrived;
+    float ringSuccessUntil;
+    Camera gameCamera;
     string message="";
-    GUIStyle scoreStyle, hintStyle;
-    class Orb { public Transform body, marker; public Vector3 target; public float arrival, speed; }
+    class Orb { public Transform body, marker; public Vector3 target; public float arrival, speed; public bool lower; }
     class Fragment { public Transform body; public Vector3 velocity; public float remaining, lifetime; public Vector3 scale; }
 
     void Start()
     {
         receiver=GetComponent<PhoneGyroDemo>();sword=receiver.stick;
+        automaticRings=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-orbsOnly")<0;
         visualRoot=new GameObject("Orb practice visuals").transform;
         ballMaterial=Material(new Color(.25f,1,.95f));
         guideMaterial=Material(new Color(.12f,.38f,.48f));
         fragmentMaterial=Material(new Color(1,.85f,.3f));
-        // Frame the complete circle including the lower half; floor must not hide it.
-        if(Camera.main) { Camera.main.transform.position=receiver.RestPosition+new Vector3(0,0,-12.5f);Camera.main.transform.rotation=Quaternion.identity;Camera.main.fieldOfView=48; }
-        var floor=GameObject.Find("Floor");if(floor)floor.transform.position=new Vector3(0,receiver.RestPosition.y-4.1f,0);
+        ringMaterial=Material(new Color(1,.65f,.16f));
+        // The field stays centered; only the handle rests below its center.
+        gameCamera=Camera.main;
+        var fieldCenter=FieldCenter(receiver.RestPosition);
+        var floor=GameObject.Find("Floor");if(floor)floor.transform.position=fieldCenter+Vector3.down*4.1f;
         var arc=new GameObject("Reachable full circle").AddComponent<LineRenderer>();
         arc.transform.SetParent(visualRoot);arc.sharedMaterial=guideMaterial;arc.widthMultiplier=.018f;
         arc.positionCount=65;
-        for(int i=0;i<65;i++)arc.SetPosition(i,receiver.RestPosition+TargetOffset(i*360f/64f,2.75f));
+        for(int i=0;i<65;i++)arc.SetPosition(i,fieldCenter+new Vector3(Mathf.Cos(i*2*Mathf.PI/64),Mathf.Sin(i*2*Mathf.PI/64),0)*BladeEnd+Vector3.forward*.25f);
+        incomingRing=new GameObject("Incoming circle challenge").AddComponent<LineRenderer>();
+        incomingRing.transform.SetParent(visualRoot);incomingRing.sharedMaterial=ringMaterial;
+        incomingRing.widthMultiplier=.095f;incomingRing.positionCount=97;
+        // Radius matches the longest blade judgement line, not the orb radius.
+        incomingRing.useWorldSpace=false;
+        for(int i=0;i<97;i++)incomingRing.SetPosition(i,new Vector3(Mathf.Cos(i*2*Mathf.PI/96),Mathf.Sin(i*2*Mathf.PI/96),0)*BladeEnd);
         ResetRound();
+        Debug.Log("WAND_PRESENTATION perspective=true translation=xyz ringRadius=3.2 layout=centered-field-lower-handle");
     }
     Material Material(Color color)
     {
@@ -61,63 +83,153 @@ public class SwordOrbGame : MonoBehaviour
     }
     public static Vector3 TargetOffset(float degrees,float radius)
     {
-        // The target lies on a radius reachable by the outer third (2.3..3.2) of the blade.
-        const float forward=.25f;
-        float planar=Mathf.Sqrt(radius*radius-forward*forward), angle=degrees*Mathf.Deg2Rad;
-        return new Vector3(Mathf.Cos(angle)*planar,Mathf.Sin(angle)*planar,forward);
+        // A raised, flattened ellipse makes its lower half reachable without turning
+        // the blade below the handle. Even the highest/widest target is inside 3.2.
+        float spread=Mathf.Clamp01(radius/2.95f), angle=degrees*Mathf.Deg2Rad;
+        return new Vector3(Mathf.Cos(angle)*2.4f*spread,1.75f+Mathf.Sin(angle)*.95f*spread,.25f);
+    }
+    public static Vector3 FieldCenter(Vector3 handleRest) => handleRest+Vector3.up*FieldCenterHeight;
+    public static void FrameCamera(Camera camera,Vector3 handleRest,Rect viewport,float screenAspect)
+    {
+        camera.transform.position=FieldCenter(handleRest)+Vector3.back*CameraDistance;
+        camera.transform.rotation=Quaternion.identity;camera.orthographic=false;
+        camera.rect=viewport;
+        camera.aspect=Mathf.Max(.1f,screenAspect*viewport.width/Mathf.Max(.01f,viewport.height));
+        // Include the complete ring and its line thickness above the bottom UI.
+        float halfHeight=Mathf.Max(4f,4f/camera.aspect);
+        camera.fieldOfView=2*Mathf.Atan(halfHeight/CameraDistance)*Mathf.Rad2Deg;
     }
     void SpawnOrb()
     {
-        // First target is overhead for onboarding, then use the entire 360-degree circle.
+        // First target is overhead, then sample all around the raised ellipse.
         float angle=spawnIndex++==0 ? 90 : Random.Range(0f,360f);
-        var target=receiver.RestPosition+TargetOffset(angle,Random.Range(2.55f,2.95f));
+        // Lower targets sit slightly nearer the handle and receive a wider hit margin.
+        bool lower=Mathf.Sin(angle*Mathf.Deg2Rad)<-.15f;
+        var target=receiver.RestPosition+TargetOffset(angle,lower?Random.Range(2.3f,2.65f):Random.Range(2.55f,2.95f));
         float speed=SampleRange(orbSpeedRange);
-        var orb=new Orb { target=target,arrival=clock+approachDistance/speed,speed=speed };
+        var orb=new Orb { target=target,arrival=clock+approachDistance/speed,speed=speed,lower=lower };
         orb.body=Sphere("Incoming light orb",target+Vector3.forward*approachDistance,orbRadius,ballMaterial);
         orb.marker=Sphere("Aim here",target,.07f,guideMaterial);
         orbs.Add(orb);
+        var offset=target-receiver.RestPosition;
+        Debug.Log($"ORB_SPAWN time={clock:F2} count={orbs.Count} angle={angle:F1} x={offset.x:F3} y={offset.y:F3} z={offset.z:F3} lower={lower}");
     }
     public void ResetRound()
     {
         foreach(var orb in orbs){Destroy(orb.body.gameObject);Destroy(orb.marker.gameObject);}orbs.Clear();
         foreach(var part in fragments)Destroy(part.body.gameObject);fragments.Clear();
-        Score=Hits=Misses=spawnIndex=0;clock=0;nextSpawn=SampleRange(spawnIntervalRange);lastForward=-100;
-        wasActive=false;message="";paused=false;SpawnOrb();
+        Score=Hits=Misses=spawnIndex=ringsPassed=ringsMissed=0;clock=0;nextSpawn=SampleRange(spawnIntervalRange);lastForward=-100;
+        wasActive=false;message="";paused=false;circle.Reset();
+        bool ringFirst=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-circleChallenge")>=0;
+        sequence.Reset(ringFirst);incomingRing.enabled=false;ringSuccessUntil=0;
+        if(sequence.CanSpawnOrbs)SpawnOrb();
     }
     void LateUpdate()
     {
         if(!sword)return;
+        if(gameCamera) {
+            float panel=receiver.PanelWidth/Screen.width;
+            float bottom=110*receiver.UiScale/Screen.height,top=180*receiver.UiScale/Screen.height;
+            float playHeight=1-bottom-top;
+            FrameCamera(gameCamera,receiver.RestPosition,new Rect(panel,bottom,1-panel,playHeight),Screen.width/(float)Screen.height);
+        }
         bool active=receiver.IsTracking&&!paused;
         if(!active || !wasActive || calibration!=receiver.CalibrationVersion) {
+            if(calibration!=receiver.CalibrationVersion && !circle.Completed)circle.Reset();
+            circle.BreakStroke();
             previousRotation=sword.rotation;previousPivot=sword.position;lastForward=-100;
             calibration=receiver.CalibrationVersion;wasActive=active;
             return; // Reconnection/calibration must not manufacture a slash.
         }
         float dt=Time.deltaTime;if(dt<=0)return;
         clock+=dt;
+        // Success feedback is visual only; the next orb is already in flight.
+        if(ringSuccessUntil>0 && clock>=ringSuccessUntil) {
+            incomingRing.enabled=false;ringSuccessUntil=0;
+            Debug.Log($"RING_SUCCESS_VISUAL_END time={clock:F2} enabled={incomingRing.enabled} orbs={orbs.Count}");
+        }
+        var previousPhase=sequence.Current;
+        sequence.Tick(dt,orbs.Count,automaticRings);
+        if(previousPhase!=sequence.Current)EnterPhase(previousPhase);
+        if(sequence.Current==RingSequence.Phase.Ring) {
+            UpdateRing();
+            if(sequence.Current==RingSequence.Phase.Ring) {
+                UpdateFragments(dt);
+                previousRotation=sword.rotation;previousPivot=sword.position;
+                return;
+            }
+            // A successful gesture falls through to spawn the next orb this frame.
+        }
         Vector3 oldTip=previousPivot+previousRotation*Vector3.up*BladeEnd;
         Vector3 newTip=sword.position+sword.rotation*Vector3.up*BladeEnd;
         // A real input gesture is required: spring return alone must never award points.
         // Accept lateral and vertical slashes as well as forward thrusts.
         if(receiver.IsSwinging && Vector3.Distance(newTip,oldTip)/dt>=minimumForwardSpeed)lastForward=clock;
-        if(clock>=nextSpawn){SpawnOrb();nextSpawn=clock+SampleRange(spawnIntervalRange);}
+        if(sequence.CanSpawnOrbs && clock>=nextSpawn){SpawnOrb();nextSpawn=clock+SampleRange(spawnIntervalRange);}
         for(int i=orbs.Count-1;i>=0;i--) {
             var orb=orbs[i];Vector3 oldBall=orb.body.position;
             Vector3 newBall=orb.target+Vector3.forward*(orb.arrival-clock)*orb.speed;
             orb.body.position=newBall;
             float timeError=clock-orb.arrival;
+            // Lower-layout targets retain their extra tolerance after being raised.
+            float assistance=hitAssistance+(orb.lower?.1f:0);
             if(CanScore(timeError,hitWindow,clock-lastForward) &&
-               SweptContact(previousPivot,sword.position,previousRotation,sword.rotation,oldBall,newBall,orbRadius+BladeRadius)) {
-                Score+=100;Hits++;message="SLASH!  +100";messageUntil=clock+1;
+               SweptContact(previousPivot,sword.position,previousRotation,sword.rotation,oldBall,newBall,orbRadius+BladeRadius+assistance)) {
+                Score+=100;Hits++;message="命中  +100";messageUntil=clock+1;
                 Debug.Log($"ORB_HIT score={Score} hits={Hits}");
                 Split(orb.body.position);RemoveOrb(i);
             } else if(timeError>hitWindow) {
-                Misses++;message="MISS - try the next one";messageUntil=clock+1;RemoveOrb(i);
+                Misses++;message="继续，下一颗！";messageUntil=clock+1;RemoveOrb(i);
                 Debug.Log($"ORB_MISS score={Score} misses={Misses}");
             }
         }
         UpdateFragments(dt);
         previousRotation=sword.rotation;previousPivot=sword.position;
+    }
+    Quaternion ViewRotation => gameCamera ? gameCamera.transform.rotation : Quaternion.identity;
+    void EnterPhase(RingSequence.Phase previous)
+    {
+        if(previous==RingSequence.Phase.Ring) {
+            if(circle.Completed) {
+                // Keep the ring at its last position and use the exact orb color.
+                ringMaterial.color=ballMaterial.color;incomingRing.enabled=true;
+                ringSuccessUntil=clock+RingSuccessSeconds;
+                Debug.Log($"RING_SUCCESS_VISUAL time={clock:F2} enabled={incomingRing.enabled} color={ColorUtility.ToHtmlStringRGB(incomingRing.sharedMaterial.color)} orbColor={ColorUtility.ToHtmlStringRGB(ballMaterial.color)}");
+            } else {
+                ringsMissed++;message="挑战结束，继续击球";messageUntil=clock+2;
+                incomingRing.enabled=false;ringSuccessUntil=0;
+            }
+            lastForward=-100;
+            Debug.Log($"RING_END time={clock:F2} passed={circle.Completed} degrees={circle.Degrees:F1} orbs={orbs.Count}");
+        }
+        if(sequence.Current==RingSequence.Phase.Ring) {
+            circle.Reset();lastCirclePose=receiver.PoseVersion;ringArrived=false;
+            // Seed at the visible entry pose; observing it cannot reset calibration.
+            circle.SampleRotation(sword.rotation,ViewRotation);
+            incomingRing.enabled=true;ringSuccessUntil=0;
+            ringMaterial.color=new Color(1,.65f,.16f);lastForward=-100;
+            Debug.Log($"RING_BEGIN time={clock:F2} orbs={orbs.Count} depth={sequence.RingDepth:F2} window={RingSequence.WindowSeconds:F0} required={CircleProgress.RequiredDegrees:F0}");
+        } else if(sequence.Current==RingSequence.Phase.Orbs) {
+            nextSpawn=clock;
+            Debug.Log($"ORBS_RESUME time={clock:F2}");
+        }
+    }
+    void UpdateRing()
+    {
+        incomingRing.transform.position=FieldCenter(receiver.RestPosition)+Vector3.forward*sequence.RingDepth;
+        if(!ringArrived && sequence.Elapsed>=RingSequence.ApproachSeconds) {
+            ringArrived=true;Debug.Log($"RING_ARRIVED time={clock:F2} depth={sequence.RingDepth:F2}");
+        }
+        // Only newly received sensor samples can earn credit, never rendered interpolation.
+        if(lastCirclePose==receiver.PoseVersion)return;
+        lastCirclePose=receiver.PoseVersion;
+        if(receiver.PoseInterval>=.25f)circle.BreakStroke();
+        if(circle.SampleRotation(sword.rotation,ViewRotation)) {
+            Score+=500;ringsPassed++;message="挑战成功  +500";messageUntil=clock+2;
+            Debug.Log($"RING_PASS time={clock:F2} degrees={circle.Degrees:F1} score={Score}");
+            sequence.CompleteRing();
+            EnterPhase(RingSequence.Phase.Ring);
+        }
     }
     public static bool SweptContact(Vector3 pivot0,Vector3 pivot1,Quaternion rotation0,Quaternion rotation1,
                                     Vector3 ball0,Vector3 ball1,float radius)
@@ -166,18 +278,36 @@ public class SwordOrbGame : MonoBehaviour
     }
     void OnGUI()
     {
-        if(scoreStyle==null) {
-            scoreStyle=new GUIStyle(GUI.skin.label){fontSize=32,alignment=TextAnchor.MiddleCenter};
-            hintStyle=new GUIStyle(GUI.skin.label){fontSize=17,alignment=TextAnchor.MiddleCenter,wordWrap=true};
+        if(receiver==null)return;
+        WandUi.Ensure();
+        var matrix=GUI.matrix;float scale=receiver.UiScale;
+        GUI.matrix=Matrix4x4.Scale(Vector3.one*scale);
+        float x=receiver.PanelWidth/scale,w=Screen.width/scale-x,height=Screen.height/scale;
+        // The cropped game camera does not clear these margins each frame.
+        var color=GUI.color;GUI.color=new Color(.055f,.08f,.12f);
+        GUI.DrawTexture(new Rect(x,0,w,180),Texture2D.whiteTexture);
+        GUI.DrawTexture(new Rect(x,height-110,w,110),Texture2D.whiteTexture);
+        GUI.color=color;
+        GUI.Label(new Rect(x,12,w,45),$"得分  {Score}",WandUi.Score);
+        bool ringActive=sequence.Current==RingSequence.Phase.Ring;
+        GUI.Label(new Rect(x,58,w,28),ringActive?$"圆环挑战    {Mathf.Max(0,RingSequence.WindowSeconds-sequence.Elapsed):F1} 秒":$"命中 {Hits}    漏球 {Misses}    圆环 {ringsPassed}",WandUi.Center);
+        string status=paused?"已暂停":!receiver.IsTracking?"等待手机动作连接":ringActive?
+            $"挑战进度  {Mathf.Min(circle.Degrees/CircleProgress.RequiredDegrees,1)*100:F0}%":
+            sequence.Current==RingSequence.Phase.Clearing?"圆环即将出现":"光球靠近时，挥动魔杖";
+        GUI.Label(new Rect(x,92,w,30),status,WandUi.Center);
+        if(ringActive) {
+            float barWidth=Mathf.Min(360,w-60);
+            WandUi.Progress(new Rect(x+(w-barWidth)/2,130,barWidth,5),circle.Degrees/CircleProgress.RequiredDegrees);
         }
-        float x=Screen.width*.3f,w=Screen.width*.7f;
-        GUI.Label(new Rect(x,12,w,45),$"SCORE  {Score}",scoreStyle);
-        GUI.Label(new Rect(x,56,w,26),$"HITS {Hits}     MISSES {Misses}     +100 / orb",hintStyle);
-        string status=paused?"PAUSED":receiver!=null&&!receiver.IsTracking?"Connect phone to start / resume":"Aim at the dot. Swing or push as the orb arrives; the handle returns automatically.";
-        GUI.Label(new Rect(x,86,w,46),status,hintStyle);
-        if(clock<messageUntil)GUI.Label(new Rect(x,140,w,34),message,scoreStyle);
-        if(GUI.Button(new Rect(x+w/2-115,Screen.height-48,110,32),paused?"Resume":"Pause"))paused=!paused;
-        if(GUI.Button(new Rect(x+w/2+5,Screen.height-48,110,32),"Reset score"))ResetRound();
+        if(clock<messageUntil)GUI.Label(new Rect(x,142,w,34),message,WandUi.Result);
+        float cell=(w-40)/3;
+        GUI.enabled=sequence.Current==RingSequence.Phase.Orbs;
+        if(GUI.Button(new Rect(x+12,height-104,cell,44),"圆环挑战",WandUi.Button)) sequence.RequestRing();
+        GUI.enabled=true;
+        if(GUI.Button(new Rect(x+20+cell,height-104,cell,44),paused?"继续游戏":"暂停",WandUi.Primary))paused=!paused;
+        if(GUI.Button(new Rect(x+28+cell*2,height-104,cell,44),"重置本轮",WandUi.Button))ResetRound();
+        GUI.Label(new Rect(x+12,height-54,w-24,42),paused?"准备好后，点击继续游戏":"轻握手机 · 留出活动空间",WandUi.Center);
+        GUI.matrix=matrix;
     }
     void OnDestroy()
     {

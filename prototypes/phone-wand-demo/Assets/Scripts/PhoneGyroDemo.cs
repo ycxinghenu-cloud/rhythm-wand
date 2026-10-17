@@ -15,6 +15,10 @@ public class PhoneGyroDemo : MonoBehaviour
     [Range(0, 40)] public float smoothing = 25;
     public bool swingMovement = true;
     public WandMotion motion = new WandMotion();
+    public int PoseVersion { get; private set; }
+    public float PoseInterval { get; private set; }
+    public float UiScale => Mathf.Clamp(Screen.height / 900f, .8f, 1.6f);
+    public float PanelWidth => Mathf.Min(360 * UiScale, Screen.width * .36f);
     public Vector3 RestPosition { get; private set; }
     public bool IsSwinging => IsTracking && motion.IsSwinging;
     bool accelerationAvailable;
@@ -33,7 +37,7 @@ public class PhoneGyroDemo : MonoBehaviour
     float hz;
     Texture2D qr;
     Info info;
-    GUIStyle title, body;
+    bool advancedSettings, showPairing;
     Vector2 panelScroll;
     public bool IsTracking => calibrated && Time.realtimeSinceStartup-lastReceived<.5f;
     public int CalibrationVersion { get; private set; }
@@ -104,6 +108,7 @@ public class PhoneGyroDemo : MonoBehaviour
                         accelerationAvailable = p.motion && float.IsFinite(p.ax) && float.IsFinite(p.ay) && float.IsFinite(p.az);
                         latestAcceleration=accelerationAvailable?WandMotion.ToGameAcceleration(Quaternion.Inverse(origin)*raw,new Vector3(p.ax,p.ay,p.az)):Vector3.zero;
                         motion.Sample(Quaternion.Inverse(origin)*raw, new Vector3(p.ax,p.ay,p.az), accelerationAvailable, sampleDt);
+                        PoseVersion++; PoseInterval=sampleDt;
                         lastReceived = Time.realtimeSinceStartup;
                         packets++; rateCount++;
                     }
@@ -114,10 +119,13 @@ public class PhoneGyroDemo : MonoBehaviour
             hz=rateCount/Mathf.Max(.01f,Time.realtimeSinceStartup-rateTime); rateCount=0; rateTime=Time.realtimeSinceStartup;
         }
         var offset = motion.Step(Time.unscaledDeltaTime, IsTracking);
+        // Preserve the original bounded X/Y/Z hand movement in BOTH encounters.
         stick.position = RestPosition + (swingMovement ? offset : Vector3.zero);
         if(calibrated && Time.realtimeSinceStartup-lastReceived<2) {
+            // Encounters only observe this pose; all play uses the same physical mapping.
             Quaternion target=Quaternion.Inverse(origin)*raw;
-            stick.rotation=directTracking || smoothing<=0 ? target : Quaternion.Slerp(stick.rotation,target,1-Mathf.Exp(-smoothing*Time.unscaledDeltaTime));
+            stick.rotation=directTracking || smoothing<=0 ? target :
+                Quaternion.Slerp(stick.rotation,target,1-Mathf.Exp(-smoothing*Time.unscaledDeltaTime));
             var actual=stick.rotation;
             var position=stick.position;
             var ack=new Ack {seq=lastSequence,session=session,x=actual.x,y=actual.y,z=actual.z,w=actual.w,
@@ -158,39 +166,77 @@ public class PhoneGyroDemo : MonoBehaviour
     });
     void OnGUI()
     {
-        if(title==null) { title=new GUIStyle(GUI.skin.label){fontSize=26,wordWrap=true};body=new GUIStyle(GUI.skin.label){fontSize=16,wordWrap=true}; }
-        GUI.Box(new Rect(16,16,350,Screen.height-32),GUIContent.none);
-        GUILayout.BeginArea(new Rect(32,30,318,Screen.height-55));
+        WandUi.Ensure();
+        var matrix=GUI.matrix;
+        GUI.matrix=Matrix4x4.Scale(Vector3.one*UiScale);
+        float width=PanelWidth/UiScale,height=Screen.height/UiScale;
+        WandUi.Fill(new Rect(0,0,width,height),new Color(.035f,.055f,.085f));
+        WandUi.Fill(new Rect(width-1,20,1,height-40),new Color(.14f,.22f,.28f));
+        GUILayout.BeginArea(new Rect(24,24,width-48,height-48));
         panelScroll=GUILayout.BeginScrollView(panelScroll);
-        GUILayout.Label("PHONE → UNITY",title);
-        GUILayout.Label("Live rotation + virtual wand swing",body);
+        GUILayout.Label("手机体感游戏",WandUi.Caption);
+        GUILayout.Label("律动魔杖",WandUi.Title);
+        GUILayout.Label("握住手机，让魔杖随你而动",WandUi.Small);
+        GUILayout.Space(18);
+        bool live=IsTracking;
+        GUILayout.BeginVertical(WandUi.Card);
+        var statusStyle=new GUIStyle(WandUi.Body);
+        statusStyle.normal.textColor=live?WandUi.Accent:WandUi.Warm;
+        GUILayout.Label(live?"● 手机已连接":packets>0?"● 动作已中断":"● 等待手机连接",statusStyle);
+        GUILayout.Label(live?"保持手机控制页在前台":packets>0?"回到手机控制页，重新启用连接":"完成下方步骤即可开始",WandUi.Small);
+        GUILayout.EndVertical();
         GUILayout.Space(10);
-        bool live=Time.realtimeSinceStartup-lastReceived<2;
-        GUILayout.Label(live ? $"CONNECTED  |  {hz:F0} samples/s" : "WAITING / phone paused",body);
-        GUILayout.Label("1. Scan with iPhone camera\n2. Open in Safari, allow motion\n3. Hold upright and tap Calibrate",body);
-        if(qr) GUILayout.Label(qr,GUILayout.Width(240),GUILayout.Height(240));
-        else GUILayout.Label("Start Tools/start.ps1 to create the phone link.",body);
-        if(info!=null) {
-            GUILayout.Label(info.status ?? "",body);
-            if(GUILayout.Button("Open QR / pairing page",GUILayout.Height(32))) Application.OpenURL("http://127.0.0.1:8765/pair");
+        if(live) {
+            GUILayout.Label("转动手机控制朝向，轻挥手机移动魔杖。",WandUi.Body);
+            GUILayout.Space(8);
+        }
+        if(live && GUILayout.Button(showPairing?"收起连接二维码":"查看连接二维码",WandUi.Button,GUILayout.Height(40)))showPairing=!showPairing;
+        if(!live || showPairing) {
+            GUILayout.Label("扫码 → 启用传感器 → 校准",WandUi.Body);
+            GUILayout.Label("电脑连接手机热点后，扫码打开控制页。",WandUi.Small);
+            GUILayout.Space(10);
+            if(qr) {
+                float size=Mathf.Min(238,width-68);
+                GUILayout.BeginHorizontal();GUILayout.FlexibleSpace();
+                GUILayout.Label(qr,GUILayout.Width(size),GUILayout.Height(size));
+                GUILayout.FlexibleSpace();GUILayout.EndHorizontal();
+            } else GUILayout.Label("请先运行“启动手机连接”，等待二维码生成。",WandUi.Small);
+            if(GUILayout.Button("打开配对页面",WandUi.Button,GUILayout.Height(40)))Application.OpenURL("http://127.0.0.1:8765/pair");
+            GUILayout.Space(8);
         }
         GUI.enabled=live;
-        if(GUILayout.Button("Calibrate current pose",GUILayout.Height(36)))Calibrate();
+        if(GUILayout.Button("重新校准",WandUi.Primary,GUILayout.Height(46)))Calibrate();
         GUI.enabled=true;
-        directTracking=GUILayout.Toggle(directTracking,"Direct tracking (lowest local delay)");
-        GUILayout.Label($"Smoothing speed: {smoothing:F0} (0 = direct)",body);
-        smoothing=GUILayout.HorizontalSlider(smoothing,0,40);
-        swingMovement=GUILayout.Toggle(swingMovement,"Move handle with swings / auto return");
-        GUILayout.Label($"Swing strength: {motion.sensitivity:F1}",body);
-        motion.sensitivity=GUILayout.HorizontalSlider(motion.sensitivity,0,2);
-        GUILayout.Label($"Vertical response: {motion.axisGain.y:F1}",body);
-        motion.axisGain.y=GUILayout.HorizontalSlider(motion.axisGain.y,1,4);
-        GUILayout.Label($"Movement input X/Y/Z: {latestAcceleration.x:F2} / {latestAcceleration.y:F2} / {latestAcceleration.z:F2}",body);
-        GUILayout.Label("Blue = phone front\nGold = phone top\nRed = phone right side",body);
-        GUILayout.Label($"Packets: {packets}\n{(accelerationAvailable && live ? "Motion sensor + rotation" : "Rotation swing fallback")}\nVirtual movement; not real-world distance.",body);
-        if(error.Length>0)GUILayout.Label(error,body);
+        GUILayout.Label("握持舒适姿态，校准后开始挥动",WandUi.Small);
+        if(GUILayout.Button(Screen.fullScreen?"切换为窗口":"切换为全屏",WandUi.Button,GUILayout.Height(40)))Screen.fullScreen=!Screen.fullScreen;
+        GUILayout.Space(12);
+        if(GUILayout.Button(advancedSettings?"− 收起高级设置":"+ 高级设置",WandUi.Button,GUILayout.Height(40)))advancedSettings=!advancedSettings;
+        if(advancedSettings) {
+            GUILayout.BeginVertical(WandUi.Card);
+            directTracking=GUILayout.Toggle(directTracking,"直接跟随",WandUi.Toggle);
+            GUI.enabled=!directTracking;
+            GUILayout.Label($"平滑速度  {smoothing:F0}",WandUi.Small);
+            smoothing=GUILayout.HorizontalSlider(smoothing,0,40);
+            GUI.enabled=true;
+            swingMovement=GUILayout.Toggle(swingMovement,"挥动位移与自动回位",WandUi.Toggle);
+            GUILayout.Label($"位移强度  {motion.sensitivity:F1}",WandUi.Small);
+            motion.sensitivity=GUILayout.HorizontalSlider(motion.sensitivity,0,2);
+            GUILayout.Label($"上下响应  {motion.axisGain.y:F1}",WandUi.Small);
+            motion.axisGain.y=GUILayout.HorizontalSlider(motion.axisGain.y,1,4);
+            GUILayout.Space(10);
+            GUILayout.Label($"接收速率  {hz:F0} 次/秒\n累计数据包  {packets}",WandUi.Small);
+            GUILayout.Label($"加速度 X / Y / Z\n{latestAcceleration.x:F2} / {latestAcceleration.y:F2} / {latestAcceleration.z:F2}",WandUi.Small);
+            GUILayout.Label(accelerationAvailable&&live?"输入：动作传感器与朝向":"输入：仅朝向或等待数据",WandUi.Small);
+            if(info!=null)GUILayout.Label("服务诊断："+(info.status??""),WandUi.Small);
+            if(error.Length>0)GUILayout.Label(error,WandUi.Small);
+            GUILayout.EndVertical();
+        }
+        if(error.Length>0 && !advancedSettings)GUILayout.Label("接收异常，请展开高级设置查看详情",WandUi.Small);
+        GUILayout.Space(14);
+        GUILayout.Label("握稳手机，留出挥动空间",WandUi.Small);
         GUILayout.EndScrollView();
         GUILayout.EndArea();
+        GUI.matrix=matrix;
     }
     void OnDestroy()
     {
@@ -228,13 +274,14 @@ public class PhoneGyroDemo : MonoBehaviour
     public static void ConfigureSword(Transform root)
     {
         root.name="Sword (pivot at handle base)";
-        root.position=new Vector3(0,-1.5f,0);
+        root.position=new Vector3(0,-2.75f,0);
         SetPart(root,"Stick",new Vector3(0,1.85f,0),new Vector3(.18f,2.7f,.18f));
         SetPart(root,"Phone front",new Vector3(0,1.85f,-.105f),new Vector3(.14f,2.6f,.03f));
         SetPart(root,"Top marker",new Vector3(0,3.23f,0),new Vector3(.18f,.12f,.18f));
         SetPart(root,"Right marker",new Vector3(.14f,.65f,0),new Vector3(.12f,.12f,.18f));
         if(!root.Find("Handle"))Cube("Handle",root,new Vector3(0,.25f,0),new Vector3(.23f,.5f,.23f),new Color(.15f,.17f,.2f));
         if(!root.Find("Guard"))Cube("Guard",root,new Vector3(0,.5f,0),new Vector3(.65f,.10f,.28f),new Color(.7f,.7f,.75f));
+        WandAppearance.Apply(root);
     }
     static void SetPart(Transform root,string name,Vector3 position,Vector3 scale)
     {
