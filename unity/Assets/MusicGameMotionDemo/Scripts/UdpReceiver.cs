@@ -54,6 +54,14 @@ namespace MusicGame.MotionDemo
 
         public bool TryGetSample(string playerId, out PlayerMotionSample sample) => samples.TryGetValue(playerId, out sample);
 
+        public bool TryConsumeCast(string playerId, out MotionPacket packet)
+        {
+            packet = null;
+            if (!samples.TryGetValue(playerId, out var sample) || sample.CastEvents.Count == 0) return false;
+            packet = sample.CastEvents.Dequeue();
+            return true;
+        }
+
         public bool IsFresh(PlayerMotionSample sample, float timeoutSeconds = 0.5f)
         {
             return sample != null && sample.Connected && Time.realtimeSinceStartup - sample.LastReceivedRealtime <= timeoutSeconds;
@@ -79,6 +87,7 @@ namespace MusicGame.MotionDemo
             if (packet.type == "calibrate")
             {
                 sample.CalibrationRevision++;
+                sample.CastEvents.Clear();
                 CalibrationRequested?.Invoke(packet.playerId);
                 return;
             }
@@ -86,7 +95,22 @@ namespace MusicGame.MotionDemo
             if (packet.type == "player-status")
             {
                 sample.Connected = packet.connected;
-                if (!packet.connected) sample.Packet = null;
+                if (!packet.connected)
+                {
+                    // A fresh browser session may restart its sequence at 0.
+                    // Clear the old stream marker so the first packet after a
+                    // reconnect is accepted instead of being discarded.
+                    sample.Packet = null;
+                    sample.LastSequence = -1;
+                }
+                return;
+            }
+
+            if (packet.type == "cast")
+            {
+                if (sample.CastEvents.Count < 8) sample.CastEvents.Enqueue(packet);
+                sample.Connected = true;
+                sample.LastReceivedRealtime = Time.realtimeSinceStartup;
                 return;
             }
 

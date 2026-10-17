@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace MusicGame.MotionDemo
 {
@@ -28,6 +29,7 @@ namespace MusicGame.MotionDemo
         public long seq;
         public long clientTimestamp;
         public long serverTimestamp;
+        public long eventId;
         public bool connected;
         public string reason;
         public float alpha;
@@ -46,5 +48,6 @@ namespace MusicGame.MotionDemo
         public float LastReceivedRealtime;
         public long LastSequence;
         public int CalibrationRevision;
+        public readonly Queue<MotionPacket> CastEvents = new Queue<MotionPacket>();
     }
 }

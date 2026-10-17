@@ -22,6 +22,18 @@ namespace MusicGame.MotionDemo
             return new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
         }
 
+        /// <summary>
+        /// Returns a direction vector whose largest component is one. This is
+        /// useful for placing the eight lanes against a rectangular screen:
+        /// diagonal lanes then reach the same inset from both screen edges.
+        /// </summary>
+        public static Vector2 ToEdgeVector(Direction8 direction)
+        {
+            var vector = ToVector(direction);
+            var component = Mathf.Max(Mathf.Abs(vector.x), Mathf.Abs(vector.y));
+            return component > 0.0001f ? vector / component : Vector2.right;
+        }
+
         public static string ToGlyph(Direction8 direction)
         {
             switch (direction)

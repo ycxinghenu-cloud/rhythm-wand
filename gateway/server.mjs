@@ -119,7 +119,7 @@ function closePlayer(room, playerId, reason = "disconnected") {
 function assignPlayer(room, socket) {
   for (const playerId of ["P1", "P2"]) {
     if (!room.players.has(playerId)) {
-      room.players.set(playerId, { socket, lastMotionAt: 0 });
+      room.players.set(playerId, { socket, lastMotionAt: 0, lastCastAt: 0 });
       socket.controller = { roomCode: room.code, playerId };
       sendToUnity({ type: "player-status", roomId: room.code, playerId, connected: true });
       broadcastRoomStatus(room);
@@ -276,6 +276,20 @@ wss.on("connection", (socket, request) => {
           y: Number(message.accelerationIncludingGravity?.y) || 0,
           z: Number(message.accelerationIncludingGravity?.z) || 0
         }
+      });
+      return;
+    }
+
+    if (message.type === "cast") {
+      const now = Date.now();
+      if (now - player.lastCastAt < 80) return;
+      player.lastCastAt = now;
+      sendToUnity({
+        type: "cast",
+        roomId: room.code,
+        playerId: controller.playerId,
+        eventId: Number(message.eventId) || now,
+        clientTimestamp: Number(message.timestamp) || now
       });
       return;
     }

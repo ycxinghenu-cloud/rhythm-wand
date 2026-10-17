@@ -3,6 +3,7 @@ const title = document.querySelector("#title");
 const status = document.querySelector("#status");
 const enableButton = document.querySelector("#enable");
 const calibrateButton = document.querySelector("#calibrate");
+const castButton = document.querySelector("#cast");
 const orientationText = document.querySelector("#orientation");
 const rotationRateText = document.querySelector("#rotation-rate");
 const accelerationText = document.querySelector("#acceleration");
@@ -11,6 +12,7 @@ const sensorSupport = document.querySelector("#sensor-support");
 let enabled = false;
 let playerId = null;
 let sequence = 0;
+let castSequence = 0;
 let sentInWindow = 0;
 let sensorEventCount = 0;
 let lastOrientation = { alpha: 0, beta: 0, gamma: 0 };
@@ -43,6 +45,7 @@ socket.addEventListener("close", () => {
   status.textContent = "与电脑断开连接。";
   enableButton.disabled = true;
   calibrateButton.disabled = true;
+  castButton.disabled = true;
 });
 socket.addEventListener("message", ({ data }) => {
   const message = JSON.parse(data);
@@ -78,6 +81,7 @@ enableButton.addEventListener("click", async () => {
     enabled = true;
     enableButton.disabled = true;
     calibrateButton.disabled = false;
+    castButton.disabled = false;
     status.textContent = "体感已启用，等待传感器数据…保持准备姿势后点击校准。";
     setTimeout(() => {
       if (enabled && sensorEventCount === 0) {
@@ -96,6 +100,27 @@ calibrateButton.addEventListener("click", () => {
   if (socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: "calibrate" }));
   status.textContent = "已发送校准请求。";
   navigator.vibrate?.(30);
+});
+
+function requestCast() {
+  if (!enabled || !playerId || socket.readyState !== WebSocket.OPEN) return;
+  socket.send(JSON.stringify({
+    type: "cast",
+    eventId: ++castSequence,
+    timestamp: Date.now()
+  }));
+  status.textContent = "已释放咒语。";
+  navigator.vibrate?.([24, 26, 24]);
+}
+
+let lastPointerCast = 0;
+castButton.addEventListener("pointerdown", (event) => {
+  event.preventDefault();
+  lastPointerCast = performance.now();
+  requestCast();
+});
+castButton.addEventListener("click", () => {
+  if (performance.now() - lastPointerCast > 400) requestCast();
 });
 
 window.addEventListener("deviceorientation", (event) => {

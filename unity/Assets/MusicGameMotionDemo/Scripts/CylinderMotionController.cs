@@ -52,6 +52,8 @@ namespace MusicGame.MotionDemo
         public Vector3 LatestLinearAcceleration => latestLinearAcceleration;
         public Vector2 LatestPlanarAcceleration => latestPlanarAcceleration;
         public long LatestMotionSequence => latestMotionSequence;
+        public long LatestCastSequence => -1;
+        public Vector3 WandTipWorldPosition => transform.position;
         public bool HasLinearAcceleration => receiver != null && receiver.TryGetSample(playerId, out var sample) && sample.Packet?.acceleration?.available == true;
         public bool TryGetLatestPacket(out MotionPacket packet)
         {

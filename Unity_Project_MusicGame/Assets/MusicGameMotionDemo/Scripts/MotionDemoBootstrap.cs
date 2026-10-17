@@ -12,7 +12,7 @@ namespace MusicGame.MotionDemo
         [SerializeField, Range(45f, 100f)] private float fieldOfView = 75f;
         [SerializeField, Min(0.1f)] private float cylinderHalfLength = 0.42f;
         [Header("Experimental systems")]
-        [SerializeField] private bool enableDirectionHud = false;
+        [SerializeField] private bool enableDirectionHud = true;
         [Header("Expressive translation response")]
         [SerializeField, Min(0f)] private float accelerationSensitivity = 5f;
         [SerializeField, Min(0f)] private float velocityDamping = 2.8f;
@@ -21,6 +21,8 @@ namespace MusicGame.MotionDemo
         private UdpReceiver receiver;
         private VirtualArmController playerOne;
         private VirtualArmController playerTwo;
+        private Camera playerOneCamera;
+        private Camera playerTwoCamera;
 
         private void Start()
         {
@@ -30,12 +32,12 @@ namespace MusicGame.MotionDemo
             foreach (var oldCamera in FindObjectsByType<Camera>(FindObjectsSortMode.None))
                 oldCamera.enabled = false;
             CreateLight();
-            playerOne = CreatePlayer("P1", new Vector3(-2.6f, 1.25f, 0f), new Color(0.18f, 0.55f, 1f), PlayerOneLayer, new Rect(0f, 0f, 0.5f, 1f));
-            playerTwo = CreatePlayer("P2", new Vector3(2.6f, 1.25f, 0f), new Color(1f, 0.32f, 0.2f), PlayerTwoLayer, new Rect(0.5f, 0f, 0.5f, 1f));
+            playerOne = CreatePlayer("P1", new Vector3(-2.6f, 1.25f, 0f), new Color(0.18f, 0.55f, 1f), PlayerOneLayer, new Rect(0f, 0f, 0.5f, 1f), out playerOneCamera);
+            playerTwo = CreatePlayer("P2", new Vector3(2.6f, 1.25f, 0f), new Color(1f, 0.32f, 0.2f), PlayerTwoLayer, new Rect(0.5f, 0f, 0.5f, 1f), out playerTwoCamera);
             if (enableDirectionHud) CreateDirectionHud();
         }
 
-        private VirtualArmController CreatePlayer(string playerId, Vector3 position, Color guideColor, int layer, Rect viewport)
+        private VirtualArmController CreatePlayer(string playerId, Vector3 position, Color guideColor, int layer, Rect viewport, out Camera playerCamera)
         {
             var root = new GameObject($"{playerId} View Origin");
             root.transform.SetParent(transform, false);
@@ -43,17 +45,17 @@ namespace MusicGame.MotionDemo
             root.transform.rotation = Quaternion.identity;
             root.layer = layer;
             root.AddComponent<SphereGuide>().Configure(positionHemisphereRadius, guideColor);
-            CreateCamera(root.transform, playerId, viewport, layer);
+            playerCamera = CreateCamera(root.transform, playerId, viewport, layer);
 
             var arm = new GameObject($"{playerId} Right Arm");
             arm.transform.SetParent(root.transform, false);
             arm.layer = layer;
             var controller = arm.AddComponent<VirtualArmController>();
-            controller.Configure(receiver, playerId, guideColor, layer);
+            controller.Configure(receiver, playerId, guideColor, layer, playerCamera);
             return controller;
         }
 
-        private void CreateCamera(Transform root, string playerId, Rect viewport, int layer)
+        private Camera CreateCamera(Transform root, string playerId, Rect viewport, int layer)
         {
             var cameraObject = new GameObject($"{playerId} First Person Camera");
             cameraObject.transform.SetParent(root, false);
@@ -74,6 +76,7 @@ namespace MusicGame.MotionDemo
                 if (FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length == 0)
                     cameraObject.AddComponent<AudioListener>();
             }
+            return camera;
         }
 
         private static void CreateLight()
@@ -104,8 +107,8 @@ namespace MusicGame.MotionDemo
             var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             var p1Lane = CreateDirectionPanel(canvasObject.transform, "P1 Direction Lane", 0f);
             var p2Lane = CreateDirectionPanel(canvasObject.transform, "P2 Direction Lane", 0.5f);
-            p1Lane.gameObject.AddComponent<DirectionNoteScheduler>().Configure(playerOne, p1Lane, solidSprite, font);
-            p2Lane.gameObject.AddComponent<DirectionNoteScheduler>().Configure(playerTwo, p2Lane, solidSprite, font);
+            p1Lane.gameObject.AddComponent<DirectionNoteScheduler>().Configure(playerOne, p1Lane, solidSprite, font, playerOneCamera);
+            p2Lane.gameObject.AddComponent<DirectionNoteScheduler>().Configure(playerTwo, p2Lane, solidSprite, font, playerTwoCamera);
         }
 
         private static RectTransform CreateDirectionPanel(Transform parent, string panelName, float anchorMinX)
@@ -141,7 +144,7 @@ namespace MusicGame.MotionDemo
             GUI.Box(new Rect(638, 0, 4, 720), GUIContent.none);
             DrawPlayerPanel(14, playerOne, "P1 - FIRST PERSON", "C");
             DrawPlayerPanel(654, playerTwo, "P2 - FIRST PERSON", "V");
-            GUI.Label(new Rect(28, 690, 1220, 24), "Rotate phone to drive the right-arm IK pose; angular speed drives wand swing. Phone calibration resets both.");
+            GUI.Label(new Rect(28, 690, 1220, 24), "Calibrate with arm extended forward and phone screen facing left; phone rotation is measured relative to that pose. Phone calibration resets both.");
             GUI.matrix = oldMatrix;
         }
 

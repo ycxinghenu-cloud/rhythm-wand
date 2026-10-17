@@ -14,6 +14,8 @@ namespace MusicGame.MotionDemo
         Vector3 LatestLinearAcceleration { get; }
         Vector2 LatestPlanarAcceleration { get; }
         long LatestMotionSequence { get; }
+        long LatestCastSequence { get; }
+        Vector3 WandTipWorldPosition { get; }
         bool HasLinearAcceleration { get; }
         bool TryGetLatestPacket(out MotionPacket packet);
     }

@@ -151,7 +151,7 @@ MonoBehaviour:
   positionHemisphereRadius: 4.35
   fieldOfView: 75
   cylinderHalfLength: 0.42
-  enableDirectionHud: 0
+  enableDirectionHud: 1
   accelerationSensitivity: 5
   velocityDamping: 2.8
 --- !u!4 &501267303
