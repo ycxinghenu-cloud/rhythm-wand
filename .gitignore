@@ -22,6 +22,21 @@ Unity_Project_MusicGame/.vs/
 Unity_Project_MusicGame/*.csproj
 Unity_Project_MusicGame/*.sln
 
+# Unity-generated files for the Android AR controller project
+phone/[Ll]ibrary/
+phone/[Tt]emp/
+phone/[Ll]ogs/
+phone/[Oo]bj/
+phone/[Bb]uild/
+phone/[Bb]uilds/
+phone/[Uu]serSettings/
+phone/*.csproj
+phone/*.sln
+phone-import.log
+phone/.utmp/
+phone/*_BurstDebugInformation_DoNotShip/
+phone/*.apk
+
 # Local Node dependencies and generated HTTPS certificates
 gateway/node_modules/
 gateway/cert/

@@ -1,8 +1,17 @@
 # Motion Mapping Demo
 
-这是手机姿态驱动右臂和魔杖的第一阶段 Demo。项目通过 Node 网关接收 Android 浏览器的 WebSocket 数据，再由 UDP `127.0.0.1:5005` 转发给 Unity。
+这是手机姿态驱动虚拟魔杖的第一阶段 Demo。Android ARCore App 通过 UDP 将姿态发送到 Node 网关，再由 UDP `127.0.0.1:5005` 转发给 Unity；浏览器控制页仍可用于协议联调。
 
 ## 运行
+
+### Android ARCore App 前置安装
+
+使用 ARCore 手机 App 前，请先完成以下安装：
+
+1. 前往 [Google ARCore Android SDK Releases](https://github.com/google-ar/arcore-android-sdk/releases)，下载并安装与手机兼容的 `com.google.ar.core`（Google Play Services for AR）APK。应用商店无法搜索时，可以直接安装该页面的发布 APK，并按系统提示允许安装未知应用。
+2. 从本项目 GitHub **Releases** 页面安装手机端 APK。该 APK 会在后续上传，上传后请以 Release 中的 APK 文件为准；项目 APK 与 `com.google.ar.core` 需要分别安装。
+
+完成后再启动手机端 App，并允许相机和网络权限。
 
 1. 打开 `Unity_Project_MusicGame` Unity 项目。
 2. 在菜单选择 `MusicGame > Motion Demo > Create or Open Demo Scene`，生成或打开 `Assets/Scenes/MotionMappingDemo.unity`。
@@ -13,8 +22,8 @@
    npm.cmd run dev
    ```
 
-4. 用电脑浏览器打开网关日志显示的地址，创建房间并让 Android 手机扫码加入。
-5. 手机使用 Chrome，点击“启用体感控制”，保持手持魔杖面前竖直向上的姿势，再点击“以当前姿势校准”。
+4. 启动手机端 ARCore App，等待它自动发现网关并加入房间；必要时使用 App 的手动连接区域。
+5. 保持手持魔杖面前竖直向上的姿势，在 App 中点击校准按钮。
 6. 回到 Unity 点击 Play，观察左右半屏的 P1/P2 右臂和魔杖。
 
 微信内置浏览器可能不提供 DeviceOrientation/DeviceMotion 权限；如果页面提示没有传感器权限，请选择“在浏览器中打开”，必要时使用网关的 HTTPS 启动脚本。

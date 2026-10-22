@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "node --test",
     "start": "node server.mjs",
     "dev": "node server.mjs",
     "dev:watch": "node --watch --watch-path=server.mjs --watch-path=public server.mjs",

@@ -78,7 +78,12 @@ namespace MusicGame.MotionDemo
             }
             if (packet.type == "calibrate")
             {
+                if (!string.IsNullOrEmpty(packet.streamId) && sample.StreamId != packet.streamId)
+                    ResetStream(sample, packet.streamId);
+                if (packet.calibrationId > 0 && packet.calibrationId <= sample.CalibrationId) return;
+                sample.CalibrationId = packet.calibrationId;
                 sample.CalibrationRevision++;
+                sample.Packet = null;
                 sample.CastEvents.Clear();
                 CalibrationRequested?.Invoke(packet.playerId);
                 return;
@@ -93,6 +98,8 @@ namespace MusicGame.MotionDemo
                     // reconnect is accepted instead of being discarded.
                     sample.Packet = null;
                     sample.LastSequence = -1;
+                    sample.CalibrationId = -1;
+                    sample.StreamId = null;
                 }
                 return;
             }
@@ -104,11 +111,45 @@ namespace MusicGame.MotionDemo
                 return;
             }
 
-            if (packet.type != "motion" || packet.seq <= sample.LastSequence) return;
+            if (packet.type != "motion" && packet.type != "ar-pose") return;
+            if (!string.IsNullOrEmpty(packet.streamId) && sample.StreamId != packet.streamId)
+                ResetStream(sample, packet.streamId);
+            if (packet.seq <= sample.LastSequence) return;
+            if (packet.type == "ar-pose")
+            {
+                if (packet.calibrationId < sample.CalibrationId) return;
+                if (packet.calibrationId > sample.CalibrationId)
+                {
+                    sample.CalibrationId = packet.calibrationId;
+                    sample.CalibrationRevision++;
+                    sample.CastEvents.Clear();
+                    CalibrationRequested?.Invoke(packet.playerId);
+                }
+            }
             sample.LastSequence = packet.seq;
             sample.Packet = packet;
             sample.Connected = true;
             sample.LastReceivedRealtime = Time.realtimeSinceStartup;
+            sample.ReceivedInWindow++;
+            var elapsed = Time.realtimeSinceStartup - sample.RateWindowStart;
+            if (elapsed >= 1f)
+            {
+                sample.ReceiveHz = sample.ReceivedInWindow / elapsed;
+                sample.ReceivedInWindow = 0;
+                sample.RateWindowStart = Time.realtimeSinceStartup;
+            }
+        }
+
+        private static void ResetStream(PlayerMotionSample sample, string streamId)
+        {
+            sample.StreamId = streamId;
+            sample.CalibrationId = -1;
+            sample.LastSequence = -1;
+            sample.Packet = null;
+            sample.CastEvents.Clear();
+            sample.RateWindowStart = Time.realtimeSinceStartup;
+            sample.ReceivedInWindow = 0;
+            sample.ReceiveHz = 0f;
         }
 
         private void StartReceiver()

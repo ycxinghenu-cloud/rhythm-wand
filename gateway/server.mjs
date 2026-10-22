@@ -5,6 +5,7 @@ import https from "node:https";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import crypto from "node:crypto";
 import QRCode from "qrcode";
 import { WebSocketServer, WebSocket } from "ws";
 
@@ -13,11 +14,15 @@ const publicDirectory = path.join(__dirname, "public");
 const httpPort = Number(process.env.PORT ?? 8080);
 const unityUdpHost = process.env.UNITY_UDP_HOST ?? "127.0.0.1";
 const unityUdpPort = Number(process.env.UNITY_UDP_PORT ?? 5005);
+const phonePoseUdpPort = Number(process.env.PHONE_POSE_UDP_PORT ?? 5006);
 const maxMotionPacketsPerSecond = 90;
 const roomCodeLength = 5;
 
 const udp = dgram.createSocket("udp4");
+const phonePoseUdp = dgram.createSocket("udp4");
 const rooms = new Map();
+const phonePoseLastAt = new Map();
+const udpLeaseTimeoutMs = 15000;
 let activeRoomCode = null;
 let isShuttingDown = false;
 let parentWatchdog;
@@ -83,6 +88,192 @@ function sendToUnity(payload) {
   udp.send(bytes, unityUdpPort, unityUdpHost);
 }
 
+function sendPhoneUdp(payload, address, port) {
+  const bytes = Buffer.from(JSON.stringify(payload));
+  phonePoseUdp.send(bytes, port, address, (error) => {
+    if (error && !isShuttingDown) console.warn(`Phone UDP reply: ${error.message}`);
+  });
+}
+
+function createRoom(code = makeRoomCode()) {
+  const room = { code, players: new Map(), hosts: new Set() };
+  rooms.set(code, room);
+  activeRoomCode ??= code;
+  return room;
+}
+
+function ensureActiveRoom() {
+  if (activeRoomCode && rooms.has(activeRoomCode)) return rooms.get(activeRoomCode);
+  return createRoom();
+}
+
+function discoveryRooms() {
+  return [...rooms.values()].map((room) => ({
+    roomId: room.code,
+    active: room.code === activeRoomCode,
+    players: ["P1", "P2"].map((playerId) => ({ playerId, connected: room.players.has(playerId) }))
+  }));
+}
+
+function autoJoinUdp(room, address, port, clientId) {
+  const normalizedClientId = String(clientId ?? "").trim().slice(0, 80);
+  if (!normalizedClientId) return null;
+  for (const [playerId, player] of room.players) {
+    if (player.udp?.clientId === normalizedClientId && player.udp.address === address && player.udp.port === port) {
+      player.udp.lastSeen = Date.now();
+      return { playerId, sessionId: player.udp.sessionId };
+    }
+  }
+  for (const playerId of ["P1", "P2"]) {
+    if (room.players.has(playerId)) continue;
+    const sessionId = crypto.randomUUID();
+    room.players.set(playerId, {
+      socket: null,
+      lastMotionAt: 0,
+      lastCastAt: 0,
+      udp: { address, port, clientId: normalizedClientId, sessionId, streamId: crypto.randomUUID(), calibrationId: 0, lastSeen: Date.now() }
+    });
+    sendToUnity({ type: "player-status", roomId: room.code, playerId, connected: true });
+    broadcastRoomStatus(room);
+    return { playerId, sessionId };
+  }
+  return null;
+}
+
+function handlePhoneDiscovery(message, rinfo) {
+  let request;
+  try { request = JSON.parse(message.toString("utf8")); } catch { return false; }
+  if (!request || typeof request !== "object" || Array.isArray(request)) return false;
+  if (request.type === "discover") {
+    const room = ensureActiveRoom();
+    sendPhoneUdp({
+      type: "discover-response",
+      requestId: String(request.requestId ?? ""),
+      gatewayName: os.hostname(),
+      posePort: phonePoseUdpPort,
+      rooms: discoveryRooms(),
+      suggestedRoomId: room.code
+    }, rinfo.address, rinfo.port);
+    return true;
+  }
+  if (request.type === "discover-join") {
+    const roomId = String(request.roomId ?? activeRoomCode ?? "").trim().toUpperCase();
+    const room = rooms.get(roomId);
+    const joined = room && autoJoinUdp(room, rinfo.address, rinfo.port, request.clientId);
+    sendPhoneUdp({
+      type: joined ? "join-response" : "join-error",
+      requestId: String(request.requestId ?? ""),
+      roomId,
+      playerId: joined?.playerId,
+      sessionId: joined?.sessionId,
+      posePort: phonePoseUdpPort,
+      code: joined ? undefined : (!room ? "unknown-room" : "room-full")
+    }, rinfo.address, rinfo.port);
+    return true;
+  }
+  if (request.type === "phone-heartbeat") {
+    const room = rooms.get(String(request.roomId ?? "").trim().toUpperCase());
+    const player = room?.players.get(String(request.playerId ?? "").trim().toUpperCase());
+    if (player?.udp && player.udp.sessionId === request.sessionId && player.udp.address === rinfo.address && player.udp.port === rinfo.port) {
+      player.udp.lastSeen = Date.now();
+      sendPhoneUdp({ type: "heartbeat-response", sessionId: request.sessionId }, rinfo.address, rinfo.port);
+      return true;
+    }
+  }
+  return false;
+}
+
+function finiteNumber(value, fallback = 0) {
+  return typeof value === "number" && Number.isFinite(value) ? value : fallback;
+}
+
+function diagnosticVector(value, rotation = false) {
+  const keys = rotation ? ["x", "y", "z", "w"] : ["x", "y", "z"];
+  if (!value || !keys.every((key) => typeof value[key] === "number" && Number.isFinite(value[key]))) return undefined;
+  return Object.fromEntries(keys.map((key) => [key, value[key]]));
+}
+
+function forwardPhonePose(message, rinfo) {
+  let pose;
+  try { pose = JSON.parse(message.toString("utf8")); }
+  catch { return; }
+  if (!pose || typeof pose !== "object" || Array.isArray(pose)) return;
+  const roomId = String(pose.roomId ?? "").trim().toUpperCase();
+  const playerId = String(pose.playerId ?? "").trim().toUpperCase();
+  const room = rooms.get(roomId);
+  const player = room?.players.get(playerId);
+  if (!room || !player || !player.udp || player.udp.sessionId !== pose.sessionId || player.udp.address !== rinfo.address || player.udp.port !== rinfo.port) return;
+  player.udp.lastSeen = Date.now();
+  if (pose.type === "phone-leave") {
+    closePlayer(room, playerId, "phone-left");
+    return;
+  }
+  if (pose.type === "calibrate") {
+    const calibrationId = Number(pose.calibrationId) || 0;
+    if (!Number.isSafeInteger(calibrationId) || calibrationId < player.udp.calibrationId) return;
+    if (calibrationId === 0 || calibrationId > player.udp.calibrationId) {
+      player.udp.calibrationId = calibrationId;
+      phonePoseLastAt.delete(`${roomId}:${playerId}`);
+      sendToUnity({ type: "calibrate", roomId, playerId, calibrationId, streamId: player.udp.streamId });
+    }
+    sendPhoneUdp({ type: "calibration-response", calibrationId, sessionId: pose.sessionId }, rinfo.address, rinfo.port);
+    return;
+  }
+  if (pose.type !== "ar-pose" || !pose.posePosition || !pose.poseRotation) return;
+  if (![pose.posePosition.x, pose.posePosition.y, pose.posePosition.z, pose.poseRotation.x, pose.poseRotation.y, pose.poseRotation.z, pose.poseRotation.w].every((value) => typeof value === "number" && Number.isFinite(value))) return;
+  if (!Number.isSafeInteger(pose.seq) || pose.seq < 0) return;
+  if (Math.hypot(pose.poseRotation.x, pose.poseRotation.y, pose.poseRotation.z, pose.poseRotation.w) < 1e-6) return;
+  const calibrationId = Number(pose.calibrationId) || 0;
+  if (!Number.isSafeInteger(calibrationId) || calibrationId < player.udp.calibrationId) return;
+  if (calibrationId > player.udp.calibrationId) {
+    // Pose packets carry the epoch too, so a dropped calibration datagram is recoverable.
+    player.udp.calibrationId = calibrationId;
+    phonePoseLastAt.delete(`${roomId}:${playerId}`);
+  }
+  const now = Date.now();
+  const key = `${roomId}:${playerId}`;
+  const previous = phonePoseLastAt.get(key) ?? 0;
+  if (now - previous < 1000 / maxMotionPacketsPerSecond) return;
+  phonePoseLastAt.set(key, now);
+  sendToUnity({
+    type: "ar-pose",
+    roomId,
+    playerId,
+    streamId: player.udp.streamId,
+    calibrationId,
+    sampleTime: finiteNumber(pose.sampleTime),
+    trackingRevision: Number.isSafeInteger(pose.trackingRevision) ? pose.trackingRevision : 0,
+    notTrackingReason: String(pose.notTrackingReason ?? "").slice(0, 64),
+    rawCameraPosition: diagnosticVector(pose.rawCameraPosition),
+    rawCameraRotation: diagnosticVector(pose.rawCameraRotation, true),
+    cameraDisplacement: diagnosticVector(pose.cameraDisplacement),
+    phoneFps: finiteNumber(pose.phoneFps),
+    cameraFps: finiteNumber(pose.cameraFps),
+    sendFps: finiteNumber(pose.sendFps),
+    seq: Number(pose.seq) || 0,
+    clientTimestamp: Number(pose.clientTimestamp) || now,
+    posePosition: {
+      x: Number(pose.posePosition.x) || 0,
+      y: Number(pose.posePosition.y) || 0,
+      z: Number(pose.posePosition.z) || 0
+    },
+    poseRotation: {
+      x: Number(pose.poseRotation.x) || 0,
+      y: Number(pose.poseRotation.y) || 0,
+      z: Number(pose.poseRotation.z) || 0,
+      w: Number.isFinite(Number(pose.poseRotation.w)) ? Number(pose.poseRotation.w) : 1
+    },
+    trackingState: String(pose.trackingState ?? "unknown").slice(0, 64)
+  });
+}
+
+phonePoseUdp.on("message", (message, rinfo) => {
+  if (isShuttingDown || message.length > 4096) return;
+  if (handlePhoneDiscovery(message, rinfo)) return;
+  forwardPhonePose(message, rinfo);
+});
+phonePoseUdp.on("error", (error) => console.error(`Phone pose UDP error: ${error.message}`));
+
 function roomSnapshot(room) {
   return {
     type: "room-status",
@@ -112,6 +303,7 @@ function closePlayer(room, playerId, reason = "disconnected") {
   const player = room.players.get(playerId);
   if (!player) return;
   room.players.delete(playerId);
+  phonePoseLastAt.delete(`${room.code}:${playerId}`);
   sendToUnity({ type: "player-status", roomId: room.code, playerId, connected: false, reason });
   broadcastRoomStatus(room);
 }
@@ -203,10 +395,10 @@ wss.on("connection", (socket, request) => {
     }
 
     if (message.type === "create-room") {
-      const code = makeRoomCode();
-      const room = { code, players: new Map(), hosts: new Set() };
-      rooms.set(code, room);
-      activeRoomCode ??= code;
+      // Adopt the hostless discovery room when the web host opens afterwards.
+      const activeRoom = activeRoomCode && rooms.get(activeRoomCode);
+      const room = activeRoom && activeRoom.hosts.size === 0 ? activeRoom : createRoom();
+      const code = room.code;
       socket.hostedRoomCode = code;
       room.hosts.add(socket);
       const url = controllerUrl(code, request);
@@ -315,6 +507,15 @@ const heartbeat = setInterval(() => {
   }
 }, 15000);
 
+const udpLeaseSweep = setInterval(() => {
+  const cutoff = Date.now() - udpLeaseTimeoutMs;
+  for (const room of rooms.values()) {
+    for (const [playerId, player] of room.players) {
+      if (player.udp && !player.socket && player.udp.lastSeen < cutoff) closePlayer(room, playerId, "udp-timeout");
+    }
+  }
+}, 5000);
+
 server.listen(httpPort, "0.0.0.0", () => {
   const protocol = usingHttps ? "https" : "http";
   console.log(`Gateway: ${protocol}://${localAddress()}:${httpPort}`);
@@ -322,7 +523,13 @@ server.listen(httpPort, "0.0.0.0", () => {
   if (addresses.length > 1) console.log(`Other interfaces: ${addresses.map((entry) => `${entry.interfaceName}=${entry.address}`).join(", ")}`);
   if (!process.env.HOST_IP) console.log("If the QR address is not reachable from the phone, restart with HOST_IP=<computer LAN IPv4>.");
   console.log(`Unity UDP target: ${unityUdpHost}:${unityUdpPort}`);
-  console.log("Open the gateway URL on this computer to create a room.");
+  console.log(`Android AR pose UDP input: 0.0.0.0:${phonePoseUdpPort}`);
+  console.log("Android app: automatic LAN discovery and P1/P2 assignment on the phone pose UDP port.");
+  console.log("A room is created automatically when discovered. The web host page is optional for Android controllers.");
+});
+
+phonePoseUdp.bind(phonePoseUdpPort, "0.0.0.0", () => {
+  console.log(`Phone pose UDP listener started on 0.0.0.0:${phonePoseUdpPort}`);
 });
 
 function closeServer() {
@@ -342,6 +549,7 @@ async function shutdown(signal) {
   isShuttingDown = true;
   if (parentWatchdog) clearInterval(parentWatchdog);
   clearInterval(heartbeat);
+  clearInterval(udpLeaseSweep);
   console.log(`\n${signal} received. Closing gateway connections and releasing ports...`);
 
   // Terminate WebSocket clients first; otherwise server.close() waits for
@@ -349,6 +557,7 @@ async function shutdown(signal) {
   for (const socket of wss.clients) socket.terminate();
   try { wss.close(); } catch { /* The server may not have started. */ }
   try { udp.close(); } catch { /* UDP may already be closed. */ }
+  try { phonePoseUdp.close(); } catch { /* UDP may already be closed. */ }
   await closeServer();
   console.log("Gateway stopped. Its HTTP/WebSocket and UDP ports are released.");
 }
