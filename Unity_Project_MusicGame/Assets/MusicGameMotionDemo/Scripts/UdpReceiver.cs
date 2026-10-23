@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace MusicGame.MotionDemo
 {
-    /// <summary>Receives local gateway packets on a background thread.</summary>
+    /// <summary>Receives local browser relay packets on a background thread.</summary>
     public sealed class UdpReceiver : MonoBehaviour
     {
         [SerializeField] private int port = 5005;
@@ -20,6 +20,7 @@ namespace MusicGame.MotionDemo
         private readonly Dictionary<string, PlayerMotionSample> samples = new Dictionary<string, PlayerMotionSample>();
         private UdpClient client;
         private Thread receiveThread;
+        private readonly Dictionary<string, float> ackTimes = new Dictionary<string, float>();
         private volatile bool isRunning;
 
         public string ActiveRoomId { get; private set; } = "";
@@ -42,7 +43,9 @@ namespace MusicGame.MotionDemo
                     Debug.LogWarning($"Ignoring malformed UDP packet: {exception.Message}");
                     continue;
                 }
-                if (packet == null || string.IsNullOrWhiteSpace(packet.playerId) || !AcceptRoom(packet.roomId)) continue;
+                if (packet == null || (packet.playerId != "P1" && packet.playerId != "P2")) continue;
+                if (packet.type != "browser-motion" || !BrowserPoseMapper.IsValid(packet)) continue;
+                if (!AcceptRoom(packet.roomId)) continue;
                 Apply(packet);
             }
         }
@@ -71,66 +74,37 @@ namespace MusicGame.MotionDemo
 
         private void Apply(MotionPacket packet)
         {
+            if (packet.type != "browser-motion" || !BrowserPoseMapper.IsValid(packet)) return;
             if (!samples.TryGetValue(packet.playerId, out var sample))
             {
                 sample = new PlayerMotionSample();
                 samples.Add(packet.playerId, sample);
             }
-            if (packet.type == "calibrate")
-            {
-                if (!string.IsNullOrEmpty(packet.streamId) && sample.StreamId != packet.streamId)
-                    ResetStream(sample, packet.streamId);
-                if (packet.calibrationId > 0 && packet.calibrationId <= sample.CalibrationId) return;
-                sample.CalibrationId = packet.calibrationId;
-                sample.CalibrationRevision++;
-                sample.Packet = null;
-                sample.CastEvents.Clear();
-                CalibrationRequested?.Invoke(packet.playerId);
-                return;
-            }
-            if (packet.type == "player-status")
-            {
-                sample.Connected = packet.connected;
-                if (!packet.connected)
-                {
-                    // A fresh browser session may restart its sequence at 0.
-                    // Clear the old stream marker so the first packet after a
-                    // reconnect is accepted instead of being discarded.
-                    sample.Packet = null;
-                    sample.LastSequence = -1;
-                    sample.CalibrationId = -1;
-                    sample.StreamId = null;
-                }
-                return;
-            }
-            if (packet.type == "cast")
-            {
-                if (sample.CastEvents.Count < 8) sample.CastEvents.Enqueue(packet);
-                sample.Connected = true;
-                sample.LastReceivedRealtime = Time.realtimeSinceStartup;
-                return;
-            }
-
-            if (packet.type != "motion" && packet.type != "ar-pose") return;
             if (!string.IsNullOrEmpty(packet.streamId) && sample.StreamId != packet.streamId)
                 ResetStream(sample, packet.streamId);
             if (packet.seq <= sample.LastSequence) return;
-            if (packet.type == "ar-pose")
+            if (packet.calibrationId < sample.CalibrationId) return;
+            if (packet.calibrationId > sample.CalibrationId)
             {
-                if (packet.calibrationId < sample.CalibrationId) return;
-                if (packet.calibrationId > sample.CalibrationId)
-                {
-                    sample.CalibrationId = packet.calibrationId;
-                    sample.CalibrationRevision++;
-                    sample.CastEvents.Clear();
-                    CalibrationRequested?.Invoke(packet.playerId);
-                }
+                sample.CalibrationId = packet.calibrationId;
+                sample.CalibrationRevision++;
+                sample.CastEvents.Clear();
+                CalibrationRequested?.Invoke(packet.playerId);
             }
             sample.LastSequence = packet.seq;
             sample.Packet = packet;
             sample.Connected = true;
             sample.LastReceivedRealtime = Time.realtimeSinceStartup;
             sample.ReceivedInWindow++;
+            if (packet.ackPort > 1024 && packet.ackPort < 65536 &&
+                (!ackTimes.TryGetValue(packet.playerId, out var lastAck) || Time.realtimeSinceStartup-lastAck > .25f))
+            {
+                ackTimes[packet.playerId] = Time.realtimeSinceStartup;
+                var ack = new MotionPacket { type="browser-ack", playerId=packet.playerId, streamId=packet.streamId, seq=packet.seq };
+                var bytes=Encoding.UTF8.GetBytes(JsonUtility.ToJson(ack));
+                try { client?.Send(bytes, bytes.Length, new IPEndPoint(IPAddress.Loopback, packet.ackPort)); }
+                catch (SocketException) { }
+            }
             var elapsed = Time.realtimeSinceStartup - sample.RateWindowStart;
             if (elapsed >= 1f)
             {
@@ -173,9 +147,17 @@ namespace MusicGame.MotionDemo
                 try
                 {
                     var bytes = client.Receive(ref endpoint);
-                    if (bytes.Length <= 2048) receivedJson.Enqueue(Encoding.UTF8.GetString(bytes));
+                    if (bytes.Length <= 2048)
+                    {
+                        // Avoid replaying seconds of stale movement after a desktop stall.
+                        while (receivedJson.Count >= 240) receivedJson.TryDequeue(out _);
+                        receivedJson.Enqueue(Encoding.UTF8.GetString(bytes));
+                    }
                 }
                 catch (SocketException) when (!isRunning) { }
+                // Windows reports a closed local ACK destination as an ICMP reset
+                // on the receive socket. The next player's input remains valid.
+                catch (SocketException exception) when (exception.SocketErrorCode == SocketError.ConnectionReset) { }
                 catch (ObjectDisposedException) when (!isRunning) { }
                 catch (Exception exception) { Debug.LogWarning($"Motion UDP receive error: {exception.Message}"); }
             }

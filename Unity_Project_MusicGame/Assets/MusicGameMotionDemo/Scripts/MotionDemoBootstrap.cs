@@ -12,8 +12,7 @@ namespace MusicGame.MotionDemo
         [SerializeField, Range(45f, 100f)] private float fieldOfView = 75f;
         [SerializeField, Min(0.1f)] private float cylinderHalfLength = 0.42f;
         [Header("Experimental systems")]
-        [SerializeField] private bool enableDirectionHud = true;
-        [SerializeField] private bool useArPosePreview = true;
+        [SerializeField] private bool enableDirectionHud = false;
         [Header("Expressive translation response")]
         [SerializeField, Min(0f)] private float accelerationSensitivity = 5f;
         [SerializeField, Min(0f)] private float velocityDamping = 2.8f;
@@ -35,7 +34,7 @@ namespace MusicGame.MotionDemo
             CreateLight();
             playerOne = CreatePlayer("P1", new Vector3(-2.6f, 1.25f, 0f), new Color(0.18f, 0.55f, 1f), PlayerOneLayer, new Rect(0f, 0f, 0.5f, 1f), out playerOneCamera);
             playerTwo = CreatePlayer("P2", new Vector3(2.6f, 1.25f, 0f), new Color(1f, 0.32f, 0.2f), PlayerTwoLayer, new Rect(0.5f, 0f, 0.5f, 1f), out playerTwoCamera);
-            if (enableDirectionHud && !useArPosePreview) CreateDirectionHud();
+            if (enableDirectionHud) CreateDirectionHud();
         }
 
         private IMotionGestureSource CreatePlayer(string playerId, Vector3 position, Color guideColor, int layer, Rect viewport, out Camera playerCamera)
@@ -51,16 +50,9 @@ namespace MusicGame.MotionDemo
             var arm = new GameObject($"{playerId} Right Arm");
             arm.transform.SetParent(root.transform, false);
             arm.layer = layer;
-            if (useArPosePreview)
-            {
-                var controller = arm.AddComponent<ArPoseWandController>();
-                controller.Configure(receiver, playerId, guideColor, layer, playerCamera);
-                return controller;
-            }
-
-            var orientationController = arm.AddComponent<VirtualArmController>();
-            orientationController.Configure(receiver, playerId, guideColor, layer, playerCamera);
-            return orientationController;
+            var controller = arm.AddComponent<BrowserWandController>();
+            controller.Configure(receiver, playerId, guideColor, layer, playerCamera);
+            return controller;
         }
 
         private Camera CreateCamera(Transform root, string playerId, Rect viewport, int layer)
@@ -147,26 +139,25 @@ namespace MusicGame.MotionDemo
 
         private static void Recenter(IMotionGestureSource source)
         {
-            if (source is ArPoseWandController arPose) arPose.Recenter();
-            else if (source is VirtualArmController orientation) orientation.Calibrate();
+            if (source is BrowserWandController browser) browser.Recenter();
         }
 
         private void OnGUI()
         {
+            if (receiver == null) return;
             var oldMatrix = GUI.matrix;
             GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, new Vector3(Screen.width / 1280f, Screen.height / 720f, 1f));
+            if (GUI.Button(new Rect(495,645,290,34),"Open phone QR / localhost:8766")) Application.OpenURL("http://127.0.0.1:8766/pair");
             GUI.Box(new Rect(638, 0, 4, 720), GUIContent.none);
             DrawPlayerPanel(14, playerOne, "P1 - FIRST PERSON", "C");
             DrawPlayerPanel(654, playerTwo, "P2 - FIRST PERSON", "V");
-            GUI.Label(new Rect(28, 690, 1220, 24), useArPosePreview
-                ? "AR preview: calibrate on the Android controller; C/V recenters the corresponding player."
-                : "Orientation preview: calibrate with arm extended forward and phone screen facing left.");
+            GUI.Label(new Rect(28, 690, 1220, 24), "Web: Safari / Chrome | sensor-driven virtual translation | C/V calibrate");
             GUI.matrix = oldMatrix;
         }
 
         private void DrawPlayerPanel(float x, IMotionGestureSource controller, string label, string key)
         {
-            GUI.Box(new Rect(x, 14, 612, useArPosePreview ? 206 : 156), label);
+            GUI.Box(new Rect(x, 14, 612, 206), label);
             var room = string.IsNullOrEmpty(receiver?.ActiveRoomId) ? "waiting" : receiver.ActiveRoomId;
             GUI.Label(new Rect(x + 12, 38, 585, 22), $"Room: {room}   |   Calibrate: {key} / phone button   |   Reach: {positionHemisphereRadius:F1}");
             DrawPlayerDebug(x + 12, 60, controller, label.Substring(0, 2));
@@ -179,24 +170,11 @@ namespace MusicGame.MotionDemo
                 GUI.Label(new Rect(x, y, 490, 22), $"{label}: waiting for UDP motion data");
                 return;
             }
-            if (packet.type == "ar-pose" && packet.posePosition != null && packet.poseRotation != null)
-            {
-                var p = packet.posePosition;
-                var q = packet.poseRotation;
-                GUI.Label(new Rect(x, y, 585, 22), $"{label}: {(controller.IsConnected ? "connected" : "stale")}  AR #{packet.seq}  p({p.x:F3}, {p.y:F3}, {p.z:F3}) m");
-                GUI.Label(new Rect(x, y + 22, 585, 22), $"    q({q.x:F3}, {q.y:F3}, {q.z:F3}, {q.w:F3})  {packet.trackingState}");
-                receiver.TryGetSample(label, out var sample);
-                GUI.Label(new Rect(x, y + 88, 585, 22), $"    App {packet.phoneFps:F0} / Camera {packet.cameraFps:F0} FPS   TX {packet.sendFps:F0} / RX {sample?.ReceiveHz ?? 0f:F0} Hz");
-                var cameraDelta = packet.cameraDisplacement;
-                GUI.Label(new Rect(x, y + 110, 585, 22), $"    Epoch {packet.calibrationId}  Reason: {packet.notTrackingReason}  Camera delta: {(cameraDelta == null ? "n/a" : $"{cameraDelta.x:F3}, {cameraDelta.y:F3}, {cameraDelta.z:F3} m")}");
-            }
-            else
-            {
-                GUI.Label(new Rect(x, y, 490, 22), $"{label}: {(controller.IsConnected ? "connected" : "stale")}  speed {controller.Speed:F2}  angle {packet.alpha:F0}/{packet.beta:F0}/{packet.gamma:F0}");
-            GUI.Label(new Rect(x, y + 22, 490, 22), $"    tip direction {controller.CurrentDirection.x:F2}, {controller.CurrentDirection.y:F2}, {controller.CurrentDirection.z:F2}");
-            }
+            GUI.Label(new Rect(x, y, 490, 22), $"{label}: {(controller.IsConnected ? "connected" : "stale")}  speed {controller.Speed:F2}  angle {packet.alpha:F0}/{packet.beta:F0}/{packet.gamma:F0}");
+            if (controller is BrowserWandController web)
+                GUI.Label(new Rect(x,y+22,585,22), web.BrowserHasAcceleration ? "Web: orientation + linear acceleration" : "Web: orientation only (no linear acceleration)");
             GUI.Label(new Rect(x, y + 44, 585, 22), $"    origin {controller.VirtualOriginPosition.x:F2}, {controller.VirtualOriginPosition.y:F2}, {controller.VirtualOriginPosition.z:F2}   displacement {controller.VirtualDisplacement.magnitude:F2}");
-            GUI.Label(new Rect(x, y + 66, 585, 22), $"    linear speed {controller.VirtualVelocity.magnitude:F2}   translation uses {(controller is ArPoseWandController ? "AR relative pose" : "constrained right-arm IK")}");
+            GUI.Label(new Rect(x, y + 66, 585, 22), $"    linear speed {controller.VirtualVelocity.magnitude:F2}   translation uses web virtual spring");
         }
     }
 }

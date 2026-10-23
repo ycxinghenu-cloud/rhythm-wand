@@ -1,5 +1,3 @@
-gateway/node_modules/
-gateway/cert/
 unity/[Ll]ibrary/
 unity/[Tt]emp/
 unity/[Ll]ogs/
@@ -9,6 +7,7 @@ unity/[Bb]uilds/
 unity/[Uu]serSettings/
 *.csproj
 *.sln
+*.slnx
 
 # Unity generated files for the actual course project
 Unity_Project_MusicGame/[Ll]ibrary/
@@ -21,25 +20,9 @@ Unity_Project_MusicGame/[Uu]serSettings/
 Unity_Project_MusicGame/.vs/
 Unity_Project_MusicGame/*.csproj
 Unity_Project_MusicGame/*.sln
+*.slnx
 
-# Unity-generated files for the Android AR controller project
-phone/[Ll]ibrary/
-phone/[Tt]emp/
-phone/[Ll]ogs/
-phone/[Oo]bj/
-phone/[Bb]uild/
-phone/[Bb]uilds/
-phone/[Uu]serSettings/
-phone/*.csproj
-phone/*.sln
-phone-import.log
-phone/.utmp/
-phone/*_BurstDebugInformation_DoNotShip/
-phone/*.apk
-
-# Local Node dependencies and generated HTTPS certificates
-gateway/node_modules/
-gateway/cert/
+# Local HTTPS credentials
 *.pfx
 *.p12
 *.key
@@ -51,3 +34,10 @@ backup/
 # Local Unity verification outputs
 tools/.motion-demo-check/
 tools/motion-demo-check/
+
+# Browser control local dependencies and runtime output
+browser/bin/
+browser/vendor/
+browser/runtime/
+browser/__pycache__/
+Build/

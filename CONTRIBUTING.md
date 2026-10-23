@@ -231,9 +231,8 @@ GitHub Desktop左下角的Summary填写这个标题；Description按需写原因
 | `.github/` | GitHub协作配置，目前包含PR模板文件 | 模板放在这里；以后可放自动检查工作流。main保护规则在仓库Settings配置，不会因存在此目录而自动启用 |
 | `Unity_Project_MusicGame/` | 当前完整Unity游戏工程，包含Assets、Packages和ProjectSettings | 用Unity Hub打开此目录；游戏场景、脚本、UI、资源在此维护；不要提交Library等生成缓存 |
 | `unity/` | 另一份可导入的体感演示脚本及说明，当前不是完整Unity工程 | 与正式工程存在重复脚本；日常以正式工程为开发入口，变更相关脚本时说明同步或淘汰策略，不能让两份代码无说明地分化；整理迁移另开PR并核验引用 |
-| `gateway/` | Node.js网关、WebSocket房间与玩家管理、向Unity转发UDP数据，以及运行脚本 | 手机与电脑网页目前位于其public子目录；入口和启动方法见README |
-| `gateway/public/` | 手机体感控制页、电脑房间页及网页样式脚本 | 目前在这里修改手机页面；涉及协议变更时同步网关、Unity和设计说明 |
-| `phone/` | 为独立手机网页预留，目前仅有占位文件 | 当前手机页面已在gateway/public，不要再复制一套；以后拆分时说明新的入口和运行方式 |
+| `browser/` | 手机浏览器控制、HTTPS/局域网 WebRTC 桥接、启动与回归检查 | 网页试玩入口见根 README；P1/P2 独立网页通道；bin/vendor/runtime 不提交 Git |
+| `Build/BrowserControl/` | 手机网页控制版 Windows 构建 | 本机构建产物，不提交 Git；分发时整份复制，不能只复制 exe |
 | `docs/` | 项目计划、需求、设计、测试交付及过程资料 | 按下表分类，正式交付保留可编辑源文件和对应阅读版 |
 | `test/` | 小组Git提交练习区 | 成员按目录README创建自己的练习文件，不改删他人的文件；此处目前不是游戏自动化测试目录 |
 | `tools/` | 目前主要为Microsoft Project甘特图的生成、检查、修复等PowerShell/VBS辅助脚本 | 不属于游戏运行入口；运行前阅读脚本、核对目标文件，对会修改MPP的脚本先备份目标；以后增加工具需注明用途、环境和运行方法 |
