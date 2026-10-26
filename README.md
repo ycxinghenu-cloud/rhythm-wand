@@ -1,12 +1,37 @@
-# MusicGame · 手机体感柱体映射 Demo
+# 律动魔杖 Rhythm Wand
 
-本仓库当前实现第一阶段的联调底座：两台手机浏览器将姿态、角速度与线性加速度发送到本机 Node 网关；网关只保留每位玩家的最新帧，经本机 UDP 转发给 Unity。Unity 左右半屏分别呈现 P1/P2 第一人称视角：柱体初始在视野下方，在以相机为球心的前方球面上做虚拟平移，同时独立旋转；上下端对应手机顶部和底部。
+用手机当「魔杖」的双人体感节奏游戏。两名玩家站在同一台电脑前，各拿一部手机挥动，配合音乐一起打 Boss（魔法决斗主题）。
 
-## 团队协作与上传规范
+**现在做到哪一步**：已经跑通「手机体感 → 电脑画面」这条主线——手机怎么晃，电脑画面里对应的「魔杖柱体」就怎么动。正式的玩法（音符、判定、Boss 战斗）还在开发中，Unity 里目前是用于验证体感的柱体 Demo。
 
-开始修改前，请阅读[团队协作规范](CONTRIBUTING.md)，其中包含分支、提交命名、文件存放、PR审核和合并流程。
+---
 
-## 启动网关
+## 目录速览（先知道东西都在哪）
+
+| 文件夹 | 是什么 |
+| --- | --- |
+| `gateway/` | 中转站（Node.js）。手机网页、电脑网页都在里面，负责把手机数据转发给 Unity |
+| `Unity_Project_MusicGame/` | 真正的 Unity 游戏工程，用 Unity Hub 打开它 |
+| `unity/` | 另一份可导入的演示脚本（新手先忽略，日常以 `Unity_Project_MusicGame` 为准） |
+| `docs/` | 各种文档：计划、需求、设计、测试、组会记录、AI 记录 |
+| `test/` | 给组员练 Git 用的练习区，不要改别人的文件 |
+| `tools/` | 一些辅助脚本（甘特图相关），不是游戏入口 |
+
+---
+
+## 第一次加入项目，做这 5 件事
+
+1. 装好 **Node.js**（20 或更新）、**Unity Hub + Unity 6.3 LTS**（版本号看 `Unity_Project_MusicGame/ProjectSettings/ProjectVersion.txt`）、**GitHub Desktop**（推荐，比命令行好上手）。
+2. 用 GitHub Desktop 把仓库 clone 到本地（别用「下载 ZIP」）。
+3. 按下面「新手三步」把项目跑起来，亲眼看到手机控制柱体。
+4. 通读 `CONTRIBUTING.md`（团队协作规范，不看完别乱提交）。
+5. 在 `test/` 目录建一个「你的名字.md」，练一次完整的提交→PR→合并流程。
+
+---
+
+## 新手三步：把项目跑起来
+
+### 第 1 步：启动中转站
 
 ```powershell
 cd gateway
@@ -14,57 +39,72 @@ npm install
 npm run dev
 ```
 
-浏览器打开命令行显示的 `http://电脑局域网IP:8080`。页面会创建房间码与二维码；两台手机加入相同房间后自动分别获得 P1、P2 槽位。
+看到类似 `http://192.168.x.x:8080` 就说明成功了。保持这个窗口开着。
 
-> iPhone/iPad 通常要求 HTTPS 才能读取姿态/运动传感器。网关支持通过 `HTTPS_CERT`、`HTTPS_KEY` 环境变量启用 HTTPS；局域网证书的创建与信任需要在真实设备上确认后单独配置。
+### 第 2 步：电脑上打开操作台
 
-## Unity
+用电脑浏览器打开上面那个地址，会看到主菜单。点「**双人对战**」，屏幕会显示一个**房间码**和一个**二维码**。
 
-详细导入步骤见 [unity/Assets/MusicGameMotionDemo/README.md](unity/Assets/MusicGameMotionDemo/README.md)。
+### 第 3 步：手机当手柄 + 打开 Unity
 
-当前课程项目已经包含同一套脚本，目录为 `Unity_Project_MusicGame/Assets/MusicGameMotionDemo`。在 Unity 菜单中选择 `MusicGame > Motion Demo > Create or Open Demo Scene` 可自动生成并保存 `Assets/Scenes/MotionMappingDemo.unity`，然后点击 Play。
+- 两台手机连**同一个 Wi-Fi**，用手机浏览器扫码（或手动输房间码）。第一台进来是 P1，第二台是 P2。
+- 手机页面**不需要点任何东西**：它就是个纯手柄，会自动连接、自动开启体感、自动校准，屏幕上只有一个大的「释放」按钮。
+- Unity Hub 打开 `Unity_Project_MusicGame`，菜单栏点 `MusicGame > Motion Demo > Create or Open Demo Scene`，再点 Play。
+- 挥动手机，电脑画面里的柱体跟着转，就成功了。
 
-## Android 真机联调
+> 说明：手机端那个「释放」按钮是给后面 Boss 战用的，现在柱体 Demo 阶段按不按都不影响。iPhone 首次打开可能需要点一下释放按钮来授权体感传感器（安卓自动）。
 
-1. 电脑和 Android 手机连接同一个 Wi-Fi。
-2. 在电脑运行 `cd gateway; npm.cmd run dev`（Windows PowerShell 若阻止 `npm.ps1`，使用 `npm.cmd`）。
-3. 用电脑浏览器打开启动日志中自动检测的地址；不要复用上一次网络环境生成的旧二维码或旧 IP。
-4. 手机扫描二维码；两台手机会依次成为 P1、P2。
-5. 使用 Android Chrome 打开页面，点击“启用体感控制”，保持准备姿势后点击“以当前姿势校准”。微信内置浏览器通常会屏蔽 DeviceMotion/DeviceOrientation，请从右上角选择“在浏览器中打开”。
-6. Unity Play Mode 中观察对应柱体；柱体变色/拖尾表示速度数据正在生效。
+---
 
-手机控制页中的“线性加速度”必须显示数值（而非“仅映射姿态”）才能启用虚拟位移效果。它不是现实空间的精确定位：Unity 会把短时加速度积分为虚拟速度和原点位移，并以死区、阻尼及视角前方的球面约束限制漂移；当前暂时不自动回中，需重新校准才能回到起始位置。平移范围/惯性可在场景中 `MotionDemoBootstrap` Inspector 调整，详见 Unity 使用说明。
+## 三个「屏幕」各自的角色（别搞混）
 
-若手机无法打开地址，先确认 Windows 防火墙允许 Node.js 通过“专用网络”。网关会在每次启动时重新检测网络接口；切换校园网、手机热点或 Wi-Fi 后，应重启网关并重新生成二维码。若自动选择的接口仍不正确，才使用可选的 `$env:HOST_IP` 临时覆盖，不要把它写入项目文件。
+| 屏幕 | 是谁 | 干什么 | 有没有要看的界面 |
+| --- | --- | --- | --- |
+| 电脑网页 | 操作台 | 选模式、看二维码、看谁连上了 | 有（主菜单 / 房间） |
+| 手机网页 | 手柄 | 体感输入 + 一个释放键 | 没有，就一个按钮 |
+| Unity 画面 | 游戏本体 | 所有玩家要看的东西都在这里 | 有 |
 
-若默认端口已被占用，可临时执行 `$env:PORT = "8083"` 再运行网关。
+记住一句话：**手机是手柄、电脑网页是遥控器、Unity 是电视**。
 
-`npm.cmd run dev` 是稳定运行模式，不会自动监控文件，并且网关自身会在收到退出信号时清理 HTTP/WebSocket/UDP 资源。Windows 有时只终止 npm 外壳而遗留 Node 子进程；默认端口残留时执行 `npm.cmd run stop`。若使用了其他端口，执行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\stop-gateway.ps1 -Port 8084`。该命令只停止占用指定 TCP 端口的 Node 网关，不会触碰其他程序。也可以直接运行 `node server.mjs`，此时 `Ctrl+C` 会直接发送给网关进程。
+---
 
-需要自动重启时才使用 `npm.cmd run dev:watch`；它只监控 `server.mjs` 和 `public`，不会监控 `node_modules`。
+## 常见问题（先看这里，再问人）
 
-如果 Android 浏览器打开页面但没有传感器数据，请改用 Chrome 并通过 HTTPS 打开；现代浏览器可能将局域网 HTTP 页面视为不安全上下文。微信内置浏览器不作为体感控制器测试环境。
+- **手机打不开地址**：手机和电脑是不是同一个 Wi-Fi？Windows 防火墙要允许 Node.js 通过「专用网络」。
+- **手机连上了，但没体感**：用安卓自带的 Chrome，**不要**在微信里打开；换网络后要**重启网关重新扫码**（旧二维码会失效）。
+- **端口被占用**：`$env:PORT="8083"` 换个端口再跑；有残留进程时 `npm run stop`。
+- **柱体方向反了**：改 Unity 里 `CylinderMotionController.DeviceOrientationToQuaternion` 的轴映射，**不要**改网关协议。
+- **没有手机想先测试**：另开一个终端跑：
+  ```powershell
+  $env:GATEWAY_URL = "ws://127.0.0.1:8080/ws"
+  npm run simulate
+  ```
 
-项目提供动态 HTTPS 启动脚本，会按当前 WLAN 地址生成本地证书，不会写死 IP：
+---
 
-```powershell
-cd D:\Working\works\Homework\MusicGame\gateway
-npm.cmd run start:https
-```
+## 怎么一起改代码（协作流程）
 
-手机首次打开 `https://当前WLAN地址:8443` 时会看到自签名证书警告，选择继续访问后再点击“启用体感控制”。切换网络后重新运行该脚本，它会为新的 WLAN 地址生成/选择证书。
+> 详细规范看 `CONTRIBUTING.md`；命令行教程看 `docs/GitHub项目协作与Git终端操作指南.md`。下面是极简版。
 
-如果姿态方向左右或前后相反，先记录具体动作，再修改 `CylinderMotionController.DeviceOrientationToQuaternion` 中的轴映射，不要修改网关协议。
+**每天开始**：切到 `main` → Fetch → Pull（先拿到别人最新的）→ 建自己的分支（如 `feature/加一个功能`）。
 
-无手机时可在另一个 PowerShell 窗口执行下列命令，验证双玩家房间和 UDP 转发：
+**改完提交**：
+1. 提交信息写清楚，格式 `feat: xxx` / `fix: xxx` / `docs: xxx`（别写「改了」「最终版」）。
+2. Push 分支 → 发起 Pull Request（PR）。
+3. 找另一个组员 Review 并 Approve，再 `Squash and merge` 合回 `main`。
 
-```powershell
-$env:GATEWAY_URL = "ws://127.0.0.1:8080/ws"
-npm run simulate
-```
+**三条红线**：
+- 别直接往 `main` 推代码；
+- 别 force push；
+- 别提交密码、密钥、`node_modules`、Unity 的 `Library` 缓存。
 
-## 网络边界
+---
 
-- 手机 → 网关：WebSocket，便于网页控制器访问传感器，无需安装 App。
-- 网关 → Unity：UDP `127.0.0.1:5005`，不对局域网暴露 Unity 端口。
-- 每个玩家的包均携带 `roomId`、`playerId`、`seq` 与时间戳；Unity 分别保存 P1/P2 最新状态，避免串台和积压。
+## 更多说明文档
+
+| 文档 | 讲什么 |
+| --- | --- |
+| `CONTRIBUTING.md` | 团队协作规范：分支、提交、PR、审核、文件存放、AI 使用 |
+| `DEVELOPMENT_PLAN.md` | 开发环境清单、阶段计划、通信协议、测试与风险 |
+| `docs/GitHub项目协作与Git终端操作指南.md` | Git / GitHub 命令行操作入门到进阶 |
+| `Unity_Project_MusicGame/Assets/MusicGameMotionDemo/README.md` | Unity 体感 Demo 的用法和调参 |

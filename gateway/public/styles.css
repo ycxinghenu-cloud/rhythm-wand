@@ -1,19 +1,128 @@
-:root { color-scheme: dark; font-family: Inter, "Microsoft YaHei", sans-serif; background: #10131f; color: #f4f6ff; }
+/* ============ 律动魔杖 · 网关 Web 端样式 ============ */
+/* 共用：电脑端（host）主菜单/房间 + 手机端（controller）纯手柄 */
+:root {
+  color-scheme: dark;
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --ink: #05070f;
+  --panel: rgba(17, 23, 42, 0.92);
+  --line: #3f4e79;
+  --gold: #e8c56a;
+  --gold2: #f7e3a1;
+  --gold-dim: #9a7f3c;
+  --blue: #739cff;
+  --blue-soft: #91b5ff;
+  --text: #f4f6ff;
+  --muted: #aeb9d7;
+  --ok: #59e0a0;
+}
 * { box-sizing: border-box; }
-body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(circle at 20% 20%, #273863, transparent 42%), #10131f; }
-.host-card, .controller-card { width: min(100%, 520px); padding: 32px; border: 1px solid #3f4e79; border-radius: 22px; background: rgb(17 23 42 / 88%); box-shadow: 0 24px 80px #0008; text-align: center; }
-.controller-card { width: min(100%, 420px); }
-.eyebrow, .label { color: #91b5ff; font-size: .75rem; font-weight: 700; letter-spacing: .14em; }
-h1 { margin: 8px 0 14px; font-size: clamp(1.7rem, 7vw, 2.5rem); }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 20% 15%, #273863, transparent 42%),
+    radial-gradient(circle at 80% 85%, #241f47, transparent 46%),
+    var(--ink);
+}
+
+/* ============ 电脑端 · 主菜单 ============ */
+.host-body { display: grid; place-items: center; padding: 24px; }
+.menu-screen {
+  width: min(100%, 640px);
+  padding: 56px 40px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--panel);
+  box-shadow: 0 24px 80px #0008;
+}
+.logo-rune {
+  width: 88px; height: 88px; margin: 0 auto 18px;
+  border-radius: 50%; border: 2px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; color: var(--gold2);
+  box-shadow: 0 0 32px rgba(232, 197, 106, 0.45), inset 0 0 22px rgba(232, 197, 106, 0.2);
+  animation: pulse 3s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 24px rgba(232,197,106,.35), inset 0 0 18px rgba(232,197,106,.15); }
+  50% { box-shadow: 0 0 46px rgba(232,197,106,.65), inset 0 0 28px rgba(232,197,106,.3); }
+}
+.game-title {
+  margin: 0 0 6px;
+  font-size: 34px; letter-spacing: 10px; font-weight: 700;
+  background: linear-gradient(180deg, #fdf3d0 15%, var(--gold) 55%, #8a6a24 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.game-sub { margin: 0 0 34px; color: var(--muted); font-size: 12px; letter-spacing: 4px; }
+.menu { display: flex; flex-direction: column; gap: 14px; }
+.menu-btn {
+  padding: 15px; border: 0; border-radius: 12px; cursor: pointer;
+  background: linear-gradient(90deg, transparent, rgba(232,197,106,.12) 30%, rgba(232,197,106,.12) 70%, transparent);
+  border-top: 1px solid rgba(232,197,106,.35); border-bottom: 1px solid rgba(232,197,106,.35);
+  color: var(--gold2); font: inherit; font-size: 16px; letter-spacing: 6px;
+  transition: .25s;
+}
+.menu-btn:hover:not(:disabled) {
+  letter-spacing: 10px; color: #fff;
+  background: linear-gradient(90deg, transparent, rgba(115,156,255,.28) 30%, rgba(115,156,255,.28) 70%, transparent);
+  box-shadow: 0 0 24px rgba(115,156,255,.35);
+}
+.menu-btn:disabled { opacity: .35; cursor: not-allowed; }
+.menu-btn small { display: block; font-size: 10px; letter-spacing: 2px; color: var(--muted); margin-top: 4px; }
+
+/* ============ 电脑端 · 房间/扫码 ============ */
+.room-screen {
+  width: min(100%, 520px);
+  padding: 34px 32px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--panel);
+  box-shadow: 0 24px 80px #0008;
+}
+.eyebrow, .label { color: var(--blue-soft); font-size: .75rem; font-weight: 700; letter-spacing: .14em; }
+h1 { margin: 8px 0 14px; font-size: clamp(1.6rem, 6vw, 2.3rem); }
 .room-code { display: block; margin: 6px 0 18px; font-size: 3rem; letter-spacing: .2em; color: #fff0a6; }
 #qr { width: min(260px, 82vw); background: white; border-radius: 12px; image-rendering: pixelated; }
 .url { overflow-wrap: anywhere; color: #b9c6e8; font-size: .82rem; }
 .players { display: grid; gap: 10px; margin-top: 20px; text-align: left; }
 .player { padding: 12px 14px; border-radius: 10px; background: #252d45; }
 .player.connected { background: #164d3d; color: #afffd6; }
-button { width: 100%; margin: 8px 0; padding: 16px; border: 0; border-radius: 12px; background: #739cff; color: #081022; font: inherit; font-weight: 800; }
-button:disabled { opacity: .4; }
-.telemetry { display: grid; gap: 10px; margin: 22px 0; text-align: left; }
-.telemetry div { display: flex; justify-content: space-between; gap: 8px; padding: 10px; border-bottom: 1px solid #35405e; }
-dt { color: #aeb9d7; } dd { margin: 0; font-variant-numeric: tabular-nums; }
-.hint { color: #aeb9d7; font-size: .9rem; line-height: 1.6; }
+.hint { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+.ghost-btn {
+  margin-top: 18px; padding: 12px 24px; border: 1px solid rgba(232,197,106,.5); border-radius: 12px;
+  background: transparent; color: var(--gold2); font: inherit; letter-spacing: 3px; cursor: pointer;
+}
+.ghost-btn:hover { background: rgba(232,197,106,.12); }
+
+/* ============ 手机端 · 纯手柄（无显示屏） ============ */
+.wand-body {
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 45%, #121a38, var(--ink) 70%);
+  overflow: hidden; touch-action: manipulation; user-select: none;
+}
+.wand-glow {
+  position: absolute; width: 340px; height: 340px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(232,197,106,.16), transparent 65%);
+  animation: pulse 3s ease-in-out infinite;
+}
+.wand-cast {
+  position: relative;
+  width: 44vmin; max-width: 220px; height: 44vmin; max-height: 220px;
+  border-radius: 50%; border: 2px solid var(--gold); cursor: pointer;
+  font-size: 15vmin; color: var(--gold2);
+  background: radial-gradient(circle at 50% 35%, rgba(232,197,106,.28), rgba(232,197,106,.05) 70%);
+  box-shadow: 0 0 46px rgba(232,197,106,.5), inset 0 0 30px rgba(232,197,106,.22);
+  transition: transform .08s ease, box-shadow .15s ease;
+}
+.wand-cast:active {
+  transform: scale(.92);
+  box-shadow: 0 0 66px rgba(232,197,106,.8), inset 0 0 44px rgba(232,197,106,.4);
+}
+.wand-status {
+  position: absolute; bottom: 8vh; left: 50%; transform: translateX(-50%);
+  max-width: 84vw; text-align: center; font-size: 13px; color: var(--muted); line-height: 1.6;
+}
