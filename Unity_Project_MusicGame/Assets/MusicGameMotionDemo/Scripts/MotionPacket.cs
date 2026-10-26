@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace MusicGame.MotionDemo
 {
@@ -23,11 +24,16 @@ namespace MusicGame.MotionDemo
     public sealed class MotionPacket
     {
         public string type;
+        public int ackPort;
         public string roomId;
         public string playerId;
         public long seq;
         public long clientTimestamp;
         public long serverTimestamp;
+        public string streamId;
+        public int calibrationId;
+        public double sampleTime;
+        public long eventId;
         public bool connected;
         public string reason;
         public float alpha;
@@ -37,6 +43,7 @@ namespace MusicGame.MotionDemo
         public RotationRate rotationRate;
         public Acceleration acceleration;
         public Acceleration accelerationIncludingGravity;
+
     }
 
     public sealed class PlayerMotionSample
@@ -46,5 +53,11 @@ namespace MusicGame.MotionDemo
         public float LastReceivedRealtime;
         public long LastSequence;
         public int CalibrationRevision;
+        public int CalibrationId = -1;
+        public string StreamId;
+        public int ReceivedInWindow;
+        public float RateWindowStart;
+        public float ReceiveHz;
+        public readonly Queue<MotionPacket> CastEvents = new Queue<MotionPacket>();
     }
 }

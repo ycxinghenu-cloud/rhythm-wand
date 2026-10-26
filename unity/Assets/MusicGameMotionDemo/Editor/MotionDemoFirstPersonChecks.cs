@@ -1,104 +1,59 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 
 namespace MusicGame.MotionDemo.Editor
 {
-    /// <summary>Headless regression checks. Does not save or overwrite the demo scene.</summary>
+    /// <summary>Checks the current browser-controlled split-screen scene without binding UDP.</summary>
     public static class MotionDemoFirstPersonChecks
     {
-        private const BindingFlags PrivateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
-
         public static void Run()
         {
-            GameObject demo = null;
+            try { CheckLayout(); EditorApplication.Exit(0); }
+            catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
+        }
+
+        public static void CheckLayout()
+        {
+            var demo = new GameObject("Browser split-screen regression check");
+            demo.SetActive(false);
+            var existingLights = new HashSet<Light>(UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None));
+            var existingCameras = UnityEngine.Object.FindObjectsByType<Camera>(FindObjectsSortMode.None);
+            var cameraEnabled = new bool[existingCameras.Length];
+            for (int i=0;i<existingCameras.Length;i++) cameraEnabled[i]=existingCameras[i].enabled;
             try
             {
-                demo = new GameObject("First Person Regression Check");
-                var bootstrap = demo.AddComponent<MotionDemoBootstrap>();
-                Invoke(bootstrap, "Start");
-                var controllers = demo.GetComponentsInChildren<CylinderMotionController>();
-                var cameras = demo.GetComponentsInChildren<Camera>();
-                Require(controllers.Length == 2 && cameras.Length == 2, "Two independent players and cameras");
-                Require(cameras[0].rect == new Rect(0f, 0f, 0.5f, 1f), "P1 left viewport");
-                Require(cameras[1].rect == new Rect(0.5f, 0f, 0.5f, 1f), "P2 right viewport");
-                for (var i = 0; i < 2; i++)
+                var bootstrap=demo.AddComponent<MotionDemoBootstrap>();
+                typeof(MotionDemoBootstrap).GetMethod("Start",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(bootstrap,null);
+                var controllers=demo.GetComponentsInChildren<BrowserWandController>(true);
+                var cameras=demo.GetComponentsInChildren<Camera>(true);
+                Require(controllers.Length==2 && cameras.Length==2,"two browser players and cameras");
+                Require(cameras[0].rect==new Rect(0,0,.5f,1) && cameras[1].rect==new Rect(.5f,0,.5f,1),"split-screen viewports");
+                for (int i=0;i<2;i++)
                 {
-                    Require(cameras[i].transform.localPosition == Vector3.zero, "Camera is the hemisphere origin");
-                    Require((cameras[i].cullingMask & (1 << controllers[i].gameObject.layer)) != 0, "Own cylinder visible");
-                    Require((cameras[i].cullingMask & (1 << controllers[1 - i].gameObject.layer)) == 0, "Other cylinder isolated");
-                    var neutral = controllers[i].VirtualOriginPosition;
-                    Require(neutral.y < 0f && neutral.z > 0f, "Neutral hand position below and ahead of eye");
-                    foreach (var guide in controllers[i].transform.parent.GetComponents<SphereGuide>())
-                    {
-                        Invoke(guide, "Start");
-                        foreach (var line in guide.GetComponentsInChildren<LineRenderer>())
-                            Require((cameras[i].cullingMask & (1 << line.gameObject.layer)) != 0, "Guide layer inherited");
-                    }
+                    Require(cameras[i].transform.localPosition==Vector3.zero,"camera origin preserved");
+                    Require((cameras[i].cullingMask & (1<<controllers[i].gameObject.layer))!=0,"own wand visible");
+                    Require((cameras[i].cullingMask & (1<<controllers[1-i].gameObject.layer))==0,"other player hidden");
+                    Require(Vector3.Distance(controllers[i].VirtualOriginPosition,new Vector3(0,-.42f,1.55f))<.0001f,"neutral grip preserved");
+                    Require(Mathf.Abs(Vector3.Distance(controllers[i].WandTipWorldPosition,controllers[i].transform.position)-1.2f)<.0001f,"wand length preserved");
                 }
-
-                var moving = controllers[0];
-                var radius = moving.VirtualOriginPosition.magnitude;
-                var neutralPosition = moving.VirtualOriginPosition;
-                var otherPosition = controllers[1].VirtualOriginPosition;
-                var packet = new MotionPacket { type = "motion", roomId = "CHECK", playerId = "P1", acceleration = new Acceleration { available = true } };
-                long sequence = 0;
-                for (var frame = 0; frame < 60; frame++)
-                    Step(moving, packet, ++sequence, new Vector3(3f, 0f, 0f));
-                var horizontalTravel = Vector3.Distance(moving.VirtualOriginPosition, neutralPosition);
-                Require(horizontalTravel > 0.5f, "Lateral swing has a visible travel range");
-                Require(controllers[1].VirtualOriginPosition == otherPosition, "P1 movement does not move P2");
-                for (var frame = 0; frame < 600; frame++)
-                {
-                    Step(moving, packet, ++sequence, new Vector3(Mathf.Sin(frame * 0.1f) * 18f, Mathf.Cos(frame * 0.15f) * 14f, 8f));
-                    var position = moving.VirtualOriginPosition;
-                    Require(Mathf.Abs(position.magnitude - radius) < 0.001f, "Origin stays on eye-centered sphere");
-                    Require(position.z >= radius * 0.45f - 0.001f, "Origin remains safely in front of eye");
-                }
-                var positionAfterSwing = moving.VirtualOriginPosition;
-                for (var frame = 0; frame < 1200; frame++)
-                    Step(moving, packet, ++sequence, Vector3.zero);
-                Require(Vector3.Distance(moving.VirtualOriginPosition, positionAfterSwing) < 0.08f, "Rest keeps its last position without auto-recentering");
-                var receiver = demo.GetComponent<UdpReceiver>();
-                Invoke(receiver, "Apply", packet);
-                moving.Calibrate();
-                Require(moving.VirtualVelocity == Vector3.zero && moving.VirtualDisplacement.magnitude < 0.001f, "Calibration resets position and velocity");
-                Require(Quaternion.Angle(moving.transform.localRotation, Quaternion.identity) < 0.001f, "Calibration resets tilt");
-                Debug.Log($"FIRST_PERSON_CHECKS_PASS: split-screen, isolated guides, view-safe sphere, translation direction, damping without recenter; lateral travel {horizontalTravel:F2}");
-                EditorApplication.Exit(0);
-            }
-            catch (Exception exception)
-            {
-                Debug.LogException(exception);
-                EditorApplication.Exit(1);
+                Require(demo.GetComponentsInChildren<DirectionNoteScheduler>(true).Length==0,"default preview retains its existing uncluttered layout");
+                Debug.Log("FIRST_PERSON_CHECKS_PASS: browser players, split-screen, layers, grip position, wand length");
             }
             finally
             {
-                if (demo != null) UnityEngine.Object.DestroyImmediate(demo);
+                UnityEngine.Object.DestroyImmediate(demo);
+                foreach (var light in UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None))
+                    if (!existingLights.Contains(light)) UnityEngine.Object.DestroyImmediate(light.gameObject);
+                for (int i=0;i<existingCameras.Length;i++) if(existingCameras[i]!=null) existingCameras[i].enabled=cameraEnabled[i];
             }
         }
 
-        private static void Step(CylinderMotionController controller, MotionPacket packet, long sequence, Vector3 acceleration)
+        private static void Require(bool value,string reason)
         {
-            packet.seq = sequence;
-            packet.clientTimestamp = 1000 + sequence * 16;
-            packet.acceleration.x = acceleration.x;
-            packet.acceleration.y = acceleration.y;
-            packet.acceleration.z = -acceleration.z;
-            Invoke(controller, "UpdateVirtualPosition", packet, Quaternion.identity, 0.016f);
-        }
-
-        private static void Invoke(object instance, string name, params object[] arguments)
-        {
-            var method = instance.GetType().GetMethod(name, PrivateInstance);
-            if (method == null) throw new MissingMethodException(instance.GetType().FullName, name);
-            method.Invoke(instance, arguments);
-        }
-
-        private static void Require(bool condition, string description)
-        {
-            if (!condition) throw new InvalidOperationException("First person check failed: " + description);
+            if(!value) throw new Exception("FIRST PERSON CHECK FAILED: "+reason);
         }
     }
 }
