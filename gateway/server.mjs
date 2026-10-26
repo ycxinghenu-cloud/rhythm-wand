@@ -282,6 +282,18 @@ wss.on("connection", (socket, request) => {
 
     if (message.type === "calibrate") {
       sendToUnity({ type: "calibrate", roomId: room.code, playerId: controller.playerId });
+      return;
+    }
+
+    // 手机端唯一按键：释放按钮（中央咒语）。pressed=true 按下 / false 松开。
+    if (message.type === "cast") {
+      sendToUnity({
+        type: "cast",
+        roomId: room.code,
+        playerId: controller.playerId,
+        pressed: Boolean(message.pressed)
+      });
+      return;
     }
   });
 
