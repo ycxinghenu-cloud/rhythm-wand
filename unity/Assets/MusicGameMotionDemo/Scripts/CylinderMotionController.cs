@@ -7,7 +7,7 @@ namespace MusicGame.MotionDemo
     /// The cylinder's origin is a damped virtual position on a front hemisphere;
     /// it deliberately represents expressive motion, not real-world tracking.
     /// </summary>
-    public sealed class CylinderMotionController : MonoBehaviour, IMotionGestureSource
+    public sealed class CylinderMotionController : MonoBehaviour
     {
         [SerializeField] private UdpReceiver receiver;
         [SerializeField] private string playerId = "P1";
@@ -40,8 +40,6 @@ namespace MusicGame.MotionDemo
         private long lastIntegratedSequence = -1;
         private long lastMotionTimestamp;
         private Vector3 latestLinearAcceleration;
-        private Vector2 latestPlanarAcceleration;
-        private long latestMotionSequence = -1;
 
         public float Speed => visualSpeed;
         public bool IsConnected => receiver != null && receiver.TryGetSample(playerId, out var sample) && receiver.IsFresh(sample);
@@ -50,10 +48,6 @@ namespace MusicGame.MotionDemo
         public Vector3 VirtualDisplacement => transform.localPosition - GetClampedViewPosition(viewPositionOffset);
         public Vector3 VirtualVelocity => virtualVelocity;
         public Vector3 LatestLinearAcceleration => latestLinearAcceleration;
-        public Vector2 LatestPlanarAcceleration => latestPlanarAcceleration;
-        public long LatestMotionSequence => latestMotionSequence;
-        public long LatestCastSequence => -1;
-        public Vector3 WandTipWorldPosition => transform.position;
         public bool HasLinearAcceleration => receiver != null && receiver.TryGetSample(playerId, out var sample) && sample.Packet?.acceleration?.available == true;
         public bool TryGetLatestPacket(out MotionPacket packet)
         {
@@ -159,8 +153,6 @@ namespace MusicGame.MotionDemo
             virtualLocalPosition = Vector3.zero;
             virtualVelocity = Vector3.zero;
             latestLinearAcceleration = Vector3.zero;
-            latestPlanarAcceleration = Vector2.zero;
-            latestMotionSequence = -1;
             lastIntegratedSequence = -1;
             lastMotionTimestamp = 0;
             currentRotation = Quaternion.identity;
@@ -213,8 +205,6 @@ namespace MusicGame.MotionDemo
                 var magnitude = worldAcceleration.magnitude;
                 if (magnitude <= accelerationDeadZone) worldAcceleration = Vector3.zero;
                 else worldAcceleration *= (magnitude - accelerationDeadZone) / magnitude;
-                latestPlanarAcceleration = new Vector2(worldAcceleration.x, worldAcceleration.y);
-                latestMotionSequence = packet.seq;
 
                 virtualVelocity += worldAcceleration * accelerationSensitivity * frameDeltaTime;
                 virtualVelocity = Vector3.ClampMagnitude(virtualVelocity, maxVirtualSpeed);
@@ -250,7 +240,9 @@ namespace MusicGame.MotionDemo
             var radius = Mathf.Max(0.1f, positionHemisphereRadius);
             if (position.sqrMagnitude < 0.0001f) position = new Vector3(0f, -0.38f, 0.925f);
             var direction = position.normalized;
-            // Keep the complete wand in the lower quarter of each half-screen.
+            // This is a view-safe cap of the front hemisphere. The narrow x/y cone
+            // keeps the complete short wand inside each half-screen and in its lower
+            // quarter, while the normalized result remains on the eye-centered sphere.
             direction.x = Mathf.Clamp(direction.x, -0.30f, 0.30f);
             direction.y = Mathf.Clamp(direction.y, -0.50f, -0.28f);
             direction.z = Mathf.Max(direction.z, 0.78f);

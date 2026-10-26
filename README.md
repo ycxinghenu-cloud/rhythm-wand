@@ -1,43 +1,110 @@
-# 律动魔杖 · 手机网页控制版
+# 律动魔杖 Rhythm Wand
 
-电脑运行 Unity，手机扫码打开浏览器，授权传感器后控制魔杖。两名玩家均使用网页，不需要安装本项目手机 App 或手动信任证书。
+用手机当「魔杖」的双人体感节奏游戏。两名玩家站在同一台电脑前，各拿一部手机挥动，配合音乐一起打 Boss（魔法决斗主题）。
 
-## 直接试玩
+**现在做到哪一步**：已经跑通「手机体感 → 电脑画面」这条主线——手机怎么晃，电脑画面里对应的「魔杖柱体」就怎么动。正式的玩法（音符、判定、Boss 战斗）还在开发中，Unity 里目前是用于验证体感的柱体 Demo。
 
-1. 电脑和手机连接同一 Wi-Fi，或电脑连接手机热点；网络需要能访问互联网，并允许局域网设备互通。
-2. 双击根目录 **启动网页试玩.cmd**，等待连接服务、Windows 游戏和二维码页打开。
-3. 第一台手机扫 **P1**，第二台扫 **P2**。iPhone 使用 Safari，安卓优先使用 Chrome。
-4. 点 **启用传感器并连接**，允许动作/方向权限；手机竖屏握稳后点 **重新校准**，保持页面在前台。
-5. P1 控制左半屏，P2 控制右半屏；也可只连一台。电脑按 C 校准 P1，V 校准 P2。
-6. 结束时关闭游戏，双击 **停止网页连接.cmd**。更换 Wi-Fi/热点后重新启动连接服务并扫新二维码。
+---
 
-电脑二维码页：[http://127.0.0.1:8766/pair](http://127.0.0.1:8766/pair)。游戏内的 Open phone QR 按钮也可打开此页。
+## 目录速览（先知道东西都在哪）
 
-## 当前方案
+| 文件夹 | 是什么 |
+| --- | --- |
+| `gateway/` | 中转站（Node.js）。手机网页、电脑网页都在里面，负责把手机数据转发给 Unity |
+| `Unity_Project_MusicGame/` | 真正的 Unity 游戏工程，用 Unity Hub 打开它 |
+| `unity/` | 另一份可导入的演示脚本（新手先忽略，日常以 `Unity_Project_MusicGame` 为准） |
+| `docs/` | 各种文档：计划、需求、设计、测试、组会记录、AI 记录 |
+| `test/` | 给组员练 Git 用的练习区，不要改别人的文件 |
+| `tools/` | 一些辅助脚本（甘特图相关），不是游戏入口 |
 
-- 手机：HTTPS 网页采集方向与不含重力的加速度。
-- 连接：公网 HTTPS/WSS 用于页面与连接协商；动作数据走局域网 WebRTC DataChannel，再经本机 UDP 到 Unity。
-- 控制：保留旋转、有限范围虚拟平移、自动回位、独立校准、返回前台恢复与双玩家。
-- 电脑：原有分屏场景与魔杖，未改成 Unity WebGL。
+---
 
-网页平移是游戏中的动作映射，不能用于测量手机真实位移。需支持传感器权限与 WebRTC 的浏览器；微信等内置浏览器不作为验收环境。临时 HTTPS 入口依赖互联网和隧道服务，动作通道需要局域网互通。
+## 第一次加入项目，做这 5 件事
 
-## 源码与构建
+1. 装好 **Node.js**（20 或更新）、**Unity Hub + Unity 6.3 LTS**（版本号看 `Unity_Project_MusicGame/ProjectSettings/ProjectVersion.txt`）、**GitHub Desktop**（推荐，比命令行好上手）。
+2. 用 GitHub Desktop 把仓库 clone 到本地（别用「下载 ZIP」）。
+3. 按下面「新手三步」把项目跑起来，亲眼看到手机控制柱体。
+4. 通读 `CONTRIBUTING.md`（团队协作规范，不看完别乱提交）。
+5. 在 `test/` 目录建一个「你的名字.md」，练一次完整的提交→PR→合并流程。
 
-Unity 版本：**6000.3.24f1**。在 Unity Hub 打开 `Unity_Project_MusicGame`，打开现有场景 `Assets/Scenes/MotionMappingDemo.unity` 并点击 Play；启动网页服务时使用：
+---
+
+## 新手三步：把项目跑起来
+
+### 第 1 步：启动中转站
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\browser\start.ps1 -NoLaunch
+cd gateway
+npm install
+npm run dev
 ```
 
-关闭该 Unity 项目后，运行 `browser/build.ps1` 检查并打包。输出为 `Build/BrowserControl/RhythmWand.exe`。仓库已附带 Windows x64 版 cloudflared 及其许可证，无需另行下载；从源码启动仍需 Python 3.12 x64、Unity 6000.3.24f1 和 Windows Build Support，详见 [运行说明](browser/README.md)。试玩分发须复制整个构建文件夹和所需连接工具；Git 不提交缓存、Python 依赖与游戏构建产物。
+看到类似 `http://192.168.x.x:8080` 就说明成功了。保持这个窗口开着。
 
-核心脚本在 `Unity_Project_MusicGame/Assets/MusicGameMotionDemo`；`unity/Assets/MusicGameMotionDemo` 为同步的可导入副本。
+### 第 2 步：电脑上打开操作台
 
-## 说明与检查
+用电脑浏览器打开上面那个地址，会看到主菜单。点「**双人对战**」，屏幕会显示一个**房间码**和一个**二维码**。
 
-- [运行环境、连接排查与平移算法](browser/README.md)
-- [验证记录](browser/验证记录.md)
-- [团队协作规范](CONTRIBUTING.md)
+### 第 3 步：手机当手柄 + 打开 Unity
 
-这是动作映射原型；音乐、谱面和完整游戏玩法由小组继续集成。
+- 两台手机连**同一个 Wi-Fi**，用手机浏览器扫码（或手动输房间码）。第一台进来是 P1，第二台是 P2。
+- 手机页面**不需要点任何东西**：它就是个纯手柄，会自动连接、自动开启体感、自动校准，屏幕上只有一个大的「释放」按钮。
+- Unity Hub 打开 `Unity_Project_MusicGame`，菜单栏点 `MusicGame > Motion Demo > Create or Open Demo Scene`，再点 Play。
+- 挥动手机，电脑画面里的柱体跟着转，就成功了。
+
+> 说明：手机端那个「释放」按钮是给后面 Boss 战用的，现在柱体 Demo 阶段按不按都不影响。iPhone 首次打开可能需要点一下释放按钮来授权体感传感器（安卓自动）。
+
+---
+
+## 三个「屏幕」各自的角色（别搞混）
+
+| 屏幕 | 是谁 | 干什么 | 有没有要看的界面 |
+| --- | --- | --- | --- |
+| 电脑网页 | 操作台 | 选模式、看二维码、看谁连上了 | 有（主菜单 / 房间） |
+| 手机网页 | 手柄 | 体感输入 + 一个释放键 | 没有，就一个按钮 |
+| Unity 画面 | 游戏本体 | 所有玩家要看的东西都在这里 | 有 |
+
+记住一句话：**手机是手柄、电脑网页是遥控器、Unity 是电视**。
+
+---
+
+## 常见问题（先看这里，再问人）
+
+- **手机打不开地址**：手机和电脑是不是同一个 Wi-Fi？Windows 防火墙要允许 Node.js 通过「专用网络」。
+- **手机连上了，但没体感**：用安卓自带的 Chrome，**不要**在微信里打开；换网络后要**重启网关重新扫码**（旧二维码会失效）。
+- **端口被占用**：`$env:PORT="8083"` 换个端口再跑；有残留进程时 `npm run stop`。
+- **柱体方向反了**：改 Unity 里 `CylinderMotionController.DeviceOrientationToQuaternion` 的轴映射，**不要**改网关协议。
+- **没有手机想先测试**：另开一个终端跑：
+  ```powershell
+  $env:GATEWAY_URL = "ws://127.0.0.1:8080/ws"
+  npm run simulate
+  ```
+
+---
+
+## 怎么一起改代码（协作流程）
+
+> 详细规范看 `CONTRIBUTING.md`；命令行教程看 `docs/GitHub项目协作与Git终端操作指南.md`。下面是极简版。
+
+**每天开始**：切到 `main` → Fetch → Pull（先拿到别人最新的）→ 建自己的分支（如 `feature/加一个功能`）。
+
+**改完提交**：
+1. 提交信息写清楚，格式 `feat: xxx` / `fix: xxx` / `docs: xxx`（别写「改了」「最终版」）。
+2. Push 分支 → 发起 Pull Request（PR）。
+3. 找另一个组员 Review 并 Approve，再 `Squash and merge` 合回 `main`。
+
+**三条红线**：
+- 别直接往 `main` 推代码；
+- 别 force push；
+- 别提交密码、密钥、`node_modules`、Unity 的 `Library` 缓存。
+
+---
+
+## 更多说明文档
+
+| 文档 | 讲什么 |
+| --- | --- |
+| `CONTRIBUTING.md` | 团队协作规范：分支、提交、PR、审核、文件存放、AI 使用 |
+| `DEVELOPMENT_PLAN.md` | 开发环境清单、阶段计划、通信协议、测试与风险 |
+| `docs/GitHub项目协作与Git终端操作指南.md` | Git / GitHub 命令行操作入门到进阶 |
+| `Unity_Project_MusicGame/Assets/MusicGameMotionDemo/README.md` | Unity 体感 Demo 的用法和调参 |

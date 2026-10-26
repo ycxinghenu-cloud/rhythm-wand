@@ -13,11 +13,6 @@ namespace MusicGame.MotionDemo.Editor
         [MenuItem("MusicGame/Motion Demo/Create or Open Demo Scene")]
         public static void CreateOrOpenDemoScene()
         {
-            if (EditorApplication.isPlayingOrWillChangePlaymode)
-            {
-                Debug.LogWarning("Stop Play Mode before creating or opening the Motion Mapping Demo scene.");
-                return;
-            }
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var root = new GameObject("MotionDemo");
             root.AddComponent<MotionDemoBootstrap>();

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>律动魔杖 · Rhythm Wand</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="host-body">
+  <video class="host-video-background" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+    <source src="/rhythm-wand-ui-background.webm" type="video/webm">
+  </video>
+
+  <!-- 界面原型 · 主菜单 -->
+  <main class="menu-screen" id="menu">
+    <header class="brand-block">
+      <div class="logo-rune"><span>✦</span></div>
+      <p class="brand-kicker">ARCANE RHYTHM SYSTEM</p>
+      <h1 class="game-title">律动魔杖</h1>
+      <p class="game-sub">RHYTHM WAND · 双人合作 PVE 体感节奏游戏</p>
+    </header>
+    <nav class="menu">
+      <button class="menu-btn menu-btn-primary" data-action="coop">
+        <span>双 人 对 战</span><small>CO-OP BOSS BATTLE · 联网扫码</small><b aria-hidden="true">进入 ↗</b>
+      </button>
+      <button class="menu-btn" disabled><span>单 人 演 练</span><small>SOLO TRAINING</small><em>开发中</em></button>
+      <button class="menu-btn" disabled><span>曲 库 与 谱 面</span><small>SONG LIBRARY</small><em>开发中</em></button>
+      <button class="menu-btn" disabled><span>设 置 与 校 准</span><small>SETTINGS &amp; CALIBRATION</small><em>开发中</em></button>
+    </nav>
+    <footer class="menu-meta"><span><i></i> LOCAL MOTION GATEWAY</span><span>BUILD 0.1</span></footer>
+  </main>
+
+  <!-- 界面原型 · 双人对战 → 联网扫码 -->
+  <main class="room-screen" id="room" hidden>
+    <p class="eyebrow">CO-OP BOSS BATTLE · 连接准备</p>
+    <h1>双人对战</h1>
+    <p id="status">正在创建房间…</p>
+    <section id="room-panel" hidden>
+      <p class="label">房间码</p>
+      <strong id="room-code" class="room-code"></strong>
+      <img id="qr" alt="手机手柄二维码">
+      <p class="url" id="controller-url"></p>
+      <p class="hint" id="network-addresses"></p>
+      <div class="players">
+        <div id="P1" class="player">P1：等待连接</div>
+        <div id="P2" class="player">P2：等待连接</div>
+      </div>
+    </section>
+    <p class="hint">两台手机连接同一 Wi-Fi 后，扫描二维码或输入房间码加入。手机端为纯手柄，仅一个「释放」按键。</p>
+    <button id="back" class="ghost-btn">← 返回主菜单</button>
+  </main>
+
+  <script type="module" src="/host.js"></script>
+</body>
+</html>
