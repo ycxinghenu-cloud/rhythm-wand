@@ -30,7 +30,7 @@ Unity 版本：**6000.3.24f1**。在 Unity Hub 打开 `Unity_Project_MusicGame`�
 powershell -NoProfile -ExecutionPolicy Bypass -File .\browser\start.ps1 -NoLaunch
 ```
 
-关闭该 Unity 项目后，运行 `browser/build.ps1` 检查并打包。输出为 `Build/BrowserControl/RhythmWand.exe`。试玩分发须复制整个构建文件夹和所需连接工具；Git 仅提交源码，不提交缓存、依赖与构建产物。
+关闭该 Unity 项目后，运行 `browser/build.ps1` 检查并打包。输出为 `Build/BrowserControl/RhythmWand.exe`。仓库已附带 Windows x64 版 cloudflared 及其许可证，无需另行下载；从源码启动仍需 Python 3.12 x64、Unity 6000.3.24f1 和 Windows Build Support，详见 [运行说明](browser/README.md)。试玩分发须复制整个构建文件夹和所需连接工具；Git 不提交缓存、Python 依赖与游戏构建产物。
 
 核心脚本在 `Unity_Project_MusicGame/Assets/MusicGameMotionDemo`；`unity/Assets/MusicGameMotionDemo` 为同步的可导入副本。
 

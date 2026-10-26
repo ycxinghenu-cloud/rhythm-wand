@@ -36,7 +36,10 @@ tools/.motion-demo-check/
 tools/motion-demo-check/
 
 # Browser control local dependencies and runtime output
-browser/bin/
+browser/bin/*
+!browser/bin/cloudflared.exe
+!browser/bin/cloudflared-LICENSE.txt
+!browser/bin/README.md
 browser/vendor/
 browser/runtime/
 browser/__pycache__/

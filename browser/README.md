@@ -25,7 +25,7 @@
 依赖：Windows、Python 3.12 x64、cloudflared；从源码构建还需要 Unity 6000.3.24f1 和 Windows Build Support。
 
 1. 安装 Python 并勾选加入 PATH；或把环境变量 `WAND_PYTHON` 设为该电脑的 python.exe 路径。
-2. 使用 Cloudflare 官方仓库的 Windows amd64 版 cloudflared，保存到 `browser/bin/cloudflared.exe`；也支持 PATH 或 `WAND_CLOUDFLARED` 指定路径。
+2. 仓库已附带 Windows x64 版 `browser/bin/cloudflared.exe`，无需单独下载或安装；版本、官方来源与校验值见 `bin/README.md`。也支持 PATH 或 `WAND_CLOUDFLARED` 指定路径。
 3. `start.ps1` 首次自动把 `requirements.txt` 的 Python 依赖安装到 `browser/vendor`。
 4. 有打包好的 `Build/BrowserControl` 时直接启动，不需要安装 Unity。没有时脚本会调用 `build.ps1`，使用原版本 Unity 构建现有场景。
 5. 防火墙询问 Python 访问网络时，允许对应局域网。仍无法直连时，可右键根目录 `允许局域网连接（管理员）.cmd`，选择“以管理员身份运行”；它只允许指定 Python 在当前物理网卡上接收本地子网 UDP，不关闭防火墙。
@@ -45,7 +45,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\browser\build.ps1
 
 `192.168.1.10` 只是命令示例，不能照抄作为你的 IP。辅助参数 `-NoTunnel` 仅用于本机测试，不能用其 HTTP 地址给 iPhone 读取传感器。
 
-`browser/bin`、`vendor`、`runtime` 和 `Build` 属于本机依赖/运行产物，不提交 Git。发试玩压缩包时应另行准备完整构建与依赖，并保留第三方许可证；不要只发源码或单个 exe 后宣称无需准备环境。
+Git 包含 `browser/bin/cloudflared.exe` 及其许可证、来源说明；`vendor`、`runtime` 和 `Build` 仍属于本机依赖/运行产物，不提交 Git。下载源码的同学仍需准备 Python 3.12 x64（加入 PATH）、Unity 6000.3.24f1 和 Windows Build Support。Unity 安装在非默认目录时，设置 `WAND_UNITY_EDITOR` 为对应 `Unity.exe` 的完整路径。启动前关闭这个项目的 Unity 编辑器；首次启动会联网安装 Python 依赖并构建游戏，需要等待，后续会使用已有构建。发免安装试玩压缩包时还须另行准备完整构建与 Python 环境，并保留第三方许可证。
 
 ## 四、数据如何连接
 
