@@ -10,6 +10,8 @@ import { WebSocketServer, WebSocket } from "ws";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDirectory = path.join(__dirname, "public");
+const musicDirectory = path.join(__dirname, "..", "music");
+const picturesDirectory = path.join(__dirname, "..", "pics");
 const httpPort = Number(process.env.PORT ?? 8080);
 const unityUdpHost = process.env.UNITY_UDP_HOST ?? "127.0.0.1";
 const unityUdpPort = Number(process.env.UNITY_UDP_PORT ?? 5005);
@@ -130,10 +132,24 @@ function assignPlayer(room, socket) {
 }
 
 function serveStatic(request, response) {
-  const requestedPath = request.url?.split("?")[0] ?? "/";
+  let requestedPath;
+  try {
+    requestedPath = decodeURIComponent(request.url?.split("?")[0] ?? "/");
+    if (requestedPath.includes("\0")) throw new Error("Invalid path");
+  } catch {
+    response.writeHead(400).end("Invalid path");
+    return;
+  }
   const route = requestedPath === "/" ? "/host.html" : requestedPath;
-  const resolved = path.resolve(publicDirectory, `.${route}`);
-  if (!resolved.startsWith(publicDirectory) || !fs.existsSync(resolved) || fs.statSync(resolved).isDirectory()) {
+  const isMusic = route.startsWith("/music/");
+  const isLogo = route === "/pics/Logo.png";
+  const directory = isMusic ? musicDirectory : isLogo ? picturesDirectory : publicDirectory;
+  const assetRoute = isMusic ? route.slice(6) : isLogo ? "/Logo.png" : route;
+  const resolved = path.resolve(directory, `.${assetRoute}`);
+  const relative = path.relative(directory, resolved);
+  if (relative.startsWith("..") || path.isAbsolute(relative)
+      || (isMusic && ![".mp3", ".jpg"].includes(path.extname(resolved).toLowerCase()))
+      || !fs.existsSync(resolved) || !fs.statSync(resolved).isFile()) {
     response.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
     response.end("Not found");
     return;
@@ -143,10 +159,40 @@ function serveStatic(request, response) {
     ".js": "text/javascript; charset=utf-8",
     ".css": "text/css; charset=utf-8",
     ".mp4": "video/mp4",
-    ".webm": "video/webm"
+    ".webm": "video/webm",
+    ".mp3": "audio/mpeg",
+    ".jpg": "image/jpeg",
+    ".png": "image/png"
   };
-  response.writeHead(200, { "content-type": types[path.extname(resolved)] ?? "application/octet-stream", "cache-control": "no-store" });
-  fs.createReadStream(resolved).pipe(response);
+  const size = fs.statSync(resolved).size;
+  const headers = {
+    "content-type": types[path.extname(resolved).toLowerCase()] ?? "application/octet-stream",
+    "cache-control": "no-store",
+    "accept-ranges": "bytes"
+  };
+  let start = 0;
+  let end = size - 1;
+  const range = request.headers.range;
+  if (range) {
+    const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+    if (match && (match[1] || match[2])) {
+      start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
+      end = match[1] && match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
+    }
+    if (!match || (!match[1] && !match[2]) || !Number.isSafeInteger(start)
+        || !Number.isSafeInteger(end) || start > end || start >= size) {
+      response.writeHead(416, { "content-range": `bytes */${size}` }).end();
+      return;
+    }
+    headers["content-range"] = `bytes ${start}-${end}/${size}`;
+  }
+  headers["content-length"] = Math.max(0, end - start + 1);
+  response.writeHead(range ? 206 : 200, headers);
+  if (request.method === "HEAD" || size === 0) { response.end(); return; }
+  const stream = fs.createReadStream(resolved, { start, end });
+  stream.on("error", () => response.destroy());
+  response.on("close", () => stream.destroy());
+  stream.pipe(response);
 }
 
 async function handleHttp(request, response) {

@@ -11,6 +11,8 @@
 | 文件夹 | 是什么 |
 | --- | --- |
 | `gateway/` | 中转站（Node.js）。手机网页、电脑网页都在里面，负责把手机数据转发给 Unity |
+| `pics/` | 游戏视觉素材，`Logo.png` 为主菜单使用的游戏 Logo |
+| `music/` | 曲库音乐与同名唱片封面（MP3 / JPG） |
 | `Unity_Project_MusicGame/` | 真正的 Unity 游戏工程，用 Unity Hub 打开它 |
 | `unity/` | 另一份可导入的演示脚本（新手先忽略，日常以 `Unity_Project_MusicGame` 为准） |
 | `docs/` | 各种文档：计划、需求、设计、测试、组会记录、AI 记录 |
@@ -57,6 +59,8 @@ npm run dev
 ---
 
 ## 三个「屏幕」各自的角色（别搞混）
+
+电脑端页面结构位于 `gateway/public/host.html`，主菜单样式位于 `gateway/public/menu.css`；`gateway/public/arcane.css` 统一主菜单、双人房间与选曲页的金紫魔法主题，包括 Logo 页头、金边按钮、魔法阵和玩家连接状态。选曲布局和手机端样式位于 `gateway/public/styles.css`。Logo 通过网关的 `/pics/Logo.png` 加载，保留原文件比例和透明背景。修改网关资源路由后，需要重启 `npm run dev` 并刷新网页。
 
 | 屏幕 | 是谁 | 干什么 | 有没有要看的界面 |
 | --- | --- | --- | --- |

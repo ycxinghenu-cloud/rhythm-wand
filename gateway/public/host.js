@@ -1,4 +1,5 @@
 // 电脑端：主菜单 → 双人对战（联网扫码）
+import { initSongLibrary } from "./song-library.js";
 const menuScreen = document.querySelector("#menu");
 const roomScreen = document.querySelector("#room");
 const status = document.querySelector("#status");
@@ -8,6 +9,7 @@ const backButton = document.querySelector("#back");
 let socket = null;
 
 function showMenu() {
+  document.querySelector("#library").hidden = true;
   roomScreen.hidden = true;
   menuScreen.hidden = false;
   // 返回主菜单时关闭房间连接（如需再次进入则重新创建）
@@ -46,3 +48,8 @@ function enterCoop() {
 
 document.querySelector('[data-action="coop"]').addEventListener("click", enterCoop);
 backButton.addEventListener("click", showMenu);
+const songLibrary = initSongLibrary(showMenu);
+document.querySelector('[data-action="library"]').addEventListener("click", () => {
+  menuScreen.hidden = true;
+  songLibrary.open();
+});
