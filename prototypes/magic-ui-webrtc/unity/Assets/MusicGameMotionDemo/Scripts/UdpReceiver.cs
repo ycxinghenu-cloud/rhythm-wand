@@ -1,0 +1,143 @@
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using System.Threading;
+using UnityEngine;
+
+namespace MusicGame.MotionDemo
+{
+    /// <summary>
+    /// Receives packets only from the local Node gateway. Network I/O stays on a
+    /// background thread; Unity-facing state is updated during Update().
+    /// </summary>
+    public sealed class UdpReceiver : MonoBehaviour
+    {
+        [SerializeField] private int port = 5005;
+        [Tooltip("Leave empty to adopt the first room that sends data. Set it to a room code to filter traffic.")]
+        [SerializeField] private string expectedRoomId = "";
+
+        private readonly ConcurrentQueue<string> receivedJson = new ConcurrentQueue<string>();
+        private readonly Dictionary<string, PlayerMotionSample> samples = new Dictionary<string, PlayerMotionSample>();
+        private UdpClient client;
+        private Thread receiveThread;
+        private volatile bool isRunning;
+
+        public string ActiveRoomId { get; private set; } = "";
+        public event Action<string> CalibrationRequested;
+
+        private void Awake()
+        {
+            Application.runInBackground = true;
+            StartReceiver();
+        }
+
+        private void Update()
+        {
+            while (receivedJson.TryDequeue(out var json))
+            {
+                MotionPacket packet;
+                try { packet = JsonUtility.FromJson<MotionPacket>(json); }
+                catch (Exception exception)
+                {
+                    Debug.LogWarning($"Ignoring malformed UDP packet: {exception.Message}");
+                    continue;
+                }
+
+                if (packet == null || string.IsNullOrWhiteSpace(packet.playerId)) continue;
+                if (!AcceptRoom(packet.roomId)) continue;
+                Apply(packet);
+            }
+        }
+
+        public bool TryGetSample(string playerId, out PlayerMotionSample sample) => samples.TryGetValue(playerId, out sample);
+
+        public bool IsFresh(PlayerMotionSample sample, float timeoutSeconds = 0.5f)
+        {
+            return sample != null && sample.Connected && Time.realtimeSinceStartup - sample.LastReceivedRealtime <= timeoutSeconds;
+        }
+
+        private bool AcceptRoom(string roomId)
+        {
+            if (string.IsNullOrWhiteSpace(roomId)) return false;
+            var desired = expectedRoomId.Trim().ToUpperInvariant();
+            if (!string.IsNullOrEmpty(desired) && !string.Equals(desired, roomId, StringComparison.OrdinalIgnoreCase)) return false;
+            if (string.IsNullOrEmpty(ActiveRoomId)) ActiveRoomId = roomId;
+            return string.Equals(ActiveRoomId, roomId, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private void Apply(MotionPacket packet)
+        {
+            if (!samples.TryGetValue(packet.playerId, out var sample))
+            {
+                sample = new PlayerMotionSample();
+                samples.Add(packet.playerId, sample);
+            }
+
+            if (packet.type == "calibrate")
+            {
+                sample.CalibrationRevision++;
+                CalibrationRequested?.Invoke(packet.playerId);
+                return;
+            }
+
+            if (packet.type == "player-status")
+            {
+                sample.Connected = packet.connected;
+                if (!packet.connected) sample.Packet = null;
+                return;
+            }
+
+            if (packet.type != "motion" || packet.seq <= sample.LastSequence) return;
+            sample.LastSequence = packet.seq;
+            sample.Packet = packet;
+            sample.Connected = true;
+            sample.LastReceivedRealtime = Time.realtimeSinceStartup;
+        }
+
+        private void StartReceiver()
+        {
+            try
+            {
+                client = new UdpClient(new IPEndPoint(IPAddress.Loopback, port));
+                isRunning = true;
+                receiveThread = new Thread(ReceiveLoop) { IsBackground = true, Name = "Motion UDP Receiver" };
+                receiveThread.Start();
+                Debug.Log($"Motion UDP listener started at 127.0.0.1:{port}");
+            }
+            catch (Exception exception)
+            {
+                Debug.LogError($"Cannot bind motion UDP port {port}: {exception.Message}");
+            }
+        }
+
+        private void ReceiveLoop()
+        {
+            var endpoint = new IPEndPoint(IPAddress.Any, 0);
+            while (isRunning)
+            {
+                try
+                {
+                    var bytes = client.Receive(ref endpoint);
+                    if (bytes.Length > 2048) continue;
+                    receivedJson.Enqueue(Encoding.UTF8.GetString(bytes));
+                }
+                catch (SocketException) when (!isRunning) { }
+                catch (ObjectDisposedException) when (!isRunning) { }
+                catch (Exception exception)
+                {
+                    Debug.LogWarning($"Motion UDP receive error: {exception.Message}");
+                }
+            }
+        }
+
+        private void OnDestroy()
+        {
+            isRunning = false;
+            client?.Close();
+            if (receiveThread != null && receiveThread.IsAlive) receiveThread.Join(250);
+        }
+    }
+}

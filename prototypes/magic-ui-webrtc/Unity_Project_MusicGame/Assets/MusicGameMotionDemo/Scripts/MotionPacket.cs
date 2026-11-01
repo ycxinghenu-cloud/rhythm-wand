@@ -1,0 +1,50 @@
+using System;
+
+namespace MusicGame.MotionDemo
+{
+    [Serializable]
+    public sealed class RotationRate
+    {
+        public float alpha;
+        public float beta;
+        public float gamma;
+    }
+
+    [Serializable]
+    public sealed class Acceleration
+    {
+        public float x;
+        public float y;
+        public float z;
+        public bool available;
+    }
+
+    [Serializable]
+    public sealed class MotionPacket
+    {
+        public string type;
+        public string roomId;
+        public string playerId;
+        public long seq;
+        public long clientTimestamp;
+        public long serverTimestamp;
+        public bool connected;
+        public string reason;
+        public float alpha;
+        public float beta;
+        public float gamma;
+        public float screenAngle;
+        public RotationRate rotationRate;
+        public Acceleration acceleration;
+        public Acceleration accelerationIncludingGravity;
+    }
+
+    public sealed class PlayerMotionSample
+    {
+        public MotionPacket Packet;
+        public bool Connected;
+        public float LastReceivedRealtime;
+        public long LastSequence;
+        public int CalibrationRevision;
+    }
+}
