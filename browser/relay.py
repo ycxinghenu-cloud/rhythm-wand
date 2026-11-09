@@ -19,6 +19,7 @@ from aiortc import RTCPeerConnection, RTCSessionDescription, RTCConfiguration
 from aiortc.sdp import candidate_from_sdp
 from aioice import ice as aioice_ice, mdns
 from lan_rtc import configure_lan
+from desktop_routes import register_desktop_routes
 
 RUNTIME = ROOT / 'runtime'
 RUNTIME.mkdir(exist_ok=True)
@@ -79,7 +80,7 @@ async def qr(request):
 
 async def pair(request):
     local_only(request)
-    return web.FileResponse(ROOT/'web'/'pair.html',headers={'Cache-Control':'no-store'})
+    return web.FileResponse(ROOT/'web'/'desktop'/'host.html',headers={'Cache-Control':'no-store'})
 
 async def phone(request):
     if request.query.get('token') != TOKEN: raise web.HTTPForbidden(text='Link expired. Scan the new QR code.')
@@ -329,6 +330,7 @@ app=web.Application(client_max_size=2048)
 app.cleanup_ctx.append(background)
 app.add_routes([web.get('/info',info),web.get('/qr.png',qr),web.get('/pair',pair),
                 web.get('/phone',phone),web.get('/orientation.mjs',script),web.get('/ws',websocket)])
+register_desktop_routes(app,local_only)
 if __name__=='__main__':
     print(f'Pairing: http://127.0.0.1:{HTTP_PORT}/pair',flush=True)
     web.run_app(app,host='127.0.0.1',port=HTTP_PORT,access_log=None)

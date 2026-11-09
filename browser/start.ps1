@@ -78,12 +78,13 @@ try {
         $publicAddress | Set-Content (Join-Path $runtimeDir 'public-url.txt') -Encoding ascii
     } else { Write-Warning 'NoTunnel is for local testing only. Phones require the HTTPS QR link.' }
     Write-Output "LAN motion only: $($selectedLan.Address) on $($selectedLan.Interface)."
+    Write-Output 'Desktop menu: http://127.0.0.1:8766/'
     Write-Output 'Pairing page: http://127.0.0.1:8766/pair (P1 / P2)'
     if (-not $NoLaunch -and -not $reuseGame) {
         if ($Editor) { Start-Process -FilePath $unityPath -ArgumentList @('-projectPath',('"'+(Join-Path $projectRoot 'Unity_Project_MusicGame')+'"')) }
         else { Start-Process -FilePath $gamePath -WorkingDirectory (Split-Path $gamePath) -ArgumentList @('-screen-fullscreen','0','-screen-width','1280','-screen-height','720') }
     }
-    if (-not $NoBrowser) { Start-Process 'http://127.0.0.1:8766/pair' }
+    if (-not $NoBrowser) { Start-Process 'http://127.0.0.1:8766/' }
 } catch {
     if ($started.Count) { & (Join-Path $PSScriptRoot 'stop.ps1') }
     throw

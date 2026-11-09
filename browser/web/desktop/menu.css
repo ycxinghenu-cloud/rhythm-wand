@@ -1,0 +1,140 @@
+/* Main menu: gold starlight, violet magic, and the original game logo. */
+.menu-screen {
+  position: relative;
+  width: min(960px, 100%);
+  padding: 16px 24px 12px;
+  text-align: center;
+  isolation: isolate;
+}
+.menu-screen::before {
+  content: "";
+  position: absolute;
+  inset: -20px -10%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse, #0b071ddb 8%, #0b071d80 45%, transparent 72%);
+}
+.menu-enchantment { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.menu-sigil {
+  position: absolute;
+  width: min(660px, 96%);
+  left: 50%; top: 45%;
+  transform: translate(-50%, -50%);
+  stroke: #eacb7b;
+  stroke-width: .65;
+  opacity: .13;
+  animation: sigil-turn 120s linear infinite;
+}
+.sigil-points { stroke-width: 3; }
+.magic-mote {
+  position: absolute; width: 3px; height: 3px; left: 16%; top: 29%;
+  border-radius: 50%; background: #ffe7a7; color: #e7b656;
+  box-shadow: 0 0 7px 2px currentColor;
+  animation: mote-drift 7s ease-in-out infinite alternate;
+}
+.magic-mote:nth-of-type(2) { left: 82%; top: 22%; animation-delay: -2s; }
+.magic-mote:nth-of-type(3) { left: 25%; top: 65%; color: #b982ff; animation-delay: -4s; }
+.magic-mote:nth-of-type(4) { left: 76%; top: 73%; animation-delay: -1s; }
+.magic-mote:nth-of-type(5) { left: 9%; top: 78%; color: #b982ff; animation-delay: -5s; }
+.magic-mote:nth-of-type(6) { left: 91%; top: 48%; animation-delay: -3s; }
+.brand-block { position: relative; }
+.brand-kicker { margin: 0 0 4px; color: #d6c39f; font-family: Georgia, serif; font-size: 10px; letter-spacing: .36em; }
+.game-title { margin: 0; line-height: 0; }
+.game-logo {
+  display: block; width: min(690px, 100%); height: auto; margin: 0 auto;
+  filter: drop-shadow(0 6px 22px #0b051a) drop-shadow(0 0 22px #b46fff22);
+}
+.game-sub { margin: 4px 0 0; color: #e5d5bc; font-family: "STKaiti", "KaiTi", "Songti SC", serif; font-size: 15px; letter-spacing: .36em; padding-left: .36em; text-shadow: 0 2px 10px #000; }
+.menu-divider { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 18px auto; color: #edd89a; font-size: 17px; }
+.menu-divider span { width: 90px; height: 1px; background: linear-gradient(90deg, transparent, #d7b96588); }
+.menu-divider span:last-child { transform: rotate(180deg); }
+.menu { width: min(440px, 100%); margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.menu-btn {
+  position: relative; min-height: 64px; width: 100%; padding: 12px 85px 12px 69px;
+  border: 1px solid #9d826b55; border-radius: 3px 15px 3px 15px;
+  text-align: left; color: #e8d8b5; font: inherit; cursor: pointer;
+  background: linear-gradient(105deg, #30203ac9, #151323e8 65%, #21162cd9);
+  box-shadow: inset 0 0 0 3px #0b091a80, 0 5px 18px #0003;
+  transition: transform .25s, border-color .25s, box-shadow .25s, background .25s;
+}
+.menu-btn::before, .menu-btn::after { content: ""; position: absolute; pointer-events: none; }
+.menu-btn::before { inset: 5px; border: 1px solid #d9b97c17; border-radius: 0 10px 0 10px; }
+.menu-btn::after { width: 4px; height: 4px; left: -3px; top: calc(50% - 2px); background: #c9a361; transform: rotate(45deg); box-shadow: 0 0 8px #d9ad5866; }
+.menu-icon { position: absolute; width: 29px; height: 29px; left: 23px; top: 50%; transform: translateY(-50%); stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+.menu-btn > span { display: block; font-family: "STKaiti", "KaiTi", "Songti SC", "Microsoft YaHei", serif; font-size: 18px; font-weight: 600; letter-spacing: .13em; }
+.menu-btn small { display: block; margin-top: 4px; font-family: Georgia, serif; color: #b7a6c0; font-size: 9px; letter-spacing: .13em; }
+.menu-btn b, .menu-btn em { position: absolute; right: 22px; top: 50%; transform: translateY(-50%); font-size: 10px; font-style: normal; font-weight: 400; letter-spacing: .1em; }
+.menu-btn b { color: #f0d89a; }
+.menu-btn em { color: #a99aaf; font-size: 9px; border-bottom: 1px solid #a99aaf44; padding-bottom: 3px; }
+.menu-btn-primary {
+  min-height: 76px;
+  border-color: #d8b56c;
+  background: linear-gradient(105deg, #75532ccf, #382739e8 58%, #392439e0);
+  color: #fff0c7;
+  box-shadow: inset 0 0 0 3px #140d1680, inset 0 0 28px #edc06912, 0 0 28px #e6b75d14;
+}
+.menu-btn-primary::before { border-color: #e9c77c44; }
+.menu-btn-primary .menu-icon { filter: drop-shadow(0 0 6px #ffcd7a66); }
+.menu-btn-primary > span { font-size: 21px; }
+.menu-btn-primary small { color: #dbc6ad; }
+.menu-btn-library { border-color: #b69ad16b; }
+.menu-btn-library .menu-icon { color: #d5b7ee; }
+.menu-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #f2d78e;
+  background: linear-gradient(105deg, #72502ed9, #392743eb 62%, #372140ed);
+  box-shadow: inset 0 0 0 3px #120b1580, 0 0 25px #edbc5929, 0 10px 24px #0005;
+}
+.menu-btn:active:not(:disabled) { transform: translateY(0); }
+.menu-btn:focus-visible, .menu-playing button:focus-visible { outline: 2px solid #ffe4a1; outline-offset: 5px; }
+.menu-btn:disabled { cursor: not-allowed; color: #b4a8bd; border-color: #96869e38; background: linear-gradient(105deg, #221b2bd6, #121120e6); }
+.menu-btn:disabled::after { background: #80718d; box-shadow: none; }
+.menu-btn:disabled .menu-icon { opacity: .55; }
+.menu-btn:disabled small { color: #92869f; }
+.menu-playing {
+  display: flex; align-items: center; gap: 12px; width: min(440px, 100%); margin: 15px auto 0;
+  padding: 10px 15px; text-align: left; border-top: 1px solid #c5a77740; border-bottom: 1px solid #c5a77720;
+  background: linear-gradient(90deg, transparent, #1c1328cc 20% 80%, transparent);
+}
+.menu-playing img { width: 36px; height: 36px; object-fit: cover; border: 1px solid #d9bb7d88; border-radius: 50%; }
+.menu-playing > div { flex: 1; min-width: 0; }
+.menu-playing span { display: block; color: #d4b777; font-size: 9px; letter-spacing: .16em; }
+.menu-playing strong { display: block; margin: 3px 0; color: #f0e1c1; font-family: Georgia, serif; font-weight: 400; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu-playing small { display: block; color: #b6a9c3; font-size: 9px; }
+.menu-meta { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 24px; color: #d1bd99; font-size: 10px; letter-spacing: .24em; }
+.menu-meta i { margin: 0 8px; color: #e4c477; font-style: normal; font-size: 8px; }
+.menu-meta .menu-meta-note { font-size: 9px; color: #a89ab4; letter-spacing: .15em; }
+@keyframes sigil-turn { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes mote-drift { from { opacity: .25; transform: translateY(10px) scale(.7); } to { opacity: .85; transform: translate(8px, -22px) scale(1.1); } }
+@media (max-height: 800px) and (min-width: 681px) {
+  .menu-screen { padding-top: 4px; padding-bottom: 4px; }
+  .game-logo { width: min(540px, 100%); }
+  .brand-kicker { font-size: 9px; }
+  .game-sub { font-size: 12px; }
+  .menu-divider { margin: 10px auto; }
+  .menu { gap: 8px; }
+  .menu-btn { min-height: 56px; padding-top: 9px; padding-bottom: 9px; }
+  .menu-btn-primary { min-height: 64px; }
+  .menu-meta { margin-top: 16px; gap: 6px; }
+  .menu-playing { margin-top: 12px; padding-top: 8px; padding-bottom: 8px; }
+}
+@media (max-width: 680px) {
+  .menu-screen { padding: 12px 4px; }
+  .brand-kicker { font-size: 8px; letter-spacing: .2em; }
+  .game-logo { width: min(520px, 100%); }
+  .game-sub { font-size: 12px; letter-spacing: .22em; }
+  .menu-divider { margin: 16px auto; }
+  .menu { width: min(400px, calc(100% - 14px)); }
+  .menu-btn { padding-left: 58px; padding-right: 66px; }
+  .menu-icon { left: 18px; width: 25px; height: 25px; }
+  .menu-btn > span { font-size: 16px; letter-spacing: .06em; }
+  .menu-btn-primary > span { font-size: 19px; }
+  .menu-btn small { font-size: 8px; letter-spacing: .04em; }
+  .menu-btn b, .menu-btn em { right: 14px; }
+  .menu-meta { margin-top: 20px; }
+  .menu-playing { width: min(400px, calc(100% - 14px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-sigil, .magic-mote { animation: none; }
+  .menu-btn { transition: none; }
+}
