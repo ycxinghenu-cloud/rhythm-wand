@@ -6,12 +6,18 @@ $runtimeDir = Join-Path $PSScriptRoot 'runtime'
 New-Item -ItemType Directory -Force -Path $runtimeDir | Out-Null
 . (Join-Path $PSScriptRoot 'network.ps1')
 $pythonPath = Get-WandPython
+$portableBuild = Test-Path -LiteralPath (Join-Path $projectRoot 'release.json')
+if ($portableBuild) {
+    & $pythonPath (Join-Path $PSScriptRoot 'update_worker.py') --recover $projectRoot
+    if ($LASTEXITCODE -ne 0) { throw 'An interrupted update could not be restored. See browser/runtime/update-status.json.' }
+}
 $selectedLan = Get-WandLanAddress $LanAddress
 $tunnelPath = if (-not $NoTunnel) { Get-WandTunnel } else { $null }
 $gamePath = Join-Path $projectRoot 'Build\BrowserControl\RhythmWand.exe'
 if (-not $NoLaunch) {
     if ($Editor) { $unityPath = Get-WandUnityEditor }
     elseif (-not (Test-Path -LiteralPath $gamePath)) {
+        if ($portableBuild) { throw 'Game files are missing. Extract the complete playable ZIP; Unity installation is not required.' }
         & (Join-Path $PSScriptRoot 'build.ps1')
     }
 }
@@ -39,6 +45,7 @@ try {
     $dependenciesReady=$LASTEXITCODE -eq 0
 } catch { $dependenciesReady=$false } finally { $env:PYTHONPATH=$oldPythonPath }
 if (-not $dependenciesReady) {
+    if ($portableBuild) { throw 'Bundled connection components are incomplete. Extract the complete playable ZIP; do not install Python or use pip.' }
     & $pythonPath -m pip install --target (Join-Path $PSScriptRoot 'vendor') -r (Join-Path $PSScriptRoot 'requirements.txt')
     if ($LASTEXITCODE -ne 0) { throw 'Python dependencies could not be installed. Use Python 3.12 x64; see browser/README.md.' }
 }

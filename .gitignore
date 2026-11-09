@@ -43,4 +43,5 @@ browser/bin/*
 browser/vendor/
 browser/runtime/
 browser/__pycache__/
+/runtime/python/
 Build/

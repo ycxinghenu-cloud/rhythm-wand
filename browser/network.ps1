@@ -20,6 +20,11 @@ function Get-WandLanAddress([string]$RequestedAddress) {
 }
 
 function Get-WandPython {
+    $portable = Join-Path (Split-Path $PSScriptRoot -Parent) 'runtime\python\python.exe'
+    if (Test-Path -LiteralPath $portable -PathType Leaf) { return $portable }
+    if (Test-Path -LiteralPath (Join-Path (Split-Path $PSScriptRoot -Parent) 'release.json')) {
+        throw 'The bundled Python runtime is missing. Extract the complete playable ZIP into a writable folder.'
+    }
     if ($env:WAND_PYTHON) {
         if (-not (Test-Path -LiteralPath $env:WAND_PYTHON -PathType Leaf)) { throw 'WAND_PYTHON must point to an existing python.exe.' }
         return $env:WAND_PYTHON

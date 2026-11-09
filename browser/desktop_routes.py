@@ -1,13 +1,15 @@
 """Desktop-only presentation routes; the main branch phone/RTC API is unchanged."""
 from pathlib import Path
 from aiohttp import web
+from update_service import register_update_routes
 
 DESKTOP = Path(__file__).resolve().parent / 'web' / 'desktop'
 ASSETS = ('host.js', 'pair-state.mjs', 'song-library.js', 'styles.css', 'menu.css',
-          'arcane.css', 'pairing.css', 'rhythm-wand-ui-background.webm')
+          'arcane.css', 'pairing.css', 'updates.js', 'updates.css', 'rhythm-wand-ui-background.webm')
 
 
 def register_desktop_routes(app, local_only):
+    register_update_routes(app, local_only)
     async def home(request):
         local_only(request)
         return web.FileResponse(DESKTOP / 'host.html', headers={'Cache-Control': 'no-store'})
