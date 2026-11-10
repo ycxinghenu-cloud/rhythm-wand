@@ -13,6 +13,7 @@ namespace MusicGame.MotionDemo
         [SerializeField, Min(0.1f)] private float cylinderHalfLength = 0.42f;
         [Header("Experimental systems")]
         [SerializeField] private bool enableDirectionHud = false;
+        [SerializeField] private bool enableShrinkingNotes = true;
         [Header("Expressive translation response")]
         [SerializeField, Min(0f)] private float accelerationSensitivity = 5f;
         [SerializeField, Min(0f)] private float velocityDamping = 2.8f;
@@ -23,6 +24,7 @@ namespace MusicGame.MotionDemo
         private IMotionGestureSource playerTwo;
         private Camera playerOneCamera;
         private Camera playerTwoCamera;
+        private Notes.ShrinkingNoteGame noteGame;
 
         private void Start()
         {
@@ -34,7 +36,12 @@ namespace MusicGame.MotionDemo
             CreateLight();
             playerOne = CreatePlayer("P1", new Vector3(-2.6f, 1.25f, 0f), new Color(0.18f, 0.55f, 1f), PlayerOneLayer, new Rect(0f, 0f, 0.5f, 1f), out playerOneCamera);
             playerTwo = CreatePlayer("P2", new Vector3(2.6f, 1.25f, 0f), new Color(1f, 0.32f, 0.2f), PlayerTwoLayer, new Rect(0.5f, 0f, 0.5f, 1f), out playerTwoCamera);
-            if (enableDirectionHud) CreateDirectionHud();
+            if (enableShrinkingNotes && Application.isPlaying)
+            {
+                noteGame = gameObject.AddComponent<Notes.ShrinkingNoteGame>();
+                noteGame.Configure(playerOne, playerOneCamera, playerTwo, playerTwoCamera);
+            }
+            else if (enableDirectionHud) CreateDirectionHud();
         }
 
         private IMotionGestureSource CreatePlayer(string playerId, Vector3 position, Color guideColor, int layer, Rect viewport, out Camera playerCamera)
@@ -145,6 +152,7 @@ namespace MusicGame.MotionDemo
         private void OnGUI()
         {
             if (receiver == null) return;
+            if (noteGame != null && !noteGame.ShowDiagnostics) return;
             var oldMatrix = GUI.matrix;
             GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, new Vector3(Screen.width / 1280f, Screen.height / 720f, 1f));
             if (GUI.Button(new Rect(495,645,290,34),"Open phone QR / localhost:8766")) Application.OpenURL("http://127.0.0.1:8766/pair");

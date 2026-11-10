@@ -37,10 +37,26 @@ namespace MusicGame.MotionDemo.Editor
                     Require((cameras[i].cullingMask & (1<<controllers[i].gameObject.layer))!=0,"own wand visible");
                     Require((cameras[i].cullingMask & (1<<controllers[1-i].gameObject.layer))==0,"other player hidden");
                     Require(Vector3.Distance(controllers[i].VirtualOriginPosition,new Vector3(0,-.42f,1.55f))<.0001f,"neutral grip preserved");
-                    Require(Mathf.Abs(Vector3.Distance(controllers[i].WandTipWorldPosition,controllers[i].transform.position)-1.2f)<.0001f,"wand length preserved");
+                    Require(Mathf.Abs(Vector3.Distance(controllers[i].WandTipWorldPosition,controllers[i].transform.position)-.96f)<.0001f,"smaller wand uses the real visible tip for judgement");
+                    var model=controllers[i].GetComponentInChildren<CarvedWandVisual>(true);
+                    Require(model!=null,"carved wood model replaces primitive wand");
+                    float bottom=float.PositiveInfinity,top=float.NegativeInfinity;
+                    foreach(var mesh in model.GetComponentsInChildren<MeshFilter>(true))
+                    {
+                        Require(mesh.sharedMesh!=null&&mesh.sharedMesh.vertexCount>0,"wood mesh exists");
+                        Require(mesh.gameObject.layer==controllers[i].gameObject.layer,"wood inherits player visibility layer");
+                        foreach(var vertex in mesh.sharedMesh.vertices)
+                        {
+                            float y=controllers[i].transform.InverseTransformPoint(mesh.transform.TransformPoint(vertex)).y;
+                            bottom=Mathf.Min(bottom,y);top=Mathf.Max(top,y);
+                        }
+                    }
+                    Require(Mathf.Abs(bottom)<.0001f&&Mathf.Abs(top-.96f)<.0001f,"wood mesh ends at grip and real judgement tip");
+                    var shader=Resources.Load<Shader>("RhythmWandCarvedWood");
+                    Require(shader!=null&&!ShaderUtil.ShaderHasError(shader),"URP wood shader imports without errors");
                 }
                 Require(demo.GetComponentsInChildren<DirectionNoteScheduler>(true).Length==0,"default preview retains its existing uncluttered layout");
-                Debug.Log("FIRST_PERSON_CHECKS_PASS: browser players, split-screen, layers, grip position, wand length");
+                Debug.Log("FIRST_PERSON_CHECKS_PASS: browser players, split-screen, layers, grip, carved mesh bounds, tip and wood shader");
             }
             finally
             {

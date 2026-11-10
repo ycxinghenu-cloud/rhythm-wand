@@ -8,8 +8,21 @@
   <link rel="stylesheet" href="/menu.css">
   <link rel="stylesheet" href="/arcane.css">
   <link rel="stylesheet" href="/pairing.css">
+  <link rel="stylesheet" href="/updates.css">
 </head>
 <body class="host-body">
+  <button type="button" id="check-updates" class="wand-update-link">检查更新</button>
+  <dialog id="update-dialog" class="wand-update-dialog" aria-labelledby="update-title">
+    <form method="dialog"><button class="update-close" aria-label="关闭更新窗口">×</button></form>
+    <p class="eyebrow">RHYTHM WAND</p><h2 id="update-title">游戏更新</h2>
+    <p id="update-version"></p><p id="update-message" role="status"></p>
+    <p id="update-notes" hidden></p>
+    <progress id="update-progress" max="1" value="0" hidden aria-label="更新下载进度"></progress>
+    <p id="update-size"></p>
+    <button type="button" id="update-retry" class="arcane-action">检查更新</button>
+    <button type="button" id="update-install" class="arcane-action" hidden>下载并更新</button>
+    <p class="update-help">安装更新时会退出游戏并重新启动，请先结束当前试玩。重新启动后需要重新扫码连接手机。</p>
+  </dialog>
   <video class="host-video-background" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
     <source src="/rhythm-wand-ui-background.webm" type="video/webm">
   </video>
@@ -151,5 +164,6 @@
   </main>
 
   <script type="module" src="/host.js"></script>
+  <script type="module" src="/updates.js"></script>
 </body>
 </html>

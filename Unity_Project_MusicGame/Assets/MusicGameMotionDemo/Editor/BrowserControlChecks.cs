@@ -115,6 +115,7 @@ namespace MusicGame.MotionDemo.Editor
         public static void Build()
         {
             Run();
+            ShrinkingNoteChecks.Run();
             const string scene="Assets/Scenes/MotionMappingDemo.unity";
             if (!File.Exists(scene)) throw new Exception("Missing browser control scene: "+scene);
             var path=Path.GetFullPath(Path.Combine(Application.dataPath,"../../Build/BrowserControl/RhythmWand.exe"));

@@ -1,0 +1,3073 @@
+{
+  "title": "海德薇主题曲 · 星辉巡游",
+  "style": {
+    "targetColor": {
+      "r": 0.95,
+      "g": 0.77,
+      "b": 0.38,
+      "a": 1.0
+    },
+    "approachColor": {
+      "r": 0.67,
+      "g": 0.49,
+      "b": 1.0,
+      "a": 1.0
+    },
+    "hitColor": {
+      "r": 0.29,
+      "g": 0.91,
+      "b": 1.0,
+      "a": 1.0
+    },
+    "missColor": {
+      "r": 0.78,
+      "g": 0.32,
+      "b": 0.43,
+      "a": 1.0
+    },
+    "castColor": {
+      "r": 0.95,
+      "g": 0.55,
+      "b": 0.91,
+      "a": 1.0
+    },
+    "approachScale": 1.55,
+    "lineWidth": 2.2,
+    "feedbackSeconds": 0.35,
+    "showRunes": true
+  },
+  "rules": {
+    "perfectRadiusRatio": 0.4,
+    "greatRadiusRatio": 0.7,
+    "castPerfectSeconds": 0.08,
+    "castGreatSeconds": 0.14,
+    "castWindowSeconds": 0.22
+  },
+  "notes": [
+    {
+      "id": "hedwig-001",
+      "appearTime": 0.579,
+      "hitTime": 1.779,
+      "x": 0.5,
+      "y": 0.52,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-002",
+      "appearTime": 1.277,
+      "hitTime": 2.477,
+      "x": 0.286,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-003",
+      "appearTime": 1.856,
+      "hitTime": 3.056,
+      "x": 0.5,
+      "y": 0.738,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-004",
+      "appearTime": 2.734,
+      "hitTime": 3.934,
+      "x": 0.714,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-005",
+      "appearTime": 3.861,
+      "hitTime": 5.061,
+      "x": 0.8,
+      "y": 0.51,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-006",
+      "appearTime": 4.959,
+      "hitTime": 6.159,
+      "x": 0.5,
+      "y": 0.52,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-007",
+      "appearTime": 5.627,
+      "hitTime": 6.827,
+      "x": 0.2,
+      "y": 0.51,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-008",
+      "appearTime": 7.203,
+      "hitTime": 8.403,
+      "x": 0.28,
+      "y": 0.32,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-009",
+      "appearTime": 8.221,
+      "hitTime": 9.421,
+      "x": 0.5,
+      "y": 0.27,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-010",
+      "appearTime": 9.329,
+      "hitTime": 10.529,
+      "x": 0.72,
+      "y": 0.32,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-011",
+      "appearTime": 10.037,
+      "hitTime": 11.237,
+      "x": 0.8,
+      "y": 0.51,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-012",
+      "appearTime": 11.125,
+      "hitTime": 12.325,
+      "x": 0.5,
+      "y": 0.52,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-013",
+      "appearTime": 12.541,
+      "hitTime": 13.741,
+      "x": 0.31,
+      "y": 0.705,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-014",
+      "appearTime": 13.12,
+      "hitTime": 14.32,
+      "x": 0.52,
+      "y": 0.741,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-015",
+      "appearTime": 14.756,
+      "hitTime": 15.956,
+      "x": 0.716,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-016",
+      "appearTime": 15.934,
+      "hitTime": 17.134,
+      "x": 0.82,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-017",
+      "appearTime": 16.542,
+      "hitTime": 17.742,
+      "x": 0.52,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-018",
+      "appearTime": 18.099,
+      "hitTime": 19.299,
+      "x": 0.22,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-019",
+      "appearTime": 19.246,
+      "hitTime": 20.446,
+      "x": 0.3,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-020",
+      "appearTime": 19.964,
+      "hitTime": 21.164,
+      "x": 0.52,
+      "y": 0.285,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-021",
+      "appearTime": 21.531,
+      "hitTime": 22.731,
+      "x": 0.74,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-022",
+      "appearTime": 22.239,
+      "hitTime": 23.439,
+      "x": 0.82,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-023",
+      "appearTime": 22.948,
+      "hitTime": 24.148,
+      "x": 0.52,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-024",
+      "appearTime": 23.726,
+      "hitTime": 24.926,
+      "x": 0.52,
+      "y": 0.741,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-025",
+      "appearTime": 25.033,
+      "hitTime": 26.233,
+      "x": 0.69,
+      "y": 0.705,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-026",
+      "appearTime": 25.941,
+      "hitTime": 27.141,
+      "x": 0.48,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-027",
+      "appearTime": 27.038,
+      "hitTime": 28.238,
+      "x": 0.26,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-028",
+      "appearTime": 28.106,
+      "hitTime": 29.306,
+      "x": 0.48,
+      "y": 0.285,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-029",
+      "appearTime": 28.784,
+      "hitTime": 29.984,
+      "x": 0.7,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-030",
+      "appearTime": 30.181,
+      "hitTime": 31.381,
+      "x": 0.48,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-031",
+      "appearTime": 30.94,
+      "hitTime": 32.14,
+      "x": 0.284,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-032",
+      "appearTime": 32.396,
+      "hitTime": 33.596,
+      "x": 0.48,
+      "y": 0.741,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-033",
+      "appearTime": 33.534,
+      "hitTime": 34.734,
+      "x": 0.69,
+      "y": 0.705,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-034",
+      "appearTime": 34.561,
+      "hitTime": 35.761,
+      "x": 0.78,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-035",
+      "appearTime": 35.629,
+      "hitTime": 36.829,
+      "x": 0.48,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-036",
+      "appearTime": 36.317,
+      "hitTime": 37.517,
+      "x": 0.18,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-037",
+      "appearTime": 36.976,
+      "hitTime": 38.176,
+      "x": 0.295,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-038",
+      "appearTime": 38.003,
+      "hitTime": 39.203,
+      "x": 0.215,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-039",
+      "appearTime": 39.071,
+      "hitTime": 40.271,
+      "x": 0.295,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-040",
+      "appearTime": 39.899,
+      "hitTime": 41.099,
+      "x": 0.515,
+      "y": 0.735,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-041",
+      "appearTime": 40.618,
+      "hitTime": 41.818,
+      "x": 0.515,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-042",
+      "appearTime": 41.605,
+      "hitTime": 42.805,
+      "x": 0.515,
+      "y": 0.255,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-043",
+      "appearTime": 42.593,
+      "hitTime": 43.793,
+      "x": 0.735,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-044",
+      "appearTime": 43.192,
+      "hitTime": 44.392,
+      "x": 0.815,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-045",
+      "appearTime": 44.279,
+      "hitTime": 45.479,
+      "x": 0.735,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-046",
+      "appearTime": 44.998,
+      "hitTime": 46.198,
+      "x": 0.515,
+      "y": 0.735,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-047",
+      "appearTime": 45.686,
+      "hitTime": 46.886,
+      "x": 0.515,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-048",
+      "appearTime": 47.053,
+      "hitTime": 48.253,
+      "x": 0.515,
+      "y": 0.255,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-049",
+      "appearTime": 48.13,
+      "hitTime": 49.33,
+      "x": 0.485,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-050",
+      "appearTime": 48.829,
+      "hitTime": 50.029,
+      "x": 0.265,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-051",
+      "appearTime": 49.817,
+      "hitTime": 51.017,
+      "x": 0.185,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-052",
+      "appearTime": 50.555,
+      "hitTime": 51.755,
+      "x": 0.265,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-053",
+      "appearTime": 51.932,
+      "hitTime": 53.132,
+      "x": 0.485,
+      "y": 0.255,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-054",
+      "appearTime": 52.511,
+      "hitTime": 53.711,
+      "x": 0.485,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-055",
+      "appearTime": 53.299,
+      "hitTime": 54.499,
+      "x": 0.485,
+      "y": 0.735,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-056",
+      "appearTime": 53.987,
+      "hitTime": 55.187,
+      "x": 0.705,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-057",
+      "appearTime": 55.055,
+      "hitTime": 56.255,
+      "x": 0.785,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-058",
+      "appearTime": 56.062,
+      "hitTime": 57.262,
+      "x": 0.705,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-059",
+      "appearTime": 57.23,
+      "hitTime": 58.43,
+      "x": 0.485,
+      "y": 0.255,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-060",
+      "appearTime": 58.168,
+      "hitTime": 59.368,
+      "x": 0.485,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-061",
+      "appearTime": 59.545,
+      "hitTime": 60.745,
+      "x": 0.5,
+      "y": 0.738,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-062",
+      "appearTime": 60.113,
+      "hitTime": 61.313,
+      "x": 0.286,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-063",
+      "appearTime": 61.121,
+      "hitTime": 62.321,
+      "x": 0.5,
+      "y": 0.52,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-064",
+      "appearTime": 62.149,
+      "hitTime": 63.349,
+      "x": 0.72,
+      "y": 0.32,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-065",
+      "appearTime": 63.176,
+      "hitTime": 64.376,
+      "x": 0.5,
+      "y": 0.27,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-066",
+      "appearTime": 64.124,
+      "hitTime": 65.324,
+      "x": 0.28,
+      "y": 0.32,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-067",
+      "appearTime": 65.122,
+      "hitTime": 66.322,
+      "x": 0.5,
+      "y": 0.52,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-068",
+      "appearTime": 66.09,
+      "hitTime": 67.29,
+      "x": 0.714,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-069",
+      "appearTime": 66.728,
+      "hitTime": 67.928,
+      "x": 0.5,
+      "y": 0.738,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-070",
+      "appearTime": 67.347,
+      "hitTime": 68.547,
+      "x": 0.5,
+      "y": 0.52,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-071",
+      "appearTime": 68.384,
+      "hitTime": 69.584,
+      "x": 0.2,
+      "y": 0.51,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-072",
+      "appearTime": 69.562,
+      "hitTime": 70.762,
+      "x": 0.28,
+      "y": 0.32,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-073",
+      "appearTime": 70.25,
+      "hitTime": 71.45,
+      "x": 0.52,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-074",
+      "appearTime": 71.268,
+      "hitTime": 72.468,
+      "x": 0.31,
+      "y": 0.705,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-075",
+      "appearTime": 72.256,
+      "hitTime": 73.456,
+      "x": 0.52,
+      "y": 0.741,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-076",
+      "appearTime": 73.263,
+      "hitTime": 74.463,
+      "x": 0.716,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-077",
+      "appearTime": 73.932,
+      "hitTime": 75.132,
+      "x": 0.82,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-078",
+      "appearTime": 74.57,
+      "hitTime": 75.77,
+      "x": 0.52,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-079",
+      "appearTime": 75.538,
+      "hitTime": 76.738,
+      "x": 0.22,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-080",
+      "appearTime": 76.217,
+      "hitTime": 77.417,
+      "x": 0.3,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-081",
+      "appearTime": 76.945,
+      "hitTime": 78.145,
+      "x": 0.52,
+      "y": 0.285,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-082",
+      "appearTime": 77.903,
+      "hitTime": 79.103,
+      "x": 0.74,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-083",
+      "appearTime": 79.07,
+      "hitTime": 80.27,
+      "x": 0.82,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-084",
+      "appearTime": 79.729,
+      "hitTime": 80.929,
+      "x": 0.52,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-085",
+      "appearTime": 80.796,
+      "hitTime": 81.996,
+      "x": 0.284,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-086",
+      "appearTime": 81.744,
+      "hitTime": 82.944,
+      "x": 0.48,
+      "y": 0.741,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-087",
+      "appearTime": 82.582,
+      "hitTime": 83.782,
+      "x": 0.69,
+      "y": 0.705,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-088",
+      "appearTime": 83.59,
+      "hitTime": 84.79,
+      "x": 0.78,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-089",
+      "appearTime": 84.657,
+      "hitTime": 85.857,
+      "x": 0.48,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-090",
+      "appearTime": 85.675,
+      "hitTime": 86.875,
+      "x": 0.18,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-091",
+      "appearTime": 86.713,
+      "hitTime": 87.913,
+      "x": 0.26,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-092",
+      "appearTime": 87.671,
+      "hitTime": 88.871,
+      "x": 0.48,
+      "y": 0.285,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-093",
+      "appearTime": 88.688,
+      "hitTime": 89.888,
+      "x": 0.7,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-094",
+      "appearTime": 89.726,
+      "hitTime": 90.926,
+      "x": 0.78,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-095",
+      "appearTime": 90.355,
+      "hitTime": 91.555,
+      "x": 0.48,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-096",
+      "appearTime": 90.953,
+      "hitTime": 92.153,
+      "x": 0.48,
+      "y": 0.741,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-097",
+      "appearTime": 91.821,
+      "hitTime": 93.021,
+      "x": 0.735,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-098",
+      "appearTime": 92.839,
+      "hitTime": 94.039,
+      "x": 0.515,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-099",
+      "appearTime": 93.777,
+      "hitTime": 94.977,
+      "x": 0.295,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-100",
+      "appearTime": 94.585,
+      "hitTime": 95.785,
+      "x": 0.515,
+      "y": 0.255,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-101",
+      "appearTime": 95.343,
+      "hitTime": 96.543,
+      "x": 0.735,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-102",
+      "appearTime": 96.111,
+      "hitTime": 97.311,
+      "x": 0.515,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-103",
+      "appearTime": 96.87,
+      "hitTime": 98.07,
+      "x": 0.295,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-104",
+      "appearTime": 97.478,
+      "hitTime": 98.678,
+      "x": 0.515,
+      "y": 0.735,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-105",
+      "appearTime": 98.047,
+      "hitTime": 99.247,
+      "x": 0.735,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-106",
+      "appearTime": 99.214,
+      "hitTime": 100.414,
+      "x": 0.815,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-107",
+      "appearTime": 100.003,
+      "hitTime": 101.203,
+      "x": 0.515,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-108",
+      "appearTime": 100.771,
+      "hitTime": 101.971,
+      "x": 0.215,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-109",
+      "appearTime": 101.469,
+      "hitTime": 102.669,
+      "x": 0.265,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-110",
+      "appearTime": 102.257,
+      "hitTime": 103.457,
+      "x": 0.185,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-111",
+      "appearTime": 103.016,
+      "hitTime": 104.216,
+      "x": 0.265,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-112",
+      "appearTime": 103.594,
+      "hitTime": 104.794,
+      "x": 0.485,
+      "y": 0.735,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-113",
+      "appearTime": 104.153,
+      "hitTime": 105.353,
+      "x": 0.485,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-114",
+      "appearTime": 105.35,
+      "hitTime": 106.55,
+      "x": 0.485,
+      "y": 0.255,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-115",
+      "appearTime": 106.558,
+      "hitTime": 107.758,
+      "x": 0.705,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-116",
+      "appearTime": 107.306,
+      "hitTime": 108.506,
+      "x": 0.785,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-117",
+      "appearTime": 108.264,
+      "hitTime": 109.464,
+      "x": 0.705,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-118",
+      "appearTime": 109.182,
+      "hitTime": 110.382,
+      "x": 0.485,
+      "y": 0.735,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-119",
+      "appearTime": 109.76,
+      "hitTime": 110.96,
+      "x": 0.485,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-120",
+      "appearTime": 110.319,
+      "hitTime": 111.519,
+      "x": 0.485,
+      "y": 0.255,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-121",
+      "appearTime": 111.467,
+      "hitTime": 112.667,
+      "x": 0.5,
+      "y": 0.52,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-122",
+      "appearTime": 112.275,
+      "hitTime": 113.475,
+      "x": 0.286,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-123",
+      "appearTime": 112.853,
+      "hitTime": 114.053,
+      "x": 0.2,
+      "y": 0.51,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-124",
+      "appearTime": 113.412,
+      "hitTime": 114.612,
+      "x": 0.28,
+      "y": 0.32,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-125",
+      "appearTime": 114.18,
+      "hitTime": 115.38,
+      "x": 0.5,
+      "y": 0.27,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-126",
+      "appearTime": 115.707,
+      "hitTime": 116.907,
+      "x": 0.5,
+      "y": 0.52,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-127",
+      "appearTime": 116.824,
+      "hitTime": 118.024,
+      "x": 0.5,
+      "y": 0.738,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-128",
+      "appearTime": 117.633,
+      "hitTime": 118.833,
+      "x": 0.714,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-129",
+      "appearTime": 119.119,
+      "hitTime": 120.319,
+      "x": 0.8,
+      "y": 0.51,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-130",
+      "appearTime": 119.957,
+      "hitTime": 121.157,
+      "x": 0.72,
+      "y": 0.32,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-131",
+      "appearTime": 120.706,
+      "hitTime": 121.906,
+      "x": 0.5,
+      "y": 0.27,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-132",
+      "appearTime": 121.494,
+      "hitTime": 122.694,
+      "x": 0.5,
+      "y": 0.52,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-133",
+      "appearTime": 122.212,
+      "hitTime": 123.412,
+      "x": 0.52,
+      "y": 0.741,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-134",
+      "appearTime": 122.811,
+      "hitTime": 124.011,
+      "x": 0.31,
+      "y": 0.705,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-135",
+      "appearTime": 123.918,
+      "hitTime": 125.118,
+      "x": 0.52,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-136",
+      "appearTime": 125.205,
+      "hitTime": 126.405,
+      "x": 0.74,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-137",
+      "appearTime": 126.243,
+      "hitTime": 127.443,
+      "x": 0.52,
+      "y": 0.285,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-138",
+      "appearTime": 127.051,
+      "hitTime": 128.251,
+      "x": 0.3,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-139",
+      "appearTime": 127.829,
+      "hitTime": 129.029,
+      "x": 0.52,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-140",
+      "appearTime": 128.588,
+      "hitTime": 129.788,
+      "x": 0.716,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-141",
+      "appearTime": 129.356,
+      "hitTime": 130.556,
+      "x": 0.52,
+      "y": 0.741,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-142",
+      "appearTime": 130.184,
+      "hitTime": 131.384,
+      "x": 0.52,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-143",
+      "appearTime": 130.992,
+      "hitTime": 132.192,
+      "x": 0.22,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-144",
+      "appearTime": 131.76,
+      "hitTime": 132.96,
+      "x": 0.3,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-145",
+      "appearTime": 132.618,
+      "hitTime": 133.818,
+      "x": 0.48,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-146",
+      "appearTime": 133.367,
+      "hitTime": 134.567,
+      "x": 0.284,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-147",
+      "appearTime": 134.045,
+      "hitTime": 135.245,
+      "x": 0.48,
+      "y": 0.741,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-148",
+      "appearTime": 134.893,
+      "hitTime": 136.093,
+      "x": 0.69,
+      "y": 0.705,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-149",
+      "appearTime": 135.482,
+      "hitTime": 136.682,
+      "x": 0.78,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-150",
+      "appearTime": 136.46,
+      "hitTime": 137.66,
+      "x": 0.48,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-151",
+      "appearTime": 137.148,
+      "hitTime": 138.348,
+      "x": 0.18,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-152",
+      "appearTime": 137.787,
+      "hitTime": 138.987,
+      "x": 0.26,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-153",
+      "appearTime": 138.735,
+      "hitTime": 139.935,
+      "x": 0.48,
+      "y": 0.285,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-154",
+      "appearTime": 139.553,
+      "hitTime": 140.753,
+      "x": 0.7,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-155",
+      "appearTime": 140.6,
+      "hitTime": 141.8,
+      "x": 0.78,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-156",
+      "appearTime": 141.698,
+      "hitTime": 142.898,
+      "x": 0.48,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-157",
+      "appearTime": 142.406,
+      "hitTime": 143.606,
+      "x": 0.295,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-158",
+      "appearTime": 143.135,
+      "hitTime": 144.335,
+      "x": 0.515,
+      "y": 0.735,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-159",
+      "appearTime": 143.973,
+      "hitTime": 145.173,
+      "x": 0.735,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-160",
+      "appearTime": 144.96,
+      "hitTime": 146.16,
+      "x": 0.815,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-161",
+      "appearTime": 145.659,
+      "hitTime": 146.859,
+      "x": 0.515,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-162",
+      "appearTime": 146.836,
+      "hitTime": 148.036,
+      "x": 0.215,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-163",
+      "appearTime": 147.574,
+      "hitTime": 148.774,
+      "x": 0.295,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-164",
+      "appearTime": 148.353,
+      "hitTime": 149.553,
+      "x": 0.515,
+      "y": 0.255,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-165",
+      "appearTime": 149.031,
+      "hitTime": 150.231,
+      "x": 0.735,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-166",
+      "appearTime": 150.228,
+      "hitTime": 151.428,
+      "x": 0.815,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-167",
+      "appearTime": 151.027,
+      "hitTime": 152.227,
+      "x": 0.515,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-168",
+      "appearTime": 151.805,
+      "hitTime": 153.005,
+      "x": 0.515,
+      "y": 0.735,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-169",
+      "appearTime": 152.583,
+      "hitTime": 153.783,
+      "x": 0.705,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-170",
+      "appearTime": 153.321,
+      "hitTime": 154.521,
+      "x": 0.485,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-171",
+      "appearTime": 154.08,
+      "hitTime": 155.28,
+      "x": 0.265,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-172",
+      "appearTime": 154.658,
+      "hitTime": 155.858,
+      "x": 0.485,
+      "y": 0.255,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-173",
+      "appearTime": 155.237,
+      "hitTime": 156.437,
+      "x": 0.705,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-174",
+      "appearTime": 156.394,
+      "hitTime": 157.594,
+      "x": 0.485,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-175",
+      "appearTime": 157.183,
+      "hitTime": 158.383,
+      "x": 0.265,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-176",
+      "appearTime": 157.911,
+      "hitTime": 159.111,
+      "x": 0.485,
+      "y": 0.735,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-177",
+      "appearTime": 158.689,
+      "hitTime": 159.889,
+      "x": 0.705,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-178",
+      "appearTime": 159.437,
+      "hitTime": 160.637,
+      "x": 0.785,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-179",
+      "appearTime": 160.186,
+      "hitTime": 161.386,
+      "x": 0.485,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-180",
+      "appearTime": 160.774,
+      "hitTime": 161.974,
+      "x": 0.185,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-181",
+      "appearTime": 161.343,
+      "hitTime": 162.543,
+      "x": 0.28,
+      "y": 0.32,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-182",
+      "appearTime": 161.932,
+      "hitTime": 163.132,
+      "x": 0.2,
+      "y": 0.51,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-183",
+      "appearTime": 162.511,
+      "hitTime": 163.711,
+      "x": 0.286,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-184",
+      "appearTime": 163.319,
+      "hitTime": 164.519,
+      "x": 0.5,
+      "y": 0.738,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-185",
+      "appearTime": 164.117,
+      "hitTime": 165.317,
+      "x": 0.5,
+      "y": 0.52,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-186",
+      "appearTime": 164.905,
+      "hitTime": 166.105,
+      "x": 0.5,
+      "y": 0.27,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-187",
+      "appearTime": 166.791,
+      "hitTime": 167.991,
+      "x": 0.72,
+      "y": 0.32,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-188",
+      "appearTime": 167.958,
+      "hitTime": 169.158,
+      "x": 0.8,
+      "y": 0.51,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-189",
+      "appearTime": 168.756,
+      "hitTime": 169.956,
+      "x": 0.714,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-190",
+      "appearTime": 169.325,
+      "hitTime": 170.525,
+      "x": 0.5,
+      "y": 0.738,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-191",
+      "appearTime": 170.313,
+      "hitTime": 171.513,
+      "x": 0.5,
+      "y": 0.52,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-192",
+      "appearTime": 171.49,
+      "hitTime": 172.69,
+      "x": 0.5,
+      "y": 0.27,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-193",
+      "appearTime": 172.278,
+      "hitTime": 173.478,
+      "x": 0.52,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-194",
+      "appearTime": 173.037,
+      "hitTime": 174.237,
+      "x": 0.31,
+      "y": 0.705,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-195",
+      "appearTime": 173.865,
+      "hitTime": 175.065,
+      "x": 0.22,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-196",
+      "appearTime": 174.942,
+      "hitTime": 176.142,
+      "x": 0.3,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-197",
+      "appearTime": 175.93,
+      "hitTime": 177.13,
+      "x": 0.52,
+      "y": 0.285,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-198",
+      "appearTime": 176.928,
+      "hitTime": 178.128,
+      "x": 0.52,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-199",
+      "appearTime": 177.596,
+      "hitTime": 178.796,
+      "x": 0.52,
+      "y": 0.741,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-200",
+      "appearTime": 178.155,
+      "hitTime": 179.355,
+      "x": 0.716,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-201",
+      "appearTime": 178.903,
+      "hitTime": 180.103,
+      "x": 0.82,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-202",
+      "appearTime": 179.672,
+      "hitTime": 180.872,
+      "x": 0.74,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-203",
+      "appearTime": 180.43,
+      "hitTime": 181.63,
+      "x": 0.52,
+      "y": 0.285,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-204",
+      "appearTime": 181.198,
+      "hitTime": 182.398,
+      "x": 0.52,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-205",
+      "appearTime": 181.956,
+      "hitTime": 183.156,
+      "x": 0.48,
+      "y": 0.741,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-206",
+      "appearTime": 182.735,
+      "hitTime": 183.935,
+      "x": 0.284,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-207",
+      "appearTime": 183.583,
+      "hitTime": 184.783,
+      "x": 0.48,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-208",
+      "appearTime": 184.291,
+      "hitTime": 185.491,
+      "x": 0.7,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-209",
+      "appearTime": 185.428,
+      "hitTime": 186.628,
+      "x": 0.48,
+      "y": 0.285,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-210",
+      "appearTime": 186.596,
+      "hitTime": 187.796,
+      "x": 0.26,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-211",
+      "appearTime": 187.354,
+      "hitTime": 188.554,
+      "x": 0.48,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-212",
+      "appearTime": 188.112,
+      "hitTime": 189.312,
+      "x": 0.69,
+      "y": 0.705,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-213",
+      "appearTime": 189.1,
+      "hitTime": 190.3,
+      "x": 0.48,
+      "y": 0.741,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-214",
+      "appearTime": 190.357,
+      "hitTime": 191.557,
+      "x": 0.48,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-215",
+      "appearTime": 191.205,
+      "hitTime": 192.405,
+      "x": 0.18,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-216",
+      "appearTime": 191.964,
+      "hitTime": 193.164,
+      "x": 0.26,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-217",
+      "appearTime": 192.712,
+      "hitTime": 193.912,
+      "x": 0.515,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-218",
+      "appearTime": 193.271,
+      "hitTime": 194.471,
+      "x": 0.295,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-219",
+      "appearTime": 193.859,
+      "hitTime": 195.059,
+      "x": 0.515,
+      "y": 0.735,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-220",
+      "appearTime": 194.637,
+      "hitTime": 195.837,
+      "x": 0.735,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-221",
+      "appearTime": 195.406,
+      "hitTime": 196.606,
+      "x": 0.815,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-222",
+      "appearTime": 196.184,
+      "hitTime": 197.384,
+      "x": 0.515,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-223",
+      "appearTime": 196.872,
+      "hitTime": 198.072,
+      "x": 0.215,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-224",
+      "appearTime": 197.76,
+      "hitTime": 198.96,
+      "x": 0.295,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-225",
+      "appearTime": 198.848,
+      "hitTime": 200.048,
+      "x": 0.515,
+      "y": 0.255,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-226",
+      "appearTime": 199.626,
+      "hitTime": 200.826,
+      "x": 0.735,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-227",
+      "appearTime": 200.394,
+      "hitTime": 201.594,
+      "x": 0.815,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-228",
+      "appearTime": 201.133,
+      "hitTime": 202.333,
+      "x": 0.515,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-229",
+      "appearTime": 201.881,
+      "hitTime": 203.081,
+      "x": 0.265,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-230",
+      "appearTime": 202.669,
+      "hitTime": 203.869,
+      "x": 0.485,
+      "y": 0.735,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-231",
+      "appearTime": 203.457,
+      "hitTime": 204.657,
+      "x": 0.705,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-232",
+      "appearTime": 204.266,
+      "hitTime": 205.466,
+      "x": 0.785,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-233",
+      "appearTime": 204.984,
+      "hitTime": 206.184,
+      "x": 0.485,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-234",
+      "appearTime": 205.752,
+      "hitTime": 206.952,
+      "x": 0.185,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-235",
+      "appearTime": 206.511,
+      "hitTime": 207.711,
+      "x": 0.265,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-236",
+      "appearTime": 207.269,
+      "hitTime": 208.469,
+      "x": 0.485,
+      "y": 0.255,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-237",
+      "appearTime": 208.267,
+      "hitTime": 209.467,
+      "x": 0.705,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-238",
+      "appearTime": 209.164,
+      "hitTime": 210.364,
+      "x": 0.785,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-239",
+      "appearTime": 209.983,
+      "hitTime": 211.183,
+      "x": 0.485,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-240",
+      "appearTime": 210.781,
+      "hitTime": 211.981,
+      "x": 0.485,
+      "y": 0.735,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-241",
+      "appearTime": 211.519,
+      "hitTime": 212.719,
+      "x": 0.714,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-242",
+      "appearTime": 213.086,
+      "hitTime": 214.286,
+      "x": 0.5,
+      "y": 0.52,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-243",
+      "appearTime": 213.834,
+      "hitTime": 215.034,
+      "x": 0.28,
+      "y": 0.32,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-244",
+      "appearTime": 214.562,
+      "hitTime": 215.762,
+      "x": 0.5,
+      "y": 0.27,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-245",
+      "appearTime": 215.73,
+      "hitTime": 216.93,
+      "x": 0.72,
+      "y": 0.32,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-246",
+      "appearTime": 216.897,
+      "hitTime": 218.097,
+      "x": 0.5,
+      "y": 0.52,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-247",
+      "appearTime": 217.675,
+      "hitTime": 218.875,
+      "x": 0.286,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-248",
+      "appearTime": 218.603,
+      "hitTime": 219.803,
+      "x": 0.5,
+      "y": 0.738,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-249",
+      "appearTime": 219.411,
+      "hitTime": 220.611,
+      "x": 0.714,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-250",
+      "appearTime": 220.12,
+      "hitTime": 221.32,
+      "x": 0.8,
+      "y": 0.51,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-251",
+      "appearTime": 221.457,
+      "hitTime": 222.657,
+      "x": 0.5,
+      "y": 0.52,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-252",
+      "appearTime": 222.065,
+      "hitTime": 223.265,
+      "x": 0.2,
+      "y": 0.51,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-253",
+      "appearTime": 223.163,
+      "hitTime": 224.363,
+      "x": 0.3,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-254",
+      "appearTime": 224.2,
+      "hitTime": 225.4,
+      "x": 0.22,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-255",
+      "appearTime": 224.919,
+      "hitTime": 226.119,
+      "x": 0.31,
+      "y": 0.705,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-256",
+      "appearTime": 225.667,
+      "hitTime": 226.867,
+      "x": 0.52,
+      "y": 0.741,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-257",
+      "appearTime": 226.415,
+      "hitTime": 227.615,
+      "x": 0.52,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-258",
+      "appearTime": 227.164,
+      "hitTime": 228.364,
+      "x": 0.52,
+      "y": 0.285,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-259",
+      "appearTime": 227.932,
+      "hitTime": 229.132,
+      "x": 0.74,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-260",
+      "appearTime": 228.511,
+      "hitTime": 229.711,
+      "x": 0.82,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-261",
+      "appearTime": 229.468,
+      "hitTime": 230.668,
+      "x": 0.716,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-262",
+      "appearTime": 230.197,
+      "hitTime": 231.397,
+      "x": 0.52,
+      "y": 0.741,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-263",
+      "appearTime": 231.015,
+      "hitTime": 232.215,
+      "x": 0.52,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-264",
+      "appearTime": 231.783,
+      "hitTime": 232.983,
+      "x": 0.52,
+      "y": 0.285,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-265",
+      "appearTime": 232.521,
+      "hitTime": 233.721,
+      "x": 0.48,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-266",
+      "appearTime": 233.29,
+      "hitTime": 234.49,
+      "x": 0.284,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-267",
+      "appearTime": 234.068,
+      "hitTime": 235.268,
+      "x": 0.18,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-268",
+      "appearTime": 234.826,
+      "hitTime": 236.026,
+      "x": 0.26,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-269",
+      "appearTime": 235.624,
+      "hitTime": 236.824,
+      "x": 0.48,
+      "y": 0.285,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-270",
+      "appearTime": 236.592,
+      "hitTime": 237.792,
+      "x": 0.48,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-271",
+      "appearTime": 237.32,
+      "hitTime": 238.52,
+      "x": 0.48,
+      "y": 0.741,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-272",
+      "appearTime": 238.278,
+      "hitTime": 239.478,
+      "x": 0.69,
+      "y": 0.705,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-273",
+      "appearTime": 239.146,
+      "hitTime": 240.346,
+      "x": 0.78,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-274",
+      "appearTime": 240.354,
+      "hitTime": 241.554,
+      "x": 0.7,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-275",
+      "appearTime": 241.631,
+      "hitTime": 242.831,
+      "x": 0.48,
+      "y": 0.285,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-276",
+      "appearTime": 242.579,
+      "hitTime": 243.779,
+      "x": 0.48,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-277",
+      "appearTime": 243.776,
+      "hitTime": 244.976,
+      "x": 0.515,
+      "y": 0.735,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-278",
+      "appearTime": 244.694,
+      "hitTime": 245.894,
+      "x": 0.295,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-279",
+      "appearTime": 245.711,
+      "hitTime": 246.911,
+      "x": 0.515,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-280",
+      "appearTime": 246.53,
+      "hitTime": 247.73,
+      "x": 0.735,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-281",
+      "appearTime": 247.358,
+      "hitTime": 248.558,
+      "x": 0.515,
+      "y": 0.255,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-282",
+      "appearTime": 248.256,
+      "hitTime": 249.456,
+      "x": 0.295,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-283",
+      "appearTime": 249.164,
+      "hitTime": 250.364,
+      "x": 0.515,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-284",
+      "appearTime": 250.022,
+      "hitTime": 251.222,
+      "x": 0.735,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-285",
+      "appearTime": 251.538,
+      "hitTime": 252.738,
+      "x": 0.515,
+      "y": 0.735,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-286",
+      "appearTime": 252.646,
+      "hitTime": 253.846,
+      "x": 0.515,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-287",
+      "appearTime": 253.524,
+      "hitTime": 254.724,
+      "x": 0.215,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-288",
+      "appearTime": 254.142,
+      "hitTime": 255.342,
+      "x": 0.295,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-289",
+      "appearTime": 255.33,
+      "hitTime": 256.53,
+      "x": 0.485,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-290",
+      "appearTime": 256.287,
+      "hitTime": 257.487,
+      "x": 0.265,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-291",
+      "appearTime": 257.465,
+      "hitTime": 258.665,
+      "x": 0.485,
+      "y": 0.735,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-292",
+      "appearTime": 258.353,
+      "hitTime": 259.553,
+      "x": 0.705,
+      "y": 0.685,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-293",
+      "appearTime": 259.211,
+      "hitTime": 260.411,
+      "x": 0.785,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-294",
+      "appearTime": 259.789,
+      "hitTime": 260.989,
+      "x": 0.485,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-295",
+      "appearTime": 260.408,
+      "hitTime": 261.608,
+      "x": 0.185,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-296",
+      "appearTime": 260.987,
+      "hitTime": 262.187,
+      "x": 0.265,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-297",
+      "appearTime": 261.575,
+      "hitTime": 262.775,
+      "x": 0.485,
+      "y": 0.255,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-298",
+      "appearTime": 262.443,
+      "hitTime": 263.643,
+      "x": 0.705,
+      "y": 0.305,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-299",
+      "appearTime": 263.321,
+      "hitTime": 264.521,
+      "x": 0.785,
+      "y": 0.495,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-300",
+      "appearTime": 263.92,
+      "hitTime": 265.12,
+      "x": 0.485,
+      "y": 0.505,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-301",
+      "appearTime": 264.549,
+      "hitTime": 265.749,
+      "x": 0.286,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-302",
+      "appearTime": 265.187,
+      "hitTime": 266.387,
+      "x": 0.5,
+      "y": 0.738,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-303",
+      "appearTime": 266.105,
+      "hitTime": 267.305,
+      "x": 0.714,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-304",
+      "appearTime": 266.913,
+      "hitTime": 268.113,
+      "x": 0.8,
+      "y": 0.51,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-305",
+      "appearTime": 267.911,
+      "hitTime": 269.111,
+      "x": 0.5,
+      "y": 0.52,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-306",
+      "appearTime": 268.829,
+      "hitTime": 270.029,
+      "x": 0.2,
+      "y": 0.51,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-307",
+      "appearTime": 269.727,
+      "hitTime": 270.927,
+      "x": 0.28,
+      "y": 0.32,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-308",
+      "appearTime": 270.535,
+      "hitTime": 271.735,
+      "x": 0.5,
+      "y": 0.27,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-309",
+      "appearTime": 271.882,
+      "hitTime": 273.082,
+      "x": 0.72,
+      "y": 0.32,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-310",
+      "appearTime": 272.461,
+      "hitTime": 273.661,
+      "x": 0.8,
+      "y": 0.51,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-311",
+      "appearTime": 273.398,
+      "hitTime": 274.598,
+      "x": 0.5,
+      "y": 0.52,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-312",
+      "appearTime": 273.957,
+      "hitTime": 275.157,
+      "x": 0.5,
+      "y": 0.738,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-313",
+      "appearTime": 274.616,
+      "hitTime": 275.816,
+      "x": 0.716,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-314",
+      "appearTime": 275.244,
+      "hitTime": 276.444,
+      "x": 0.52,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-315",
+      "appearTime": 276.481,
+      "hitTime": 277.681,
+      "x": 0.3,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-316",
+      "appearTime": 277.1,
+      "hitTime": 278.3,
+      "x": 0.52,
+      "y": 0.285,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-317",
+      "appearTime": 277.978,
+      "hitTime": 279.178,
+      "x": 0.74,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-318",
+      "appearTime": 278.587,
+      "hitTime": 279.787,
+      "x": 0.52,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-319",
+      "appearTime": 279.475,
+      "hitTime": 280.675,
+      "x": 0.31,
+      "y": 0.705,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-320",
+      "appearTime": 280.093,
+      "hitTime": 281.293,
+      "x": 0.52,
+      "y": 0.741,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-321",
+      "appearTime": 280.662,
+      "hitTime": 281.862,
+      "x": 0.716,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-322",
+      "appearTime": 281.54,
+      "hitTime": 282.74,
+      "x": 0.82,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-323",
+      "appearTime": 282.528,
+      "hitTime": 283.728,
+      "x": 0.52,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-324",
+      "appearTime": 284.423,
+      "hitTime": 285.623,
+      "x": 0.22,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-325",
+      "appearTime": 285.062,
+      "hitTime": 286.262,
+      "x": 0.26,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-326",
+      "appearTime": 285.88,
+      "hitTime": 287.08,
+      "x": 0.18,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-327",
+      "appearTime": 287.676,
+      "hitTime": 288.876,
+      "x": 0.284,
+      "y": 0.696,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-328",
+      "appearTime": 288.384,
+      "hitTime": 289.584,
+      "x": 0.48,
+      "y": 0.741,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-329",
+      "appearTime": 289.432,
+      "hitTime": 290.632,
+      "x": 0.48,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-330",
+      "appearTime": 290.38,
+      "hitTime": 291.58,
+      "x": 0.48,
+      "y": 0.285,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-331",
+      "appearTime": 291.797,
+      "hitTime": 292.997,
+      "x": 0.7,
+      "y": 0.335,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-332",
+      "appearTime": 293.084,
+      "hitTime": 294.284,
+      "x": 0.78,
+      "y": 0.525,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-333",
+      "appearTime": 293.692,
+      "hitTime": 294.892,
+      "x": 0.69,
+      "y": 0.705,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-334",
+      "appearTime": 294.361,
+      "hitTime": 295.561,
+      "x": 0.48,
+      "y": 0.741,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-335",
+      "appearTime": 295.927,
+      "hitTime": 297.127,
+      "x": 0.48,
+      "y": 0.535,
+      "radius": 0.052,
+      "kind": 0
+    },
+    {
+      "id": "hedwig-336",
+      "appearTime": 296.646,
+      "hitTime": 297.846,
+      "x": 0.48,
+      "y": 0.285,
+      "radius": 0.052,
+      "kind": 0
+    }
+  ],
+  "musicResource": "NoteMusic/hedwig-theme"
+}

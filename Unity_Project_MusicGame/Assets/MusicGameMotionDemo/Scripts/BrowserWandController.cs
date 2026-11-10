@@ -12,8 +12,8 @@ namespace MusicGame.MotionDemo
         [SerializeField] private string playerId = "P1";
         [SerializeField, Min(0.01f)] private float positionScale = 1f;
         [SerializeField, Min(0.1f)] private float positionRadius = 4.35f;
-        [SerializeField, Min(0.1f)] private float wandLength = 1.2f;
-        [SerializeField, Min(0.01f)] private float wandRadius = 0.09f;
+        [SerializeField, Min(0.1f)] private float wandLength = 0.96f;
+        [SerializeField, Min(0.01f)] private float wandRadius = 0.045f;
         [SerializeField] private Vector3 neutralGripPosition = new Vector3(0f, -0.42f, 1.55f);
         [SerializeField, Min(0f)] private float positionSmoothing = 18f;
         [SerializeField, Min(0f)] private float rotationSmoothing = 20f;
@@ -21,11 +21,8 @@ namespace MusicGame.MotionDemo
         private readonly BrowserPoseMapper browser = new BrowserPoseMapper();
         private string inputStream;
         public bool BrowserHasAcceleration => browser.HasAcceleration;
-        private Material handMaterial;
-        private Material wandMaterial;
-        private GameObject hand;
-        private GameObject wand;
-        private GameObject directionAxis;
+        private CarvedWandVisual wandVisual;
+        private Material trailMaterial;
         private Transform wandTip;
         private TrailRenderer trail;
         private Vector3 neutralPosition;
@@ -65,8 +62,6 @@ namespace MusicGame.MotionDemo
             if (receiver != null) receiver.CalibrationRequested -= OnCalibrationRequested;
             receiver = source;
             playerId = id;
-            handMaterial = CreateMaterial(Color.Lerp(color, Color.white, 0.18f));
-            wandMaterial = CreateMaterial(Color.Lerp(color, Color.white, 0.38f));
             neutralPosition = neutralGripPosition;
             transform.localPosition = neutralPosition;
             CreateVisuals(color, layer);
@@ -81,6 +76,11 @@ namespace MusicGame.MotionDemo
         private void OnDestroy()
         {
             if (receiver != null) receiver.CalibrationRequested -= OnCalibrationRequested;
+            if (trailMaterial != null)
+            {
+                if (Application.isPlaying) Destroy(trailMaterial);
+                else DestroyImmediate(trailMaterial);
+            }
         }
 
         private void Update()
@@ -152,7 +152,6 @@ namespace MusicGame.MotionDemo
             lastSampleTime = sampleTime;
             latestMotionSequence = packet.seq;
 
-            UpdateVisuals();
             SetVisualState(true, true);
         }
 
@@ -193,65 +192,29 @@ namespace MusicGame.MotionDemo
 
         private void CreateVisuals(Color color, int layer)
         {
-            if (hand != null) return;
-            hand = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            hand.name = $"{playerId} Floating Glove";
-            hand.transform.SetParent(transform, false);
-            hand.transform.localScale = Vector3.one * 0.22f;
-            hand.GetComponent<Renderer>().sharedMaterial = handMaterial;
-            SetLayerRecursively(hand, layer);
-
-            wand = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            wand.name = $"{playerId} Wand";
-            wand.transform.SetParent(transform, false);
-            wand.transform.localPosition = new Vector3(0f, wandLength * 0.5f, 0f);
-            wand.transform.localScale = new Vector3(wandRadius * 2f, wandLength * 0.5f, wandRadius * 2f);
-            wand.GetComponent<Renderer>().sharedMaterial = wandMaterial;
-            SetLayerRecursively(wand, layer);
-
-            directionAxis = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            directionAxis.name = $"{playerId} Direction Axis";
-            directionAxis.transform.SetParent(transform, false);
-            directionAxis.transform.localPosition = new Vector3(0f, wandLength + 0.12f, 0f);
-            directionAxis.transform.localScale = new Vector3(0.025f, 0.12f, 0.025f);
-            directionAxis.GetComponent<Renderer>().sharedMaterial = CreateMaterial(color);
-            SetLayerRecursively(directionAxis, layer);
+            if (wandVisual != null) return;
+            wandVisual = CarvedWandVisual.Create(transform, playerId + " Carved Wand", wandLength, wandRadius, layer);
 
             var tip = new GameObject($"{playerId} Wand Tip");
-            // Keep the tip out of the cylinder mesh's nonuniform scale.
+            // The logical tip and the carved mesh end at the same local height.
             tip.transform.SetParent(transform, false);
             tip.transform.localPosition = new Vector3(0f, wandLength, 0f);
             wandTip = tip.transform;
             SetLayerRecursively(tip, layer);
             trail = tip.AddComponent<TrailRenderer>();
             trail.time = 0.25f;
-            trail.startWidth = 0.075f;
+            trail.startWidth = 0.045f;
             trail.endWidth = 0.008f;
-            trail.material = new Material(Shader.Find("Sprites/Default"));
+            trailMaterial = new Material(Shader.Find("Sprites/Default"));
+            trail.sharedMaterial = trailMaterial;
             trail.startColor = color;
             trail.endColor = new Color(color.r, color.g, color.b, 0f);
         }
 
-        private void UpdateVisuals()
-        {
-            if (hand == null) return;
-            hand.transform.localPosition = Vector3.zero;
-            wand.transform.localPosition = new Vector3(0f, wandLength * 0.5f, 0f);
-            directionAxis.transform.localPosition = new Vector3(0f, wandLength + 0.12f, 0f);
-        }
-
         private void SetVisualState(bool connected, bool tracking)
         {
-            var color = !connected ? Color.gray : (tracking ? Color.white : Color.Lerp(Color.white, Color.gray, 0.45f));
-            if (handMaterial != null) handMaterial.color = color;
-            if (wandMaterial != null) wandMaterial.color = color;
+            // Keep the warm wood material in every connection state; status is in the HUD.
             if (trail != null) trail.emitting = connected && tracking;
-        }
-
-        private static Material CreateMaterial(Color color)
-        {
-            var shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard") ?? Shader.Find("Sprites/Default");
-            return new Material(shader) { color = color };
         }
 
         private static void SetLayerRecursively(GameObject target, int layer)
