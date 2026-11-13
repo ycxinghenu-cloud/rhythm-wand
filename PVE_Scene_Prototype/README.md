@@ -40,7 +40,7 @@ npm run build:battle
 npm run dev
 ```
 
-在网关电脑打开 `http://localhost:8080`，选择单人/双人即启动 `Builds/Windows/PVEBattle.exe`。
+在网关电脑打开 `http://localhost:8080`，选择单人/双人后进入选曲页，确认曲目后显示手机连接界面，同时启动 `Builds/Windows/PVEBattle.exe`。
 Unity 修改后重新构建；分发需包含整个 `Builds/Windows` 目录。默认窗口 1600×900，可调整大小，HUD 参考分辨率 1920×1080。
 Common 菜单中的 `Prepare Combat VFX`、`Prepare Crisp HUD Font` 可准备特效和字体配置，构建工具会检查相关资源。
 

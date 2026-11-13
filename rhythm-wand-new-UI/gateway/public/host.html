@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>律动魔杖 · Rhythm Wand</title>
+  <link rel="preload" as="image" href="/images/mode-buttons.png">
+  <link rel="preload" as="image" href="/images/mode-buttons-hover.png">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/menu.css">
   <link rel="stylesheet" href="/arcane.css">
@@ -33,30 +35,10 @@
     </header>
     <div class="menu-divider" aria-hidden="true"><span></span>✧<span></span></div>
     <nav class="menu" aria-label="选择游戏模式">
-      <button class="menu-btn menu-btn-library" data-action="library">
-        <svg class="menu-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="4"/><path d="M8 15a8 8 0 0 1 7-7M17 24a8 8 0 0 0 7-7"/></svg>
-        <span>曲 库 与 谱 面</span><small>SONG LIBRARY</small><b aria-hidden="true">选曲 ↗</b>
-      </button>
-      <button class="menu-btn" data-action="coop">
-        <svg class="menu-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m6 26 17-17M9 6l17 17M4 9l6-6M22 28l6-6M21 3v6M18 6h6M5 19v6M2 22h6"/></svg>
-        <span>双 人 模 式</span><small>CO-OP MODE · 联网扫码</small><b aria-hidden="true">进入 ↗</b>
-      </button>
-      <button class="menu-btn" data-action="solo">
-        <svg class="menu-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m7 26 15-15M10 23l-3-3M22 3l1.8 5.2L29 10l-5.2 1.8L22 17l-1.8-5.2L15 10l5.2-1.8ZM7 6v6M4 9h6"/></svg>
-        <span>单 人 模 式</span><small>SOLO MODE</small><b aria-hidden="true">进入 ↗</b>
-      </button>
-      <button class="menu-btn" disabled>
-        <svg class="menu-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="m20 12-2 6-6 2 2-6ZM16 2v5M30 16h-5M16 30v-5M2 16h5"/></svg>
-        <span>设 置 与 校 准</span><small>SETTINGS &amp; CALIBRATION</small><em>开发中</em>
-      </button>
+      <button class="menu-btn" data-action="solo" aria-label="单人模式，进入选曲"></button>
+      <button class="menu-btn" data-action="coop" aria-label="双人模式，进入选曲"></button>
     </nav>
-    <div class="menu-playing" id="menu-playing" hidden>
-      <img id="playing-cover" alt="">
-      <div><span>已选曲目</span><strong id="playing-title"></strong><small id="menu-audio-status" role="status"></small></div>
-      <button class="audio-toggle" id="menu-audio-toggle" aria-label="暂停音乐">Ⅱ</button>
-    </div>
     <p id="menu-status" class="room-status" role="status"></p>
-    <footer class="menu-meta"><span>单人冒险 / 双人合作 <i>✦</i> 体感节奏冒险</span><span class="menu-meta-note">挥动魔杖，让魔法与节拍共鸣</span></footer>
   </main>
 
   <main class="library-screen arcane-screen" id="library" aria-labelledby="library-title" hidden>
@@ -69,7 +51,7 @@
     <div class="library-heading">
       <p class="eyebrow">THE ENCHANTED COLLECTION</p>
       <h1 id="library-title">曲库与谱面</h1>
-      <p>转动唱片，唤醒属于你的旋律</p>
+      <p id="library-mode">转动唱片，唤醒属于你的旋律</p>
     </div>
     <div class="menu-divider arcane-divider" aria-hidden="true"><span></span>✧<span></span></div>
     <section class="record-carousel" aria-label="唱片选曲" aria-roledescription="轮播">
@@ -94,13 +76,11 @@
     <footer class="library-footer">
       <div class="song-dots" id="song-dots" aria-label="曲目快捷选择"></div>
       <button class="select-song arcane-action" id="select-song">选择此曲 <span aria-hidden="true">↗</span></button>
-      <p>选定后返回主菜单，旋律继续</p>
-      <span class="keyboard-hint">← → 切换唱片 <span>·</span> ESC 返回</span>
     </footer>
   </main>
   <audio id="song-audio" preload="metadata" loop></audio>
 
-  <!-- 界面原型 · 双人对战 → 联网扫码 -->
+  <!-- 选曲确认后 · 手机连接与战斗窗口 -->
   <main class="room-screen arcane-screen" id="room" aria-labelledby="room-title" hidden>
     <div class="arcane-aura" aria-hidden="true"><span class="magic-mote"></span><span class="magic-mote"></span><span class="magic-mote"></span><span class="magic-mote"></span></div>
     <header class="arcane-topbar">

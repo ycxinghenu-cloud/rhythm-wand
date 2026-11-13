@@ -1,4 +1,4 @@
-// One audio element stays mounted across screens so confirming never restarts a song.
+// Preview music fades out on confirmation; the selected SongId remains available.
 const songs = [
   { title: "Hedwig's Theme", subtitle: "海德薇主题曲 · 魔法之旅，由此开启" },
   { title: "Harry's Wondrous World", subtitle: "哈利的奇妙世界 · 让奇迹随旋律发生" },
@@ -9,7 +9,7 @@ const songs = [
   audio: `/music/${encodeURIComponent(song.title)}.mp3`
 }));
 
-export function initSongLibrary(returnToMenu) {
+export function initSongLibrary({ onCancel, onSelect }) {
   const get = (id) => document.getElementById(id);
   const screen = get("library");
   const audio = get("song-audio");
@@ -18,10 +18,60 @@ export function initSongLibrary(returnToMenu) {
   let current = 0;
   let loaded = -1;
   let selected = -1;
-  let beforePreview = null;
   let playRequest = 0;
-  let playbackStatus = "";
+  let audioContext = null, previewGain = null;
+  let fadeTimer = null, fadeInterval = null;
   audio.volume = 0.6;
+
+  function cancelFade() {
+    clearTimeout(fadeTimer);
+    clearInterval(fadeInterval);
+    fadeTimer = fadeInterval = null;
+    if (previewGain) previewGain.gain.cancelScheduledValues(audioContext.currentTime);
+  }
+
+  function stopPreview() {
+    cancelFade();
+    if (previewGain) previewGain.gain.setValueAtTime(0, audioContext.currentTime);
+    ++playRequest;
+    audio.pause();
+    if (audio.readyState > 0) audio.currentTime = 0;
+    setStatus("已停止试听");
+    updateProgress();
+  }
+
+  function preparePlayback() {
+    cancelFade();
+    audio.volume = 0.6;
+    if (!audioContext && window.AudioContext) {
+      audioContext = new AudioContext();
+      previewGain = audioContext.createGain();
+      audioContext.createMediaElementSource(audio).connect(previewGain);
+      previewGain.connect(audioContext.destination);
+    }
+    if (previewGain) {
+      previewGain.gain.setValueAtTime(1, audioContext.currentTime);
+      void audioContext.resume().catch(() => {});
+    }
+  }
+
+  function fadeOutPreview() {
+    cancelFade();
+    ++playRequest;
+    if (audio.paused) { stopPreview(); return; }
+    if (previewGain) {
+      // The audio clock keeps the fade smooth even when Unity takes focus.
+      const now = audioContext.currentTime;
+      previewGain.gain.setValueAtTime(previewGain.gain.value, now);
+      previewGain.gain.linearRampToValueAtTime(0, now + 1);
+    } else {
+      const start = performance.now(), volume = audio.volume;
+      fadeInterval = setInterval(() => {
+        audio.volume = volume * Math.max(0, 1 - (performance.now() - start) / 1000);
+      }, 25);
+    }
+    fadeTimer = setTimeout(stopPreview, 1000);
+  }
 
   const records = songs.map((song, index) => {
     const card = document.createElement("button");
@@ -60,9 +110,7 @@ export function initSongLibrary(returnToMenu) {
   }
 
   function setStatus(message) {
-    playbackStatus = message;
     get("preview-status").textContent = message;
-    get("menu-audio-status").textContent = message;
   }
 
   function updatePlayback() {
@@ -70,11 +118,10 @@ export function initSongLibrary(returnToMenu) {
     screen.classList.toggle("is-playing", playing);
     get("preview-toggle").textContent = playing ? "Ⅱ" : "▶";
     get("preview-toggle").setAttribute("aria-label", playing ? "暂停试听" : "播放试听");
-    get("menu-audio-toggle").textContent = playing ? "Ⅱ" : "▶";
-    get("menu-audio-toggle").setAttribute("aria-label", playing ? "暂停音乐" : "播放音乐");
   }
 
   async function play() {
+    preparePlayback();
     const request = ++playRequest;
     setStatus("正在加载音乐…");
     try {
@@ -117,29 +164,10 @@ export function initSongLibrary(returnToMenu) {
     void play();
   }
 
-  function leave() {
-    screen.hidden = true;
-    returnToMenu();
-    document.querySelector('[data-action="library"]').focus();
-  }
-
   function cancel() {
-    ++playRequest;
-    audio.pause();
-    if (beforePreview) {
-      if (loaded !== beforePreview.index) {
-        audio.src = songs[beforePreview.index].audio;
-        loaded = beforePreview.index;
-      }
-      audio.currentTime = beforePreview.time;
-      if (!beforePreview.paused) void play();
-      else setStatus("已暂停");
-    } else {
-      audio.removeAttribute("src");
-      audio.load();
-      loaded = -1;
-    }
-    leave();
+    stopPreview();
+    screen.hidden = true;
+    onCancel();
   }
 
   function togglePlayback() {
@@ -156,16 +184,13 @@ export function initSongLibrary(returnToMenu) {
   get("song-prev").addEventListener("click", () => preview(current - 1));
   get("song-next").addEventListener("click", () => preview(current + 1));
   get("preview-toggle").addEventListener("click", togglePlayback);
-  get("menu-audio-toggle").addEventListener("click", togglePlayback);
   get("library-back").addEventListener("click", cancel);
   get("select-song").addEventListener("click", () => {
+    if (screen.hidden) return;
     selected = current;
-    get("playing-title").textContent = songs[selected].title;
-    get("playing-cover").src = songs[selected].cover;
-    get("menu-playing").hidden = false;
-    get("menu-audio-status").textContent = playbackStatus;
-    // No src/load/play change here: preserve the exact playback position.
-    leave();
+    fadeOutPreview();
+    screen.hidden = true;
+    onSelect();
   });
   document.addEventListener("keydown", (event) => {
     if (screen.hidden || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -190,8 +215,8 @@ export function initSongLibrary(returnToMenu) {
 
   return {
     getSelectedSongId() { return selected < 0 ? "" : songs[selected].title; },
+    stop: stopPreview,
     open() {
-      beforePreview = selected < 0 ? null : { index: selected, time: audio.currentTime, paused: audio.paused };
       screen.hidden = false;
       preview(selected < 0 ? current : selected);
       get("select-song").focus({ preventScroll: true });

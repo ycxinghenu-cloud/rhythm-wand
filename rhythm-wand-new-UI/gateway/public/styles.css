@@ -150,7 +150,7 @@ h1 { margin: 8px 0 14px; font-size: clamp(1.6rem, 6vw, 2.3rem); }
 .library-footer > p { margin: 12px 0; color: var(--muted); font-size: 10px; letter-spacing: .1em; }
 .keyboard-hint { color: #aeb9d780; font-size: 9px; letter-spacing: .1em; }
 .keyboard-hint span { padding: 0 12px; }
-.library-screen button:focus-visible, .menu-playing button:focus-visible { outline: 2px solid var(--gold2); outline-offset: 5px; }
+.library-screen button:focus-visible { outline: 2px solid var(--gold2); outline-offset: 5px; }
 @keyframes record-spin { to { transform: rotate(360deg); } }
 @media (max-height: 850px) and (min-width: 681px) {
   .library-screen { --record-size: clamp(200px, 34vh, 300px); padding-bottom: 0; }

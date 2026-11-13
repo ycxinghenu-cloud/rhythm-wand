@@ -5,13 +5,15 @@ const menuScreen = get("menu"), roomScreen = get("room"), status = get("status")
 let socket = null, mode = "dual", canLaunch = false, launching = false, activeBattle = false;
 
 function showMenu(message = "") {
+  songLibrary.stop();
   get("library").hidden = true;
   roomScreen.hidden = true; menuScreen.hidden = false;
   const previous = socket; socket = null;
   previous?.close();
-  launching = activeBattle = false;
+  canLaunch = launching = activeBattle = false;
   panel.hidden = true;
   get("menu-status").textContent = typeof message === "string" ? message : "";
+  document.querySelector(`[data-action="${mode === "single" ? "solo" : "coop"}"]`).focus();
 }
 
 function renderMode(value) {
@@ -39,15 +41,26 @@ function enterBattle(selectedMode) {
   if (socket) return;
   renderMode(selectedMode);
   get("menu-status").textContent = "";
+  get("library").hidden = true;
   menuScreen.hidden = true; roomScreen.hidden = false;
+  canLaunch = launching = activeBattle = false;
+  panel.hidden = true;
+  for (const id of ["P1", "P2"]) {
+    get(id).textContent = `${id}：等待连接`;
+    get(id).classList.remove("connected");
+  }
   status.textContent = "正在创建房间…";
   get("launch-battle").disabled = true; get("back").disabled = false;
+  get("launch-battle").textContent = "打开战斗窗口";
+  get("back").focus();
   const connection = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`);
   socket = connection;
-  connection.addEventListener("open", () => send({ type: "create-room", mode: selectedMode }));
+  connection.addEventListener("open", () => {
+    if (socket === connection) send({ type: "create-room", mode: selectedMode });
+  });
   connection.addEventListener("close", () => {
     if (socket !== connection) return;
-    launching = false; socket = null;
+    canLaunch = launching = false; socket = null;
     status.textContent = "网关连接已断开，请返回主菜单后重新进入。";
     get("launch-battle").disabled = true; get("back").disabled = false;
   });
@@ -89,7 +102,7 @@ function enterBattle(selectedMode) {
       get("launch-battle").textContent = "重试打开战斗";
       get("back").disabled = false;
     }
-    if (message.type === "battle-ended") showMenu(message.error || "已返回主菜单。");
+    if (message.type === "battle-ended") showMenu(message.error || "");
   });
 }
 
@@ -99,7 +112,15 @@ get("back").addEventListener("click", () => {
   send({ type: "stop-battle" });
 });
 get("launch-battle").addEventListener("click", startBattle);
-document.querySelector('[data-action="coop"]').addEventListener("click", () => enterBattle("dual"));
-document.querySelector('[data-action="solo"]').addEventListener("click", () => enterBattle("single"));
-const songLibrary = initSongLibrary(showMenu);
-document.querySelector('[data-action="library"]').addEventListener("click", () => { menuScreen.hidden = true; songLibrary.open(); });
+function chooseMode(selectedMode) {
+  if (menuScreen.hidden) return;
+  renderMode(selectedMode);
+  get("menu-status").textContent = "";
+  get("library-mode").textContent = `${mode === "single" ? "单人模式" : "双人模式"} · 选择本局曲目`;
+  menuScreen.hidden = true;
+  songLibrary.open();
+}
+
+const songLibrary = initSongLibrary({ onCancel: showMenu, onSelect: () => enterBattle(mode) });
+document.querySelector('[data-action="coop"]').addEventListener("click", () => chooseMode("dual"));
+document.querySelector('[data-action="solo"]').addEventListener("click", () => chooseMode("single"));

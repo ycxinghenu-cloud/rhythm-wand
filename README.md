@@ -21,7 +21,7 @@ npm run dev
 
 构建前关闭此工程的 Unity 编辑器与战斗窗口。若 Unity 安装位置不同，先设置 `UNITY_EDITOR_PATH` 为编辑器可执行文件路径。
 
-浏览器打开 `http://localhost:8080`，选择单人或双人模式，即可启动战斗窗口。直接编辑战斗场景时，在 Unity Hub 中添加 `PVE_Scene_Prototype`。修改 Unity 内容后重新构建。
+浏览器打开 `http://localhost:8080`，先选择单人或双人模式，再选择曲目；确认曲目后进入手机连接界面，同时启动战斗窗口。选曲页可返回主菜单重新选择模式。直接编辑战斗场景时，在 Unity Hub 中添加 `PVE_Scene_Prototype`。修改 Unity 内容后重新构建。
 
 ## 接入与维护
 
