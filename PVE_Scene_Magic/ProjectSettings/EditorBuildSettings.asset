@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/PVEEnvironment/Scenes/PVE_Environment_Prototype.unity
+    guid: b9e8506d90c8f1349a721621bb5c328a
+  - enabled: 1
+    path: Assets/PVEEnvironment/Scenes/PVE_ForbiddenForest_Prototype.unity
+    guid: 86cf9c4914896fa4b99fbd9c06f961f9
+  - enabled: 1
+    path: Assets/PVEEnvironment/Scenes/PVE_BattleBridge_Prototype.unity
+    guid: 58273fb19e8d5374c812d419a6d1709e
+  - enabled: 1
+    path: Assets/PVEEnvironment/Scenes/PVE_Chamber_Prototype.unity
+    guid: d5d38cc47baf06240be21d1bdc614ffb
+  - enabled: 1
+    path: Assets/PVEEnvironment/Scenes/PVE_MinistryAtrium_Prototype.unity
+    guid: ae32fbd945240094aa5b08a00b459448
+  m_configObjects: {}
+  m_UseUCBPForAssetBundles: 0

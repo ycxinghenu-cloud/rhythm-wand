@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cad3d1aa06e99340a8530d9db45f408, type: 3}
+  m_Name: VFXDef_RuneBeam
+  m_EditorClassIdentifier: RhythmWand.GameplayVFX.Runtime::RhythmWand.GameplayVFX.RuneBeamVfxDefinition
+  spellId: 0
+  prefab: {fileID: 0}
+  defaultColor: {r: 1, g: 0.16, b: 0.4, a: 1}
+  defaultIntensity: 2
+  defaultSize: 1
+  defaultDuration: 1
+  defaultPlaybackSpeed: 1
+  chargeDuration: 0.1
+  travelDuration: 0.26
+  lingerDuration: 1.2
+  projectileSize: 0.16
+  boltLength: 0.78
+  trailDuration: 0.11
+  coreTrailWidth: 0.5
+  glowTrailWidth: 1.5
+  auraWidthMultiplier: 3
+  auraOpacity: 0.35
+  arcHeight: 0.18
+  impactSize: 0.68
+  shockwaveSize: 1.05
+  impactSortingOrder: 145
+  impactScarLength: 1.35
+  impactScarWidth: 0.3
+  impactScarBranches: 4
+  impactScarJitter: 0.16
+  impactScarRevealDuration: 0.09
