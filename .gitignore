@@ -1,38 +1,45 @@
-gateway/node_modules/
-gateway/cert/
-unity/[Ll]ibrary/
-unity/[Tt]emp/
-unity/[Ll]ogs/
-unity/[Oo]bj/
-unity/[Bb]uild/
-unity/[Bb]uilds/
-unity/[Uu]serSettings/
+# Generated Unity / IDE files
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Ll]ogs/
+**/[Uu]ser[Ss]ettings/
+**/[Bb]uild/
+**/[Bb]uilds/
+**/[Mm]emoryCaptures/
+**/[Rr]ecordings/
+**/.vs/
+**/.vscode/
+**/.idea/
 *.csproj
 *.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.pdb
+*.mdb
+*.opendb
+UpgradeLog.htm
 
-# Unity generated files for the actual course project
-Unity_Project_MusicGame/[Ll]ibrary/
-Unity_Project_MusicGame/[Tt]emp/
-Unity_Project_MusicGame/[Ll]ogs/
-Unity_Project_MusicGame/[Oo]bj/
-Unity_Project_MusicGame/[Bb]uild/
-Unity_Project_MusicGame/[Bb]uilds/
-Unity_Project_MusicGame/[Uu]serSettings/
-Unity_Project_MusicGame/.vs/
-Unity_Project_MusicGame/*.csproj
-Unity_Project_MusicGame/*.sln
-
-# Local Node dependencies and generated HTTPS certificates
-gateway/node_modules/
-gateway/cert/
+# Local dependencies, credentials and test output
+**/node_modules/
+**/cert/
+**/__pycache__/
+*.pyc
 *.pfx
 *.p12
 *.key
 *.pem
-
-# Local project snapshots
-backup/
-
-# Local Unity verification outputs
-tools/.motion-demo-check/
-tools/motion-demo-check/
+.env
+.env.*
+!.env.example
+!.env.sample
+**/.battle-test/
+**/.motion-demo-check/
+**/motion-demo-check/
+**/backup/
+.DS_Store
+Thumbs.db
+Desktop.ini

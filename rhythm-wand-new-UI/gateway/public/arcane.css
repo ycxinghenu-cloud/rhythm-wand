@@ -1,0 +1,145 @@
+/* Shared desktop theme: main menu, fellowship lobby and record collection. */
+.host-body {
+  --arcane-gold: #f0d89a;
+  --arcane-line: #d8b56c;
+  --arcane-muted: #c2b1ce;
+  --arcane-panel: linear-gradient(135deg, #30203ac9, #151323eb 65%, #21162cd9);
+  --arcane-primary: linear-gradient(105deg, #75532ccf, #382739e8 58%, #392439e0);
+  --arcane-corners: 3px 15px 3px 15px;
+  --arcane-title-font: "STKaiti", "KaiTi", "Songti SC", "Microsoft YaHei", serif;
+}
+.menu-btn-primary, .arcane-action {
+  border-color: var(--arcane-line);
+  border-radius: var(--arcane-corners);
+  color: #fff0c7;
+  background: var(--arcane-primary);
+  box-shadow: inset 0 0 0 3px #140d1680, inset 0 0 28px #edc06912, 0 0 28px #e6b75d14;
+}
+.arcane-screen { isolation: isolate; }
+.arcane-screen::before {
+  content: ""; position: absolute; inset: -20px -2%; z-index: -2; pointer-events: none;
+  background: radial-gradient(ellipse, #0b071de8 8%, #0b071d99 48%, transparent 76%);
+}
+.arcane-aura { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.arcane-aura::before, .arcane-aura::after {
+  content: ""; position: absolute; width: min(620px, 90%); aspect-ratio: 1;
+  top: 47%; left: 50%; transform: translate(-50%, -50%);
+  border: 1px solid #d8b56c1c; border-radius: 50%;
+  box-shadow: 0 0 0 12px #d8b56c06, 0 0 0 13px #d8b56c13;
+}
+.arcane-aura::after { width: min(440px, 64%); border-radius: 0; border-color: #b68be71a; animation: sigil-turn 120s linear infinite; }
+.arcane-topbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; width: 100%; padding-bottom: 12px; border-bottom: 1px solid #d8b56c26; }
+.arcane-logo { display: block; width: 210px; height: auto; filter: drop-shadow(0 0 15px #b46fff22); }
+.arcane-back { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 10px 16px; border: 1px solid #c5a77755; border-radius: var(--arcane-corners); background: var(--arcane-panel); color: #e8d8b5; font: inherit; font-size: 12px; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+.arcane-back:hover { background: var(--arcane-primary); border-color: var(--arcane-line); box-shadow: 0 0 20px #d8b56c20; color: #fff0c7; }
+.arcane-badge { justify-self: end; min-width: 88px; padding: 8px 12px; border: 1px solid #b69ad144; border-radius: var(--arcane-corners); color: #dfc6f0; background: #24182e99; text-align: center; font-size: 11px; letter-spacing: .14em; }
+.arcane-screen .eyebrow { color: #d6bb82; font-family: Georgia, serif; font-size: 10px; letter-spacing: .28em; font-weight: 400; }
+.arcane-screen h1 { color: #fff0c7; font-family: var(--arcane-title-font); font-size: clamp(28px, 3.2vw, 38px); font-weight: 500; letter-spacing: .2em; text-shadow: 0 0 24px #d9b56c30; }
+.arcane-divider { margin: 10px auto; font-size: 16px; }
+.arcane-screen button:focus-visible, .arcane-screen summary:focus-visible { outline: 2px solid #ffe4a1; outline-offset: 4px; }
+
+/* The fellowship lobby. Keep the QR quiet zone white and free of ornaments. */
+.room-screen { width: min(980px, 100%); padding: 10px 24px 18px; text-align: center; }
+.room-heading { margin: 20px 0 0; }
+.room-heading h1 { margin: 8px 0 10px; padding-left: .2em; }
+.room-subtitle { margin: 0; color: var(--arcane-muted); font-size: 12px; letter-spacing: .1em; line-height: 1.7; }
+.room-status { min-height: 20px; margin: 8px 0 20px; color: #e3cb99; font-size: 12px; line-height: 1.6; }
+.room-status:empty { display: none; }
+.room-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; max-width: 790px; margin: auto; }
+.summoning-panel, .assembly-panel { position: relative; min-width: 0; padding: 24px; border: 1px solid #c5a77755; border-radius: 3px 24px 3px 24px; background: var(--arcane-panel); box-shadow: inset 0 0 0 5px #08071355, 0 15px 40px #0003; }
+.summoning-panel::before, .assembly-panel::before { content: ""; position: absolute; inset: 7px; border: 1px solid #d8b56c17; border-radius: 0 18px 0 18px; pointer-events: none; }
+.summoning-panel .label { margin: 0; color: #e5cf9c; font-size: 11px; letter-spacing: .16em; }
+.label > span { color: #b7a6c0; font-family: Georgia, serif; font-size: 9px; }
+.room-code { display: block; margin: 8px 0 22px; padding-left: .17em; font-family: Georgia, serif; font-size: clamp(32px, 4vw, 44px); letter-spacing: .17em; color: #ffecb8; text-shadow: 0 0 20px #edc06944; }
+.qr-frame { position: relative; width: min(236px, 100%); margin: auto; padding: 10px; border: 1px solid #e3c47c99; border-radius: 3px 18px 3px 18px; background: #1c122c; box-shadow: 0 0 30px #b46fff1a, 0 0 0 5px #d8b56c08; }
+.qr-frame::before, .qr-frame::after { content: "✧"; position: absolute; left: -9px; top: -12px; color: #f3da9b; font-size: 20px; pointer-events: none; }
+.qr-frame::after { left: auto; top: auto; right: -9px; bottom: -12px; }
+#qr { display: block; width: 100%; height: auto; aspect-ratio: 1; background: white; border: 8px solid white; border-radius: 3px; image-rendering: pixelated; }
+.scan-caption { margin: 20px 0 8px; color: #e5d5bc; font-family: var(--arcane-title-font); font-size: 15px; letter-spacing: .08em; }
+.url { margin: 0; overflow-wrap: anywhere; color: #baaacb; font-size: 10px; line-height: 1.7; user-select: all; }
+.assembly-panel { text-align: left; border-color: #b69ad155; }
+.assembly-panel > .eyebrow { margin: 0 0 9px; }
+.assembly-panel h2 { margin: 0; font-family: var(--arcane-title-font); font-size: 26px; font-weight: 400; letter-spacing: .15em; color: #f2ddb4; }
+.assembly-intro { margin: 9px 0 18px; color: var(--arcane-muted); font-size: 11px; letter-spacing: .12em; }
+.players { display: grid; gap: 12px; }
+.player { position: relative; display: flex; align-items: center; min-height: 67px; padding: 14px 30px 14px 62px; border: 1px solid #ae8ec544; border-radius: var(--arcane-corners); background: linear-gradient(105deg, #39244880, #171222); color: #c9b8d5; font-size: 13px; transition: border-color .35s, box-shadow .35s, color .35s; }
+.player::before { content: attr(data-rune); display: grid; place-items: center; position: absolute; left: 16px; width: 30px; height: 30px; border: 1px solid #b69ad166; border-radius: 50%; color: #c5a3df; font-family: Georgia, serif; font-size: 14px; }
+.player::after { content: ""; position: absolute; right: 18px; width: 5px; height: 5px; transform: rotate(45deg); background: #8b7899; }
+.player.connected { border-color: #e5c47d99; color: #ffebba; background: var(--arcane-primary); box-shadow: inset 0 0 18px #d8b56c0d, 0 0 16px #d8b56c14; }
+.player.connected::before { border-color: #e5c47d; color: #ffebba; box-shadow: 0 0 15px #e5c47d22; }
+.player.connected::after { background: #ffe4a1; box-shadow: 0 0 9px 2px #e5c47d66; }
+.connection-steps { display: grid; gap: 14px; margin: 23px 0 0; padding: 0; list-style: none; }
+.connection-steps li { display: flex; align-items: baseline; gap: 12px; }
+.connection-steps li > span { color: #b895d0; font-family: Georgia, serif; font-size: 11px; }
+.connection-steps strong { color: #e2cfac; font-size: 12px; font-weight: 400; letter-spacing: .06em; }
+.connection-steps p { margin: 5px 0 0; color: #b8a9c6; font-size: 11px; line-height: 1.65; }
+.connection-help { grid-column: 1 / -1; text-align: left; border-top: 1px solid #d8b56c26; color: var(--arcane-muted); font-size: 11px; }
+.connection-help summary { padding: 12px 4px; cursor: pointer; color: #d5bf98; }
+.connection-help summary > span { float: right; color: #b8a3ca; }
+.connection-help .hint { margin: 0; padding: 4px 4px 10px; overflow-wrap: anywhere; color: var(--arcane-muted); font-size: 11px; line-height: 1.8; }
+.room-footer { margin-top: 16px; color: #bfae92; font-size: 10px; letter-spacing: .12em; line-height: 1.8; }
+.room-footer > span { padding: 0 10px; color: #e4c477; }
+
+/* The collection shares the same gold frames, violet surfaces and spell seals. */
+.library-heading { margin-top: 18px; }
+.library-heading > p:last-child { color: var(--arcane-muted); }
+.library-heading h1 { margin: 8px 0 10px; }
+.library-screen .record-carousel { margin-top: 0; }
+.record-orbit { border-color: #ba94de44; box-shadow: 0 0 28px #b46fff0d, 0 14px 60px #e8c56a0a; }
+.record-seal { position: absolute; width: calc(var(--record-size) + 28px); height: calc(var(--record-size) + 28px); top: 2px; left: 50%; transform: translateX(-50%); border: 1px solid #d8b56c66; border-radius: 50%; box-shadow: 0 0 0 7px #d8b56c08, 0 0 45px #ae68e82b; pointer-events: none; }
+.record-seal::before { content: ""; position: absolute; inset: -8px; border: 1px dashed #d8b56c3b; border-radius: 50%; }
+.record-seal span { position: absolute; z-index: 4; top: calc(50% - 10px); left: -10px; color: #f5d99a; font-size: 20px; text-shadow: 0 0 12px #edbc59; }
+.record-seal span:last-child { left: auto; right: -10px; }
+.vinyl { background-color: #181021; border-color: #dec08199; }
+.record-card[data-position="center"] .vinyl { box-shadow: 0 20px 50px #0009, 0 0 35px #bd81ed30, inset 0 0 18px #e5c47d15; }
+.record-caption { color: #c9b4d8; }
+.record-arrow { border-color: #d8b56c99; background: var(--arcane-panel); box-shadow: inset 0 0 0 4px #0b091a80, inset 0 0 0 5px #d8b56c26, 0 0 22px #b46fff14; color: #ffe4a1; }
+.record-arrow:hover { background: var(--arcane-primary); box-shadow: inset 0 0 0 4px #0b091a80, 0 0 24px #edbc5938; }
+.song-kicker { color: #d6bb82; font-family: Georgia, serif; }
+.song-subtitle, .preview-status, .library-footer > p { color: var(--arcane-muted); }
+.song-details h2 { text-shadow: 0 0 26px #d8b56c30, 0 3px 18px #000; }
+.preview-player { padding: 8px 12px; width: min(370px, 100%); border-top: 1px solid #c5a77740; border-bottom: 1px solid #c5a77720; background: linear-gradient(90deg, transparent, #21132dcc 20% 80%, transparent); color: #d0bdde; }
+.host-body .audio-toggle { background: var(--arcane-panel); border-color: #d8b56c88; box-shadow: inset 0 0 0 3px #0b091a60; }
+.host-body .audio-toggle:hover { background: var(--arcane-primary); box-shadow: 0 0 14px #d8b56c25; }
+.preview-player progress::-webkit-progress-value { background: linear-gradient(90deg, #ad7bd3, #f1d493); }
+.preview-player progress::-moz-progress-bar { background: linear-gradient(90deg, #ad7bd3, #f1d493); }
+.song-dots button::before { border-radius: 1px; transform: rotate(45deg); }
+.song-dots button[aria-pressed="true"]::before { background: #f0d89a; box-shadow: 0 0 10px #edbc5980; }
+.arcane-action { position: relative; min-width: 260px; font-family: var(--arcane-title-font); font-size: 19px; font-weight: 500; letter-spacing: .18em; }
+.arcane-action::before { content: ""; position: absolute; inset: 5px; border: 1px solid #e9c77c44; border-radius: 0 10px 0 10px; pointer-events: none; }
+.arcane-action:hover { background: linear-gradient(105deg, #72502ed9, #392743eb 62%, #372140ed); box-shadow: inset 0 0 0 3px #120b1580, 0 0 25px #edbc5929, 0 10px 24px #0005; }
+.keyboard-hint { color: #b7a4c5; }
+@media (max-height: 850px) and (min-width: 681px) {
+  .arcane-logo { width: 160px; }
+  .arcane-topbar { padding-bottom: 8px; }
+  .room-heading, .library-heading { margin-top: 12px; }
+  .arcane-screen h1 { font-size: 30px; margin-top: 5px; margin-bottom: 6px; }
+  .arcane-divider { margin: 6px auto; }
+  .library-screen { --record-size: clamp(190px, 28vh, 270px); }
+  .room-status { margin-bottom: 14px; }
+  .summoning-panel, .assembly-panel { padding: 20px; }
+  .room-code { margin-bottom: 16px; }
+  .qr-frame { width: min(212px, 100%); }
+  .connection-steps { gap: 10px; margin-top: 18px; }
+}
+@media (max-width: 680px) {
+  .room-screen { padding: 0 0 14px; }
+  .arcane-topbar { grid-template-columns: 1fr auto; gap: 10px; padding-bottom: 10px; }
+  .arcane-logo { grid-column: 1 / -1; grid-row: 1; justify-self: center; width: 180px; }
+  .arcane-back { padding: 9px 12px; font-size: 11px; }
+  .arcane-badge { font-size: 10px; min-width: 78px; }
+  .arcane-screen h1 { font-size: 28px; }
+  .room-subtitle { padding: 0 12px; font-size: 11px; }
+  .room-layout { grid-template-columns: minmax(0, 1fr); width: min(420px, 100%); gap: 16px; }
+  .room-status { padding: 0 10px; }
+  .summoning-panel, .assembly-panel { padding: 22px; }
+  .room-code { font-size: 36px; }
+  .room-heading, .library-heading { margin-top: 14px; }
+  .record-seal { width: calc(var(--record-size) + 18px); height: calc(var(--record-size) + 18px); top: 7px; }
+  .arcane-action { min-width: min(260px, 100%); }
+  .room-footer { font-size: 9px; letter-spacing: .05em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcane-aura::after { animation: none; }
+  .arcane-screen button, .player { transition: none; }
+}
