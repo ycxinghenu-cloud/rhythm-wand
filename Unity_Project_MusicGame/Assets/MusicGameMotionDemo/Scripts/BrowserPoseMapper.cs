@@ -19,6 +19,8 @@ namespace MusicGame.MotionDemo
         private Vector3 acceleration, filteredAcceleration, bias, angularDrive;
         private float age = 100f, stationaryTime;
         private bool needsOrigin = true;
+        // Match rhythm-wand's original calibrated grip and device-relative controls.
+        public static Quaternion NeutralWandRotation => Quaternion.identity;
 
         public static Quaternion ToUnity(float alpha, float beta, float gamma) =>
             Quaternion.AngleAxis(alpha, Vector3.forward) *
@@ -48,6 +50,12 @@ namespace MusicGame.MotionDemo
             Reset();
             if (IsValid(p)) Sample(p);
         }
+        private void ClearImpulse()
+        {
+            // A brief delivery/frame gap must not teleport the hand to its origin.
+            Velocity=acceleration=filteredAcceleration=angularDrive=Vector3.zero;
+            stationaryTime=0; HasAcceleration=false;
+        }
 
         public void Sample(MotionPacket p)
         {
@@ -56,14 +64,20 @@ namespace MusicGame.MotionDemo
             if (p.seq<=sequence) return;
             var raw=ToUnity(p.alpha,p.beta,p.gamma);
             var interval=(float)(p.sampleTime-sampleTime);
+            if (!needsOrigin && calibration==p.calibrationId && interval<=0) return;
             bool continuous=age<.25f && interval>=.004f && interval<.25f && sequence>=0;
+            bool recentered=needsOrigin || calibration!=p.calibrationId;
             if (needsOrigin || calibration!=p.calibrationId)
             {
                 origin=raw; needsOrigin=false; calibration=p.calibrationId;
                 ClearMovement(); continuous=false;
             }
-            // A resume/gap must not inject the previous session's momentum.
-            if (!continuous) ClearMovement();
+            // Keep the visible offset across short gaps, discarding stale forcing.
+            if (!continuous)
+            {
+                if (recentered || interval>2 || age>2) ClearMovement();
+                else ClearImpulse();
+            }
             Rotation=Quaternion.Inverse(origin)*raw;
             HasAcceleration=p.acceleration!=null && p.acceleration.available;
             var rotationStep=continuous?Quaternion.Angle(previousRotation,Rotation):0;
@@ -93,7 +107,12 @@ namespace MusicGame.MotionDemo
         public void Step(float dt, bool tracking)
         {
             if (!float.IsFinite(dt) || dt<=0) return;
-            if (dt>.25f) { ClearMovement(); return; }
+            if (dt>.25f)
+            {
+                if (dt>2) ClearMovement();
+                else { ClearImpulse(); age+=dt; }
+                return;
+            }
             if (!tracking) { acceleration=angularDrive=Vector3.zero; HasAcceleration=false; }
             int steps=Mathf.CeilToInt(dt*120);
             float h=dt/steps;
@@ -103,6 +122,8 @@ namespace MusicGame.MotionDemo
                 if (age>.12f) acceleration=Vector3.zero;
                 filteredAcceleration=Vector3.Lerp(filteredAcceleration,acceleration,1-Mathf.Exp(-30*h));
                 angularDrive*=Mathf.Exp(-18*h);
+                // Restore the original vertical gain so repeated lifts do not
+                // amplify sensor errors; retain the existing bounds and return.
                 var force=Mathf.Clamp(Strength,0,2)*(Vector3.Scale(filteredAcceleration,new Vector3(4,5.6f,4))+angularDrive*8);
                 // Near-critical damping avoids the reverse bounce of an underdamped spring.
                 Velocity+=(force-24*Offset-10*Velocity)*h;

@@ -84,6 +84,7 @@ namespace MusicGame.MotionDemo
                 ResetStream(sample, packet.streamId);
             if (packet.seq <= sample.LastSequence) return;
             if (packet.calibrationId < sample.CalibrationId) return;
+            bool canCast=sample.LastSequence>=0 && packet.calibrationId==sample.CalibrationId;
             if (packet.calibrationId > sample.CalibrationId)
             {
                 sample.CalibrationId = packet.calibrationId;
@@ -92,6 +93,14 @@ namespace MusicGame.MotionDemo
                 CalibrationRequested?.Invoke(packet.playerId);
             }
             sample.LastSequence = packet.seq;
+            if(packet.eventId>sample.LastCastId) {
+                sample.LastCastId=packet.eventId;
+                long age=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()-packet.serverTimestamp;
+                if(canCast && age>=-100 && age<=200 && packet.castAgeMs>=0 && packet.castAgeMs<=120) {
+                    while(sample.CastEvents.Count>=8)sample.CastEvents.Dequeue();
+                    sample.CastEvents.Enqueue(packet);
+                }
+            }
             sample.Packet = packet;
             sample.Connected = true;
             sample.LastReceivedRealtime = Time.realtimeSinceStartup;
@@ -119,6 +128,7 @@ namespace MusicGame.MotionDemo
             sample.StreamId = streamId;
             sample.CalibrationId = -1;
             sample.LastSequence = -1;
+            sample.LastCastId = 0;
             sample.Packet = null;
             sample.CastEvents.Clear();
             sample.RateWindowStart = Time.realtimeSinceStartup;

@@ -152,6 +152,7 @@ MonoBehaviour:
   fieldOfView: 75
   cylinderHalfLength: 0.42
   enableDirectionHud: 0
+  enableShrinkingNotes: 1
   accelerationSensitivity: 5
   velocityDamping: 2.8
 --- !u!4 &501267303
