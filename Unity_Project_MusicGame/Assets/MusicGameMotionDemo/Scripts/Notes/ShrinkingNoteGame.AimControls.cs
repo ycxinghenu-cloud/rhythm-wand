@@ -9,7 +9,7 @@ namespace MusicGame.MotionDemo.Notes
         private int aimPlayer, aimCalibrationStage=-1;
         private float aimStageStarted;
         private long aimCaptureSequence=-1;
-        private string aimCalibrationStamp, aimMessage="方向不对时做动作方向校准；五步全部完成后才保存。P1、P2 分别设置。";
+        private string aimCalibrationStamp, aimMessage="方向不对时做动作方向校准；校准期间杖尖固定在起点，五步完成后才保存。";
         private readonly Quaternion[] aimCapturedPoses=new Quaternion[4];
         private readonly List<Quaternion> aimSamples=new List<Quaternion>();
         private static readonly string[] AimPoseLabels={"自然握持，手机停稳", "向左挥到舒适位置，停稳", "向右挥到舒适位置，停稳",
@@ -22,14 +22,16 @@ namespace MusicGame.MotionDemo.Notes
         }
         private void CloseAimControls()
         {
+            AimWand?.SetScreenAimTargetFrozen(false);
             if(aimCalibrationStage>=0) aimMessage="范围校准已取消，保留之前的范围。";
             aimCalibrationStage=-1;aimSettingsOpen=false;PlayerPrefs.Save();BreakHistory();DrainCast();
         }
         private BrowserWandController AimWand => inputs[aimPlayer] as BrowserWandController;
         private void StartAimCalibration()
         {
+            AimWand?.SetScreenAimTargetFrozen(true);
             aimCalibrationStage=0;aimStageStarted=Time.unscaledTime;aimSamples.Clear();aimCaptureSequence=-1;
-            aimCalibrationStamp=CalibrationStamp(aimPlayer);aimMessage="每步 5 秒，最后 1 秒停稳。手机保持前台，期间不要再点手机回正。";
+            aimCalibrationStamp=CalibrationStamp(aimPlayer);aimMessage="校准期间杖尖固定在屏幕起点；每步 5 秒，最后 1 秒停稳。保持手机前台，不要点手机回正。";
             Debug.Log("SCREEN_AIM_CALIBRATION P"+(aimPlayer+1)+" stage=0");
         }
         private void UpdateAimCalibration()
@@ -37,9 +39,11 @@ namespace MusicGame.MotionDemo.Notes
             if(!aimSettingsOpen || aimCalibrationStage<0) return;
             var wand=AimWand;
             if(wand==null || !wand.IsConnected || !wand.TryGetLatestPacket(out var packet)) {
+                wand?.SetScreenAimTargetFrozen(false);
                 aimCalibrationStage=-1;aimMessage="连接中断，已取消校准并保留原范围。";return;
             }
             if(CalibrationStamp(aimPlayer)!=aimCalibrationStamp) {
+                wand.SetScreenAimTargetFrozen(false);
                 aimCalibrationStage=-1;aimMessage="手机回正或连接状态改变，本次未保存。重新开始后，请只按电脑提示做动作。";return;
             }
             float elapsed=Time.unscaledTime-aimStageStarted;
@@ -64,10 +68,13 @@ namespace MusicGame.MotionDemo.Notes
                 out var profile,out var error)) {
                 profile.horizontalSensitivity=wand.AimProfile.horizontalSensitivity;
                 profile.verticalSensitivity=wand.AimProfile.verticalSensitivity;
-                wand.SetAimProfile(profile);wand.SetScreenAimEnabled(true);PlayerPrefs.Save();BreakHistory();
+                wand.SetAimProfile(profile);wand.SetScreenAimEnabled(true);wand.SetScreenAimTargetFrozen(false);PlayerPrefs.Save();BreakHistory();
                 aimMessage="动作方向校准完成，已保存。回到自然握姿，试试四角；关闭后确认继续。";
                 Debug.Log("SCREEN_AIM_CALIBRATION P"+(aimPlayer+1)+" stage=complete");
-            } else aimMessage="未应用新范围："+error;
+            } else {
+                wand.SetScreenAimTargetFrozen(false);
+                aimMessage="未应用新范围："+error;
+            }
         }
         private static bool TryStableAimPose(List<Quaternion> samples,out Quaternion pose)
         {
@@ -95,7 +102,7 @@ namespace MusicGame.MotionDemo.Notes
             for(int p=0;p<playerCount;p++) {
                 if(GUI.Button(new Rect(1080+p*100,235,90,35),"P"+(p+1),button)) {aimPlayer=p;aimMessage="已切换玩家；两人的设置分别保存。";}
             }
-            GUI.Label(new Rect(310,280,970,36),"回正只记录中立握姿；方向识别不对时请做动作方向校准。自然旋转不改变瞄准位置。",TextStyle(20,soft));
+            GUI.Label(new Rect(310,280,970,36),"校准期间杖尖固定在默认起点，避免模型离屏；回正只记录中立握姿。",TextStyle(20,soft));
             if(GUI.Button(new Rect(310,325,290,40),wand.ScreenAimEnabled?"当前：新瞄准 → 切回原控制":"当前：原控制 → 试用新瞄准",button)) {
                 wand.SetScreenAimEnabled(!wand.ScreenAimEnabled);BreakHistory();DrainCast();
             }
@@ -106,8 +113,12 @@ namespace MusicGame.MotionDemo.Notes
             float vertical=AimSlider("上下灵敏度",profile.verticalSensitivity,445,gold,button);
             if(Mathf.Abs(horizontal-profile.horizontalSensitivity)>.001f || Mathf.Abs(vertical-profile.verticalSensitivity)>.001f)
                 wand.SetAimSensitivity(horizontal,vertical);
-            GUI.enabled=aimCalibrationStage<0 && wand.IsConnected;
+            GUI.enabled=aimCalibrationStage<0 && wand.IsConnected && wand.ScreenAimEnabled;
             if(GUI.Button(new Rect(310,510,245,40),"动作方向校准（25 秒）",button)) StartAimCalibration();
+            if(!wand.ScreenAimEnabled) {
+                GUI.enabled=aimCalibrationStage<0;
+                GUI.Label(new Rect(565,510,260,40),"请先启用新瞄准，再校准动作方向。",TextStyle(17,soft));
+            }
             GUI.enabled=aimCalibrationStage<0;
             if(GUI.Button(new Rect(570,510,230,40),"恢复默认瞄准范围",button)) {
                 wand.SetAimProfile(new ScreenAimProfile());aimMessage="已恢复默认范围；可按实际握姿重新校准。";BreakHistory();
@@ -127,6 +138,7 @@ namespace MusicGame.MotionDemo.Notes
             GUI.Label(new Rect(310,640,500,70),aimMessage,hint);
             GUI.enabled=true;
             if(aimCalibrationStage>=0 && GUI.Button(new Rect(830,705,220,37),"取消本次范围校准",button)) {
+                AimWand?.SetScreenAimTargetFrozen(false);
                 aimCalibrationStage=-1;aimMessage="已取消，保留之前的范围。";
             }
             if(GUI.Button(new Rect(1100,705,180,37),"关闭设置 F4",button)) CloseAimControls();
@@ -144,17 +156,23 @@ namespace MusicGame.MotionDemo.Notes
         {
             var area=new Rect(850,352,420,270);
             Fill(area,new Color(.07f,.05f,.12f));
-            GUI.Label(new Rect(850,320,420,32),"实际杖尖位置（四点为谱面边界）",TextStyle(20,gold,true));
+            GUI.Label(new Rect(850,320,420,32),"实际杖尖（白点为默认起点，金点为谱面边界）",TextStyle(20,gold,true));
+            Fill(new Rect(area.x,area.y,area.width,2),soft);
+            Fill(new Rect(area.x,area.yMax-2,area.width,2),soft);
+            Fill(new Rect(area.x,area.y,2,area.height),soft);
+            Fill(new Rect(area.xMax-2,area.y,2,area.height),soft);
             Fill(new Rect(area.center.x,area.y,1,area.height),new Color(.4f,.3f,.5f));
             Fill(new Rect(area.x,area.center.y,area.width,1),new Color(.4f,.3f,.5f));
             foreach(float x in new[]{.275f,.725f}) foreach(float y in new[]{.32f,.7f})
                 Fill(new Rect(area.x+x*area.width-5,area.y+(1-y)*area.height-5,10,10),gold);
+            var anchor=wand.ScreenAimAnchor;
+            Fill(new Rect(area.x+anchor.x*area.width-6,area.y+(1-anchor.y)*area.height-6,12,12),Color.white);
             var tip=cameras[aimPlayer].WorldToViewportPoint(wand.WandTipWorldPosition);
             if(tip.z>0 && wand.IsConnected) {
                 float x=area.x+Mathf.Clamp01(tip.x)*area.width,y=area.y+(1-Mathf.Clamp01(tip.y))*area.height;
                 Fill(new Rect(x-5,y-5,10,10),new Color(.5f,1,1));
             }
-            GUI.Label(new Rect(850,635,420,52),wand.IsConnected?"青色：可见杖尖，判定也使用这个位置\n可先尝试上、左上、右上，再回到中间。":"等待手机连接；连接后可以预览。",TextStyle(19,soft,true));
+            GUI.Label(new Rect(850,635,420,52),wand.IsConnected?"青色：可见杖尖，判定也使用这个位置\n可尝试上下左右，再回到默认手部起点。":"等待手机连接；连接后可以预览。",TextStyle(19,soft,true));
         }
     }
 }

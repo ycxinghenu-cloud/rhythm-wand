@@ -14,10 +14,12 @@ namespace MusicGame.MotionDemo
     {
         private static PveNotesIntegration instance;
         private readonly Camera[] wandCameras=new Camera[2];
+        private readonly Camera[] baseCameras=new Camera[2];
         private readonly BrowserWandController[] wands=new BrowserWandController[2];
         private ShrinkingNoteGame game;
         private PveBattleSession battle;
         private bool bound;
+        private string appliedMode;
 
         public static string PairPageUrl
         {
@@ -41,6 +43,9 @@ namespace MusicGame.MotionDemo
             instance=this;DontDestroyOnLoad(gameObject);
             battle=PveBattleSession.Instance;
             var receiver=gameObject.AddComponent<UdpReceiver>();
+            var wandModelPrefab=Resources.Load<GameObject>("Wands/PlayerWandModel");
+            if(wandModelPrefab==null)
+                Debug.LogWarning("Custom wand prefab was not found at Resources/Wands/PlayerWandModel.prefab; using the built-in wand visual.");
             for(int p=0;p<2;p++) {
                 int layer=30+p;
                 var root=new GameObject("P"+(p+1)+" Wand View");root.transform.SetParent(transform,false);
@@ -52,7 +57,7 @@ namespace MusicGame.MotionDemo
                 var data=cam.GetUniversalAdditionalCameraData();data.renderType=CameraRenderType.Overlay;
                 var arm=new GameObject("P"+(p+1)+" Browser Wand");arm.transform.SetParent(root.transform,false);
                 wands[p]=arm.AddComponent<BrowserWandController>();wands[p].UseMainProjectTranslation();
-                wands[p].Configure(receiver,"P"+(p+1),p==0?new Color(.3f,.7f,1):new Color(1,.5f,.3f),layer,cam);
+                wands[p].Configure(receiver,"P"+(p+1),p==0?new Color(.3f,.7f,1):new Color(1,.5f,.3f),layer,cam,wandModelPrefab,true);
                 wands[p].InitializeScreenAim();
             }
             var key=new GameObject("Wand Light");key.transform.SetParent(transform,false);
@@ -66,7 +71,7 @@ namespace MusicGame.MotionDemo
             SceneManager.sceneLoaded+=OnSceneLoaded;
             StartCoroutine(BindScene());
         }
-        private void OnSceneLoaded(Scene scene,LoadSceneMode mode) {bound=false;StartCoroutine(BindScene());}
+        private void OnSceneLoaded(Scene scene,LoadSceneMode mode) {bound=false;appliedMode=null;StartCoroutine(BindScene());}
         private IEnumerator BindScene()
         {
             // Wait for the source scene/session to finish configuring cameras and VFX.
@@ -77,22 +82,34 @@ namespace MusicGame.MotionDemo
             bool single=battle.Mode=="single";
             for(int p=0;p<2;p++) {
                 var baseCamera=environment.transform.Find("PreviewOnly/Preview_P"+(p+1)+"Camera").GetComponent<Camera>();
+                baseCameras[p]=baseCamera;
                 baseCamera.cullingMask&=~((1<<30)|(1<<31));
-                wandCameras[p].rect=p==0&&single?new Rect(0,0,1,1):new Rect(p*.5f,0,.5f,1);
-                wandCameras[p].enabled=p==0||!single;
+                wands[p].SetModelMirrored(true);
+                wands[p].SetScreenAimAnchor(new Vector2(.72f,.66f));
                 var stack=baseCamera.GetUniversalAdditionalCameraData().cameraStack;
                 if(stack==null) {Debug.LogError("PVE base renderer does not support camera stacking.");yield break;}
-                stack.Clear();if(wandCameras[p].enabled)stack.Add(wandCameras[p]);
             }
             var nav=battle.GetComponent<PveBattleNavigation>();if(nav)nav.SetDebugControlsEnabled(false);
-            game.ConfigurePresentation(single?1:2);
+            ApplyPresentation(single);
             if(FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length==0) gameObject.AddComponent<AudioListener>();
             bound=true;
             Debug.Log("INTEGRATION READY: "+battle.CurrentSceneId+" / "+battle.Mode+" / browser LAN motion / authored chart");
         }
+        private void ApplyPresentation(bool single)
+        {
+            for(int p=0;p<2;p++) {
+                wandCameras[p].rect=p==0&&single?new Rect(0,0,1,1):new Rect(p*.5f,0,.5f,1);
+                wandCameras[p].enabled=p==0||!single;
+                var stack=baseCameras[p].GetUniversalAdditionalCameraData().cameraStack;
+                stack.Clear();if(wandCameras[p].enabled)stack.Add(wandCameras[p]);
+            }
+            game.ConfigurePresentation(single?1:2);
+            appliedMode=single?"single":"dual";
+        }
         private void LateUpdate()
         {
             if(!bound||!battle) return;
+            if(appliedMode!=battle.Mode) ApplyPresentation(battle.Mode=="single");
             for(int p=0;p<2;p++) battle.GetPlayerStats("P"+(p+1)).SetValues(game.GetScore(p),game.GetCombo(p));
         }
         private void OnJudged(NoteJudgement result)

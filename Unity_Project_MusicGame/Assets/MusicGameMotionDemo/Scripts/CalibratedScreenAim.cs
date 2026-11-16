@@ -32,6 +32,22 @@ namespace MusicGame.MotionDemo
         public static readonly Vector2 Reach = new Vector2(.36f, .28f);
         public static bool Finite(Vector3 v) => float.IsFinite(v.x) && float.IsFinite(v.y) && float.IsFinite(v.z);
 
+        public static Vector2 MapAroundAnchor(Vector2 normalizedOffset, Vector2 anchor)
+        {
+            return new Vector2(
+                MapAxis(normalizedOffset.x, anchor.x),
+                MapAxis(normalizedOffset.y, anchor.y));
+        }
+
+        private static float MapAxis(float offset, float anchor)
+        {
+            offset = Mathf.Clamp(offset, -1f, 1f);
+            anchor = Mathf.Clamp01(anchor);
+            return offset < 0f
+                ? anchor * (1f + offset)
+                : anchor + (1f - anchor) * offset;
+        }
+
         public static bool TryRotationVector(Quaternion q, out Vector3 degrees)
         {
             degrees = Vector3.zero;
@@ -105,7 +121,13 @@ namespace MusicGame.MotionDemo
 
         public static Vector3 GripForTip(Camera camera, Vector2 point, float depth, Quaternion worldRotation, float length)
         {
-            return camera.ViewportToWorldPoint(new Vector3(point.x,point.y,depth)) - worldRotation*Vector3.up*length;
+            return GripForTip(camera, point, depth, worldRotation, Vector3.up * length);
+        }
+
+        public static Vector3 GripForTip(Camera camera, Vector2 point, float depth, Quaternion worldRotation,
+            Vector3 localTipOffset)
+        {
+            return camera.ViewportToWorldPoint(new Vector3(point.x,point.y,depth)) - worldRotation*localTipOffset;
         }
     }
 }

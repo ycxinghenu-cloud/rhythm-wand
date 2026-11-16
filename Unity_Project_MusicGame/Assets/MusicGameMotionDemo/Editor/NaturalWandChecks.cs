@@ -103,7 +103,7 @@ namespace MusicGame.MotionDemo.Editor
                 var obj=new GameObject("Wand");obj.transform.SetParent(root.transform);
                 var wand=obj.AddComponent<BrowserWandController>();wand.UseMainProjectTranslation();wand.Configure(receiver,"P1",Color.cyan,30,camera);
                 PlayerPrefs.SetInt(keys[2],1);PlayerPrefs.DeleteKey(keys[3]);wand.InitializeScreenAim();
-                Require(!wand.JitterSmoothing,"old enabled drift experiment cannot enable new smoothing");
+                Require(wand.JitterSmoothing,"bounded jitter smoothing is enabled by default when no preference exists");
                 var apply=typeof(UdpReceiver).GetMethod("Apply",BindingFlags.NonPublic|BindingFlags.Instance);
                 var update=typeof(BrowserWandController).GetMethod("Update",BindingFlags.NonPublic|BindingFlags.Instance);int seq=0;
                 void Feed(float beta,float gamma=0) {apply.Invoke(receiver,new object[]{Packet(++seq,0,beta,gamma)});update.Invoke(wand,null);}
