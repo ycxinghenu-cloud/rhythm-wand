@@ -27,6 +27,8 @@ namespace MusicGame.MotionDemo
         private string inputStream;
         public bool BrowserHasAcceleration => browser.HasAcceleration;
         private CarvedWandVisual wandVisual;
+        private GameObject wandModelInstance;
+        private Transform modelMirrorRoot;
         private Material trailMaterial;
         private Transform wandTip;
         private TrailRenderer trail;
@@ -43,11 +45,14 @@ namespace MusicGame.MotionDemo
         private double lastSampleTime = -1d;
         private Camera viewCamera;
         private bool screenAimEnabled, hasScreenPose;
+        private bool screenAimTargetFrozen;
+        private Vector2 screenAimAnchor = CalibratedScreenAim.Center;
         private Vector2 screenPoint = CalibratedScreenAim.Center, screenGoal = CalibratedScreenAim.Center;
         private Quaternion screenRotation = Quaternion.identity, screenRotationGoal = Quaternion.identity;
         private ScreenAimProfile screenProfile = new ScreenAimProfile();
         private string AimPreference => "RhythmWand.PveNotes.ScreenAim.v1."+playerId+".";
         public bool ScreenAimEnabled => screenAimEnabled;
+        public Vector2 ScreenAimAnchor => screenAimAnchor;
         public ScreenAimProfile AimProfile => screenProfile;
         public Quaternion CalibratedRotation => screenAimEnabled?stableRotation.Rotation:browser.Rotation;
         public bool NaturalRotation => naturalRotation;
@@ -64,7 +69,7 @@ namespace MusicGame.MotionDemo
             screenAimEnabled=PlayerPrefs.GetInt(AimPreference+"Enabled",1)==1;
             naturalRotation=PlayerPrefs.GetInt(AimPreference+"NaturalRotation",1)==1;
             // Do not inherit the failed gyro experiment's ON flag.
-            jitterSmoothing=PlayerPrefs.GetInt(AimPreference+"BoundedSmoothing.v2",0)==1;
+            jitterSmoothing=PlayerPrefs.GetInt(AimPreference+"BoundedSmoothing.v2",1)==1;
         }
         public void SetNaturalRotation(bool value)
         {naturalRotation=value;PlayerPrefs.SetInt(AimPreference+"NaturalRotation",value?1:0);}
@@ -74,6 +79,35 @@ namespace MusicGame.MotionDemo
         {
             screenAimEnabled=value;PlayerPrefs.SetInt(AimPreference+"Enabled",value?1:0);
             ResetVisualPose();
+        }
+        public void SetScreenAimAnchor(Vector2 anchor)
+        {
+            if(float.IsNaN(anchor.x)||float.IsInfinity(anchor.x)||float.IsNaN(anchor.y)||float.IsInfinity(anchor.y))
+                throw new System.ArgumentException("Screen aim anchor must be finite.",nameof(anchor));
+            screenAimAnchor=new Vector2(Mathf.Clamp(anchor.x,.1f,.9f),Mathf.Clamp(anchor.y,.1f,.9f));
+            screenPoint=screenGoal=screenAimAnchor;
+            hasScreenPose=false;
+            if(screenAimEnabled&&viewCamera!=null&&wandTip!=null)
+            {
+                var displayedRotation=naturalRotation?stableRotation.Rotation:screenRotationGoal;
+                PositionTipAtScreenPoint(screenAimAnchor,viewCamera.transform.rotation*displayedRotation);
+            }
+        }
+        public void SetScreenAimTargetFrozen(bool frozen)
+        {
+            screenAimTargetFrozen=frozen;
+            if(!frozen) {hasScreenPose=true;return;}
+            screenPoint=screenGoal=screenAimAnchor;
+            var displayedRotation=naturalRotation?stableRotation.Rotation:screenRotationGoal;
+            screenRotation=screenRotationGoal=displayedRotation;
+            hasScreenPose=true;
+            if(screenAimEnabled&&viewCamera!=null&&wandTip!=null)
+                PositionTipAtScreenPoint(screenAimAnchor,viewCamera.transform.rotation*displayedRotation);
+        }
+        public void SetModelMirrored(bool mirrored)
+        {
+            if(modelMirrorRoot!=null)
+                modelMirrorRoot.localScale=new Vector3(mirrored?-1f:1f,1f,1f);
         }
         public void SetAimProfile(ScreenAimProfile value)
         {
@@ -112,7 +146,8 @@ namespace MusicGame.MotionDemo
                    (packet = sample.Packet) != null;
         }
 
-        public void Configure(UdpReceiver source, string id, Color color, int layer, Camera camera)
+        public void Configure(UdpReceiver source, string id, Color color, int layer, Camera camera,
+            GameObject modelPrefab = null, bool mirrorModelX = false)
         {
             if (receiver != null) receiver.CalibrationRequested -= OnCalibrationRequested;
             receiver = source;
@@ -121,7 +156,7 @@ namespace MusicGame.MotionDemo
             neutralPosition = neutralGripPosition;
             transform.localPosition = neutralPosition;
             transform.localRotation = NeutralWandRotation;
-            CreateVisuals(color, layer);
+            CreateVisuals(color, layer, modelPrefab, mirrorModelX);
             if (receiver != null) receiver.CalibrationRequested += OnCalibrationRequested;
         }
 
@@ -230,7 +265,15 @@ namespace MusicGame.MotionDemo
         {
             var aimRotation=stableRotation.Rotation;
             if(CalibratedScreenAim.TryEvaluate(aimRotation,screenProfile,out var point,out var rotation))
-            {screenGoal=point;if(!naturalRotation)screenRotationGoal=rotation;}
+            {
+                var normalizedOffset=new Vector2(
+                    (point.x-CalibratedScreenAim.Center.x)/CalibratedScreenAim.Reach.x,
+                    (point.y-CalibratedScreenAim.Center.y)/CalibratedScreenAim.Reach.y);
+                screenGoal=screenAimTargetFrozen
+                    ? screenAimAnchor
+                    : CalibratedScreenAim.MapAroundAnchor(normalizedOffset,screenAimAnchor);
+                if(!naturalRotation)screenRotationGoal=rotation;
+            }
             // Natural wrist pose affects the mesh only. GripForTip compensates
             // the grip so the real visible/judged tip remains on screenPoint.
             if(naturalRotation)screenRotationGoal=aimRotation;
@@ -241,7 +284,14 @@ namespace MusicGame.MotionDemo
                 screenRotation=Quaternion.Slerp(screenRotation,screenRotationGoal,blend);
             }
             var worldRotation=viewCamera.transform.rotation*screenRotation;
-            transform.SetPositionAndRotation(CalibratedScreenAim.GripForTip(viewCamera,screenPoint,1.55f,worldRotation,wandLength),worldRotation);
+            PositionTipAtScreenPoint(screenPoint,worldRotation);
+        }
+
+        private void PositionTipAtScreenPoint(Vector2 point,Quaternion worldRotation)
+        {
+            var localTipOffset=transform.InverseTransformPoint(WandTipWorldPosition);
+            transform.SetPositionAndRotation(CalibratedScreenAim.GripForTip(
+                viewCamera,point,1.55f,worldRotation,localTipOffset),worldRotation);
         }
 
         private static readonly bool traceMotion = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-motion-trace")>=0;
@@ -281,7 +331,7 @@ namespace MusicGame.MotionDemo
             transform.localRotation = NeutralWandRotation;
             hasPose = false;
             hasScreenPose = false;
-            screenPoint=screenGoal=CalibratedScreenAim.Center;
+            screenPoint=screenGoal=screenAimAnchor;
             screenRotation=screenRotationGoal=Quaternion.identity;
             lastSequence = -1;
             lastSampleTime = -1d;
@@ -306,18 +356,39 @@ namespace MusicGame.MotionDemo
             ResetVisualPose();
         }
 
-        private void CreateVisuals(Color color, int layer)
+        private void CreateVisuals(Color color, int layer, GameObject modelPrefab, bool mirrorModelX)
         {
-            if (wandVisual != null) return;
-            wandVisual = CarvedWandVisual.Create(transform, playerId + " Carved Wand", wandLength, wandRadius, layer);
+            if (wandVisual != null || wandModelInstance != null) return;
+            if (modelPrefab != null)
+            {
+                var mirrorRoot = new GameObject(playerId + " Wand Model Root");
+                mirrorRoot.transform.SetParent(transform, false);
+                modelMirrorRoot=mirrorRoot.transform;
+                SetModelMirrored(mirrorModelX);
+                wandModelInstance = Instantiate(modelPrefab, modelMirrorRoot, false);
+                wandModelInstance.name = playerId + " Custom Wand";
+                SetLayerRecursively(wandModelInstance, layer);
+                wandTip = FindChildByName(wandModelInstance.transform, "WandAxisTip");
+                if (wandTip == null)
+                    Debug.LogWarning($"Custom wand prefab for {playerId} has no WandAxisTip marker; using the standard tip offset.");
+            }
+            else
+            {
+                wandVisual = CarvedWandVisual.Create(transform, playerId + " Carved Wand", wandLength, wandRadius, layer);
+            }
 
-            var tip = new GameObject($"{playerId} Wand Tip");
-            // The logical tip and the carved mesh end at the same local height.
-            tip.transform.SetParent(transform, false);
-            tip.transform.localPosition = new Vector3(0f, wandLength, 0f);
-            wandTip = tip.transform;
-            SetLayerRecursively(tip, layer);
-            trail = tip.AddComponent<TrailRenderer>();
+            if (wandTip == null)
+            {
+                var tip = new GameObject($"{playerId} Wand Tip");
+                // The logical tip and the carved mesh end at the same local height.
+                tip.transform.SetParent(transform, false);
+                tip.transform.localPosition = new Vector3(0f, wandLength, 0f);
+                wandTip = tip.transform;
+                SetLayerRecursively(tip, layer);
+            }
+
+            trail = wandTip.GetComponent<TrailRenderer>();
+            if (trail == null) trail = wandTip.gameObject.AddComponent<TrailRenderer>();
             trail.time = 0.25f;
             trail.startWidth = 0.045f;
             trail.endWidth = 0.008f;
@@ -325,6 +396,17 @@ namespace MusicGame.MotionDemo
             trail.sharedMaterial = trailMaterial;
             trail.startColor = color;
             trail.endColor = new Color(color.r, color.g, color.b, 0f);
+        }
+
+        private static Transform FindChildByName(Transform root, string childName)
+        {
+            foreach (Transform child in root)
+            {
+                if (child.name == childName) return child;
+                var nested = FindChildByName(child, childName);
+                if (nested != null) return nested;
+            }
+            return null;
         }
 
         private void SetVisualState(bool connected, bool tracking)

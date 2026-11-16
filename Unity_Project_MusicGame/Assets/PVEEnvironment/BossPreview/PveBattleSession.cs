@@ -47,7 +47,7 @@ namespace PveEnvironment
         private string token, requestedScene;
         private int lastCommandId;
         private float nextStatus, lastGatewayPing;
-        private bool launched, quitting, explicitScene;
+        private bool launched, quitting, explicitScene, explicitMode;
         private PveViewModeController view;
         private PveBattleNavigation navigation;
         public PveBattleVfxController CombatVfx { get; private set; }
@@ -85,6 +85,7 @@ namespace PveEnvironment
                 var index = Array.IndexOf(args, key);
                 return index >= 0 && index + 1 < args.Length ? args[index + 1] : fallback;
             }
+            explicitMode = Array.IndexOf(args, "--rw-mode") >= 0;
             Mode = Read("--rw-mode", "dual") == "single" ? "single" : "dual";
             RoomId = Read("--rw-room"); SongId = Read("--rw-song"); token = Read("--rw-token");
             requestedScene = Read("--rw-scene", "GreatHall");
@@ -115,8 +116,11 @@ namespace PveEnvironment
         private void SceneLoaded(Scene scene, LoadSceneMode loadMode)
         {
             view = FindFirstObjectByType<PveViewModeController>();
-            // In-editor previews keep the scene's original initial settings.
-            if (view != null) view.SetSinglePlayer(Mode == "single");
+            if (view != null)
+            {
+                if (!Application.isEditor || explicitMode) view.SetSinglePlayer(Mode == "single");
+                else Mode = view.IsSinglePlayer ? "single" : "dual";
+            }
             CombatVfx = PveBattleVfxController.AttachToScene();
             navigation.BindScene();
         }

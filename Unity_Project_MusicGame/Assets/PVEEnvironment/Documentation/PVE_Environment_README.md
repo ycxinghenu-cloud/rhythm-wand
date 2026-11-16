@@ -41,7 +41,7 @@ Assets/PVEEnvironment/Scenes/PVE_Environment_Prototype.unity
 
 ## 单人 / 双人模式
 
-普通 Play 默认双人，网页启动时使用所选模式。打开 DEBUG 面板，点击 `SWITCH TO SOLO / SWITCH TO DUO` 切换。
+独立战斗程序在没有 `--rw-mode` 参数时默认双人，网页启动时使用网页所选模式。Unity Editor 直接 Play 且没有显式传入该参数时，保留场景中 `PveViewModeController` 的初始单/双人设置；网页菜单选择不会传入手动启动的 Editor Play。运行时模式变化会同步更新场景相机、叠加魔杖视口与谱面玩家数。
 
 | 场景 | Boss | 单人模式背景 |
 | --- | --- | --- |

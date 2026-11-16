@@ -196,6 +196,16 @@ namespace MusicGame.MotionDemo.Editor
             var secondWand=new GameObject("P2 check wand"); secondWand.transform.SetParent(root.transform);
             var controller2=secondWand.AddComponent<BrowserWandController>();
             controller2.Configure(receiver,"P2",Color.red,31,null);
+            var customPrefab=new GameObject("Custom wand prefab check");
+            var customTip=new GameObject("WandAxisTip");
+            customTip.transform.SetParent(customPrefab.transform,false);
+            customTip.transform.localPosition=new Vector3(.1f,.64f,0);
+            var mirroredWand=new GameObject("Mirrored custom wand check");mirroredWand.transform.SetParent(root.transform);
+            var mirroredController=mirroredWand.AddComponent<BrowserWandController>();
+            mirroredController.Configure(receiver,"P2",Color.red,31,null,customPrefab,true);
+            var mirroredTip=mirroredWand.transform.InverseTransformPoint(mirroredController.WandTipWorldPosition);
+            Require(mirroredTip.x<-.09f && Mathf.Abs(mirroredTip.y-.64f)<.001f,
+                "mirrored custom wand reflects its tip across local X without changing wand length");
             void Send(MotionPacket p) { queue.Enqueue(JsonUtility.ToJson(p)); Call(receiver,"Update"); }
             void Frame() { Call(controller,"Update"); Call(controller2,"Update"); }
             try
@@ -229,7 +239,7 @@ namespace MusicGame.MotionDemo.Editor
                 controller.Recenter(); Frame();
                 Require(controller.VirtualDisplacement.magnitude<.001f && Quaternion.Angle(wand.transform.localRotation,BrowserWandController.NeutralWandRotation)<.01f,"desktop recenter survives the unchanged latest sample");
             }
-            finally { UnityEngine.Object.DestroyImmediate(root); }
+            finally { UnityEngine.Object.DestroyImmediate(root);UnityEngine.Object.DestroyImmediate(customPrefab); }
         }
 
         public static void Build()

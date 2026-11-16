@@ -19,6 +19,15 @@ namespace MusicGame.MotionDemo.Editor
         public static void Run()
         {
             checks=0;var p=new ScreenAimProfile();
+            var anchor=new Vector2(.72f,.66f);
+            Require(Vector2.Distance(CalibratedScreenAim.MapAroundAnchor(Vector2.zero,anchor),anchor)<.00001f,
+                "neutral pose stays at the configured default anchor");
+            Require(Vector2.Distance(CalibratedScreenAim.MapAroundAnchor(new Vector2(-1,0),anchor),new Vector2(0,anchor.y))<.00001f &&
+                Vector2.Distance(CalibratedScreenAim.MapAroundAnchor(new Vector2(1,0),anchor),new Vector2(1,anchor.y))<.00001f,
+                "full horizontal input reaches both viewport edges from an off-center anchor");
+            Require(Vector2.Distance(CalibratedScreenAim.MapAroundAnchor(new Vector2(0,-1),anchor),new Vector2(anchor.x,0))<.00001f &&
+                Vector2.Distance(CalibratedScreenAim.MapAroundAnchor(new Vector2(0,1),anchor),new Vector2(anchor.x,1))<.00001f,
+                "full vertical input reaches both viewport edges from an off-center anchor");
             Require(Evaluate(Quaternion.identity,p,out _)==CalibratedScreenAim.Center,"neutral at centre");
             Require(Evaluate(Quaternion.AngleAxis(1,Vector3.forward),p,out _)==CalibratedScreenAim.Center,"tiny hand noise stays in dead zone");
             var small=Evaluate(Quaternion.AngleAxis(-5,Vector3.forward),p,out _);
@@ -116,6 +125,16 @@ namespace MusicGame.MotionDemo.Editor
                 wand.SetScreenAimEnabled(true);wand.Recenter();Feed(85);
                 var centre=camera.WorldToViewportPoint(wand.WandTipWorldPosition);
                 Require(Vector2.Distance(new Vector2(centre.x,centre.y),CalibratedScreenAim.Center)<.001f,"new mode recenter puts actual tip at centre");
+                var lowerRight=new Vector2(.72f,.66f);
+                wand.SetScreenAimAnchor(lowerRight);wand.Recenter();Feed(85);
+                var anchored=camera.WorldToViewportPoint(wand.WandTipWorldPosition);
+                Require(Vector2.Distance(new Vector2(anchored.x,anchored.y),lowerRight)<.001f,
+                    "screen aim anchor places the actual wand tip at the requested lower-right start point");
+                wand.SetScreenAimTargetFrozen(true);Feed(120);
+                var frozen=camera.WorldToViewportPoint(wand.WandTipWorldPosition);
+                Require(Vector2.Distance(new Vector2(frozen.x,frozen.y),lowerRight)<.001f,
+                    "calibration freeze keeps the actual tip at the anchor while orientation changes");
+                wand.SetScreenAimTargetFrozen(false);
             } finally {
                 UnityEngine.Object.DestroyImmediate(root);
                 if(existed)PlayerPrefs.SetInt(key,saved);else PlayerPrefs.DeleteKey(key);
