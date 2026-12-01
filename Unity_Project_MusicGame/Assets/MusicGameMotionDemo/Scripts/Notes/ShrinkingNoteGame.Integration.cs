@@ -14,6 +14,11 @@ namespace MusicGame.MotionDemo.Notes
             foreach(var note in chart.notes) if(note.id==id) return note.kind;
             return NoteKind.Normal;
         }
+        public NoteDefinition DefinitionOf(string id)
+        {
+            if(chart!=null) foreach(var note in chart.notes) if(note.id==id) return note.Copy();
+            return null;
+        }
         public void ConfigurePresentation(int players)
         {
             integratedPresentation=true;playerCount=Mathf.Clamp(players,1,2);
@@ -72,7 +77,7 @@ namespace MusicGame.MotionDemo.Notes
             float duration=GUI.HorizontalSlider(new Rect(220,872,210,18),approachSeconds,.4f,2f);
             duration=Mathf.Clamp(Mathf.Round(duration*10)/10,.4f,2f);
             if(Mathf.Abs(duration-approachSeconds)>.001f) SetApproachSeconds(duration);
-            GUI.Label(new Rect(460,854,610,42),"粉色 CAST：杖尖入圈＋手机点释放\n普通圈：杖尖入圈；两种均按时间分级",TextStyle(18,soft));
+            GUI.Label(new Rect(460,854,610,42),"黄色 CAST：入圈＋点释放，平和段需完成前置圈\n显式用途：轨迹圈、紫色 DEF 抵御、橙色 ATK 反击",TextStyle(18,soft));
             string[] scenes={"礼堂","禁林","密室","石桥"};
             GUI.enabled=enabled&&!timingSettingsOpen&&!aimSettingsOpen&&state!=Session.Reconnecting;
             for(int i=0;i<4;i++) if(GUI.Button(new Rect(1100+i*120,858,110,31),scenes[i],button)) {

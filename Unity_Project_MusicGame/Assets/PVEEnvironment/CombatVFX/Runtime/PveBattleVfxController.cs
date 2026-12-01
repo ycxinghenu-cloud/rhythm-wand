@@ -23,6 +23,12 @@ namespace PveEnvironment.CombatVFX
         private readonly Dictionary<long, int> requests = new();
         private readonly Vector2?[] castViewports = new Vector2?[2];
         public void SetCastViewport(string playerId, Vector2 point) => castViewports[Index(playerId)] = point;
+        public Vector2 BossAttackViewport(string playerId)
+        {
+            var rig=players[Index(playerId)];
+            var point=rig.Context.playerCamera.WorldToViewportPoint(rig.Renderer.bounds.center);
+            return new Vector2(point.x,point.y);
+        }
         private long nextRequest;
         private PveViewModeController view;
         private SpellVfxDirector director;

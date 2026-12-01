@@ -53,8 +53,11 @@ namespace MusicGame.MotionDemo.Notes
             chart.Validate();
             if (approachSeconds.HasValue) ValidateApproach(approachSeconds.Value);
             entries.Clear(); ids.Clear(); waitingCasts.Clear(); player = playerId;
-            spellSections = chart.spellSections ?? Array.Empty<SpellSection>();
-            rules = JsonUtility.FromJson<NoteRules>(JsonUtility.ToJson(chart.rules));
+            // Snapshot phase/rule values just like the individual notes: editor
+            // changes after loading must not alter an in-progress round.
+            spellSections = Array.ConvertAll(chart.spellSections ?? Array.Empty<SpellSection>(),
+                section => new SpellSection { startTime = section.startTime, phase = section.phase });
+            rules = chart.rules.Copy();
             approachOverride = approachSeconds;
             lastTime = -1; JudgedCount = 0; hasPrevious = false;
             foreach (var note in chart.notes) QueueNote(note);
@@ -183,7 +186,8 @@ namespace MusicGame.MotionDemo.Notes
             for (int i = 0; i < waitingCasts.Count;)
             {
                 var cast = waitingCasts[i];
-                var prerequisite = cast.InClimax ? PhraseStatus.Complete : CheckPhrase(cast);
+                var prerequisite = cast.Note.kind != NoteKind.Cast || cast.InClimax
+                    ? PhraseStatus.Complete : CheckPhrase(cast);
                 if (prerequisite == PhraseStatus.Waiting) { i++; continue; }
                 waitingCasts.RemoveAt(i);
                 if (prerequisite == PhraseStatus.Complete)
@@ -210,7 +214,9 @@ namespace MusicGame.MotionDemo.Notes
             entry.Grade = grade; entry.JudgedAt = at; JudgedCount++;
             entry.Result = new NoteJudgement(player, entry.Note, grade, at, error);
             results.Add(entry.Result);
-            if (grade != NoteGrade.Miss && (entry.InClimax || entry.Note.kind == NoteKind.Cast))
+            // Defense/trace hits still score and request local hit feedback. Only
+            // successful Casts, explicit attacks and legacy climax hits emit spells.
+            if (grade != NoteGrade.Miss && NoteSongCatalog.EmitsSpell(entry.Note, entry.InClimax))
                 waitingCasts.Add(entry);
         }
         private static NoteGrade TimeGrade(double error, float perfect, float great) =>

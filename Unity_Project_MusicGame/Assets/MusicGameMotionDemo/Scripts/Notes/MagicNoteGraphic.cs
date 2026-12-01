@@ -10,12 +10,14 @@ namespace MusicGame.MotionDemo.Notes
         private NoteStyle style;
         private NoteGrade grade = NoteGrade.Pending;
         private NoteKind kind;
+        private NoteAction action;
         public void Present(float pixelRadius, float approachProgress, NoteStyle theme, NoteKind type,
             NoteGrade result = NoteGrade.Pending, float feedbackProgress = 0, float alpha = 1,
-            float approachAlpha = 1, float lateWindowProgress = 0)
+            float approachAlpha = 1, float lateWindowProgress = 0, NoteAction purpose = NoteAction.PhaseDefault)
         {
             radius = pixelRadius; progress = approachProgress; style = theme; kind = type;
             grade = result; feedback = Mathf.Clamp01(feedbackProgress); opacity = alpha;
+            action = purpose;
             approachOpacity = Mathf.Clamp01(approachAlpha);
             lateProgress = Mathf.Clamp01(lateWindowProgress);
             raycastTarget = false; SetVerticesDirty();
@@ -24,7 +26,8 @@ namespace MusicGame.MotionDemo.Notes
         {
             mesh.Clear();
             if (style == null || radius <= 0) return;
-            var gold = kind == NoteKind.Cast ? style.castColor : style.targetColor;
+            var gold = kind == NoteKind.Cast ? style.castColor : action == NoteAction.Defense ?
+                new Color(.79f,.38f,1) : action == NoteAction.Attack ? new Color(1,.43f,.12f) : style.targetColor;
             float width = style.lineWidth;
             if (grade != NoteGrade.Pending)
             {

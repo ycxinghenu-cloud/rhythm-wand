@@ -33,6 +33,7 @@ namespace MusicGame.MotionDemo.Editor
                 Require(timeline.JudgedCount==1,"repeat press cannot score twice");
             }
             CheckSpellPhrases();
+            NoteCombatChecks.RunInEditor();
             CheckCastReceiver();
             Debug.Log("PVE NOTES CHECKS PASS: authored chart, timing, spell phases, hit sound hook, confirmed Cast replies and player isolation");
         }

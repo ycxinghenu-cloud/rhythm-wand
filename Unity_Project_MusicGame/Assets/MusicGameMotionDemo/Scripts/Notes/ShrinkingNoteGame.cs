@@ -49,7 +49,19 @@ namespace MusicGame.MotionDemo.Notes
         public event Action<NoteJudgement> NoteHitSoundRequested;
         public event Action<NoteJudgement, RhythmWand.GameplayVFX.SpellVfxId> SpellCast;
         public bool ShowDiagnostics { get; private set; }
-        public string ChartPath => Path.Combine(Application.streamingAssetsPath,"Notes","practice-notes.json");
+        public string ChartPath {
+            get {
+                string song=PveEnvironment.PveBattleSession.Instance?.SongId;
+#if UNITY_EDITOR
+                if(string.IsNullOrEmpty(song)) {
+                    song=PlayerPrefs.GetString(NoteSongCatalog.EditorSongKey,NoteSongCatalog.Hedwig);
+                    if(!File.Exists(Path.Combine(Application.streamingAssetsPath,"Notes",NoteSongCatalog.ChartFile(song))))
+                        song=NoteSongCatalog.Hedwig;
+                }
+#endif
+                return Path.Combine(Application.streamingAssetsPath,"Notes",NoteSongCatalog.ChartFile(song));
+            }
+        }
         public double SongTime => clock?.SongTime ?? 0;
         public float ApproachSeconds => approachSeconds;
         public Vector3 JudgementWindows => timingOverride||chart==null?judgementWindows:
@@ -98,6 +110,7 @@ namespace MusicGame.MotionDemo.Notes
         {
             definition.Validate();
             var snapshot=JsonUtility.FromJson<NoteChart>(JsonUtility.ToJson(definition));
+            snapshot.style.castColor=new Color(1,.85f,.12f,1);
             ApplyJudgementWindows(snapshot);
             AudioClip song=null;
             if(musicClock==null && !string.IsNullOrEmpty(snapshot.musicResource))
@@ -395,8 +408,9 @@ namespace MusicGame.MotionDemo.Notes
                     rect.sizeDelta=Vector2.one*(note.radius*Mathf.Min(size.x,size.y)*Mathf.Max(3,chart.style.approachScale)*2+30);
                     view.Present(note.radius*Mathf.Min(size.x,size.y),entry.ApproachTravel(now),chart.style,note.kind,
                         entry.Grade,(float)((now-entry.JudgedAt)/chart.style.feedbackSeconds),p<playerCount?1:.22f,
-                        entry.ApproachOpacity(now),entry.LateProgress(now));
+                        entry.ApproachOpacity(now),entry.LateProgress(now),note.action);
                 }
+                RenderBossAttacks(p,now);
                 var point=frameInputs[p].Position;
                 bool cursorVisible=frameInputs[p].Available && point.x>=0&&point.x<=1&&point.y>=0&&point.y<=1;
                 cursors[p].gameObject.SetActive(cursorVisible);
@@ -516,7 +530,8 @@ namespace MusicGame.MotionDemo.Notes
                 var viewport=cameras[p].rect;
                 float x=(viewport.x+n.x*viewport.width)*1600,y=(1-viewport.y-n.y*viewport.height)*900;
                 if(entry.Grade==NoteGrade.Pending)
-                    GUI.Label(new Rect(x-45,y-23,90,46),n.kind==NoteKind.Cast?"CAST":index.ToString("00"),TextStyle(Mathf.Clamp(Mathf.RoundToInt(26*n.radius/.052f),13,40),new Color(1,.88f,.62f,(p<playerCount?1:.25f)*entry.TargetOpacity(SongTime)),true,true));
+                    GUI.Label(new Rect(x-45,y-23,90,46),n.kind==NoteKind.Cast?"CAST":
+                        n.action==NoteAction.Defense?"DEF":n.action==NoteAction.Attack?"ATK":index.ToString("00"),TextStyle(Mathf.Clamp(Mathf.RoundToInt(26*n.radius/.052f),13,40),new Color(1,.88f,.62f,(p<playerCount?1:.25f)*entry.TargetOpacity(SongTime)),true,true));
                 else if(SongTime-entry.JudgedAt<chart.style.feedbackSeconds)
                     GUI.Label(new Rect(x-100,y-25,200,50),entry.Grade.ToString(),TextStyle(26,entry.Grade==NoteGrade.Miss?chart.style.missColor:chart.style.hitColor,true,true));
             }

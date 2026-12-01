@@ -6,6 +6,10 @@ using RhythmWand.GameplayVFX;
 namespace MusicGame.MotionDemo.Notes
 {
     public enum NoteKind { Normal, Cast }
+    // Keep PhaseDefault at zero: JsonUtility defaults omitted enum fields to zero.
+    // Existing charts retain calm/climax rules; newly authored charts can opt in
+    // to Trace=1, Attack=2 or Defense=3 without changing the spell catalogue.
+    public enum NoteAction { PhaseDefault, Trace, Attack, Defense }
     public enum NoteGrade { Pending = -1, Perfect, Great, Good, Miss }
 
     [Serializable]
@@ -26,6 +30,7 @@ namespace MusicGame.MotionDemo.Notes
         // Radius uses the SHORTER side of one player's viewport, not screen width.
         public float radius = .026f;
         public NoteKind kind;
+        public NoteAction action;
         // Exact chart spelling matches the VFX catalogue. An omitted value casts a beam.
         public string spell;
         public SpellVfxId SpellEffect
@@ -50,7 +55,7 @@ namespace MusicGame.MotionDemo.Notes
         public Color approachColor = new Color(.67f, .49f, 1, 1);
         public Color hitColor = new Color(.29f, .91f, 1, 1);
         public Color missColor = new Color(.78f, .32f, .43f, 1);
-        public Color castColor = new Color(.95f, .55f, .91f, 1);
+        public Color castColor = new Color(1, .85f, .12f, 1);
         public float approachScale = 1.55f;
         public float lineWidth = 1.1f;
         public float feedbackSeconds = .35f;
@@ -68,6 +73,7 @@ namespace MusicGame.MotionDemo.Notes
         public float castGreatSeconds = .14f;
         public float castWindowSeconds = .22f;
         public float WindowSeconds(NoteKind kind) => kind == NoteKind.Cast ? castWindowSeconds : normalWindowSeconds;
+        public NoteRules Copy() => (NoteRules)MemberwiseClone();
     }
 
     [Serializable]
@@ -125,7 +131,9 @@ namespace MusicGame.MotionDemo.Notes
                 !Finite(note.x) || !Finite(note.y) || note.x < 0 || note.x > 1 || note.y < 0 || note.y > 1 ||
                 !Finite(note.radius) || note.radius < .02f || note.radius > .25f ||
                 note.ApproachSeconds < .1f || note.ApproachSeconds > 30 ||
-                (note.kind != NoteKind.Normal && note.kind != NoteKind.Cast))
+                (note.kind != NoteKind.Normal && note.kind != NoteKind.Cast) ||
+                (int)note.action < 0 || (int)note.action > (int)NoteAction.Defense ||
+                (note.kind == NoteKind.Cast && (note.action == NoteAction.Attack || note.action == NoteAction.Defense)))
                 throw new ArgumentException("Note 的 id、时间、坐标、半径或类型无效。");
             _ = note.SpellEffect;
         }
