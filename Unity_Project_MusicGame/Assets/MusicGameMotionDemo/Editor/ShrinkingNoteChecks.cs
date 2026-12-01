@@ -165,8 +165,10 @@ namespace MusicGame.MotionDemo.Editor
                 float spacing=Vector2.Scale(chart.notes[i].Position-chart.notes[i-1].Position,Size).magnitude;
                 maxSpacing=Mathf.Max(maxSpacing,spacing);minSpacing=Mathf.Min(minSpacing,spacing);
             }
-            if(validateLegacySpacing) Require(maxSpacing<=180 && minSpacing>2*.026f*800,"default consecutive targets are closer without overlapping inner circles");
-            Require(Array.TrueForAll(chart.notes,n=>Mathf.Abs(n.radius-.026f)<.00001f),"all authored target radii are halved");
+            if(validateLegacySpacing && !chart.rules.orderedHits)
+                Require(maxSpacing<=180 && minSpacing>2*.026f*800,"legacy consecutive targets remain separate");
+            Require(Array.TrueForAll(chart.notes,n=>Mathf.Abs(n.radius-chart.notes[0].radius)<.00001f),
+                "all authored targets share the same radius");
             CheckApproachControls();
             CheckJudgementControls();
             CheckApproachFinish();

@@ -1,0 +1,214 @@
+"""Build the two dense, attack-aligned drafts. Requires NumPy and Pillow for the preview.
+
+All times are measured attacks from the exact local audio (SHA-256 checked).
+Run from any directory: python tools/chart-authoring/optimize_spellcharts.py
+The musical section and gesture decisions below are authored, not a tempo detector.
+"""
+from pathlib import Path
+from collections import Counter
+import hashlib, json, math, uuid
+import numpy as np
+
+ROOT=Path(__file__).resolve().parents[2]
+NOTES=ROOT/'Unity_Project_MusicGame/Assets/StreamingAssets/Notes'
+WORK=ROOT/'local-backups/dense-chart-optimization'
+TIERS=['DarkPurple','Magenta','BrightYellow','White']
+SHAPES=['arc','ribbon','circle','eight','spiral']
+LABELS={'arc':'弧线掠挥','ribbon':'S形折返','circle':'单圈回环','eight':'八字交织','spiral':'螺旋收束'}
+SONGS={
+ 'hedwig':dict(file='practice-notes.json',title='海德薇主题曲 · 连环施法（中阶优化）',resource='hedwig-theme',
+   sections=[
+    (1.78,35.80,'主题启咒',False,4,.48), (36.85,79.10,'飞行练习',False,6,.39),
+    (79.10,95.97,'第一高潮',True,3,.31), (96.17,118.90,'主题回应',False,4,.42),
+    (121.27,149.56,'低回蓄势',False,4,.51), (150.31,192.50,'管弦齐奏',True,6,.31),
+    (192.50,217.50,'旋律交锋',True,4,.34), (217.50,242.83,'环向连击',True,4,.32),
+    (243.24,264.00,'加速交锋',True,4,.30), (264.00,287.08,'最终齐奏',True,4,.28),
+    (288.10,298.60,'终章封印',False,2,.33)],
+   phases=[(0,'calm'),(79.10,'climax'),(96.17,'calm'),(150.31,'climax'),(288.10,'calm')]),
+ 'harry':dict(file='harry-wondrous-world-advanced-draft.json',title='哈利的奇妙世界 · 流光咒舞（进阶优化）',resource='harry-wondrous-world',
+   sections=[
+    (1.70,19.25,'开场回环',False,3,.29), (19.77,54.50,'主题连咒',False,5,.265),
+    (55.60,94.00,'旋律展开',False,6,.27), (94.60,124.65,'第一高潮',True,4,.22),
+    (126.40,134.30,'间奏收势',False,1,.40), (135,156.80,'加密再现',False,3,.24),
+    (157.40,178.18,'终高潮',True,3,.215), (180.40,193.39,'尾声回环',False,2,.30)],
+   phases=[(0,'calm'),(94.35,'climax'),(125,'calm'),(157.20,'climax'),(179,'calm')])
+}
+
+def meta(file):
+    target=Path(str(file)+'.meta')
+    if not target.exists():target.write_text('fileFormatVersion: 2\nguid: '+uuid.uuid4().hex+'\n',encoding='utf-8')
+
+def rhythm(start,end,count,mode):
+    # Groups of audible subdivisions and longer beats leave occasional breathing space.
+    weights=np.array([(1,1,2,1,1,1,2)[i%7] for i in range(count-1)],float)
+    if not mode:weights[-1]=2.3
+    return start+np.r_[0,np.cumsum(weights)]/weights.sum()*(end-start)
+
+def select_attacks(events,start,end,count,climax,song):
+    minimum=.175 if song=='harry' else .22
+    threshold=.78 if song=='harry' else 1.12 if end<36 else .88
+    attacks=[e for e in events if start<=e['time']<=end and e['strength']>=threshold]
+    if len(attacks)<4:raise ValueError(f'Insufficient clear attacks in {song}: {start:.2f}..{end:.2f}')
+    # Never invent subdivisions inside a sustained melody tone to meet a note quota.
+    # Keep clear boundary accents, then select strong attacks with a playable minimum gap.
+    chosen=[attacks[0],attacks[-1]]
+    targets=rhythm(start,end,count,climax)
+    def score(event):
+        nearest=float(np.min(np.abs(targets-event['time'])))
+        return min(2.8,event['strength'])-.1*nearest
+    for event in sorted(attacks[1:-1],key=score,reverse=True):
+        if len(chosen)>=count:break
+        if all(abs(event['time']-other['time'])>=minimum for other in chosen):chosen.append(event)
+    chosen.sort(key=lambda event:event['time'])
+    if not climax and chosen[-1]['time']-chosen[-2]['time']<.28:chosen.pop(-2)
+    return chosen
+
+def smooth_polyline(points):
+    p=np.asarray(points,float);out=[]
+    extended=np.vstack([p[0],p,p[-1]])
+    for i in range(1,len(extended)-2):
+        p0,p1,p2,p3=extended[i-1:i+3]
+        t=np.linspace(0,1,140,endpoint=False)[:,None]
+        out.extend(.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t*t*t))
+    return np.vstack([out,p[-1]])
+
+def gesture(shape,count,index,song):
+    u=np.linspace(0,1,2500)
+    if shape=='arc':points=smooth_polyline([(0,0),(-.06,-.035),(-.115,.025),(-.07,.095),(0,0)])
+    elif shape=='ribbon':points=smooth_polyline([(0,0),(-.07,-.1),(-.115,-.025),(.075,.025),(.09,.11),(.02,.12),(0,0)])
+    elif shape=='circle':
+        a=-math.pi/2+u*2*math.pi;points=np.c_[.08*np.cos(a),.105+.105*np.sin(a)]
+    elif shape=='eight':points=np.c_[.075*np.sin(2*math.pi*u),.09*np.sin(4*math.pi*u)]
+    else:
+        r=.11*np.sin(math.pi*u);a=u*4*math.pi;points=np.c_[r*.7*np.cos(a),r*np.sin(a)]
+    # Equidistant target centres yield overlapping links rather than lone corners.
+    length=np.r_[0,np.cumsum(np.linalg.norm(np.diff(points,axis=0)*[16/9,1],axis=1))]
+    points=np.c_[np.interp(np.linspace(0,length[-1],count),length,points[:,0]),
+                 np.interp(np.linspace(0,length[-1],count),length,points[:,1])]
+    wanted=(count-1)*(.048 if song=='hedwig' else .045)
+    scale=np.clip(wanted/length[-1],.65,1.65)
+    points*=scale
+    # Vary handedness/direction in physical viewport coordinates, retaining a central finish.
+    angle=(index%5-2)*math.pi/10
+    physical=points*[16/9,1]
+    rotation=np.array([[math.cos(angle),-math.sin(angle)],[math.sin(angle),math.cos(angle)]])
+    points=(physical@rotation.T)/[16/9,1]
+    if index%2:points[:,0]*=-1
+    max_ratio=max(np.max(np.abs(points[:,0]))/.245,np.max(np.abs(points[:,1]))/.235,1)
+    points=points/max_ratio+[.5,.5]
+    points[0]=points[-1]=[.5,.5]
+    return np.round(points,5)
+
+def build(song,config):
+    data=json.loads((Path(__file__).parent/'analysis'/f'{song}-attacks.json').read_text(encoding='utf-8'))
+    audio=ROOT/f'Unity_Project_MusicGame/Assets/Resources/NoteMusic/{config["resource"]}.mp3'
+    assert hashlib.sha256(audio.read_bytes()).hexdigest()==data['sourceSha256'],'Different audio recording: '+song
+    color=lambda r,g,b:dict(r=r,g=g,b=b,a=1)
+    chart=dict(title=config['title'],musicResource='NoteMusic/'+config['resource'],
+        style=dict(targetColor=color(.79,.93,1),approachColor=color(.61,.52,1),hitColor=color(.29,.91,1),
+                   missColor=color(.8,.3,.4),castColor=color(1,.85,.12),approachScale=1.7,lineWidth=1.4,feedbackSeconds=.28,showRunes=False),
+        rules=dict(normalPerfectSeconds=.15,normalGreatSeconds=.25,normalWindowSeconds=.45,
+                   castPerfectSeconds=.15,castGreatSeconds=.25,castWindowSeconds=.45,orderedHits=True,earlyHitLimitSeconds=.065),
+        spellSections=[dict(startTime=t,phase=p) for t,p in config['phases']],notes=[])
+    phrases=[];sections=[];serial=0
+    for begin,end,label,climax,repeats,interval in config['sections']:
+        edges=np.linspace(begin,end,repeats+1);first=len(chart['notes'])
+        for part in range(repeats):
+            serial+=1;start=float(edges[part]);finish=float(edges[part+1]-(.42 if part<repeats-1 else 0))
+            if chart['notes']:start=max(start,chart['notes'][-1]['hitTime']+(.175 if song=='harry' else .22))
+            count=max(10,round((finish-start)/interval)+1)
+            chosen=select_attacks(data['events'],start,finish,count,climax,song)
+            shape=SHAPES[(serial-1)%5] if song=='hedwig' else SHAPES[(serial+1)%5]
+            if begin>=288 and song=='hedwig':shape='spiral'
+            positions=gesture(shape,len(chosen),serial,song)
+            level={'arc':0,'ribbon':1,'circle':2,'eight':3,'spiral':3}[shape]
+            group=f'{song}-p{serial:02}'
+            ids=[]
+            for i,(attack,(x,y)) in enumerate(zip(chosen,positions)):
+                cast=not climax and i==len(chosen)-1
+                note=dict(id=f'{song[:2]}-{len(chart["notes"])+1:04}',appearTime=round(max(0,attack['time']-1.6),4),
+                    hitTime=attack['time'],x=float(x),y=float(y),radius=.034,kind=int(cast),
+                    phraseId=group,spell='RuneBeam',beamTier=TIERS[level])
+                chart['notes'].append(note);ids.append(note['id'])
+            if not climax and (serial%4==0 or (song=='hedwig' and begin>=288 and part==repeats-1)):
+                chart['notes'][-1]['spell']='FireZone';chart['notes'][-1].pop('beamTier',None)
+            phrases.append(dict(id=group,section=label,phase='climax' if climax else 'calm',gesture=shape,
+                difficulty=level,beamTier=TIERS[level],start=chosen[0]['time'],end=chosen[-1]['time'],noteIds=ids))
+        sections.append(dict(title=label,start=begin,end=end,phase='climax' if climax else 'calm',count=len(chart['notes'])-first))
+    # Fire zones last several seconds. Use them at strong accents, with enough time to read the next trajectory.
+    last_fire=-100
+    phases=config['phases']
+    for note in chart['notes']:
+        phase=next((p for t,p in reversed(phases) if t<=note['hitTime']),'calm')
+        if note['spell']=='FireZone':last_fire=note['hitTime'];continue
+        if phase!='climax' or note['hitTime']-last_fire<7.0:continue
+        # The strongest measured accent in the next short musical cell wins.
+        nearby=[e for e in data['events'] if note['hitTime']<=e['time']<note['hitTime']+1.15]
+        strength=next(e['strength'] for e in data['events'] if e['time']==note['hitTime'])
+        if nearby and strength>=1.12 and strength>=max(e['strength'] for e in nearby)*.92:
+            note['spell']='FireZone';note.pop('beamTier',None);last_fire=note['hitTime']
+    out=NOTES/config['file'];out.write_text(json.dumps(chart,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');meta(out)
+    design=dict(song=song,audioSha256=data['sourceSha256'],duration=data['duration'],sections=sections,phrases=phrases)
+    destination=ROOT/'docs/chart-source'/f'{song}-continuous-spell-design.json';destination.parent.mkdir(parents=True,exist_ok=True)
+    destination.write_text(json.dumps(design,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    return chart,design
+
+def statistics(chart,design):
+    notes=chart['notes'];diff=np.diff([n['hitTime'] for n in notes]);climax=0
+    for n in notes:
+        phase=next((s['phase'] for s in reversed(chart['spellSections']) if s['startTime']<=n['hitTime']),'calm')
+        if phase=='climax':
+            assert n['kind']==0
+            climax+=1
+        if n['kind']==1:assert(n['x'],n['y'])==(.5,.5)
+        assert n['spell'] in ['RuneBeam','FireZone']
+        assert n['hitTime']+2+.28<design['duration']
+    links=[]
+    for a,b in zip(notes,notes[1:]):
+        if a['phraseId']==b['phraseId']:
+            links.append(math.hypot((a['x']-b['x'])*16/9,a['y']-b['y']))
+    return dict(notes=len(notes),cast=sum(n['kind']==1 for n in notes),climax=climax,
+        minInterval=float(diff.min()),medianInterval=float(np.median(diff)),
+        averagePerSecond=len(notes)/design['duration'],overlappingLinks=sum(d<.068 for d in links),
+        totalLinks=len(links),medianStep=float(np.median(links)),maxStep=max(links),
+        castsBySpell=dict(Counter(n['spell'] for n in notes if n['kind']==1)),
+        climaxBySpell=dict(Counter(n['spell'] for n in notes if next(s['phase'] for s in reversed(chart['spellSections']) if s['startTime']<=n['hitTime'])=='climax')),
+        beamTiers=dict(Counter(n.get('beamTier') for n in notes if n['spell']=='RuneBeam')))
+
+def preview(all_charts):
+    from PIL import Image,ImageDraw,ImageFont
+    font_path='C:/Windows/Fonts/msyh.ttc'
+    title=ImageFont.truetype(font_path,26);small=ImageFont.truetype(font_path,14)
+    colors={'DarkPurple':'#9655dd','Magenta':'#fa5189','BrightYellow':'#ffd85f','White':'#f1f5ff'}
+    for song,(chart,design) in all_charts.items():
+        height=180+math.ceil(len(design['phrases'])/5)*190
+        im=Image.new('RGB',(1500,height),'#0e1323');d=ImageDraw.Draw(im)
+        d.text((26,20),chart['title'],font=title,fill='#f6db99')
+        stats=statistics(chart,design)
+        d.text((26,64),f'{stats["notes"]} Note | {stats["cast"]} 中央点按 | {stats["climax"]} 高潮逐拍施法 | 重叠连接 {stats["overlappingLinks"]}/{stats["totalLinks"]}',font=small,fill='#bacadb')
+        d.text((26,90),'圈色代表动作对应的最高光束档位；橙点为火区；菱形为中央按键。箭线仅在总览中示意轨迹。',font=small,fill='#bacadb')
+        for index,p in enumerate(design['phrases']):
+            x=26+(index%5)*295;y=143+(index//5)*190
+            d.rectangle((x,y,x+280,y+176),outline='#4d455b')
+            phase='逐拍' if p['phase']=='climax' else '蓄势→点按'
+            d.text((x+7,y+5),f'{p["start"]:.1f}–{p["end"]:.1f}s  {phase}',font=small,fill='#f4d6a2')
+            d.text((x+7,y+25),LABELS[p['gesture']],font=small,fill=colors[p['beamTier']])
+            ns=[n for n in chart['notes'] if n['id'] in p['noteIds']]
+            pts=[(x+12+n['x']*250,y+51+(1-n['y'])*154) for n in ns]
+            d.line(pts,fill='#58708b',width=1)
+            radius=.034*154
+            for n,(px,py) in zip(ns,pts):
+                c='#ff8d3d' if n['spell']=='FireZone' else colors[p['beamTier']]
+                if n['kind']==1:d.polygon([(px,py-radius),(px+radius,py),(px,py+radius),(px-radius,py)],outline='#ffdf32',width=2)
+                else:d.ellipse((px-radius,py-radius,px+radius,py+radius),outline=c)
+        im.save(WORK/f'{song}-optimized-overview.png')
+
+def main():
+    WORK.mkdir(parents=True,exist_ok=True)
+    charts={song:build(song,config) for song,config in SONGS.items()}
+    results={song:statistics(*pair) for song,pair in charts.items()}
+    (WORK/'statistics.json').write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(results,ensure_ascii=False,indent=2))
+    preview(charts)
+
+if __name__=='__main__':main()

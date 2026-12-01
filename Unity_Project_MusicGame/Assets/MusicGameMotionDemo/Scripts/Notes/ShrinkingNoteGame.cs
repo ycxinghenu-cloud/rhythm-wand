@@ -487,14 +487,16 @@ namespace MusicGame.MotionDemo.Notes
             Fill(new Rect(400,205,800,485),new Color(.07f,.045f,.11f,1));
             Fill(new Rect(400,205,800,2),gold);
             GUI.Label(new Rect(440,225,720,42),"判定时间窗口",TextStyle(32,gold,true));
-            GUI.Label(new Rect(440,275,720,34),"前后对称 · 下一轮生效 · 缩圈速度单独调节",TextStyle(22,soft,true));
+            GUI.Label(new Rect(440,275,720,34),chart?.rules.orderedHits==true?
+                "连贯轨迹按节拍顺序判定 · 下一轮生效":"前后对称 · 下一轮生效 · 缩圈速度单独调节",TextStyle(22,soft,true));
             draftWindows.x=TimingSlider("Perfect",draftWindows.x,.05f,1f,330,gold,button);
             draftWindows.y=Mathf.Max(draftWindows.y,draftWindows.x+.05f);
             draftWindows.y=TimingSlider("Great 上限",draftWindows.y,draftWindows.x+.05f,1.5f,400,gold,button);
             draftWindows.z=Mathf.Max(draftWindows.z,draftWindows.y+.05f);
             draftWindows.z=TimingSlider("Good 上限",draftWindows.z,draftWindows.y+.05f,2f,470,gold,button);
             GUI.Label(new Rect(440,535,720,32),string.IsNullOrEmpty(timingSettingsError)?
-                "超过 Good 上限为 Miss；应用后自动保存。":timingSettingsError,TextStyle(22,soft,true));
+                (chart?.rules.orderedHits==true?"重叠轨迹的迟到判定止于下一拍；档位应用后保存。":
+                "超过 Good 上限为 Miss；应用后自动保存。"):timingSettingsError,TextStyle(21,soft,true));
             if(GUI.Button(new Rect(440,590,160,44),"恢复默认",button))
             {draftWindows=new Vector3(.3f,.6f,1f);timingSettingsError="";}
             if(GUI.Button(new Rect(630,590,270,44),"应用到下一轮",button))
@@ -510,7 +512,9 @@ namespace MusicGame.MotionDemo.Notes
                 catch(ArgumentException e) {timingSettingsError=e.Message;}
             }
             if(GUI.Button(new Rect(940,590,220,44),"关闭",button)) {timingSettingsOpen=false;timingSettingsError="";}
-            GUI.Label(new Rect(440,643,720,30),"试玩中打开会暂停；关闭后可确认继续或结束本轮。",TextStyle(20,soft,true));
+            GUI.Label(new Rect(440,643,720,30),chart?.rules.orderedHits==true?
+                $"普通圈提前最多 {chart.rules.earlyHitLimitSeconds:0.00} 秒；缩圈速度单独调节。":
+                "试玩中打开会暂停；关闭后可确认继续或结束本轮。",TextStyle(20,soft,true));
         }
         private float TimingSlider(string label,float value,float minimum,float maximum,float y,Color gold,GUIStyle button)
         {

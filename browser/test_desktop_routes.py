@@ -74,9 +74,15 @@ async def run():
 
             # Exercise launch validation/lifecycle without spawning a game or taking its UDP port.
             class Process:
-                def poll(self): return None
+                stopped=False
+                def poll(self): return 0 if self.stopped else None
+            process=Process()
             body={'mode':'dual','song':battle_launcher.SONG,'scene':'Chamber'}
-            with patch.object(battle_launcher.subprocess,'Popen',return_value=Process()) as launch, patch.dict(os.environ,{'WAND_POSE_PORT':'0'}):
+            original_is_file=Path.is_file
+            def build_exists(path):
+                return path==battle_launcher.ROOT/'Build/BrowserControl/RhythmWand.exe' or original_is_file(path)
+            with patch.object(Path,'is_file',autospec=True,side_effect=build_exists), \
+                 patch.object(battle_launcher.subprocess,'Popen',return_value=process) as launch, patch.dict(os.environ,{'WAND_POSE_PORT':'0'}):
                 response=await client.post('/battle/start',json=body,headers={'Origin':'https://unrelated.example'})
                 assert response.status==403 and launch.call_count==0
                 response=await client.post('/battle/start',json=body,headers={'Host':'public-tunnel.example'})
@@ -93,7 +99,14 @@ async def run():
                 assert response.status==200 and launch.call_count==1
                 response=await client.post('/battle/start',json={**body,'mode':'single'})
                 assert response.status==409 and launch.call_count==1
-            print('PASS: local-only game launch, validation, visible window, one process and mode conflict')
+                response=await client.post('/battle/start',json={**body,'song':battle_launcher.SONGS[1]})
+                assert response.status==409 and launch.call_count==1
+                process.stopped=True;launch.return_value=Process()
+                response=await client.post('/battle/start',json={**body,'song':battle_launcher.SONGS[1]})
+                assert response.status==200 and (await response.json())['song']==battle_launcher.SONGS[1]
+                args=launch.call_args.args[0]
+                assert args[args.index('--rw-song')+1]==battle_launcher.SONGS[1] and launch.call_count==2
+            print('PASS: local-only game launch, both songs, validation, one process and mode/song conflict')
 
 
 if __name__ == '__main__':

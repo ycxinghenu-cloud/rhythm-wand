@@ -33,6 +33,18 @@ namespace MusicGame.MotionDemo.Notes
         public NoteAction action;
         // Exact chart spelling matches the VFX catalogue. An omitted value casts a beam.
         public string spell;
+        public string phraseId;
+        // Optional difficulty ceiling. Empty retains the legacy grade-based colors.
+        public string beamTier;
+        public BurstDamageTier? AuthoredBeamTier
+        {
+            get {
+                if(string.IsNullOrEmpty(beamTier)) return null;
+                if(Enum.TryParse(beamTier,out BurstDamageTier value) && Enum.GetName(typeof(BurstDamageTier),value)==beamTier)
+                    return value;
+                throw new ArgumentException($"Note {id} 的 beamTier 无效：{beamTier}");
+            }
+        }
         public SpellVfxId SpellEffect
         {
             get
@@ -72,6 +84,9 @@ namespace MusicGame.MotionDemo.Notes
         public float castPerfectSeconds = .08f;
         public float castGreatSeconds = .14f;
         public float castWindowSeconds = .22f;
+        // Opt in for overlapping trajectories. Old charts retain their original rules.
+        public bool orderedHits;
+        public float earlyHitLimitSeconds;
         public float WindowSeconds(NoteKind kind) => kind == NoteKind.Cast ? castWindowSeconds : normalWindowSeconds;
         public NoteRules Copy() => (NoteRules)MemberwiseClone();
     }
@@ -114,7 +129,8 @@ namespace MusicGame.MotionDemo.Notes
                 rules.normalGreatSeconds >= rules.normalWindowSeconds ||
                 !Finite(rules.castPerfectSeconds) || !Finite(rules.castGreatSeconds) || !Finite(rules.castWindowSeconds) ||
                 rules.castPerfectSeconds <= 0 || rules.castPerfectSeconds >= rules.castGreatSeconds ||
-                rules.castGreatSeconds >= rules.castWindowSeconds)
+                rules.castGreatSeconds >= rules.castWindowSeconds ||
+                !Finite(rules.earlyHitLimitSeconds) || rules.earlyHitLimitSeconds < 0 || rules.earlyHitLimitSeconds > 2)
                 throw new ArgumentException("判定档位必须从严到宽递增。");
             if (!Finite(style.approachScale) || style.approachScale < 1.1f || style.approachScale > 5 ||
                 !Finite(style.lineWidth) || style.lineWidth < .5f || style.lineWidth > 8 ||
@@ -136,6 +152,7 @@ namespace MusicGame.MotionDemo.Notes
                 (note.kind == NoteKind.Cast && (note.action == NoteAction.Attack || note.action == NoteAction.Defense)))
                 throw new ArgumentException("Note 的 id、时间、坐标、半径或类型无效。");
             _ = note.SpellEffect;
+            _ = note.AuthoredBeamTier;
         }
         public static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
         private static bool ValidColor(Color c) => Finite(c.r) && Finite(c.g) && Finite(c.b) && Finite(c.a) &&

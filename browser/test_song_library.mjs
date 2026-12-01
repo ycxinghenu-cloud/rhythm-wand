@@ -1,0 +1,32 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+class Element {
+  constructor(){this.dataset={};this.children=[];this.events={};this.attributes={};this.hidden=false;this.paused=true;this.readyState=1;this.currentTime=0;this.duration=200;this.classList={toggle(){}};}
+  append(...items){this.children.push(...items);}
+  setAttribute(key,value){this.attributes[key]=value;}
+  addEventListener(event,callback){this.events[event]=callback;}
+  click(){this.events.click?.();}
+  pause(){this.paused=true;}
+  async play(){this.paused=false;}
+  focus(){}
+}
+const elements=new Map();
+globalThis.window={};
+globalThis.document={getElementById(id){if(!elements.has(id))elements.set(id,new Element());return elements.get(id);},
+  createElement(){return new Element();},addEventListener(){}};
+const source=readFileSync(new URL('./web/desktop/song-library.js',import.meta.url),'utf8');
+const {initSongLibrary}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+let selections=0;
+const library=initSongLibrary({onCancel(){},onSelect(){selections++;}});
+library.open();assert.equal(elements.get('select-song').disabled,false);
+elements.get('select-song').click();assert.equal(library.getSelectedSongId(),"Hedwig's Theme");
+library.open();elements.get('song-next').click();
+assert.equal(elements.get('song-title').textContent,"Harry's Wondrous World");
+assert.equal(elements.get('select-song').disabled,false);
+elements.get('select-song').click();assert.equal(library.getSelectedSongId(),"Harry's Wondrous World");
+assert.equal(selections,2);
+library.open();elements.get('song-next').click();
+assert.equal(elements.get('select-song').disabled,true);
+elements.get('select-song').click();assert.equal(selections,2);
+library.stop();
+console.log('PASS: both authored charts selectable, correct IDs passed, third song remains preview-only');

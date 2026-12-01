@@ -17,9 +17,15 @@ namespace MusicGame.MotionDemo.Editor
         {
             var chart=JsonUtility.FromJson<NoteChart>(File.ReadAllText(Path.Combine(Application.streamingAssetsPath,"Notes/practice-notes.json")));
             chart.Validate();int casts=0;foreach(var note in chart.notes)if(note.kind==NoteKind.Cast)casts++;
-            Require(chart.notes.Length==351&&casts==23,"351 authored notes including 23 Cast notes");
-            var r=chart.rules;
+            Require(chart.notes.Length>0&&casts>0,"authored notes include Cast phrases");
+            var r=chart.rules.Copy();
             Require(r.normalPerfectSeconds==r.castPerfectSeconds&&r.normalGreatSeconds==r.castGreatSeconds&&r.normalWindowSeconds==r.castWindowSeconds,"Cast and normal share timing grades");
+            // Boundary tests exercise the legacy one-second rule independently of
+            // editable charts, which can opt in to tighter linked-note timing.
+            r.normalPerfectSeconds=r.castPerfectSeconds=.3f;
+            r.normalGreatSeconds=r.castGreatSeconds=.6f;
+            r.normalWindowSeconds=r.castWindowSeconds=1;
+            r.orderedHits=false;r.earlyHitLimitSeconds=0;
             foreach(var offset in new[]{-.9,-.5,-.2,0,.2,.5,.9}) {
                 var note=new NoteDefinition{id="cast",appearTime=2,hitTime=4,kind=NoteKind.Cast};
                 var timeline=new NoteTimeline();timeline.LoadChart(new NoteChart{rules=r,notes=new[]{note}},"P1");
@@ -34,6 +40,7 @@ namespace MusicGame.MotionDemo.Editor
             }
             CheckSpellPhrases();
             NoteCombatChecks.RunInEditor();
+            DenseChartChecks.Run();
             CheckCastReceiver();
             Debug.Log("PVE NOTES CHECKS PASS: authored chart, timing, spell phases, hit sound hook, confirmed Cast replies and player isolation");
         }

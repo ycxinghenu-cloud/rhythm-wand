@@ -122,23 +122,33 @@ namespace MusicGame.MotionDemo.Notes
             if (!input.Available || !NoteChart.Finite(input.Position.x) || !NoteChart.Finite(input.Position.y))
             { hasPrevious = false; return; }
             bool castUsed = false;
+            bool orderedBlocked = false;
             // Do not turn a pause, resize, or a stale pose jump into a swept hit.
             bool continuous = hasPrevious && songTime > lastTime && songTime - lastTime <= .25 && previousViewport == viewportSize;
             var results = new List<NoteJudgement>();
-            foreach (var entry in entries)
+            for(int index=0;index<entries.Count;index++)
             {
+                var entry=entries[index];
                 if (entry.Grade != NoteGrade.Pending) continue;
                 var n = entry.Note;
                 var point = input.Position;
+                bool mayHit=!rules.orderedHits || !orderedBlocked;
+                if(rules.orderedHits) orderedBlocked=true;
+                double deadline=n.hitTime+rules.WindowSeconds(n.kind);
+                // One missed linked target must not block the remaining stream.
+                if(rules.orderedHits && index+1<entries.Count)
+                    deadline=Math.Min(deadline,Math.Max(n.hitTime,entries[index+1].Note.hitTime-.001));
                 if (n.kind == NoteKind.Normal)
                 {
                     double opensAt = Math.Max(n.appearTime, n.hitTime - rules.normalWindowSeconds);
+                    if(rules.earlyHitLimitSeconds>0)
+                        opensAt=Math.Max(opensAt,n.hitTime-rules.earlyHitLimitSeconds);
                     // A target may appear around an already-held tip, or input history may
                     // have been broken by calibration/resume. Confirm contact over two
                     // consecutive samples instead of requiring another exit and re-entry.
                     // An early hold is consumed when the window opens (Good), never
                     // silently upgraded to Perfect by waiting for the beat.
-                    if (continuous)
+                    if (continuous && mayHit)
                     {
                         bool held = ErrorRatio(n, previousPosition, viewportSize) <= 1;
                         double fraction = 0;
@@ -152,25 +162,26 @@ namespace MusicGame.MotionDemo.Notes
                             // Check where the tip was when eligibility began. A sweep that
                             // left the circle before the window opened must not score.
                             if (contactedAt <= songTime + TimeTolerance &&
+                                contactedAt <= deadline + TimeTolerance &&
                                 offset <= rules.normalWindowSeconds + TimeTolerance && error <= 1.00001f)
                                 Finish(entry, TimeGrade(offset, rules.normalPerfectSeconds, rules.normalGreatSeconds),
                                     contactedAt, error, results);
                         }
                     }
                     // Test the swept entry before expiring: a frame may straddle the late boundary.
-                    if (entry.Grade == NoteGrade.Pending && songTime > n.hitTime + rules.normalWindowSeconds + TimeTolerance)
+                    if (entry.Grade == NoteGrade.Pending && songTime > deadline + TimeTolerance)
                         Finish(entry, NoteGrade.Miss, songTime, ErrorRatio(n, point, viewportSize), results);
                 }
                 else
                 {
                     double offset = songTime - n.hitTime;
                     float error = ErrorRatio(n, point, viewportSize);
-                    if (!castUsed && input.CastPressed && songTime >= n.appearTime && Math.Abs(offset) <= rules.castWindowSeconds + TimeTolerance && error <= 1)
+                    if (!castUsed && input.CastPressed && songTime >= n.appearTime && songTime<=deadline+TimeTolerance && Math.Abs(offset) <= rules.castWindowSeconds + TimeTolerance && error <= 1)
                     {
                         Finish(entry, TimeGrade(Math.Abs(offset), rules.castPerfectSeconds, rules.castGreatSeconds), songTime, error, results);
                         castUsed = true; // One press cannot consume overlapping special notes.
                     }
-                    else if (offset > rules.castWindowSeconds + TimeTolerance) Finish(entry, NoteGrade.Miss, songTime, error, results);
+                    else if (songTime > deadline + TimeTolerance) Finish(entry, NoteGrade.Miss, songTime, error, results);
                 }
             }
             previousPosition = input.Position; previousViewport = viewportSize; hasPrevious = true; lastTime = songTime;
@@ -199,6 +210,16 @@ namespace MusicGame.MotionDemo.Notes
         private PhraseStatus CheckPhrase(Entry cast)
         {
             bool pending = false;
+            if(!string.IsNullOrEmpty(cast.Note.phraseId))
+            {
+                foreach(var prior in entries) {
+                    if(prior==cast || prior.Note.hitTime>cast.Note.hitTime || prior.SpellSectionIndex!=cast.SpellSectionIndex ||
+                        prior.Note.phraseId!=cast.Note.phraseId || prior.Note.kind==NoteKind.Cast) continue;
+                    if(prior.Grade==NoteGrade.Miss) return PhraseStatus.Failed;
+                    if(prior.Grade==NoteGrade.Pending) pending=true;
+                }
+                return pending?PhraseStatus.Waiting:PhraseStatus.Complete;
+            }
             for (int i = entries.IndexOf(cast) - 1; i >= 0; i--)
             {
                 var prior = entries[i];

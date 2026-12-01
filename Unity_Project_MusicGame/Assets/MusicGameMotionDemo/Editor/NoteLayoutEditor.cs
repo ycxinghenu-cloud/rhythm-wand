@@ -52,6 +52,8 @@ namespace MusicGame.MotionDemo.Editor
             chart.rules.normalPerfectSeconds=EditorGUILayout.FloatField("普通 Note：Perfect ±秒",chart.rules.normalPerfectSeconds);
             chart.rules.normalGreatSeconds=EditorGUILayout.FloatField("普通 Note：Great ±秒",chart.rules.normalGreatSeconds);
             chart.rules.normalWindowSeconds=EditorGUILayout.FloatField("普通 Note：Good ±秒",chart.rules.normalWindowSeconds);
+            chart.rules.orderedHits=EditorGUILayout.Toggle("重叠轨迹按顺序判定",chart.rules.orderedHits);
+            chart.rules.earlyHitLimitSeconds=EditorGUILayout.FloatField("普通圈提前上限（0 为不另限制）",chart.rules.earlyHitLimitSeconds);
             string[] names=Array.ConvertAll(chart.notes,n=>n.id+"   "+n.appearTime.ToString("0.0")+" → "+n.hitTime.ToString("0.0")+" s");
             selected=Mathf.Clamp(EditorGUILayout.Popup("选择 Note",selected,names),0,chart.notes.Length-1);
             var note=chart.notes[selected];
@@ -63,10 +65,18 @@ namespace MusicGame.MotionDemo.Editor
             note.y=EditorGUILayout.Slider("纵坐标 y（下 → 上）",note.y,0,1);
             note.radius=EditorGUILayout.Slider("目标半径 / 画面短边",note.radius,.02f,.25f);
             note.kind=(NoteKind)EditorGUILayout.EnumPopup("类型",note.kind);
+            note.phraseId=EditorGUILayout.TextField("动作分组",note.phraseId);
             if(note.kind==NoteKind.Cast) note.action=NoteAction.PhaseDefault;
             else note.action=(NoteAction)EditorGUILayout.EnumPopup("用途（跟随分段 / 轨迹 / 攻击 / 防御）",note.action);
             var effect=(RhythmWand.GameplayVFX.SpellVfxId)EditorGUILayout.EnumPopup("施法特效",note.SpellEffect);
             if(effect!=note.SpellEffect) note.spell=effect.ToString();
+            bool authored=!string.IsNullOrEmpty(note.beamTier);
+            bool useTier=EditorGUILayout.Toggle("按动作难度指定光束档位",authored);
+            if(!useTier) note.beamTier=null;
+            else {
+                var tier=note.AuthoredBeamTier??RhythmWand.GameplayVFX.BurstDamageTier.DarkPurple;
+                note.beamTier=((RhythmWand.GameplayVFX.BurstDamageTier)EditorGUILayout.EnumPopup("Perfect 光束档位",tier)).ToString();
+            }
             if(note.kind==NoteKind.Cast) EditorGUILayout.HelpBox("杖尖入圈并点击手机释放按钮。平和段还需本组普通 Note 全部命中才施法。",MessageType.Info);
             else if(note.action==NoteAction.Trace) EditorGUILayout.HelpBox("仅引导轨迹与计分，不发射魔法。",MessageType.Info);
             else if(note.action==NoteAction.Defense) EditorGUILayout.HelpBox("生成来自 Boss 的光弹；命中后抵御并碎解光弹，不攻击 Boss。",MessageType.Info);

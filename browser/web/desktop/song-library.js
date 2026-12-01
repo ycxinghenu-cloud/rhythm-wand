@@ -1,7 +1,7 @@
 // Preview music fades out on confirmation; the selected SongId remains available.
 const songs = [
-  { title: "Hedwig's Theme", subtitle: "海德薇主题曲 · 魔法之旅，由此开启" },
-  { title: "Harry's Wondrous World", subtitle: "哈利的奇妙世界 · 让奇迹随旋律发生" },
+  { title: "Hedwig's Theme", subtitle: "海德薇主题曲 · 中阶连环施法", playable: true },
+  { title: "Harry's Wondrous World", subtitle: "哈利的奇妙世界 · 进阶密集咒舞", playable: true },
   { title: "Christmas at Hogwarts", subtitle: "霍格沃茨的圣诞节 · 烛火与冬日的回响" }
 ].map((song) => ({
   ...song,
@@ -149,8 +149,8 @@ export function initSongLibrary({ onCancel, onSelect }) {
     get("song-title").textContent = songs[current].title;
     get("song-subtitle").textContent = songs[current].subtitle;
     get("select-song").setAttribute("aria-label", `选择此曲：${songs[current].title}`);
-    get("select-song").disabled = current !== 0;
-    get("select-song").textContent = current === 0 ? "选择此曲 ↗" : "仅供试听 · 暂无谱面";
+    get("select-song").disabled = !songs[current].playable;
+    get("select-song").textContent = songs[current].playable ? "选择此曲 ↗" : "仅供试听 · 暂无谱面";
   }
 
   function preview(index) {
@@ -188,7 +188,7 @@ export function initSongLibrary({ onCancel, onSelect }) {
   get("preview-toggle").addEventListener("click", togglePlayback);
   get("library-back").addEventListener("click", cancel);
   get("select-song").addEventListener("click", () => {
-    if (screen.hidden || current !== 0) return;
+    if (screen.hidden || !songs[current].playable) return;
     selected = current;
     fadeOutPreview();
     screen.hidden = true;

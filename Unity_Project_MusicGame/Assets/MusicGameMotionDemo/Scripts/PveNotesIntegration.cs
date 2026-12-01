@@ -118,8 +118,7 @@ namespace MusicGame.MotionDemo
             int p=result.PlayerId=="P2"?1:0;
             var point=wandCameras[p].WorldToViewportPoint(wands[p].WandTipWorldPosition);
             battle.CombatVfx.SetCastViewport(result.PlayerId,new Vector2(point.x,point.y));
-            var tier=result.Grade==NoteGrade.Perfect?BurstDamageTier.White:
-                result.Grade==NoteGrade.Great?BurstDamageTier.BrightYellow:BurstDamageTier.Magenta;
+            var tier=NoteSpellDifficulty.ResolveTier(game.DefinitionOf(result.NoteId),result.Grade);
             battle.CombatVfx.Play(spell,result.PlayerId,tier);
         }
         private void ChangeScene(int index)
