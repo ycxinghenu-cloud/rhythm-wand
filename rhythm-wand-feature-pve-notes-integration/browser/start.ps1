@@ -38,16 +38,24 @@ if (Get-NetTCPConnection -LocalPort 8766 -State Listen -ErrorAction SilentlyCont
 if (Get-NetUDPEndpoint -LocalPort 8767 -ErrorAction SilentlyContinue) {
     throw 'UDP 8767 is occupied by another process. Close that instance before starting.'
 }
-$oldPythonPath=$env:PYTHONPATH
-try {
-    $env:PYTHONPATH=Join-Path $PSScriptRoot 'vendor'
-    & $pythonPath -c 'import aiohttp, aiortc, aioice, qrcode, PIL' 2>$null
-    $dependenciesReady=$LASTEXITCODE -eq 0
-} catch { $dependenciesReady=$false } finally { $env:PYTHONPATH=$oldPythonPath }
+$pythonTag = & $pythonPath -c 'import sys, sysconfig; print(sys.implementation.cache_tag + chr(45) + sysconfig.get_platform())'
+if ($LASTEXITCODE -ne 0 -or $pythonTag -notmatch '^[a-zA-Z0-9_-]+$') { throw 'Could not identify the selected Python runtime.' }
+$vendorPath = if ($portableBuild) { Join-Path $PSScriptRoot 'vendor' } else { Join-Path $runtimeDir "vendor-$pythonTag" }
+function Test-WandDependencies {
+    $previousPythonPath = $env:PYTHONPATH
+    try {
+        $env:PYTHONPATH = $vendorPath
+        & $pythonPath -S -c 'import io, aiohttp, aiortc, aioice, qrcode; from PIL import Image; image = io.BytesIO(); qrcode.make(123).save(image, format=chr(80)+chr(78)+chr(71)); assert image.getvalue().startswith(bytes([137,80,78,71]))' 2>$null
+        return $LASTEXITCODE -eq 0
+    } catch { return $false } finally { $env:PYTHONPATH = $previousPythonPath }
+}
+$dependenciesReady = Test-WandDependencies
 if (-not $dependenciesReady) {
     if ($portableBuild) { throw 'Bundled connection components are incomplete. Extract the complete playable ZIP; do not install Python or use pip.' }
-    & $pythonPath -m pip install --target (Join-Path $PSScriptRoot 'vendor') -r (Join-Path $PSScriptRoot 'requirements.txt')
+    Write-Output 'Installing connection dependencies for the selected Python runtime (one-time setup)...'
+    & $pythonPath -m pip install --upgrade --target $vendorPath -r (Join-Path $PSScriptRoot 'requirements.txt')
     if ($LASTEXITCODE -ne 0) { throw 'Python dependencies could not be installed. Use Python 3.12 x64; see browser/README.md.' }
+    if (-not (Test-WandDependencies)) { throw 'Installed Python dependencies failed validation, including QR generation. See browser/README.md.' }
 }
 $started=@()
 function Remember-Process($process,[string]$executablePath) {
@@ -57,11 +65,12 @@ function Remember-Process($process,[string]$executablePath) {
 try {
     'http://127.0.0.1:8766' | Set-Content (Join-Path $runtimeDir 'public-url.txt') -Encoding ascii
     $prior=@{}
-    foreach ($name in @('WAND_LAN_IP','WAND_HTTP_PORT','WAND_POSE_PORT','WAND_ACK_PORT')) { $prior[$name]=[Environment]::GetEnvironmentVariable($name,'Process') }
+    foreach ($name in @('WAND_LAN_IP','WAND_HTTP_PORT','WAND_POSE_PORT','WAND_ACK_PORT','WAND_VENDOR_DIR')) { $prior[$name]=[Environment]::GetEnvironmentVariable($name,'Process') }
     try {
         $env:WAND_LAN_IP=$selectedLan.Address
         $env:WAND_HTTP_PORT='8766'; $env:WAND_POSE_PORT='5005'; $env:WAND_ACK_PORT='8767'
-        $relay=Start-Process -FilePath $pythonPath -ArgumentList @('-u',('"'+(Join-Path $PSScriptRoot 'relay.py')+'"')) -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $runtimeDir 'relay.log') -RedirectStandardError (Join-Path $runtimeDir 'relay-error.log')
+        $env:WAND_VENDOR_DIR=$vendorPath
+        $relay=Start-Process -FilePath $pythonPath -ArgumentList @('-S','-u',('"'+(Join-Path $PSScriptRoot 'relay.py')+'"')) -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $runtimeDir 'relay.log') -RedirectStandardError (Join-Path $runtimeDir 'relay-error.log')
     } finally { foreach ($name in $prior.Keys) { [Environment]::SetEnvironmentVariable($name,$prior[$name],'Process') } }
     Remember-Process $relay $pythonPath
     $ready=$false

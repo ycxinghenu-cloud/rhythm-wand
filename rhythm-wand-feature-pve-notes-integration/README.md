@@ -12,6 +12,12 @@
 - 手机 HTTPS 扫码、主动授权传感器，动作及按键通过局域网 WebRTC 传输；P1/P2 独立连接、校准、计分及断线恢复。
 - 保留屏幕瞄准和自然旋转。已撤下真手机反馈会乱飘的减漂移积分；新的“轻微抑抖”默认关闭，不承诺消除长期姿态漂移。
 
+## 谱面施法与命中反馈
+
+普通音符成功命中播放 `wand-tap`；按键音符成功命中播放 `spell-chime`。声音由电脑游戏播放，请检查游戏及系统输出音量；Miss 不播放。手机点击会立即显示按下反馈，只有电脑确认按键音符命中后才显示“命中”，支持振动的设备还会短振。
+
+`Unity_Project_MusicGame/Assets/StreamingAssets/Notes/practice-notes.json` 的 `spellSections` 按歌曲时间区分 `calm` 和 `climax`。平和段按键音符命中，且同组此前普通音符全部命中时施法；高潮段每个成功命中的音符都会施法。音符可用 `spell` 指定 `RuneBeam`、`FireZone`、`Protego` 或 `Heal`。
+
 ## 从源码运行
 
 电脑准备 Windows、**Unity 6000.3.24f1（Windows Build Support）**、**Python 3.12 x64**。Python 安装时加入 PATH；非默认安装位置可用 `WAND_PYTHON` 和 `WAND_UNITY_EDITOR` 指定对应程序路径。

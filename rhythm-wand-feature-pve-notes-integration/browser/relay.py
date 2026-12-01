@@ -2,13 +2,13 @@
 import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / 'vendor'))
+import os
+sys.path.insert(0, os.environ.get('WAND_VENDOR_DIR', str(ROOT / 'vendor')))
 import asyncio
 import io
 import json
 import logging
 import math
-import os
 import ipaddress
 import secrets
 import socket
@@ -89,6 +89,14 @@ async def phone(request):
 
 async def script(request):
     return web.FileResponse(ROOT / 'web' / 'orientation.mjs',headers={'Cache-Control':'no-store'})
+
+async def phone_asset(request):
+    assets = {
+        'logo.png': ROOT / 'web' / 'desktop' / 'pics' / 'Logo.png',
+        'mode-buttons.png': ROOT / 'web' / 'desktop' / 'images' / 'mode-buttons.png',
+        'mode-buttons-hover.png': ROOT / 'web' / 'desktop' / 'images' / 'mode-buttons-hover.png',
+    }
+    return web.FileResponse(assets[request.match_info['name']], headers={'Cache-Control': 'no-store'})
 
 def validate(data):
     if not isinstance(data,dict): return False
@@ -193,7 +201,8 @@ async def websocket(request):
     owner=request.query.get('client','')
     if len(owner)>80:raise web.HTTPBadRequest()
     ws=web.WebSocketResponse(heartbeat=10,max_msg_size=65536)
-    connection={'ws':ws,'owner':owner,'peer':None,'revoked':False}
+    connection={'ws':ws,'owner':owner,'peer':None,'revoked':False,
+                'pending_casts':{},'pose_channel':None,'feedback_channel':None}
     async with connection_lock:
         old=active_connections.get(player)
         if old is not None:
@@ -224,6 +233,10 @@ async def websocket(request):
         if cast_seq>last_cast_sequence:
             last_cast_sequence=cast_seq
             cast_event_counter+=1;current_cast_event=cast_event_counter
+            pending = connection['pending_casts']
+            if len(pending) >= 8:
+                del pending[next(iter(pending))]
+            pending[current_cast_event] = (cast_seq, time.monotonic())
         packet={'type':'browser-motion','roomId':'WEB','playerId':player,
                 'streamId':stream,'seq':data['seq'],'calibrationId':data['calibration'],
                 'alpha':data['alpha'],'beta':data['beta'],'gamma':data['gamma'],
@@ -269,6 +282,11 @@ async def websocket(request):
                     print('RTC state: '+json.dumps(diagnostics),flush=True)
                 @peer.on('datachannel')
                 def channel_open(channel):
+                    if channel.label == 'judgements':
+                        connection['feedback_channel'] = channel
+                        return
+                    if channel.label != 'pose':return
+                    connection['pose_channel'] = channel
                     diagnostics['dataChannel']=channel.readyState
                     @channel.on('message')
                     def channel_message(raw):
@@ -322,7 +340,16 @@ async def ack_loop():
             if not isinstance(ack,dict):continue
             player=ack.get('playerId')
             current=active_connections.get(player)
-            if current is None or ack.get('streamId')!=current.get('stream'):continue
+            if current is None or current['revoked'] or ack.get('streamId')!=current.get('stream'):continue
+            if ack.get('type') == 'cast-hit':
+                press = current['pending_casts'].pop(ack.get('eventId'), None)
+                if press is None or time.monotonic() - press[1] > .65:continue
+                channel = current['feedback_channel']
+                if channel is None or channel.readyState != 'open':
+                    channel = current['pose_channel']
+                if channel is not None and channel.readyState == 'open':
+                    channel.send(json.dumps({'type':'cast-hit','castSequence':press[0]}))
+                continue
             if ack.get('type')!='browser-ack':continue
             latest_ack[player]=ack;last_ack_time[player]=time.monotonic()
         except (ValueError,TypeError):pass
@@ -341,7 +368,9 @@ async def background(app):
 app=web.Application(client_max_size=2048)
 app.cleanup_ctx.append(background)
 app.add_routes([web.get('/info',info),web.get('/qr.png',qr),web.get('/pair',pair),
-                web.get('/phone',phone),web.get('/orientation.mjs',script),web.get('/ws',websocket)])
+                web.get('/phone',phone),web.get('/orientation.mjs',script),
+                web.get('/phone-assets/{name:logo\\.png|mode-buttons\\.png|mode-buttons-hover\\.png}',phone_asset),
+                web.get('/ws',websocket)])
 register_desktop_routes(app,local_only)
 if __name__=='__main__':
     print(f'Pairing: http://127.0.0.1:{HTTP_PORT}/pair',flush=True)

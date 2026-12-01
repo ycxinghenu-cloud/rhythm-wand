@@ -1,11 +1,19 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using RhythmWand.GameplayVFX;
 
 namespace MusicGame.MotionDemo.Notes
 {
     public enum NoteKind { Normal, Cast }
     public enum NoteGrade { Pending = -1, Perfect, Great, Good, Miss }
+
+    [Serializable]
+    public sealed class SpellSection
+    {
+        public float startTime;
+        public string phase;
+    }
 
     [Serializable]
     public sealed class NoteDefinition
@@ -18,6 +26,18 @@ namespace MusicGame.MotionDemo.Notes
         // Radius uses the SHORTER side of one player's viewport, not screen width.
         public float radius = .026f;
         public NoteKind kind;
+        // Exact chart spelling matches the VFX catalogue. An omitted value casts a beam.
+        public string spell;
+        public SpellVfxId SpellEffect
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(spell)) return SpellVfxId.RuneBeam;
+                if (Enum.TryParse(spell, out SpellVfxId value) && Enum.GetName(typeof(SpellVfxId), value) == spell)
+                    return value;
+                throw new ArgumentException($"Note {id} 的 spell 无效：{spell}");
+            }
+        }
         public Vector2 Position => new Vector2(x, y);
         public float ApproachSeconds => hitTime - appearTime;
         public NoteDefinition Copy() => (NoteDefinition)MemberwiseClone();
@@ -58,6 +78,7 @@ namespace MusicGame.MotionDemo.Notes
         public string musicResource = "";
         public NoteStyle style = new NoteStyle();
         public NoteRules rules = new NoteRules();
+        public SpellSection[] spellSections;
         public NoteDefinition[] notes = Array.Empty<NoteDefinition>();
 
         public void Validate()
@@ -68,6 +89,14 @@ namespace MusicGame.MotionDemo.Notes
             if (!string.IsNullOrEmpty(musicResource) &&
                 (musicResource.Contains("..") || musicResource.Contains(":") || musicResource.Contains("\\") || musicResource.StartsWith("/")))
                 throw new ArgumentException("音乐路径应相对于 Resources，且不含扩展名。");
+            float previous = -1;
+            foreach (var section in spellSections ?? Array.Empty<SpellSection>())
+            {
+                if (section == null || !Finite(section.startTime) || section.startTime < 0 ||
+                    section.startTime <= previous || (section.phase != "calm" && section.phase != "climax"))
+                    throw new ArgumentException("spellSections 需按非负起始秒数严格递增，phase 取 calm 或 climax。");
+                previous = section.startTime;
+            }
             var ids = new HashSet<string>();
             foreach (var note in notes)
             {
@@ -98,6 +127,7 @@ namespace MusicGame.MotionDemo.Notes
                 note.ApproachSeconds < .1f || note.ApproachSeconds > 30 ||
                 (note.kind != NoteKind.Normal && note.kind != NoteKind.Cast))
                 throw new ArgumentException("Note 的 id、时间、坐标、半径或类型无效。");
+            _ = note.SpellEffect;
         }
         public static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
         private static bool ValidColor(Color c) => Finite(c.r) && Finite(c.g) && Finite(c.b) && Finite(c.a) &&

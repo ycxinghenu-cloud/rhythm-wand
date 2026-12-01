@@ -4,6 +4,7 @@ Run with the same Python environment as relay.py:
     python browser/test_desktop_routes.py
 """
 import asyncio
+import io
 import os
 from pathlib import Path
 import sys
@@ -11,10 +12,11 @@ from urllib.parse import urlsplit, quote
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / 'vendor'))
+sys.path.insert(0, os.environ.get('WAND_VENDOR_DIR', str(ROOT / 'vendor')))
 os.environ['WAND_LAN_IP'] = ''
 os.environ['WAND_ACK_PORT'] = '0'
 from aiohttp.test_utils import TestServer, TestClient
+from PIL import Image
 import relay
 import battle_launcher
 
@@ -37,10 +39,20 @@ async def run():
                 assert response.status == 200
                 assert await response.read() == (ROOT / 'web/phone.html').read_bytes()
                 qr = await client.get('/qr.png?player=' + player)
-                assert qr.status == 200 and (await qr.read()).startswith(b'\x89PNG')
+                qr_data = await qr.read()
+                assert qr.status == 200 and qr_data.startswith(b'\x89PNG')
+                with Image.open(io.BytesIO(qr_data)) as image:
+                    image.verify()
             response = await client.get('/orientation.mjs')
             assert await response.read() == (ROOT / 'web/orientation.mjs').read_bytes()
-            print('PASS: desktop routes and legacy pair page; P1/P2 still serve the original phone and sensor module')
+            for name, path in (('logo.png', 'pics/Logo.png'), ('mode-buttons.png', 'images/mode-buttons.png'),
+                               ('mode-buttons-hover.png', 'images/mode-buttons-hover.png')):
+                response = await client.get('/phone-assets/' + name, headers={'Host': 'public-tunnel.example'})
+                assert response.status == 200
+                assert await response.read() == (ROOT / 'web/desktop' / path).read_bytes()
+            response = await client.get('/phone-assets/host.html', headers={'Host': 'public-tunnel.example'})
+            assert response.status == 404
+            print('PASS: desktop routes, P1/P2 phone page and explicitly shared phone artwork')
 
             for path in (ROOT / 'web/desktop').rglob('*'):
                 if not path.is_file() or path.name == 'host.html':

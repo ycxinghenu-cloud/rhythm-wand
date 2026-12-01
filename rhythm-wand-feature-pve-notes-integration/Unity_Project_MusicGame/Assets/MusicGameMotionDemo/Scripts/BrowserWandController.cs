@@ -37,7 +37,7 @@ namespace MusicGame.MotionDemo
         private Vector3 lastPosition;
         private long lastSequence = -1;
         private long latestMotionSequence = -1;
-        private long latestCastEventId = -1;
+        private MotionPacket latestCastPacket;
         private float lastUpdateDelta = 1f / 60f;
         private float visualSpeed;
         private bool hasPose;
@@ -135,7 +135,16 @@ namespace MusicGame.MotionDemo
         public Vector3 LatestLinearAcceleration => Vector3.zero;
         public Vector2 LatestPlanarAcceleration => new Vector2(virtualVelocity.x, virtualVelocity.y);
         public long LatestMotionSequence => latestMotionSequence;
-        public long LatestCastSequence => latestCastEventId;
+        public long LatestCastSequence => latestCastPacket == null ? -1 :
+            (latestCastPacket.eventId != 0 ? latestCastPacket.eventId : latestCastPacket.clientTimestamp);
+
+        public void ConfirmCastHit(long eventId)
+        {
+            if (latestCastPacket == null || latestCastPacket.eventId != eventId || receiver == null) return;
+            if (receiver.TryGetSample(playerId, out var sample) && sample.StreamId == latestCastPacket.streamId
+                && sample.CalibrationId == latestCastPacket.calibrationId)
+                receiver.SendCastHit(latestCastPacket);
+        }
         public Vector3 WandTipWorldPosition => wandTip != null ? wandTip.position : transform.position;
         public bool HasLinearAcceleration => false;
 
@@ -195,7 +204,7 @@ namespace MusicGame.MotionDemo
             }
             else browser.Step(Time.unscaledDeltaTime,false);
             while (receiver != null && receiver.TryConsumeCast(playerId, out var castPacket))
-                latestCastEventId = castPacket.eventId != 0 ? castPacket.eventId : castPacket.clientTimestamp;
+                latestCastPacket = castPacket;
 
             if (!TryGetFreshPacket(out var packet))
             {
