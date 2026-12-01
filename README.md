@@ -12,6 +12,23 @@
 - 手机 HTTPS 扫码、主动授权传感器，动作及按键通过局域网 WebRTC 传输；P1/P2 独立连接、校准、计分及断线恢复。
 - 保留屏幕瞄准和自然旋转。已撤下真手机反馈会乱飘的减漂移积分；新的“轻微抑抖”默认关闭，不承诺消除长期姿态漂移。
 
+## 谱面施法与命中音效
+
+编辑 `Unity_Project_MusicGame/Assets/StreamingAssets/Notes/practice-notes.json`。顶层 `spellSections` 按歌曲秒数递增填写，阶段从起点生效，持续到下一个起点。每个 Note 以自己的 `hitTime` 决定归属。未配置的旧谱面、首个起点之前均使用平和规则。
+
+```json
+"spellSections": [
+  { "startTime": 0, "phase": "calm" },
+  { "startTime": 79.1, "phase": "climax" },
+  { "startTime": 96.17, "phase": "calm" }
+]
+```
+
+- 平和段的每个按键 Note 检查同段内、上一个按键 Note 之后的普通 Note。全部命中且本次按键命中才施法。漏击只影响这一组；无前置普通 Note 时只需按键命中。判定窗口重叠时先记录成功按键，待前置普通 Note 全部结算后决定是否施法。同拍的 Note 按 id 的序数顺序排列。
+- 高潮段的普通和按键 Note 各自命中即施法。两位玩家分别计算。计分、手机按键命中振动和圆圈的命中反馈按各自的判定触发。
+- 在 `notes` 内的单个音符对象增加 `"spell": "RuneBeam"`。可选 `RuneBeam`（光束，默认）、`FireZone`（火区）、`Protego`（护盾）、`Heal`（治疗）。指定的效果在达到施法条件时播放。Unity 的 **Tools → Rhythm Wand → Note Layout Editor → 施法特效** 也可逐个选择。
+- 音效接入点为 `ShrinkingNoteGame.NoteHitSoundRequested`（参数 `NoteJudgement`）。每次成功命中触发一次，含玩家、Note ID、类型和等级。当前没有播放订阅者；以后可以按 `Kind` 或 `Grade` 选音色。如需仅在成功施法时播放另一种声音，订阅 `SpellCast(result, spell)`。
+
 ## 从源码运行
 
 电脑准备 Windows、**Unity 6000.3.24f1（Windows Build Support）**、**Python 3.12 x64**。Python 安装时加入 PATH；非默认安装位置可用 `WAND_PYTHON` 和 `WAND_UNITY_EDITOR` 指定对应程序路径。

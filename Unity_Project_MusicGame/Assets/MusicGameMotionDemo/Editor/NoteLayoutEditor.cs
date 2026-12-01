@@ -52,7 +52,9 @@ namespace MusicGame.MotionDemo.Editor
             note.y=EditorGUILayout.Slider("纵坐标 y（下 → 上）",note.y,0,1);
             note.radius=EditorGUILayout.Slider("目标半径 / 画面短边",note.radius,.02f,.25f);
             note.kind=(NoteKind)EditorGUILayout.EnumPopup("类型",note.kind);
-            if(note.kind==NoteKind.Cast) EditorGUILayout.HelpBox("Cast 是预留的按键型 Note，可用鼠标左键测试。现有手机页尚未接入释放按钮，手机试玩请使用 Normal。",MessageType.Warning);
+            var effect=(RhythmWand.GameplayVFX.SpellVfxId)EditorGUILayout.EnumPopup("施法特效",note.SpellEffect);
+            if(effect!=note.SpellEffect) note.spell=effect.ToString();
+            if(note.kind==NoteKind.Cast) EditorGUILayout.HelpBox("杖尖入圈并点击手机释放按钮。平和段还需本组普通 Note 全部命中才施法。",MessageType.Info);
             chart.style.targetColor=EditorGUILayout.ColorField("内圈颜色",chart.style.targetColor);
             chart.style.approachColor=EditorGUILayout.ColorField("外圈颜色",chart.style.approachColor);
             chart.style.approachScale=EditorGUILayout.Slider("外圈起始倍数",chart.style.approachScale,1.1f,5f);

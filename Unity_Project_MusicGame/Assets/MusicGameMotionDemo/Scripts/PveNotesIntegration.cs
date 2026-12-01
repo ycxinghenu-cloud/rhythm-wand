@@ -65,7 +65,7 @@ namespace MusicGame.MotionDemo
             light.cullingMask=(1<<30)|(1<<31);light.transform.rotation=Quaternion.Euler(45,-30,0);
             game=gameObject.AddComponent<ShrinkingNoteGame>();
             game.Configure(wands[0],wandCameras[0],wands[1],wandCameras[1]);
-            game.NoteJudged+=OnJudged;
+            game.SpellCast+=OnSpellCast;
             game.SceneSelected+=ChangeScene;
             game.ReturnRequested+=ReturnToMenu;
             SceneManager.sceneLoaded+=OnSceneLoaded;
@@ -112,15 +112,15 @@ namespace MusicGame.MotionDemo
             if(appliedMode!=battle.Mode) ApplyPresentation(battle.Mode=="single");
             for(int p=0;p<2;p++) battle.GetPlayerStats("P"+(p+1)).SetValues(game.GetScore(p),game.GetCombo(p));
         }
-        private void OnJudged(NoteJudgement result)
+        private void OnSpellCast(NoteJudgement result, SpellVfxId spell)
         {
-            if(!bound||!battle||!battle.CombatVfx||result.Grade==NoteGrade.Miss) return;
+            if(!bound||!battle||!battle.CombatVfx) return;
             int p=result.PlayerId=="P2"?1:0;
             var point=wandCameras[p].WorldToViewportPoint(wands[p].WandTipWorldPosition);
             battle.CombatVfx.SetCastViewport(result.PlayerId,new Vector2(point.x,point.y));
             var tier=result.Grade==NoteGrade.Perfect?BurstDamageTier.White:
                 result.Grade==NoteGrade.Great?BurstDamageTier.BrightYellow:BurstDamageTier.Magenta;
-            battle.CombatVfx.Play(game.KindOf(result.NoteId)==NoteKind.Cast?SpellVfxId.FireZone:SpellVfxId.RuneBeam,result.PlayerId,tier);
+            battle.CombatVfx.Play(spell,result.PlayerId,tier);
         }
         private void ChangeScene(int index)
         {

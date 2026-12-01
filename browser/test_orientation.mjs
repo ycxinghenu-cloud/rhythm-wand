@@ -2,7 +2,8 @@ import vm from 'node:vm';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const elements=new Map(),handlers={};
-let now=100,socket,direct,frame,tick,orientationRequests=0,motionRequests=0;
+let now=100,socket,direct,feedback,frame,tick,orientationRequests=0,motionRequests=0;
+const vibrations=[];
 const timers=new Map(),sockets=[],peers=[];let timerId=0;
 async function flush(){await new Promise(r=>setImmediate(r));}
 async function retry(){const [id,fn]=timers.entries().next().value;timers.delete(id);fn();await flush();}
@@ -15,6 +16,10 @@ class Socket {
 class Peer {
   constructor(){this.iceGatheringState='complete';this.connectionState='new';this.iceConnectionState='new';peers.push(this);}
   createDataChannel(label,options){
+    if(label==='judgements'){
+      assert.equal(options.ordered,false);assert.equal(options.maxRetransmits,undefined);
+      feedback={readyState:'open'};return feedback;
+    }
     assert.equal(options.ordered,false);assert.equal(options.maxRetransmits,0);
     direct={readyState:'open',bufferedAmount:0,sent:[],send(raw){this.sent.push(JSON.parse(raw));}};return direct;
   }
@@ -30,6 +35,7 @@ const context=vm.createContext({
   DeviceOrientationEvent:{requestPermission(){orientationRequests++;return Promise.resolve('granted');}},
   DeviceMotionEvent:{requestPermission(){motionRequests++;return Promise.resolve('granted');}},
   performance:{now:()=>now},crypto:{randomUUID:()=> 'test-session'},WebSocket:Socket,RTCPeerConnection:Peer,
+  navigator:{vibrate(ms){vibrations.push(ms);return true;}},
   requestAnimationFrame(fn){frame=fn;},setInterval(fn){tick=fn;},
   setTimeout(fn){timers.set(++timerId,fn);return timerId;},clearTimeout(id){timers.delete(id);}
 });
@@ -147,6 +153,12 @@ elements.get('cast').onclick();
 assert.equal(poses().length,clicksBefore+1,'A click sends immediately over the existing LAN channel');
 const cast=poses().at(-1).castSequence;
 assert.ok(cast>0);assert.equal(poses().at(-1).castAgeMs,0);
+const receipt=sequence=>({data:JSON.stringify({type:'cast-hit',castSequence:sequence})});
+await socket.onmessage(receipt(cast));feedback.onmessage(receipt(cast+1));
+assert.deepEqual(vibrations,[],'A tap, a public message or an unmatched reply cannot vibrate');
+feedback.onmessage(receipt(cast));direct.onmessage(receipt(cast));
+assert.deepEqual(vibrations,[30],'A confirmed local Cast vibrates once, even if the reply repeats');
+assert.equal(elements.get('cast').textContent,'✓ 施法命中');
 now+=17;handlers.deviceorientation(pose);
 assert.equal(poses().at(-1).castSequence,cast,'Short redundancy repeats same id, never a new click');
 now+=130;handlers.deviceorientation(pose);
@@ -154,6 +166,9 @@ assert.equal(poses().at(-1).castSequence,undefined,'A click expires, it cannot s
 elements.get('cast').onclick();assert.equal(poses().at(-1).castSequence,cast+1);
 elements.get('calibrate').onclick();now+=17;handlers.deviceorientation(pose);
 assert.equal(poses().at(-1).castSequence,undefined,'Calibration clears any pending press');
+feedback.onmessage(receipt(cast+1));assert.deepEqual(vibrations,[30]);
+assert.equal(elements.get('cast').textContent,'释放 · NOTE');
+const oldFeedback=feedback;
 elements.get('cast').onclick();context.document.hidden=true;handlers.visibilitychange();
 assert.equal(elements.get('cast').disabled,true);
 const countBeforeHiddenClick=poses().length;elements.get('cast').onclick();
@@ -161,5 +176,15 @@ assert.equal(poses().length,countBeforeHiddenClick,'Hidden page cannot send a pr
 context.document.hidden=false;handlers.visibilitychange();socket.onopen();await flush();
 direct.onopen();pong();now+=17;handlers.deviceorientation(pose);
 assert.equal(poses().at(-1).castSequence,undefined,'Foreground reconnect cannot replay the previous press');
+elements.get('cast').onclick();const currentPress=poses().at(-1).castSequence;
+oldFeedback.onmessage(receipt(currentPress));feedback.onmessage(receipt(cast+2));
+assert.deepEqual(vibrations,[30],'Old peers and old presses cannot pulse the reconnected phone');
+now+=700;feedback.onmessage(receipt(currentPress));assert.deepEqual(vibrations,[30],'Late feedback is discarded');
+delete context.navigator.vibrate;
+handlers.deviceorientation(pose);
+elements.get('cast').onclick();feedback.onmessage(receipt(poses().at(-1).castSequence));
+assert.equal(elements.get('cast').textContent,'✓ 施法命中','A phone without vibration still receives hit feedback');
+now+=400;tick();assert.equal(elements.get('cast').textContent,'释放 · NOTE');
 assert.equal(sockets.flatMap(s=>s.sent).filter(p=>p.castSequence).length,0,'Cast is never sent through public signaling');
 console.log('PASS: LAN Cast button, redundant id, expiration, calibration and background replay protection');
+console.log('PASS: confirmed Cast vibration, visual fallback, duplicate, stale and cross-session feedback');

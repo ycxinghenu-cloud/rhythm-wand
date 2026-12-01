@@ -44,6 +44,7 @@ async def run(address):
                                env=env, stdout=log, stderr=log)
     base = f'http://127.0.0.1:{http_port}'
     peers = []; sockets = []
+    hit_replies = {}
     owner = str(uuid.uuid4())
     try:
         async with ClientSession() as client:
@@ -63,6 +64,11 @@ async def run(address):
                 pc = RTCPeerConnection(RTCConfiguration(iceServers=[])); peers.append(pc)
                 dc = pc.createDataChannel('pose', ordered=False, maxRetransmits=0)
                 opened = asyncio.Event(); messages = asyncio.Queue()
+                feedback = pc.createDataChannel('judgements', ordered=False)
+                feedback_open = asyncio.Event()
+                feedback.on('open', feedback_open.set)
+                hit_replies[dc] = asyncio.Queue()
+                feedback.on('message', lambda raw: hit_replies[dc].put_nowait(json.loads(raw)))
                 dc.on('open', opened.set)
                 dc.on('message', lambda raw: messages.put_nowait(json.loads(raw)))
                 await pc.setLocalDescription(await pc.createOffer())
@@ -90,6 +96,7 @@ async def run(address):
                     await ws.send_json({'type':'ice-candidate','candidate':None})
                 await pc.setRemoteDescription(RTCSessionDescription(sdp=answer['sdp'],type='answer'))
                 await asyncio.wait_for(opened.wait(),5)
+                await asyncio.wait_for(feedback_open.wait(),5)
                 dc.send(json.dumps({'type':'ping','sent':1}))
                 assert await asyncio.wait_for(messages.get(),2) == {'type':'pong','sent':1}
                 return dc
@@ -205,6 +212,21 @@ async def run(address):
             channel2.send(json.dumps(click_p2));p2_click,_=await receive_pose(click_p2,'P2')
             assert p2_click['eventId']>next_click['eventId']
             print('PASS: Cast LAN transport, repeat id, separate clicks, expiry and independent P2 presses')
+            async def confirm(packet):
+                message = {key:packet[key] for key in ('playerId','streamId','eventId')}
+                await loop.sock_sendto(udp,json.dumps(dict(message,type='cast-hit')).encode(),('127.0.0.1',ack_port))
+            assert hit_replies[current].empty() and hit_replies[channel2].empty()
+            await confirm(dict(next_click,streamId=packet1['streamId']))   # P1 before reconnect
+            await confirm(dict(next_click,playerId='P2',streamId=p2_click['streamId']))
+            await confirm(plain)                                        # a pose without a press
+            await confirm(next_click);await confirm(next_click);await confirm(p2_click)
+            assert await asyncio.wait_for(hit_replies[current].get(),1)=={'type':'cast-hit','castSequence':2}
+            assert await asyncio.wait_for(hit_replies[channel2].get(),1)=={'type':'cast-hit','castSequence':1}
+            await asyncio.sleep(.7)
+            await confirm(first_click)                                  # expired, even on its original stream
+            await asyncio.sleep(.05)
+            assert hit_replies[current].empty() and hit_replies[channel2].empty()
+            print('PASS: confirmed hits use independent reliable LAN channels; no wrong, stale or duplicate replies')
             async with client.get(base+'/phone?token=wrong') as response: assert response.status==403
             try: await client.ws_connect(base+f'/ws?token={token}&player=P2',headers={'Origin':'https://unrelated.example'})
             except WSServerHandshakeError as error: assert error.status==403

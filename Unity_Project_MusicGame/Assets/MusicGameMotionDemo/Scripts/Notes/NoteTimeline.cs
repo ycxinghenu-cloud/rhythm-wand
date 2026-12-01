@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using RhythmWand.GameplayVFX;
 
 namespace MusicGame.MotionDemo.Notes
 {
@@ -11,6 +12,9 @@ namespace MusicGame.MotionDemo.Notes
         {
             public NoteDefinition Note { get; internal set; }
             public NoteGrade Grade { get; internal set; } = NoteGrade.Pending;
+            internal int SpellSectionIndex;
+            internal bool InClimax;
+            internal NoteJudgement Result;
             public double JudgedAt { get; internal set; }
             public float ApproachSeconds { get; internal set; }
             public float LateWindowSeconds { get; internal set; }
@@ -38,6 +42,9 @@ namespace MusicGame.MotionDemo.Notes
         private const double TimeTolerance = .000001; // float chart times / boundary arithmetic
         public IReadOnlyList<Entry> Entries => entries;
         public event Action<NoteJudgement> Judged;
+        public event Action<NoteJudgement, SpellVfxId> SpellCast;
+        private SpellSection[] spellSections;
+        private readonly List<Entry> waitingCasts = new List<Entry>();
         public int JudgedCount { get; private set; }
         public bool Completed => entries.Count > 0 && JudgedCount == entries.Count;
 
@@ -45,7 +52,8 @@ namespace MusicGame.MotionDemo.Notes
         {
             chart.Validate();
             if (approachSeconds.HasValue) ValidateApproach(approachSeconds.Value);
-            entries.Clear(); ids.Clear(); player = playerId;
+            entries.Clear(); ids.Clear(); waitingCasts.Clear(); player = playerId;
+            spellSections = chart.spellSections ?? Array.Empty<SpellSection>();
             rules = JsonUtility.FromJson<NoteRules>(JsonUtility.ToJson(chart.rules));
             approachOverride = approachSeconds;
             lastTime = -1; JudgedCount = 0; hasPrevious = false;
@@ -60,6 +68,10 @@ namespace MusicGame.MotionDemo.Notes
             if (note.appearTime < lastTime || !ids.Add(note.id)) throw new ArgumentException("Note id 已存在或出现时间已经过去。");
             var entry = new Entry { Note = note.Copy(), ApproachSeconds = note.ApproachSeconds,
                 LateWindowSeconds = rules.WindowSeconds(note.kind) };
+            int section = spellSections.Length - 1;
+            while (section >= 0 && spellSections[section].startTime > note.hitTime) section--;
+            entry.SpellSectionIndex = section;
+            entry.InClimax = section >= 0 && spellSections[section].phase == "climax";
             // Queued near-term notes retain their authored timing if an override would backdate their appearance.
             if (approachOverride.HasValue && PreviewStart(note, approachOverride.Value) >= lastTime)
                 ApplyApproach(entry, approachOverride.Value);
@@ -161,12 +173,45 @@ namespace MusicGame.MotionDemo.Notes
             previousPosition = input.Position; previousViewport = viewportSize; hasPrevious = true; lastTime = songTime;
             // Commit state before invoking observers (score/Boss/VFX); no double judgement.
             foreach (var result in results) Judged?.Invoke(result);
+            if (results.Count > 0) ResolveSpells();
+        }
+
+        private enum PhraseStatus { Waiting, Failed, Complete }
+
+        private void ResolveSpells()
+        {
+            for (int i = 0; i < waitingCasts.Count;)
+            {
+                var cast = waitingCasts[i];
+                var prerequisite = cast.InClimax ? PhraseStatus.Complete : CheckPhrase(cast);
+                if (prerequisite == PhraseStatus.Waiting) { i++; continue; }
+                waitingCasts.RemoveAt(i);
+                if (prerequisite == PhraseStatus.Complete)
+                    SpellCast?.Invoke(cast.Result, cast.Note.SpellEffect);
+            }
+        }
+
+        // Use chart order, since overlapping windows can resolve in a different order.
+        private PhraseStatus CheckPhrase(Entry cast)
+        {
+            bool pending = false;
+            for (int i = entries.IndexOf(cast) - 1; i >= 0; i--)
+            {
+                var prior = entries[i];
+                if (prior.SpellSectionIndex != cast.SpellSectionIndex || prior.Note.kind == NoteKind.Cast) break;
+                if (prior.Grade == NoteGrade.Miss) return PhraseStatus.Failed;
+                if (prior.Grade == NoteGrade.Pending) pending = true;
+            }
+            return pending ? PhraseStatus.Waiting : PhraseStatus.Complete;
         }
 
         private void Finish(Entry entry, NoteGrade grade, double at, float error, List<NoteJudgement> results)
         {
             entry.Grade = grade; entry.JudgedAt = at; JudgedCount++;
-            results.Add(new NoteJudgement(player,entry.Note,grade,at,error));
+            entry.Result = new NoteJudgement(player, entry.Note, grade, at, error);
+            results.Add(entry.Result);
+            if (grade != NoteGrade.Miss && (entry.InClimax || entry.Note.kind == NoteKind.Cast))
+                waitingCasts.Add(entry);
         }
         private static NoteGrade TimeGrade(double error, float perfect, float great) =>
             error <= perfect + TimeTolerance ? NoteGrade.Perfect : error <= great + TimeTolerance ? NoteGrade.Great : NoteGrade.Good;

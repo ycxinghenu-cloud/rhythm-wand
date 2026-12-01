@@ -38,6 +38,7 @@ namespace MusicGame.MotionDemo.Notes
         private string loadError = "";
         private Canvas canvas;
         private AudioSource musicSource;
+
         private const string ApproachPreference = "RhythmWand.NotePractice.ApproachSeconds";
         private const string TimingPreference = "RhythmWand.NotePractice.Timing.";
         private float approachSeconds = .8f;
@@ -45,6 +46,8 @@ namespace MusicGame.MotionDemo.Notes
         private bool timingOverride, timingSettingsOpen;
 
         public event Action<NoteJudgement> NoteJudged;
+        public event Action<NoteJudgement> NoteHitSoundRequested;
+        public event Action<NoteJudgement, RhythmWand.GameplayVFX.SpellVfxId> SpellCast;
         public bool ShowDiagnostics { get; private set; }
         public string ChartPath => Path.Combine(Application.streamingAssetsPath,"Notes","practice-notes.json");
         public double SongTime => clock?.SongTime ?? 0;
@@ -84,6 +87,7 @@ namespace MusicGame.MotionDemo.Notes
                 panels[p].offsetMin=panels[p].offsetMax=Vector2.zero;
                 cursors[p]=CreateGraphic(p,"Wand Tip Cursor");
                 int player=p; timelines[p].Judged+=r=>OnJudged(player,r);
+                timelines[p].SpellCast += (result, spell) => SpellCast?.Invoke(result, spell);
             }
             configured=true;
             ReloadChart();
@@ -355,6 +359,13 @@ namespace MusicGame.MotionDemo.Notes
             if(!scores[p].Add(result)) return;
             int points=NoteScore.PointsFor(result.Grade);
             lastResults[p]=result.Grade+(points>0?" +"+points:"");
+            if (points > 0)
+            {
+                bool isCast = result.Kind == NoteKind.Cast;
+                NoteHitSoundRequested?.Invoke(result);
+                if (isCast && !mousePreview && inputs[p] is BrowserWandController wand)
+                    wand.ConfirmCastHit(castSequence[p]);
+            }
             NoteJudged?.Invoke(result);
         }
         private MagicNoteGraphic CreateGraphic(int p,string label)
