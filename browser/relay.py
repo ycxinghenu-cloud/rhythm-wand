@@ -19,6 +19,7 @@ from aiortc import RTCPeerConnection, RTCSessionDescription, RTCConfiguration
 from aiortc.sdp import candidate_from_sdp
 from aioice import ice as aioice_ice, mdns
 from lan_rtc import configure_lan
+from desktop_routes import register_desktop_routes
 
 RUNTIME = ROOT / 'runtime'
 RUNTIME.mkdir(exist_ok=True)
@@ -28,6 +29,7 @@ last_ack_time = {}
 active_connections = {}
 connection_lock = asyncio.Lock()
 pose_count = 0
+cast_event_counter = int(time.time()*1000)
 rtc_diagnostics = {'P1':{},'P2':{}}
 LAN_IP = os.environ.get('WAND_LAN_IP','')
 HTTP_PORT = int(os.environ.get('WAND_HTTP_PORT','8766'))
@@ -79,7 +81,7 @@ async def qr(request):
 
 async def pair(request):
     local_only(request)
-    return web.FileResponse(ROOT/'web'/'pair.html',headers={'Cache-Control':'no-store'})
+    return web.FileResponse(ROOT/'web'/'desktop'/'host.html',headers={'Cache-Control':'no-store'})
 
 async def phone(request):
     if request.query.get('token') != TOKEN: raise web.HTTPForbidden(text='Link expired. Scan the new QR code.')
@@ -102,6 +104,10 @@ def validate(data):
             n=data.get(key)
             if type(n) not in (int,float) or not math.isfinite(n) or abs(n)>100:return False
     if 'sampleTime' in data and (type(data['sampleTime']) not in (int,float) or not math.isfinite(data['sampleTime']) or data['sampleTime']<0):return False
+    if 'castSequence' in data:
+        if type(data['castSequence']) is not int or not 0<=data['castSequence']<2147483647:return False
+        age=data.get('castAgeMs')
+        if type(age) not in (int,float) or not math.isfinite(age) or age<0 or age>120:return False
     return True
 
 def lan_answer(sdp):
@@ -203,21 +209,28 @@ async def websocket(request):
     diagnostics=dict(signaling='connected',dataChannel='not-created',directMessages=0,resolvedPhoneCandidates=[])
     rtc_diagnostics[player]=diagnostics
     last_seq=-1;session=None;peer=None;last_direct=0
+    last_cast_sequence=0;current_cast_event=0
     stream=secrets.token_hex(12)
     connection['stream']=stream
     candidate_task=None;candidate_queue=asyncio.Queue(maxsize=64);candidate_count=0
     def receive_pose(data):
-        nonlocal last_seq,session
-        global pose_count
+        nonlocal last_seq,session,last_cast_sequence,current_cast_event
+        global pose_count,cast_event_counter
         if connection['revoked'] or not validate(data):return
         if session is None:session=data['session']
         if data['session']!=session or data['seq']<=last_seq:return
         last_seq=data['seq']
+        cast_seq=data.get('castSequence',0)
+        if cast_seq>last_cast_sequence:
+            last_cast_sequence=cast_seq
+            cast_event_counter+=1;current_cast_event=cast_event_counter
         packet={'type':'browser-motion','roomId':'WEB','playerId':player,
                 'streamId':stream,'seq':data['seq'],'calibrationId':data['calibration'],
                 'alpha':data['alpha'],'beta':data['beta'],'gamma':data['gamma'],
                 'sampleTime':data.get('sampleTime',time.monotonic()),
                 'serverTimestamp':int(time.time()*1000),'ackPort':ACK_PORT,
+                'eventId':current_cast_event if cast_seq and cast_seq==last_cast_sequence else 0,
+                'castAgeMs':data.get('castAgeMs',0),
                 'acceleration':{'available':data.get('motion',False),
                     'x':data.get('ax',0) if data.get('motion') else 0,
                     'y':data.get('ay',0) if data.get('motion') else 0,
@@ -329,6 +342,7 @@ app=web.Application(client_max_size=2048)
 app.cleanup_ctx.append(background)
 app.add_routes([web.get('/info',info),web.get('/qr.png',qr),web.get('/pair',pair),
                 web.get('/phone',phone),web.get('/orientation.mjs',script),web.get('/ws',websocket)])
+register_desktop_routes(app,local_only)
 if __name__=='__main__':
     print(f'Pairing: http://127.0.0.1:{HTTP_PORT}/pair',flush=True)
     web.run_app(app,host='127.0.0.1',port=HTTP_PORT,access_log=None)

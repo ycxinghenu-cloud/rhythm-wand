@@ -23,7 +23,8 @@ namespace MusicGame.MotionDemo.Editor
         private static void Call(object target, string name) => target.GetType().GetMethod(name,BindingFlags.NonPublic|BindingFlags.Instance).Invoke(target,null);
 
         [MenuItem("Tools/Motion Demo/Check Browser Control")]
-        public static void Run()
+        public static void Run() => Run(true);
+        public static void Run(bool validateLegacyChartReach)
         {
             var mapper=new BrowserPoseMapper();
             Require(Quaternion.Angle(BrowserPoseMapper.ToUnity(359,0,0),BrowserPoseMapper.ToUnity(1,0,0))<2.01f,"orientation wraparound");
@@ -59,9 +60,128 @@ namespace MusicGame.MotionDemo.Editor
             Require(mapper.Offset.magnitude<.001f,"tracking loss removes forcing");
             mapper.Recenter(Sample(630,20,56));
             Require(mapper.Offset==Vector3.zero && Quaternion.Angle(mapper.Rotation,Quaternion.identity)<.01f,"manual recenter");
+            CheckMovementDirections();
+            CheckSampleContinuity();
+            CheckGripAssistance();
             CheckBrowserReceiver();
-            MotionDemoFirstPersonChecks.CheckLayout();
-            Debug.Log($"BROWSER CONTROL CHECKS PASS: pure translation {moved:F4}; calibration, drift, bounds, gap, two players, browser-only packets, player isolation, reconnect, split-screen layout");
+            MotionDemoFirstPersonChecks.CheckLayout(validateLegacyChartReach);
+            Debug.Log($"BROWSER CONTROL CHECKS PASS: pure translation {moved:F4}; original relative rotation, assisted upward/diagonal reach, repeated swing return, calibration, bounds, gap, two players, browser-only packets, player isolation, reconnect, split-screen layout");
+        }
+
+        private static void CheckMovementDirections()
+        {
+            // Regression against rhythm-wand's device-relative calibration, including
+            // non-commuting pitch/roll/heading changes which the level-frame version changed.
+            foreach(var neutral in new[]{new Vector3(30,65,10),new Vector3(350,80,-15),new Vector3(120,45,20)})
+            {
+                var mapper=new BrowserPoseMapper();
+                MotionPacket Pose(int seq,float pitch,float roll,float heading)
+                {
+                    var p=Sample(seq,0,pitch);p.gamma=roll;p.alpha=heading;return p;
+                }
+                Feed(mapper,Pose(1,neutral.y,neutral.z,neutral.x));
+                var initial=BrowserPoseMapper.ToUnity(neutral.x,neutral.y,neutral.z);
+                Feed(mapper,Pose(2,neutral.y+15,neutral.z-20,neutral.x+7));
+                var expected=Quaternion.Inverse(initial)*BrowserPoseMapper.ToUnity(neutral.x+7,neutral.y+15,neutral.z-20);
+                Require(Quaternion.Angle(mapper.Rotation,expected)<.05f,"original calibrated relative rotation preserved");
+                Feed(mapper,Pose(3,neutral.y,neutral.z,neutral.x));
+                Require(Quaternion.Angle(mapper.Rotation,Quaternion.identity)<.05f,"returning to calibrated pose returns to upright");
+            }
+            var raised=new BrowserPoseMapper();Feed(raised,Sample(1,0,70));
+            float Height(BrowserPoseMapper mapper)
+            {
+                var tip=new Vector3(0,-.43f,1.55f)+mapper.Offset+
+                    BrowserWandController.GripAssist(mapper.Rotation,new Vector2(.15f,.25f))+mapper.Rotation*Vector3.up*.64f;
+                return tip.y/tip.z;
+            }
+            float before=Height(raised);Feed(raised,Sample(2,0,85));
+            Require(Height(raised)>before+.03f && Height(raised)<before+.07f,
+                "small upward pitch retains a modest lift without the prior excessive boost");
+            raised.Reset();Feed(raised,Sample(1,0,70));
+            for(int i=2;i<=19;i++) {var p=Sample(i,0,70);p.acceleration.y=2;Feed(raised,p);}
+            Require(raised.Offset.y>.025f && Height(raised)>before,"phone-up along calibrated screen-top moves grip and tip up");
+
+            // Repeated swings must return rather than integrate an ever-growing offset.
+            var repeat=new BrowserPoseMapper();Feed(repeat,Sample(1,0,70));int seq=2;
+            for(int cycle=0;cycle<12;cycle++)
+            {
+                for(int step=0;step<24;step++)
+                {
+                    float wave=Mathf.Sin(step*Mathf.PI/23);
+                    var p=Sample(seq++,wave*2,70+wave*20);
+                    p.gamma=wave*12;p.acceleration.y=step<12?3:-3;Feed(repeat,p);
+                }
+                for(int still=0;still<180;still++) Feed(repeat,Sample(seq++,0,70));
+                Require(repeat.Offset.magnitude<.002f && repeat.Velocity.magnitude<.01f &&
+                    Quaternion.Angle(repeat.Rotation,Quaternion.identity)<.05f,"repeated swing settles without accumulated pose drift: "+cycle);
+            }
+        }
+
+        private static void CheckGripAssistance()
+        {
+            var reach=new Vector2(.15f,.25f);
+            var origin=BrowserPoseMapper.ToUnity(0,55,0);
+            Vector3 Tip(Quaternion q) => new Vector3(0,-.43f,1.55f)+
+                BrowserWandController.GripAssist(q,reach)+q*Vector3.up*.64f;
+            Require(BrowserWandController.GripAssist(Quaternion.identity,reach)==Vector3.zero,
+                "neutral pose does not acquire an assisted offset");
+            float restingHeight=Tip(Quaternion.identity).y/Tip(Quaternion.identity).z;
+            float lastHeight=restingHeight;
+            foreach(float pitch in new[]{10f,20f,30f,40f,50f})
+            {
+                var q=Quaternion.Inverse(origin)*BrowserPoseMapper.ToUnity(0,55+pitch,0);
+                var tip=Tip(q);float height=tip.y/tip.z;
+                Require(height>restingHeight,"raised phone keeps the tip above its resting height: "+pitch);
+                if (pitch<=30) Require(height>lastHeight,"small upward pitch steadily lifts the tip: "+pitch);
+                lastHeight=height;
+            }
+            foreach(float heading in new[]{-40f,-20f,20f,40f})
+                foreach(float pitch in new[]{15f,30f,45f})
+                {
+                    var q=Quaternion.Inverse(origin)*BrowserPoseMapper.ToUnity(heading,55+pitch,0);
+                    var tip=Tip(q);
+                    Require(tip.x*heading<0,"diagonal reach does not reverse at an upright phone pose");
+                    Require(tip.y/tip.z>Tip(Quaternion.identity).y/Tip(Quaternion.identity).z,
+                        "diagonal upward reach stays above resting tip");
+                }
+            // Real capture: the top-edge projection became slightly rightward in
+            // this steep pose. The grip assist retains the leftward reach instead.
+            var capturedOrigin=BrowserPoseMapper.ToUnity(356,55.2f,-4.9f);
+            var captured=Quaternion.Inverse(capturedOrigin)*BrowserPoseMapper.ToUnity(358.3f,110.85f,68.06f);
+            Require(Tip(captured).x<0,"reduced assistance retains the leftward sign of the captured steep pose");
+            var a=BrowserWandController.GripAssist(BrowserPoseMapper.ToUnity(20,70,89.9f),reach);
+            var b=BrowserWandController.GripAssist(BrowserPoseMapper.ToUnity(200,110,-89.9f),reach);
+            Require(Vector3.Distance(a,b)<.005f,"Euler representation changes do not jump the assisted grip");
+            for(int i=-180;i<=180;i+=5)
+            {
+                var assist=BrowserWandController.GripAssist(Quaternion.Euler(i,i*.7f,i*.3f),reach);
+                Require(Mathf.Abs(assist.x)<=.1501f && Mathf.Abs(assist.y)<=.2501f && assist.z==0,
+                    "assistance remains bounded without accumulating displacement");
+            }
+        }
+
+        private static void CheckSampleContinuity()
+        {
+            var mapper=new BrowserPoseMapper();Feed(mapper,Sample(1));
+            for(int i=2;i<=18;i++) { var p=Sample(i,-2);p.acceleration.y=2;Feed(mapper,p); }
+            var before=mapper.Offset;
+            Require(before.x<-.025f && before.y>.025f,"diagonal acceleration moves left and up");
+            var shortGap=Sample(19,-80);shortGap.sampleTime=.6;shortGap.acceleration.y=-80;
+            mapper.Sample(shortGap);
+            Require(Vector3.Distance(before,mapper.Offset)<.0001f && mapper.Velocity==Vector3.zero,
+                "brief packet gap preserves hand position without replaying a stale impulse");
+            mapper.Step(1f/60f,true);
+            Require(mapper.Offset.x<0 && mapper.Offset.y>0 && Vector3.Distance(before,mapper.Offset)<.01f,
+                "left-up offset returns smoothly after a brief packet gap");
+            before=mapper.Offset;mapper.Step(.3f,true);
+            Require(Vector3.Distance(before,mapper.Offset)<.0001f,"brief slow frame does not snap to centre");
+            var earlier=Sample(20,50);earlier.sampleTime=.59;mapper.Sample(earlier);
+            Require(Vector3.Distance(before,mapper.Offset)<.0001f,"reversed sample timestamp is ignored");
+            for(int i=0;i<240;i++) mapper.Step(1f/60f,false);
+            Require(mapper.Offset.magnitude<.001f,"gap recovery still settles instead of drifting");
+            // Equivalent device Euler representations around the +/-90 roll boundary.
+            Require(Quaternion.Angle(BrowserPoseMapper.ToUnity(20,70,89.9f),
+                BrowserPoseMapper.ToUnity(200,110,-89.9f))<.25f,"equivalent Euler axes do not reverse the wand");
         }
 
         private static void CheckBrowserReceiver()
@@ -76,6 +196,16 @@ namespace MusicGame.MotionDemo.Editor
             var secondWand=new GameObject("P2 check wand"); secondWand.transform.SetParent(root.transform);
             var controller2=secondWand.AddComponent<BrowserWandController>();
             controller2.Configure(receiver,"P2",Color.red,31,null);
+            var customPrefab=new GameObject("Custom wand prefab check");
+            var customTip=new GameObject("WandAxisTip");
+            customTip.transform.SetParent(customPrefab.transform,false);
+            customTip.transform.localPosition=new Vector3(.1f,.64f,0);
+            var mirroredWand=new GameObject("Mirrored custom wand check");mirroredWand.transform.SetParent(root.transform);
+            var mirroredController=mirroredWand.AddComponent<BrowserWandController>();
+            mirroredController.Configure(receiver,"P2",Color.red,31,null,customPrefab,true);
+            var mirroredTip=mirroredWand.transform.InverseTransformPoint(mirroredController.WandTipWorldPosition);
+            Require(mirroredTip.x<-.09f && Mathf.Abs(mirroredTip.y-.64f)<.001f,
+                "mirrored custom wand reflects its tip across local X without changing wand length");
             void Send(MotionPacket p) { queue.Enqueue(JsonUtility.ToJson(p)); Call(receiver,"Update"); }
             void Frame() { Call(controller,"Update"); Call(controller2,"Update"); }
             try
@@ -91,11 +221,11 @@ namespace MusicGame.MotionDemo.Editor
                 Require(receiver.TryGetSample("P1",out var first) && receiver.TryGetSample("P2",out var second) && !ReferenceEquals(first,second),"receiver keeps independent players");
                 Require(controller.IsConnected && controller2.IsConnected && receiver.ActiveRoomId=="WEB","both browser streams reach their visuals");
                 Send(Sample(2,0,80)); Frame();
-                Require(Quaternion.Angle(wand.transform.localRotation,Quaternion.identity)>1,"browser rotation reaches visible wand");
-                Require(Quaternion.Angle(secondWand.transform.localRotation,Quaternion.identity)<.01f,"P1 rotation does not rotate P2");
-                Require(controller.VirtualDisplacement.magnitude<.001f,"rotation alone does not translate the wand");
+                Require(Quaternion.Angle(wand.transform.localRotation,BrowserWandController.NeutralWandRotation)>1,"browser rotation reaches visible wand");
+                Require(Quaternion.Angle(secondWand.transform.localRotation,BrowserWandController.NeutralWandRotation)<.01f,"P1 rotation does not rotate P2");
+                Require(controller.VirtualDisplacement.y>0,"upward pitch reaches the visible grip assist");
                 var calibrated=Sample(3,20,80); calibrated.calibrationId=1; Send(calibrated); Frame();
-                Require(controller.VirtualDisplacement.magnitude<.001f && Quaternion.Angle(wand.transform.localRotation,Quaternion.identity)<.01f,"phone calibration resets without a kick");
+                Require(controller.VirtualDisplacement.magnitude<.001f && Quaternion.Angle(wand.transform.localRotation,BrowserWandController.NeutralWandRotation)<.01f,"phone calibration resets without a kick");
                 Require(receiver.TryGetSample("P2",out second) && second.CalibrationId==0 && controller2.IsConnected,"P1 calibration leaves P2 live");
                 Send(Sample(4,20,20)); // A newer sequence with an old calibration is still stale.
                 Send(calibrated); // Duplicate.
@@ -104,17 +234,18 @@ namespace MusicGame.MotionDemo.Editor
                 Require(!controller.IsConnected && controller2.IsConnected,"P1 timeout leaves P2 live");
                 Send(Sample(0,20,120,"reconnected")); Frame();
                 Require(controller.IsConnected && first.LastSequence==0,"new page session can restart its sequence");
-                Require(controller.VirtualDisplacement.magnitude<.001f && Quaternion.Angle(wand.transform.localRotation,Quaternion.identity)<.01f,"reconnect does not inherit old velocity or orientation");
+                Require(controller.VirtualDisplacement.magnitude<.001f && Quaternion.Angle(wand.transform.localRotation,BrowserWandController.NeutralWandRotation)<.01f,"reconnect does not inherit old velocity or orientation");
                 Send(Sample(1,0,160,"reconnected")); Frame();
                 controller.Recenter(); Frame();
-                Require(controller.VirtualDisplacement.magnitude<.001f && Quaternion.Angle(wand.transform.localRotation,Quaternion.identity)<.01f,"desktop recenter survives the unchanged latest sample");
+                Require(controller.VirtualDisplacement.magnitude<.001f && Quaternion.Angle(wand.transform.localRotation,BrowserWandController.NeutralWandRotation)<.01f,"desktop recenter survives the unchanged latest sample");
             }
-            finally { UnityEngine.Object.DestroyImmediate(root); }
+            finally { UnityEngine.Object.DestroyImmediate(root);UnityEngine.Object.DestroyImmediate(customPrefab); }
         }
 
         public static void Build()
         {
             Run();
+            ShrinkingNoteChecks.Run();
             const string scene="Assets/Scenes/MotionMappingDemo.unity";
             if (!File.Exists(scene)) throw new Exception("Missing browser control scene: "+scene);
             var path=Path.GetFullPath(Path.Combine(Application.dataPath,"../../Build/BrowserControl/RhythmWand.exe"));

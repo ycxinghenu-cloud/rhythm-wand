@@ -44,3 +44,14 @@ browser/vendor/
 browser/runtime/
 browser/__pycache__/
 Build/
+/runtime/python/
+
+# Local-only snapshots, traces and generated packages
+/local-backups/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+/dist/
+/releases/
+*.zip

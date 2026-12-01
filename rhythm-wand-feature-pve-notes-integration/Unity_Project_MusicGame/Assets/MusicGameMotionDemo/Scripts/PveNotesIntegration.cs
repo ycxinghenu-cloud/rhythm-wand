@@ -1,0 +1,139 @@
+using System.Collections;
+using MusicGame.MotionDemo.Notes;
+using PveEnvironment;
+using RhythmWand.GameplayVFX;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
+
+namespace MusicGame.MotionDemo
+{
+    /// <summary>Owns browser input and notes; PVE owns only scenery and visual feedback.</summary>
+    [DefaultExecutionOrder(100)]
+    public sealed class PveNotesIntegration : MonoBehaviour
+    {
+        private static PveNotesIntegration instance;
+        private readonly Camera[] wandCameras=new Camera[2];
+        private readonly Camera[] baseCameras=new Camera[2];
+        private readonly BrowserWandController[] wands=new BrowserWandController[2];
+        private ShrinkingNoteGame game;
+        private PveBattleSession battle;
+        private bool bound;
+        private string appliedMode;
+
+        public static string PairPageUrl
+        {
+            get {
+                int port;
+                if(!int.TryParse(System.Environment.GetEnvironmentVariable("WAND_HTTP_PORT"),out port)||port<1||port>65535) port=8766;
+                return "http://127.0.0.1:"+port+"/pair";
+            }
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()=>instance=null;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void Bootstrap()
+        {
+            if(instance==null && GameObject.Find("PVE_Environment")!=null)
+                new GameObject("Browser Notes Integration").AddComponent<PveNotesIntegration>();
+        }
+        private void Awake()
+        {
+            instance=this;DontDestroyOnLoad(gameObject);
+            battle=PveBattleSession.Instance;
+            var receiver=gameObject.AddComponent<UdpReceiver>();
+            var wandModelPrefab=Resources.Load<GameObject>("Wands/PlayerWandModel");
+            if(wandModelPrefab==null)
+                Debug.LogWarning("Custom wand prefab was not found at Resources/Wands/PlayerWandModel.prefab; using the built-in wand visual.");
+            for(int p=0;p<2;p++) {
+                int layer=30+p;
+                var root=new GameObject("P"+(p+1)+" Wand View");root.transform.SetParent(transform,false);
+                root.transform.position=new Vector3(p*20,1000,0);
+                var cameraObject=new GameObject("P"+(p+1)+" Wand Overlay");cameraObject.transform.SetParent(root.transform,false);
+                var cam=cameraObject.AddComponent<Camera>();wandCameras[p]=cam;
+                cam.fieldOfView=75;cam.nearClipPlane=.05f;cam.farClipPlane=10;cam.cullingMask=1<<layer;
+                cam.clearFlags=CameraClearFlags.Depth;
+                var data=cam.GetUniversalAdditionalCameraData();data.renderType=CameraRenderType.Overlay;
+                var arm=new GameObject("P"+(p+1)+" Browser Wand");arm.transform.SetParent(root.transform,false);
+                wands[p]=arm.AddComponent<BrowserWandController>();wands[p].UseMainProjectTranslation();
+                wands[p].Configure(receiver,"P"+(p+1),p==0?new Color(.3f,.7f,1):new Color(1,.5f,.3f),layer,cam,wandModelPrefab,true);
+                wands[p].InitializeScreenAim();
+            }
+            var key=new GameObject("Wand Light");key.transform.SetParent(transform,false);
+            var light=key.AddComponent<Light>();light.type=LightType.Directional;light.intensity=1.3f;
+            light.cullingMask=(1<<30)|(1<<31);light.transform.rotation=Quaternion.Euler(45,-30,0);
+            game=gameObject.AddComponent<ShrinkingNoteGame>();
+            game.Configure(wands[0],wandCameras[0],wands[1],wandCameras[1]);
+            game.NoteJudged+=OnJudged;
+            game.SceneSelected+=ChangeScene;
+            game.ReturnRequested+=ReturnToMenu;
+            SceneManager.sceneLoaded+=OnSceneLoaded;
+            StartCoroutine(BindScene());
+        }
+        private void OnSceneLoaded(Scene scene,LoadSceneMode mode) {bound=false;appliedMode=null;StartCoroutine(BindScene());}
+        private IEnumerator BindScene()
+        {
+            // Wait for the source scene/session to finish configuring cameras and VFX.
+            yield return null;
+            battle=PveBattleSession.Instance;
+            var environment=GameObject.Find("PVE_Environment");
+            if(environment==null||battle==null) yield break;
+            bool single=battle.Mode=="single";
+            for(int p=0;p<2;p++) {
+                var baseCamera=environment.transform.Find("PreviewOnly/Preview_P"+(p+1)+"Camera").GetComponent<Camera>();
+                baseCameras[p]=baseCamera;
+                baseCamera.cullingMask&=~((1<<30)|(1<<31));
+                wands[p].SetModelMirrored(true);
+                wands[p].SetScreenAimAnchor(new Vector2(.72f,.66f));
+                var stack=baseCamera.GetUniversalAdditionalCameraData().cameraStack;
+                if(stack==null) {Debug.LogError("PVE base renderer does not support camera stacking.");yield break;}
+            }
+            var nav=battle.GetComponent<PveBattleNavigation>();if(nav)nav.SetDebugControlsEnabled(false);
+            ApplyPresentation(single);
+            if(FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length==0) gameObject.AddComponent<AudioListener>();
+            bound=true;
+            Debug.Log("INTEGRATION READY: "+battle.CurrentSceneId+" / "+battle.Mode+" / browser LAN motion / authored chart");
+        }
+        private void ApplyPresentation(bool single)
+        {
+            for(int p=0;p<2;p++) {
+                wandCameras[p].rect=p==0&&single?new Rect(0,0,1,1):new Rect(p*.5f,0,.5f,1);
+                wandCameras[p].enabled=p==0||!single;
+                var stack=baseCameras[p].GetUniversalAdditionalCameraData().cameraStack;
+                stack.Clear();if(wandCameras[p].enabled)stack.Add(wandCameras[p]);
+            }
+            game.ConfigurePresentation(single?1:2);
+            appliedMode=single?"single":"dual";
+        }
+        private void LateUpdate()
+        {
+            if(!bound||!battle) return;
+            if(appliedMode!=battle.Mode) ApplyPresentation(battle.Mode=="single");
+            for(int p=0;p<2;p++) battle.GetPlayerStats("P"+(p+1)).SetValues(game.GetScore(p),game.GetCombo(p));
+        }
+        private void OnJudged(NoteJudgement result)
+        {
+            if(!bound||!battle||!battle.CombatVfx||result.Grade==NoteGrade.Miss) return;
+            int p=result.PlayerId=="P2"?1:0;
+            var point=wandCameras[p].WorldToViewportPoint(wands[p].WandTipWorldPosition);
+            battle.CombatVfx.SetCastViewport(result.PlayerId,new Vector2(point.x,point.y));
+            var tier=result.Grade==NoteGrade.Perfect?BurstDamageTier.White:
+                result.Grade==NoteGrade.Great?BurstDamageTier.BrightYellow:BurstDamageTier.Magenta;
+            battle.CombatVfx.Play(game.KindOf(result.NoteId)==NoteKind.Cast?SpellVfxId.FireZone:SpellVfxId.RuneBeam,result.PlayerId,tier);
+        }
+        private void ChangeScene(int index)
+        {
+            if(!battle||battle.Loading) return;
+            game.PauseForSceneChange();bound=false;
+            if(battle.CurrentSceneId==PveBattleSession.SceneIds[index]) {bound=true;return;}
+            battle.SwitchScene(PveBattleSession.SceneIds[index]);
+        }
+        private void ReturnToMenu()
+        {
+            Application.OpenURL(PairPageUrl+"?select=1");
+            battle.ReturnToMenu();
+        }
+        private void OnDestroy() {SceneManager.sceneLoaded-=OnSceneLoaded;if(instance==this)instance=null;}
+    }
+}

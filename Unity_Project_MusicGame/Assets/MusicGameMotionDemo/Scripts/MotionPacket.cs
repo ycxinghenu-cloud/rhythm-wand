@@ -4,6 +4,14 @@ using System.Collections.Generic;
 namespace MusicGame.MotionDemo
 {
     [Serializable]
+    public sealed class StabilizedOrientation
+    {
+        public float x, y, z, w;
+        public int epoch;
+        public bool tracking;
+    }
+
+    [Serializable]
     public sealed class RotationRate
     {
         public float alpha;
@@ -34,12 +42,14 @@ namespace MusicGame.MotionDemo
         public int calibrationId;
         public double sampleTime;
         public long eventId;
+        public float castAgeMs;
         public bool connected;
         public string reason;
         public float alpha;
         public float beta;
         public float gamma;
         public float screenAngle;
+        public StabilizedOrientation stabilizedOrientation;
         public RotationRate rotationRate;
         public Acceleration acceleration;
         public Acceleration accelerationIncludingGravity;
@@ -52,6 +62,7 @@ namespace MusicGame.MotionDemo
         public bool Connected;
         public float LastReceivedRealtime;
         public long LastSequence;
+        public long LastCastId;
         public int CalibrationRevision;
         public int CalibrationId = -1;
         public string StreamId;

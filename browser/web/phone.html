@@ -45,7 +45,9 @@
   </section>
   <section aria-label="控制操作">
     <button class="primary" id="start">启用传感器并连接</button>
-    <button id="calibrate" disabled>重新校准</button>
+    <button id="cast" class="primary" disabled style="min-height:90px;font-size:26px;touch-action:manipulation">释放 · NOTE</button>
+<p>粉色 CAST 光圈：杖尖进入目标后，按节拍点释放。普通光圈无需点击。</p>
+<button id="calibrate" disabled>重新校准</button>
     <button id="stop" disabled>暂停连接</button>
     <p class="holding">姿态不舒服时，握稳手机后重新校准。</p>
   </section>
@@ -60,6 +62,6 @@
   </details>
   <footer>保持本页在前台 · 握稳手机 · 留出活动空间</footer>
 </main>
-<script type="module" src="/orientation.mjs?v=browser-compare-1"></script>
+<script type="module" src="/orientation.mjs?v=bounded-smoothing-20261114"></script>
 </body>
 </html>

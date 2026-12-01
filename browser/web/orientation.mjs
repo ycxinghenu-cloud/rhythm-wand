@@ -4,6 +4,7 @@ const token=new URLSearchParams(location.search).get('token');
 const clientId=crypto.randomUUID(); // Stable for this page, including automatic reconnects.
 let ws,active=false,last=null,lastSample=0,lastSent=0,seq=0,calibration=0,session;
 let peer,channel,lastDirectPong=0;
+let castSequence=0,castAt=-Infinity;
 let motionSample=null,motionPermission=false;
 let wanted=false,retryTimer=null,retries=0,attemptStarted=0,openedAt=0;
 const MAX_RETRIES=3,CONNECT_TIMEOUT=20000;
@@ -17,6 +18,7 @@ function present(stage,detail){
   $('start').hidden=stage==='connected';$('start').disabled=permissionPending;
   $('start').textContent=stage==='authorizing'?'请完成权限授权':stage==='idle'||stage==='denied'?'启用传感器并连接':stage==='paused'?'恢复连接':'重新连接';
   $('calibrate').disabled=!(active&&directReady()&&last&&seq>0);
+  if($('cast'))$('cast').disabled=stage!=='connected';
   $('calibrate').className=stage==='connected'?'primary':'';
   $('stop').disabled=!wanted&&!active&&!ws;
   $('setup-guide').hidden=stage==='connected';
@@ -42,6 +44,7 @@ function permissionFor(api){
 }
 function directReady(){return channel?.readyState==='open'&&performance.now()-lastDirectPong<1500;}
 function closeTransport(){
+  castAt=-Infinity;
   clearTimeout(retryTimer);retryTimer=null;
   // Invalidate callbacks before close(): old async offers/answers must not affect a new attempt.
   const oldSocket=ws,oldPeer=peer;ws=null;peer=null;channel=null;active=false;
@@ -150,7 +153,7 @@ $('start').onclick=async()=>{
   }catch(e){uiStage=e.message.includes('权限')?'denied':'disconnected';uiProblem=e.message;}
   finally{permissionPending=false;refreshConnection();}
 };
-$('calibrate').onclick=()=>{if(!active||!last)return;calibration++;motionSample=null;uiNotice='已请求校准，请保持当前姿态片刻。';noticeUntil=performance.now()+2500;refreshConnection();};
+$('calibrate').onclick=()=>{if(!active||!last)return;calibration++;motionSample=null;castAt=-Infinity;uiNotice='已请求校准，请保持当前姿态片刻。';noticeUntil=performance.now()+2500;refreshConnection();};
 $('stop').onclick=()=>stop('准备好后，点击恢复连接。');
 window.addEventListener('deviceorientation',event=>{
   if(!active||![event.alpha,event.beta,event.gamma].every(Number.isFinite))return;
@@ -164,7 +167,11 @@ window.addEventListener('devicemotion',event=>{
   motionSample=a&&[a.x,a.y,a.z].every(Number.isFinite)?{ax:a.x,ay:a.y,az:a.z,time:performance.now()}:null;
   sendPose();
 });
-function sendPose(){
+if($('cast'))$('cast').onclick=()=>{
+  if(!active||!directReady()||document.hidden||!last)return;
+  castSequence++;castAt=performance.now();sendPose(true);
+};
+function sendPose(force=false){
   const now=performance.now();
   const freshMotion=motionSample&&now-motionSample.time<120;
   // Some browsers suppress unchanged orientation events. A pure up/down move
@@ -174,8 +181,8 @@ function sendPose(){
   // Drop unsent samples under backpressure; never build a stale motion queue.
   // Strict mode: the public WebSocket is signaling only. Never send motion on it.
   const sender=directReady()?channel:null;
-  if(sender&&sender.bufferedAmount===0&&now-lastSent>=8){
-    sender.send(JSON.stringify({...last,session,seq:++seq,calibration,sampleTime:now/1000,motion:!!freshMotion,
+  if(sender&&sender.bufferedAmount===0&&(force||now-lastSent>=8)){
+    sender.send(JSON.stringify({...last,...(now-castAt<=120?{castSequence,castAgeMs:now-castAt}:{}),session,seq:++seq,calibration,sampleTime:now/1000,motion:!!freshMotion,
       ax:freshMotion?motionSample.ax:0,ay:freshMotion?motionSample.ay:0,az:freshMotion?motionSample.az:0}));lastSent=now;
   }
 }

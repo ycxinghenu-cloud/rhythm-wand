@@ -186,6 +186,25 @@ async def run(address):
             await no_pose()
             await replaced.send_json(dict(pose,seq=99999));await no_pose()
             pose['seq']+=10;pose['calibration']+=1;current.send(json.dumps(pose));await receive_pose(pose)
+            # Cast reuses the LAN data channel; redundant frames retain one event id.
+            pose['seq']+=1;click=dict(pose,castSequence=1,castAgeMs=0)
+            current.send(json.dumps(click));first_click,_=await receive_pose(click)
+            assert first_click['eventId']>0 and first_click['castAgeMs']==0
+            pose['seq']+=1;repeat=dict(pose,castSequence=1,castAgeMs=25)
+            current.send(json.dumps(repeat));repeat_click,_=await receive_pose(repeat)
+            assert repeat_click['eventId']==first_click['eventId']
+            pose['seq']+=1;click2=dict(pose,castSequence=2,castAgeMs=0)
+            current.send(json.dumps(click2));next_click,_=await receive_pose(click2)
+            assert next_click['eventId']>first_click['eventId']
+            pose['seq']+=1;current.send(json.dumps(pose));plain,_=await receive_pose(pose)
+            assert plain['eventId']==0
+            for age in (-1,121,float('nan')):
+                current.send(json.dumps(dict(pose,seq=pose['seq']+1,castSequence=3,castAgeMs=age)))
+            await no_pose()
+            pose2['seq']+=1;click_p2=dict(pose2,castSequence=1,castAgeMs=0)
+            channel2.send(json.dumps(click_p2));p2_click,_=await receive_pose(click_p2,'P2')
+            assert p2_click['eventId']>next_click['eventId']
+            print('PASS: Cast LAN transport, repeat id, separate clicks, expiry and independent P2 presses')
             async with client.get(base+'/phone?token=wrong') as response: assert response.status==403
             try: await client.ws_connect(base+f'/ws?token={token}&player=P2',headers={'Origin':'https://unrelated.example'})
             except WSServerHandshakeError as error: assert error.status==403
