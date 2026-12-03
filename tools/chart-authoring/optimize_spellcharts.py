@@ -12,7 +12,6 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[2]
 NOTES=ROOT/'Unity_Project_MusicGame/Assets/StreamingAssets/Notes'
 WORK=ROOT/'local-backups/dense-chart-optimization'
-TIERS=['DarkPurple','Magenta','BrightYellow','White']
 SHAPES=['arc','ribbon','circle','eight','spiral']
 LABELS={'arc':'弧线掠挥','ribbon':'S形折返','circle':'单圈回环','eight':'八字交织','spiral':'螺旋收束'}
 SONGS={
@@ -121,32 +120,41 @@ def build(song,config):
             shape=SHAPES[(serial-1)%5] if song=='hedwig' else SHAPES[(serial+1)%5]
             if begin>=288 and song=='hedwig':shape='spiral'
             positions=gesture(shape,len(chosen),serial,song)
-            level={'arc':0,'ribbon':1,'circle':2,'eight':3,'spiral':3}[shape]
             group=f'{song}-p{serial:02}'
             ids=[]
             for i,(attack,(x,y)) in enumerate(zip(chosen,positions)):
                 cast=not climax and i==len(chosen)-1
                 note=dict(id=f'{song[:2]}-{len(chart["notes"])+1:04}',appearTime=round(max(0,attack['time']-1.6),4),
                     hitTime=attack['time'],x=float(x),y=float(y),radius=.034,kind=int(cast),
-                    phraseId=group,spell='RuneBeam',beamTier=TIERS[level])
+                    phraseId=group)
+                # Calm traces describe motion only. The closing Cast owns the
+                # phrase's spell; climax targets each own an independent spell.
+                if cast or climax:note['spell']='RuneBeam'
                 chart['notes'].append(note);ids.append(note['id'])
             if not climax and (serial%4==0 or (song=='hedwig' and begin>=288 and part==repeats-1)):
-                chart['notes'][-1]['spell']='FireZone';chart['notes'][-1].pop('beamTier',None)
+                chart['notes'][-1]['spell']='FireZone'
             phrases.append(dict(id=group,section=label,phase='climax' if climax else 'calm',gesture=shape,
-                difficulty=level,beamTier=TIERS[level],start=chosen[0]['time'],end=chosen[-1]['time'],noteIds=ids))
+                start=chosen[0]['time'],end=chosen[-1]['time'],noteIds=ids))
         sections.append(dict(title=label,start=begin,end=end,phase='climax' if climax else 'calm',count=len(chart['notes'])-first))
     # Fire zones last several seconds. Use them at strong accents, with enough time to read the next trajectory.
     last_fire=-100
     phases=config['phases']
     for note in chart['notes']:
         phase=next((p for t,p in reversed(phases) if t<=note['hitTime']),'calm')
-        if note['spell']=='FireZone':last_fire=note['hitTime'];continue
+        if note.get('spell')=='FireZone':last_fire=note['hitTime'];continue
         if phase!='climax' or note['hitTime']-last_fire<7.0:continue
         # The strongest measured accent in the next short musical cell wins.
         nearby=[e for e in data['events'] if note['hitTime']<=e['time']<note['hitTime']+1.15]
         strength=next(e['strength'] for e in data['events'] if e['time']==note['hitTime'])
         if nearby and strength>=1.12 and strength>=max(e['strength'] for e in nearby)*.92:
-            note['spell']='FireZone';note.pop('beamTier',None);last_fire=note['hitTime']
+            note['spell']='FireZone';last_fire=note['hitTime']
+    by_id={note['id']:note for note in chart['notes']}
+    for phrase in phrases:
+        members=[by_id[note_id] for note_id in phrase['noteIds']]
+        if phrase['phase']=='calm':
+            phrase.update(releaseMode='phrase-cast',releaseNoteId=members[-1]['id'],spell=members[-1]['spell'])
+        else:
+            phrase.update(releaseMode='per-note',spellCounts=dict(Counter(note['spell'] for note in members)))
     out=NOTES/config['file'];out.write_text(json.dumps(chart,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');meta(out)
     design=dict(song=song,audioSha256=data['sourceSha256'],duration=data['duration'],sections=sections,phrases=phrases)
     destination=ROOT/'docs/chart-source'/f'{song}-continuous-spell-design.json';destination.parent.mkdir(parents=True,exist_ok=True)
@@ -161,7 +169,9 @@ def statistics(chart,design):
             assert n['kind']==0
             climax+=1
         if n['kind']==1:assert(n['x'],n['y'])==(.5,.5)
-        assert n['spell'] in ['RuneBeam','FireZone']
+        assert n.get('spell','RuneBeam') in ['RuneBeam','FireZone']
+        assert 'beamTier' not in n
+        if phase=='calm' and n['kind']==0:assert 'spell' not in n
         assert n['hitTime']+2+.28<design['duration']
     links=[]
     for a,b in zip(notes,notes[1:]):
@@ -172,33 +182,32 @@ def statistics(chart,design):
         averagePerSecond=len(notes)/design['duration'],overlappingLinks=sum(d<.068 for d in links),
         totalLinks=len(links),medianStep=float(np.median(links)),maxStep=max(links),
         castsBySpell=dict(Counter(n['spell'] for n in notes if n['kind']==1)),
-        climaxBySpell=dict(Counter(n['spell'] for n in notes if next(s['phase'] for s in reversed(chart['spellSections']) if s['startTime']<=n['hitTime'])=='climax')),
-        beamTiers=dict(Counter(n.get('beamTier') for n in notes if n['spell']=='RuneBeam')))
+        climaxBySpell=dict(Counter(n['spell'] for n in notes if next(s['phase'] for s in reversed(chart['spellSections']) if s['startTime']<=n['hitTime'])=='climax')))
 
 def preview(all_charts):
     from PIL import Image,ImageDraw,ImageFont
     font_path='C:/Windows/Fonts/msyh.ttc'
     title=ImageFont.truetype(font_path,26);small=ImageFont.truetype(font_path,14)
-    colors={'DarkPurple':'#9655dd','Magenta':'#fa5189','BrightYellow':'#ffd85f','White':'#f1f5ff'}
     for song,(chart,design) in all_charts.items():
         height=180+math.ceil(len(design['phrases'])/5)*190
         im=Image.new('RGB',(1500,height),'#0e1323');d=ImageDraw.Draw(im)
         d.text((26,20),chart['title'],font=title,fill='#f6db99')
         stats=statistics(chart,design)
         d.text((26,64),f'{stats["notes"]} Note | {stats["cast"]} 中央点按 | {stats["climax"]} 高潮逐拍施法 | 重叠连接 {stats["overlappingLinks"]}/{stats["totalLinks"]}',font=small,fill='#bacadb')
-        d.text((26,90),'圈色代表动作对应的最高光束档位；橙点为火区；菱形为中央按键。箭线仅在总览中示意轨迹。',font=small,fill='#bacadb')
+        d.text((26,90),'浅蓝：轨迹 / 光束目标；橙点：火区；黄菱形：中央按键。光束质量由实际表现结算，谱面不指定。',font=small,fill='#bacadb')
         for index,p in enumerate(design['phrases']):
             x=26+(index%5)*295;y=143+(index//5)*190
             d.rectangle((x,y,x+280,y+176),outline='#4d455b')
             phase='逐拍' if p['phase']=='climax' else '蓄势→点按'
             d.text((x+7,y+5),f'{p["start"]:.1f}–{p["end"]:.1f}s  {phase}',font=small,fill='#f4d6a2')
-            d.text((x+7,y+25),LABELS[p['gesture']],font=small,fill=colors[p['beamTier']])
+            label=LABELS[p['gesture']]+(' · 火区收尾' if p.get('spell')=='FireZone' else '')
+            d.text((x+7,y+25),label,font=small,fill='#bacadb')
             ns=[n for n in chart['notes'] if n['id'] in p['noteIds']]
             pts=[(x+12+n['x']*250,y+51+(1-n['y'])*154) for n in ns]
             d.line(pts,fill='#58708b',width=1)
             radius=.034*154
             for n,(px,py) in zip(ns,pts):
-                c='#ff8d3d' if n['spell']=='FireZone' else colors[p['beamTier']]
+                c='#ff8d3d' if n.get('spell')=='FireZone' else '#b4e8ff'
                 if n['kind']==1:d.polygon([(px,py-radius),(px+radius,py),(px,py+radius),(px-radius,py)],outline='#ffdf32',width=2)
                 else:d.ellipse((px-radius,py-radius,px+radius,py+radius),outline=c)
         im.save(WORK/f'{song}-optimized-overview.png')

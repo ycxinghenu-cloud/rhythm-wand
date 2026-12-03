@@ -63,24 +63,23 @@ namespace MusicGame.MotionDemo.Editor
             Require(chart.rules.orderedHits && chart.rules.earlyHitLimitSeconds>0,"dense chart enables beat gates and ordering");
             var notes=new List<NoteDefinition>(chart.notes);notes.Sort((a,b)=>a.hitTime.CompareTo(b.hitTime));
             var byId=new Dictionary<string,NoteDefinition>();int casts=0,climax=0,links=0,overlaps=0;
-            var levels=new HashSet<BurstDamageTier>();
             for(int i=0;i<notes.Count;i++) {
                 var note=notes[i];byId.Add(note.id,note);
-                Require(note.spell=="RuneBeam" || note.spell=="FireZone","authored chart contains no shield/heal calls");
+                Require(note.SpellEffect==SpellVfxId.RuneBeam || note.SpellEffect==SpellVfxId.FireZone,"authored chart contains no shield/heal calls");
                 Require(note.action==NoteAction.PhaseDefault,"two gameplay modes are selected exclusively by sections");
                 Require(!string.IsNullOrEmpty(note.phraseId),"every target belongs to an authored gesture");
                 bool high=false;
                 foreach(var section in chart.spellSections)if(section.startTime<=note.hitTime)high=section.phase=="climax";
                 if(high){climax++;Require(note.kind==NoteKind.Normal,"climax uses ordinary notes without forced phone clicks");}
                 else if(note.kind==NoteKind.Cast){casts++;Require(note.x==.5f && note.y==.5f,"calm gesture ends at central button");}
-                if(note.spell=="RuneBeam") {Require(note.AuthoredBeamTier.HasValue,"beam difficulty authored");levels.Add(note.AuthoredBeamTier.Value);}
+                Require(!note.AuthoredBeamTier.HasValue,"authored chart leaves beam quality to gameplay performance");
                 if(i>0 && notes[i-1].phraseId==note.phraseId) {
                     links++;
                     var delta=Vector2.Scale(note.Position-notes[i-1].Position,new Vector2(16f/9,1));
                     if(delta.magnitude<note.radius+notes[i-1].radius)overlaps++;
                 }
             }
-            Require(casts>0 && climax>0 && levels.Count==4,"both modes and all four beam tiers are present");
+            Require(casts>0 && climax>0,"calm Cast phrases and climax per-note spells are present");
             Require(overlaps/(float)links>.9f,"at least 90 percent of gesture links overlap in single-player aspect");
             Require(notes.Count>=(name=="Hedwig"?600:480),"increased note density retained");
             foreach(var size in new[]{new Vector2(1600,900),new Vector2(800,900)})

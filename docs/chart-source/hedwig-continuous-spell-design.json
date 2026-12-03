@@ -87,8 +87,6 @@
       "section": "主题启咒",
       "phase": "calm",
       "gesture": "arc",
-      "difficulty": 0,
-      "beamTier": "DarkPurple",
       "start": 1.7812,
       "end": 9.4338,
       "noteIds": [
@@ -104,15 +102,16 @@
         "he-0010",
         "he-0011",
         "he-0012"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0012",
+      "spell": "RuneBeam"
     },
     {
       "id": "hedwig-p02",
       "section": "主题启咒",
       "phase": "calm",
       "gesture": "ribbon",
-      "difficulty": 1,
-      "beamTier": "Magenta",
       "start": 10.5413,
       "end": 18.154,
       "noteIds": [
@@ -129,15 +128,16 @@
         "he-0023",
         "he-0024",
         "he-0025"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0025",
+      "spell": "RuneBeam"
     },
     {
       "id": "hedwig-p03",
       "section": "主题启咒",
       "phase": "calm",
       "gesture": "circle",
-      "difficulty": 2,
-      "beamTier": "BrightYellow",
       "start": 18.8923,
       "end": 26.7345,
       "noteIds": [
@@ -155,15 +155,16 @@
         "he-0037",
         "he-0038",
         "he-0039"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0039",
+      "spell": "RuneBeam"
     },
     {
       "id": "hedwig-p04",
       "section": "主题启咒",
       "phase": "calm",
       "gesture": "eight",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 27.8619,
       "end": 33.5989,
       "noteIds": [
@@ -179,15 +180,16 @@
         "he-0049",
         "he-0050",
         "he-0051"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0051",
+      "spell": "FireZone"
     },
     {
       "id": "hedwig-p05",
       "section": "飞行练习",
       "phase": "calm",
       "gesture": "spiral",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 36.8515,
       "end": 43.4664,
       "noteIds": [
@@ -209,15 +211,16 @@
         "he-0067",
         "he-0068",
         "he-0069"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0069",
+      "spell": "RuneBeam"
     },
     {
       "id": "hedwig-p06",
       "section": "飞行练习",
       "phase": "calm",
       "gesture": "arc",
-      "difficulty": 0,
-      "beamTier": "DarkPurple",
       "start": 43.9753,
       "end": 50.261,
       "noteIds": [
@@ -239,15 +242,16 @@
         "he-0085",
         "he-0086",
         "he-0087"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0087",
+      "spell": "RuneBeam"
     },
     {
       "id": "hedwig-p07",
       "section": "飞行练习",
       "phase": "calm",
       "gesture": "ribbon",
-      "difficulty": 1,
-      "beamTier": "Magenta",
       "start": 51.0392,
       "end": 57.4547,
       "noteIds": [
@@ -269,15 +273,16 @@
         "he-0103",
         "he-0104",
         "he-0105"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0105",
+      "spell": "RuneBeam"
     },
     {
       "id": "hedwig-p08",
       "section": "飞行练习",
       "phase": "calm",
       "gesture": "circle",
-      "difficulty": 2,
-      "beamTier": "BrightYellow",
       "start": 58.0433,
       "end": 64.3889,
       "noteIds": [
@@ -297,15 +302,16 @@
         "he-0119",
         "he-0120",
         "he-0121"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0121",
+      "spell": "FireZone"
     },
     {
       "id": "hedwig-p09",
       "section": "飞行练习",
       "phase": "calm",
       "gesture": "eight",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 65.3367,
       "end": 71.6324,
       "noteIds": [
@@ -325,15 +331,16 @@
         "he-0135",
         "he-0136",
         "he-0137"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0137",
+      "spell": "RuneBeam"
     },
     {
       "id": "hedwig-p10",
       "section": "飞行练习",
       "phase": "calm",
       "gesture": "spiral",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 72.0814,
       "end": 78.9658,
       "noteIds": [
@@ -356,15 +363,16 @@
         "he-0154",
         "he-0155",
         "he-0156"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0156",
+      "spell": "RuneBeam"
     },
     {
       "id": "hedwig-p11",
       "section": "第一高潮",
       "phase": "climax",
       "gesture": "arc",
-      "difficulty": 0,
-      "beamTier": "DarkPurple",
       "start": 79.2352,
       "end": 84.1739,
       "noteIds": [
@@ -382,15 +390,18 @@
         "he-0168",
         "he-0169",
         "he-0170"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 13,
+        "FireZone": 1
+      }
     },
     {
       "id": "hedwig-p12",
       "section": "第一高潮",
       "phase": "climax",
       "gesture": "ribbon",
-      "difficulty": 1,
-      "beamTier": "Magenta",
       "start": 84.8125,
       "end": 89.8909,
       "noteIds": [
@@ -408,15 +419,18 @@
         "he-0182",
         "he-0183",
         "he-0184"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 13,
+        "FireZone": 1
+      }
     },
     {
       "id": "hedwig-p13",
       "section": "第一高潮",
       "phase": "climax",
       "gesture": "circle",
-      "difficulty": 2,
-      "beamTier": "BrightYellow",
       "start": 90.3599,
       "end": 95.9671,
       "noteIds": [
@@ -433,15 +447,17 @@
         "he-0195",
         "he-0196",
         "he-0197"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 13
+      }
     },
     {
       "id": "hedwig-p14",
       "section": "主题回应",
       "phase": "calm",
       "gesture": "eight",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 96.3562,
       "end": 101.4147,
       "noteIds": [
@@ -456,15 +472,16 @@
         "he-0206",
         "he-0207",
         "he-0208"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0208",
+      "spell": "RuneBeam"
     },
     {
       "id": "hedwig-p15",
       "section": "主题回应",
       "phase": "calm",
       "gesture": "spiral",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 101.9735,
       "end": 106.563,
       "noteIds": [
@@ -479,15 +496,16 @@
         "he-0217",
         "he-0218",
         "he-0219"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0219",
+      "spell": "RuneBeam"
     },
     {
       "id": "hedwig-p16",
       "section": "主题回应",
       "phase": "calm",
       "gesture": "arc",
-      "difficulty": 0,
-      "beamTier": "DarkPurple",
       "start": 107.5807,
       "end": 112.6791,
       "noteIds": [
@@ -503,15 +521,16 @@
         "he-0229",
         "he-0230",
         "he-0231"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0231",
+      "spell": "FireZone"
     },
     {
       "id": "hedwig-p17",
       "section": "主题回应",
       "phase": "calm",
       "gesture": "ribbon",
-      "difficulty": 1,
-      "beamTier": "Magenta",
       "start": 113.4773,
       "end": 118.895,
       "noteIds": [
@@ -528,15 +547,16 @@
         "he-0242",
         "he-0243",
         "he-0244"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0244",
+      "spell": "RuneBeam"
     },
     {
       "id": "hedwig-p18",
       "section": "低回蓄势",
       "phase": "calm",
       "gesture": "circle",
-      "difficulty": 2,
-      "beamTier": "BrightYellow",
       "start": 121.549,
       "end": 127.8347,
       "noteIds": [
@@ -554,15 +574,16 @@
         "he-0256",
         "he-0257",
         "he-0258"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0258",
+      "spell": "RuneBeam"
     },
     {
       "id": "hedwig-p19",
       "section": "低回蓄势",
       "phase": "calm",
       "gesture": "eight",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 128.5531,
       "end": 134.749,
       "noteIds": [
@@ -579,15 +600,16 @@
         "he-0269",
         "he-0270",
         "he-0271"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0271",
+      "spell": "RuneBeam"
     },
     {
       "id": "hedwig-p20",
       "section": "低回蓄势",
       "phase": "calm",
       "gesture": "spiral",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 135.5571,
       "end": 142.0324,
       "noteIds": [
@@ -605,15 +627,16 @@
         "he-0283",
         "he-0284",
         "he-0285"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0285",
+      "spell": "FireZone"
     },
     {
       "id": "hedwig-p21",
       "section": "低回蓄势",
       "phase": "calm",
       "gesture": "arc",
-      "difficulty": 0,
-      "beamTier": "DarkPurple",
       "start": 142.5612,
       "end": 149.5553,
       "noteIds": [
@@ -632,15 +655,16 @@
         "he-0298",
         "he-0299",
         "he-0300"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0300",
+      "spell": "RuneBeam"
     },
     {
       "id": "hedwig-p22",
       "section": "管弦齐奏",
       "phase": "climax",
       "gesture": "ribbon",
-      "difficulty": 1,
-      "beamTier": "Magenta",
       "start": 150.3136,
       "end": 156.8388,
       "noteIds": [
@@ -661,15 +685,18 @@
         "he-0315",
         "he-0316",
         "he-0317"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "FireZone": 1,
+        "RuneBeam": 16
+      }
     },
     {
       "id": "hedwig-p23",
       "section": "管弦齐奏",
       "phase": "climax",
       "gesture": "circle",
-      "difficulty": 2,
-      "beamTier": "BrightYellow",
       "start": 157.3776,
       "end": 163.803,
       "noteIds": [
@@ -691,15 +718,18 @@
         "he-0333",
         "he-0334",
         "he-0335"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 17,
+        "FireZone": 1
+      }
     },
     {
       "id": "hedwig-p24",
       "section": "管弦齐奏",
       "phase": "climax",
       "gesture": "eight",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 164.6011,
       "end": 170.9268,
       "noteIds": [
@@ -718,15 +748,18 @@
         "he-0348",
         "he-0349",
         "he-0350"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 14,
+        "FireZone": 1
+      }
     },
     {
       "id": "hedwig-p25",
       "section": "管弦齐奏",
       "phase": "climax",
       "gesture": "spiral",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 171.5653,
       "end": 177.7113,
       "noteIds": [
@@ -746,15 +779,18 @@
         "he-0364",
         "he-0365",
         "he-0366"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 15,
+        "FireZone": 1
+      }
     },
     {
       "id": "hedwig-p26",
       "section": "管弦齐奏",
       "phase": "climax",
       "gesture": "arc",
-      "difficulty": 0,
-      "beamTier": "DarkPurple",
       "start": 178.6193,
       "end": 184.7753,
       "noteIds": [
@@ -773,15 +809,18 @@
         "he-0379",
         "he-0380",
         "he-0381"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 14,
+        "FireZone": 1
+      }
     },
     {
       "id": "hedwig-p27",
       "section": "管弦齐奏",
       "phase": "climax",
       "gesture": "ribbon",
-      "difficulty": 1,
-      "beamTier": "Magenta",
       "start": 185.5036,
       "end": 192.4179,
       "noteIds": [
@@ -802,15 +841,18 @@
         "he-0396",
         "he-0397",
         "he-0398"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 16,
+        "FireZone": 1
+      }
     },
     {
       "id": "hedwig-p28",
       "section": "旋律交锋",
       "phase": "climax",
       "gesture": "circle",
-      "difficulty": 2,
-      "beamTier": "BrightYellow",
       "start": 192.807,
       "end": 197.7757,
       "noteIds": [
@@ -827,15 +869,18 @@
         "he-0409",
         "he-0410",
         "he-0411"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 12,
+        "FireZone": 1
+      }
     },
     {
       "id": "hedwig-p29",
       "section": "旋律交锋",
       "phase": "climax",
       "gesture": "eight",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 198.983,
       "end": 204.0415,
       "noteIds": [
@@ -851,15 +896,17 @@
         "he-0421",
         "he-0422",
         "he-0423"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 12
+      }
     },
     {
       "id": "hedwig-p30",
       "section": "旋律交锋",
       "phase": "climax",
       "gesture": "spiral",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 205.0692,
       "end": 210.8161,
       "noteIds": [
@@ -880,15 +927,18 @@
         "he-0438",
         "he-0439",
         "he-0440"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "FireZone": 1,
+        "RuneBeam": 16
+      }
     },
     {
       "id": "hedwig-p31",
       "section": "旋律交锋",
       "phase": "climax",
       "gesture": "arc",
-      "difficulty": 0,
-      "beamTier": "DarkPurple",
       "start": 211.4247,
       "end": 217.3612,
       "noteIds": [
@@ -908,15 +958,18 @@
         "he-0454",
         "he-0455",
         "he-0456"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 15,
+        "FireZone": 1
+      }
     },
     {
       "id": "hedwig-p32",
       "section": "环向连击",
       "phase": "climax",
       "gesture": "ribbon",
-      "difficulty": 1,
-      "beamTier": "Magenta",
       "start": 217.7803,
       "end": 223.2678,
       "noteIds": [
@@ -931,15 +984,18 @@
         "he-0465",
         "he-0466",
         "he-0467"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 10,
+        "FireZone": 1
+      }
     },
     {
       "id": "hedwig-p33",
       "section": "环向连击",
       "phase": "climax",
       "gesture": "circle",
-      "difficulty": 2,
-      "beamTier": "BrightYellow",
       "start": 224.1957,
       "end": 229.7231,
       "noteIds": [
@@ -954,15 +1010,18 @@
         "he-0476",
         "he-0477",
         "he-0478"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 10,
+        "FireZone": 1
+      }
     },
     {
       "id": "hedwig-p34",
       "section": "环向连击",
       "phase": "climax",
       "gesture": "eight",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 230.3417,
       "end": 236.0388,
       "noteIds": [
@@ -980,15 +1039,18 @@
         "he-0490",
         "he-0491",
         "he-0492"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 13,
+        "FireZone": 1
+      }
     },
     {
       "id": "hedwig-p35",
       "section": "环向连击",
       "phase": "climax",
       "gesture": "spiral",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 236.837,
       "end": 242.0751,
       "noteIds": [
@@ -1005,15 +1067,17 @@
         "he-0503",
         "he-0504",
         "he-0505"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 13
+      }
     },
     {
       "id": "hedwig-p36",
       "section": "加速交锋",
       "phase": "climax",
       "gesture": "arc",
-      "difficulty": 0,
-      "beamTier": "DarkPurple",
       "start": 243.2424,
       "end": 247.9218,
       "noteIds": [
@@ -1031,15 +1095,18 @@
         "he-0517",
         "he-0518",
         "he-0519"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 13,
+        "FireZone": 1
+      }
     },
     {
       "id": "hedwig-p37",
       "section": "加速交锋",
       "phase": "climax",
       "gesture": "ribbon",
-      "difficulty": 1,
-      "beamTier": "Magenta",
       "start": 248.5603,
       "end": 253.1698,
       "noteIds": [
@@ -1058,15 +1125,18 @@
         "he-0532",
         "he-0533",
         "he-0534"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 14,
+        "FireZone": 1
+      }
     },
     {
       "id": "hedwig-p38",
       "section": "加速交锋",
       "phase": "climax",
       "gesture": "circle",
-      "difficulty": 2,
-      "beamTier": "BrightYellow",
       "start": 253.8483,
       "end": 258.3082,
       "noteIds": [
@@ -1080,15 +1150,17 @@
         "he-0542",
         "he-0543",
         "he-0544"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 10
+      }
     },
     {
       "id": "hedwig-p39",
       "section": "加速交锋",
       "phase": "climax",
       "gesture": "eight",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 258.8469,
       "end": 263.9753,
       "noteIds": [
@@ -1107,15 +1179,18 @@
         "he-0557",
         "he-0558",
         "he-0559"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 14,
+        "FireZone": 1
+      }
     },
     {
       "id": "hedwig-p40",
       "section": "最终齐奏",
       "phase": "climax",
       "gesture": "spiral",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 264.2048,
       "end": 269.1136,
       "noteIds": [
@@ -1135,15 +1210,18 @@
         "he-0573",
         "he-0574",
         "he-0575"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 15,
+        "FireZone": 1
+      }
     },
     {
       "id": "hedwig-p41",
       "section": "最终齐奏",
       "phase": "climax",
       "gesture": "arc",
-      "difficulty": 0,
-      "beamTier": "DarkPurple",
       "start": 270.0315,
       "end": 274.8905,
       "noteIds": [
@@ -1163,15 +1241,17 @@
         "he-0589",
         "he-0590",
         "he-0591"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 16
+      }
     },
     {
       "id": "hedwig-p42",
       "section": "最终齐奏",
       "phase": "climax",
       "gesture": "ribbon",
-      "difficulty": 1,
-      "beamTier": "Magenta",
       "start": 275.5689,
       "end": 280.6773,
       "noteIds": [
@@ -1190,15 +1270,18 @@
         "he-0604",
         "he-0605",
         "he-0606"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 14,
+        "FireZone": 1
+      }
     },
     {
       "id": "hedwig-p43",
       "section": "最终齐奏",
       "phase": "climax",
       "gesture": "circle",
-      "difficulty": 2,
-      "beamTier": "BrightYellow",
       "start": 281.5853,
       "end": 286.9331,
       "noteIds": [
@@ -1215,15 +1298,18 @@
         "he-0617",
         "he-0618",
         "he-0619"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 12,
+        "FireZone": 1
+      }
     },
     {
       "id": "hedwig-p44",
       "section": "终章封印",
       "phase": "calm",
       "gesture": "spiral",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 289.9064,
       "end": 292.8098,
       "noteIds": [
@@ -1236,15 +1322,16 @@
         "he-0626",
         "he-0627",
         "he-0628"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0628",
+      "spell": "FireZone"
     },
     {
       "id": "hedwig-p45",
       "section": "终章封印",
       "phase": "calm",
       "gesture": "spiral",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 293.4184,
       "end": 298.437,
       "noteIds": [
@@ -1262,7 +1349,10 @@
         "he-0640",
         "he-0641",
         "he-0642"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0642",
+      "spell": "FireZone"
     }
   ]
 }

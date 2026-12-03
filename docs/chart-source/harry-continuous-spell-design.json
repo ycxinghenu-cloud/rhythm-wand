@@ -66,8 +66,6 @@
       "section": "开场回环",
       "phase": "calm",
       "gesture": "circle",
-      "difficulty": 2,
-      "beamTier": "BrightYellow",
       "start": 1.7014,
       "end": 6.9993,
       "noteIds": [
@@ -87,15 +85,16 @@
         "ha-0014",
         "ha-0015",
         "ha-0016"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0016",
+      "spell": "RuneBeam"
     },
     {
       "id": "harry-p02",
       "section": "开场回环",
       "phase": "calm",
       "gesture": "eight",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 7.6578,
       "end": 12.9059,
       "noteIds": [
@@ -113,15 +112,16 @@
         "ha-0028",
         "ha-0029",
         "ha-0030"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0030",
+      "spell": "RuneBeam"
     },
     {
       "id": "harry-p03",
       "section": "开场回环",
       "phase": "calm",
       "gesture": "spiral",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 13.4347,
       "end": 18.8823,
       "noteIds": [
@@ -142,15 +142,16 @@
         "ha-0045",
         "ha-0046",
         "ha-0047"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0047",
+      "spell": "RuneBeam"
     },
     {
       "id": "harry-p04",
       "section": "主题连咒",
       "phase": "calm",
       "gesture": "arc",
-      "difficulty": 0,
-      "beamTier": "DarkPurple",
       "start": 19.7703,
       "end": 26.1658,
       "noteIds": [
@@ -170,15 +171,16 @@
         "ha-0061",
         "ha-0062",
         "ha-0063"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0063",
+      "spell": "FireZone"
     },
     {
       "id": "harry-p05",
       "section": "主题连咒",
       "phase": "calm",
       "gesture": "ribbon",
-      "difficulty": 1,
-      "beamTier": "Magenta",
       "start": 26.7744,
       "end": 33.2397,
       "noteIds": [
@@ -200,15 +202,16 @@
         "ha-0079",
         "ha-0080",
         "ha-0081"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0081",
+      "spell": "RuneBeam"
     },
     {
       "id": "harry-p06",
       "section": "主题连咒",
       "phase": "calm",
       "gesture": "circle",
-      "difficulty": 2,
-      "beamTier": "BrightYellow",
       "start": 33.7884,
       "end": 39.4356,
       "noteIds": [
@@ -232,15 +235,16 @@
         "ha-0099",
         "ha-0100",
         "ha-0101"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0101",
+      "spell": "RuneBeam"
     },
     {
       "id": "harry-p07",
       "section": "主题连咒",
       "phase": "calm",
       "gesture": "eight",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 40.7426,
       "end": 46.5694,
       "noteIds": [
@@ -259,15 +263,16 @@
         "ha-0114",
         "ha-0115",
         "ha-0116"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0116",
+      "spell": "RuneBeam"
     },
     {
       "id": "harry-p08",
       "section": "主题连咒",
       "phase": "calm",
       "gesture": "spiral",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 47.607,
       "end": 54.3717,
       "noteIds": [
@@ -286,15 +291,16 @@
         "ha-0129",
         "ha-0130",
         "ha-0131"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0131",
+      "spell": "FireZone"
     },
     {
       "id": "harry-p09",
       "section": "旋律展开",
       "phase": "calm",
       "gesture": "arc",
-      "difficulty": 0,
-      "beamTier": "DarkPurple",
       "start": 55.8782,
       "end": 61.5154,
       "noteIds": [
@@ -317,15 +323,16 @@
         "ha-0148",
         "ha-0149",
         "ha-0150"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0150",
+      "spell": "RuneBeam"
     },
     {
       "id": "harry-p10",
       "section": "旋律展开",
       "phase": "calm",
       "gesture": "ribbon",
-      "difficulty": 1,
-      "beamTier": "Magenta",
       "start": 62.144,
       "end": 67.9408,
       "noteIds": [
@@ -343,15 +350,16 @@
         "ha-0162",
         "ha-0163",
         "ha-0164"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0164",
+      "spell": "RuneBeam"
     },
     {
       "id": "harry-p11",
       "section": "旋律展开",
       "phase": "calm",
       "gesture": "circle",
-      "difficulty": 2,
-      "beamTier": "BrightYellow",
       "start": 68.8288,
       "end": 74.2664,
       "noteIds": [
@@ -368,15 +376,16 @@
         "ha-0175",
         "ha-0176",
         "ha-0177"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0177",
+      "spell": "RuneBeam"
     },
     {
       "id": "harry-p12",
       "section": "旋律展开",
       "phase": "calm",
       "gesture": "eight",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 75.0347,
       "end": 80.6519,
       "noteIds": [
@@ -398,15 +407,16 @@
         "ha-0193",
         "ha-0194",
         "ha-0195"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0195",
+      "spell": "FireZone"
     },
     {
       "id": "harry-p13",
       "section": "旋律展开",
       "phase": "calm",
       "gesture": "spiral",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 81.2705,
       "end": 87.1172,
       "noteIds": [
@@ -428,15 +438,16 @@
         "ha-0211",
         "ha-0212",
         "ha-0213"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0213",
+      "spell": "RuneBeam"
     },
     {
       "id": "harry-p14",
       "section": "旋律展开",
       "phase": "calm",
       "gesture": "arc",
-      "difficulty": 0,
-      "beamTier": "DarkPurple",
       "start": 87.6161,
       "end": 93.9617,
       "noteIds": [
@@ -461,15 +472,16 @@
         "ha-0232",
         "ha-0233",
         "ha-0234"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0234",
+      "spell": "RuneBeam"
     },
     {
       "id": "harry-p15",
       "section": "第一高潮",
       "phase": "climax",
       "gesture": "ribbon",
-      "difficulty": 1,
-      "beamTier": "Magenta",
       "start": 94.6401,
       "end": 101.6642,
       "noteIds": [
@@ -497,15 +509,18 @@
         "ha-0256",
         "ha-0257",
         "ha-0258"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 23,
+        "FireZone": 1
+      }
     },
     {
       "id": "harry-p16",
       "section": "第一高潮",
       "phase": "climax",
       "gesture": "circle",
-      "difficulty": 2,
-      "beamTier": "BrightYellow",
       "start": 102.2129,
       "end": 109.1571,
       "noteIds": [
@@ -532,15 +547,18 @@
         "ha-0279",
         "ha-0280",
         "ha-0281"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 22,
+        "FireZone": 1
+      }
     },
     {
       "id": "harry-p17",
       "section": "第一高潮",
       "phase": "climax",
       "gesture": "eight",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 110.0651,
       "end": 116.6501,
       "noteIds": [
@@ -564,15 +582,18 @@
         "ha-0299",
         "ha-0300",
         "ha-0301"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 19,
+        "FireZone": 1
+      }
     },
     {
       "id": "harry-p18",
       "section": "第一高潮",
       "phase": "climax",
       "gesture": "spiral",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 117.1689,
       "end": 124.2828,
       "noteIds": [
@@ -596,15 +617,18 @@
         "ha-0319",
         "ha-0320",
         "ha-0321"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 19,
+        "FireZone": 1
+      }
     },
     {
       "id": "harry-p19",
       "section": "间奏收势",
       "phase": "calm",
       "gesture": "arc",
-      "difficulty": 0,
-      "beamTier": "DarkPurple",
       "start": 127.0764,
       "end": 133.7513,
       "noteIds": [
@@ -628,15 +652,16 @@
         "ha-0339",
         "ha-0340",
         "ha-0341"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0341",
+      "spell": "RuneBeam"
     },
     {
       "id": "harry-p20",
       "section": "加密再现",
       "phase": "calm",
       "gesture": "ribbon",
-      "difficulty": 1,
-      "beamTier": "Magenta",
       "start": 135.1381,
       "end": 141.4737,
       "noteIds": [
@@ -662,15 +687,16 @@
         "ha-0361",
         "ha-0362",
         "ha-0363"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0363",
+      "spell": "FireZone"
     },
     {
       "id": "harry-p21",
       "section": "加密再现",
       "phase": "calm",
       "gesture": "circle",
-      "difficulty": 2,
-      "beamTier": "BrightYellow",
       "start": 142.3717,
       "end": 149.0764,
       "noteIds": [
@@ -696,15 +722,16 @@
         "ha-0383",
         "ha-0384",
         "ha-0385"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0385",
+      "spell": "RuneBeam"
     },
     {
       "id": "harry-p22",
       "section": "加密再现",
       "phase": "calm",
       "gesture": "eight",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 149.6052,
       "end": 156.729,
       "noteIds": [
@@ -733,15 +760,16 @@
         "ha-0408",
         "ha-0409",
         "ha-0410"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0410",
+      "spell": "RuneBeam"
     },
     {
       "id": "harry-p23",
       "section": "终高潮",
       "phase": "climax",
       "gesture": "spiral",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 157.4474,
       "end": 163.8728,
       "noteIds": [
@@ -764,15 +792,18 @@
         "ha-0427",
         "ha-0428",
         "ha-0429"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 18,
+        "FireZone": 1
+      }
     },
     {
       "id": "harry-p24",
       "section": "终高潮",
       "phase": "climax",
       "gesture": "arc",
-      "difficulty": 0,
-      "beamTier": "DarkPurple",
       "start": 164.3417,
       "end": 170.6873,
       "noteIds": [
@@ -796,15 +827,18 @@
         "ha-0447",
         "ha-0448",
         "ha-0449"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 19,
+        "FireZone": 1
+      }
     },
     {
       "id": "harry-p25",
       "section": "终高潮",
       "phase": "climax",
       "gesture": "ribbon",
-      "difficulty": 1,
-      "beamTier": "Magenta",
       "start": 171.266,
       "end": 178.0406,
       "noteIds": [
@@ -828,15 +862,18 @@
         "ha-0467",
         "ha-0468",
         "ha-0469"
-      ]
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 19,
+        "FireZone": 1
+      }
     },
     {
       "id": "harry-p26",
       "section": "尾声回环",
       "phase": "calm",
       "gesture": "circle",
-      "difficulty": 2,
-      "beamTier": "BrightYellow",
       "start": 180.4352,
       "end": 186.3816,
       "noteIds": [
@@ -854,15 +891,16 @@
         "ha-0481",
         "ha-0482",
         "ha-0483"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0483",
+      "spell": "RuneBeam"
     },
     {
       "id": "harry-p27",
       "section": "尾声回环",
       "phase": "calm",
       "gesture": "eight",
-      "difficulty": 3,
-      "beamTier": "White",
       "start": 187.0302,
       "end": 193.3857,
       "noteIds": [
@@ -885,7 +923,10 @@
         "ha-0500",
         "ha-0501",
         "ha-0502"
-      ]
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ha-0502",
+      "spell": "RuneBeam"
     }
   ]
 }

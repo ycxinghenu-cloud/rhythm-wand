@@ -78,9 +78,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p01",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p01"
     },
     {
       "id": "he-0002",
@@ -90,9 +88,7 @@
       "y": 0.4947,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p01",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p01"
     },
     {
       "id": "he-0003",
@@ -102,9 +98,7 @@
       "y": 0.49398,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p01",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p01"
     },
     {
       "id": "he-0004",
@@ -114,9 +108,7 @@
       "y": 0.51311,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p01",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p01"
     },
     {
       "id": "he-0005",
@@ -126,9 +118,7 @@
       "y": 0.54632,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p01",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p01"
     },
     {
       "id": "he-0006",
@@ -138,9 +128,7 @@
       "y": 0.58803,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p01",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p01"
     },
     {
       "id": "he-0007",
@@ -150,9 +138,7 @@
       "y": 0.6221,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p01",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p01"
     },
     {
       "id": "he-0008",
@@ -162,9 +148,7 @@
       "y": 0.6379,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p01",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p01"
     },
     {
       "id": "he-0009",
@@ -174,9 +158,7 @@
       "y": 0.62165,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p01",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p01"
     },
     {
       "id": "he-0010",
@@ -186,9 +168,7 @@
       "y": 0.58307,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p01",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p01"
     },
     {
       "id": "he-0011",
@@ -198,9 +178,7 @@
       "y": 0.54164,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p01",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p01"
     },
     {
       "id": "he-0012",
@@ -211,8 +189,7 @@
       "radius": 0.034,
       "kind": 1,
       "phraseId": "hedwig-p01",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0013",
@@ -222,9 +199,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p02",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p02"
     },
     {
       "id": "he-0014",
@@ -234,9 +209,7 @@
       "y": 0.46241,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p02",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p02"
     },
     {
       "id": "he-0015",
@@ -246,9 +219,7 @@
       "y": 0.43493,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p02",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p02"
     },
     {
       "id": "he-0016",
@@ -258,9 +229,7 @@
       "y": 0.45957,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p02",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p02"
     },
     {
       "id": "he-0017",
@@ -270,9 +239,7 @@
       "y": 0.48996,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p02",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p02"
     },
     {
       "id": "he-0018",
@@ -282,9 +249,7 @@
       "y": 0.49682,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p02",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p02"
     },
     {
       "id": "he-0019",
@@ -294,9 +259,7 @@
       "y": 0.50228,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p02",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p02"
     },
     {
       "id": "he-0020",
@@ -306,9 +269,7 @@
       "y": 0.50885,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p02",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p02"
     },
     {
       "id": "he-0021",
@@ -318,9 +279,7 @@
       "y": 0.52621,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p02",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p02"
     },
     {
       "id": "he-0022",
@@ -330,9 +289,7 @@
       "y": 0.57361,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p02",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p02"
     },
     {
       "id": "he-0023",
@@ -342,9 +299,7 @@
       "y": 0.58387,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p02",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p02"
     },
     {
       "id": "he-0024",
@@ -354,9 +309,7 @@
       "y": 0.55356,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p02",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p02"
     },
     {
       "id": "he-0025",
@@ -367,8 +320,7 @@
       "radius": 0.034,
       "kind": 1,
       "phraseId": "hedwig-p02",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0026",
@@ -378,9 +330,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p03",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p03"
     },
     {
       "id": "he-0027",
@@ -390,9 +340,7 @@
       "y": 0.52179,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p03",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p03"
     },
     {
       "id": "he-0028",
@@ -402,9 +350,7 @@
       "y": 0.55712,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p03",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p03"
     },
     {
       "id": "he-0029",
@@ -414,9 +360,7 @@
       "y": 0.60319,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p03",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p03"
     },
     {
       "id": "he-0030",
@@ -426,9 +370,7 @@
       "y": 0.64434,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p03",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p03"
     },
     {
       "id": "he-0031",
@@ -438,9 +380,7 @@
       "y": 0.66446,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p03",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p03"
     },
     {
       "id": "he-0032",
@@ -450,9 +390,7 @@
       "y": 0.66516,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p03",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p03"
     },
     {
       "id": "he-0033",
@@ -462,9 +400,7 @@
       "y": 0.65039,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p03",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p03"
     },
     {
       "id": "he-0034",
@@ -474,9 +410,7 @@
       "y": 0.62176,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p03",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p03"
     },
     {
       "id": "he-0035",
@@ -486,9 +420,7 @@
       "y": 0.5802,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p03",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p03"
     },
     {
       "id": "he-0036",
@@ -498,9 +430,7 @@
       "y": 0.53368,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p03",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p03"
     },
     {
       "id": "he-0037",
@@ -510,9 +440,7 @@
       "y": 0.50241,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p03",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p03"
     },
     {
       "id": "he-0038",
@@ -522,9 +450,7 @@
       "y": 0.49262,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p03",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p03"
     },
     {
       "id": "he-0039",
@@ -535,8 +461,7 @@
       "radius": 0.034,
       "kind": 1,
       "phraseId": "hedwig-p03",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0040",
@@ -546,9 +471,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p04",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p04"
     },
     {
       "id": "he-0041",
@@ -558,9 +481,7 @@
       "y": 0.55658,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p04",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p04"
     },
     {
       "id": "he-0042",
@@ -570,9 +491,7 @@
       "y": 0.58075,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p04",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p04"
     },
     {
       "id": "he-0043",
@@ -582,9 +501,7 @@
       "y": 0.53911,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p04",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p04"
     },
     {
       "id": "he-0044",
@@ -594,9 +511,7 @@
       "y": 0.48776,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p04",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p04"
     },
     {
       "id": "he-0045",
@@ -606,9 +521,7 @@
       "y": 0.49174,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p04",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p04"
     },
     {
       "id": "he-0046",
@@ -618,9 +531,7 @@
       "y": 0.50826,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p04",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p04"
     },
     {
       "id": "he-0047",
@@ -630,9 +541,7 @@
       "y": 0.51224,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p04",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p04"
     },
     {
       "id": "he-0048",
@@ -642,9 +551,7 @@
       "y": 0.46089,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p04",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p04"
     },
     {
       "id": "he-0049",
@@ -654,9 +561,7 @@
       "y": 0.41925,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p04",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p04"
     },
     {
       "id": "he-0050",
@@ -666,9 +571,7 @@
       "y": 0.44342,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p04",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p04"
     },
     {
       "id": "he-0051",
@@ -689,9 +592,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p05",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p05"
     },
     {
       "id": "he-0053",
@@ -701,9 +602,7 @@
       "y": 0.5268,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p05",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p05"
     },
     {
       "id": "he-0054",
@@ -713,9 +612,7 @@
       "y": 0.55255,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p05",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p05"
     },
     {
       "id": "he-0055",
@@ -725,9 +622,7 @@
       "y": 0.53996,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p05",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p05"
     },
     {
       "id": "he-0056",
@@ -737,9 +632,7 @@
       "y": 0.49597,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p05",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p05"
     },
     {
       "id": "he-0057",
@@ -749,9 +642,7 @@
       "y": 0.45236,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p05",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p05"
     },
     {
       "id": "he-0058",
@@ -761,9 +652,7 @@
       "y": 0.42201,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p05",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p05"
     },
     {
       "id": "he-0059",
@@ -773,9 +662,7 @@
       "y": 0.40975,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p05",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p05"
     },
     {
       "id": "he-0060",
@@ -785,9 +672,7 @@
       "y": 0.4218,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p05",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p05"
     },
     {
       "id": "he-0061",
@@ -797,9 +682,7 @@
       "y": 0.45975,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p05",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p05"
     },
     {
       "id": "he-0062",
@@ -809,9 +692,7 @@
       "y": 0.50696,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p05",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p05"
     },
     {
       "id": "he-0063",
@@ -821,9 +702,7 @@
       "y": 0.54691,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p05",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p05"
     },
     {
       "id": "he-0064",
@@ -833,9 +712,7 @@
       "y": 0.57245,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p05",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p05"
     },
     {
       "id": "he-0065",
@@ -845,9 +722,7 @@
       "y": 0.57657,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p05",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p05"
     },
     {
       "id": "he-0066",
@@ -857,9 +732,7 @@
       "y": 0.54907,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p05",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p05"
     },
     {
       "id": "he-0067",
@@ -869,9 +742,7 @@
       "y": 0.50285,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p05",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p05"
     },
     {
       "id": "he-0068",
@@ -881,9 +752,7 @@
       "y": 0.47397,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p05",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p05"
     },
     {
       "id": "he-0069",
@@ -894,8 +763,7 @@
       "radius": 0.034,
       "kind": 1,
       "phraseId": "hedwig-p05",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0070",
@@ -905,9 +773,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p06",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p06"
     },
     {
       "id": "he-0071",
@@ -917,9 +783,7 @@
       "y": 0.49482,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p06",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p06"
     },
     {
       "id": "he-0072",
@@ -929,9 +793,7 @@
       "y": 0.49,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p06",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p06"
     },
     {
       "id": "he-0073",
@@ -941,9 +803,7 @@
       "y": 0.49022,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p06",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p06"
     },
     {
       "id": "he-0074",
@@ -953,9 +813,7 @@
       "y": 0.50336,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p06",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p06"
     },
     {
       "id": "he-0075",
@@ -965,9 +823,7 @@
       "y": 0.53127,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p06",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p06"
     },
     {
       "id": "he-0076",
@@ -977,9 +833,7 @@
       "y": 0.56497,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p06",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p06"
     },
     {
       "id": "he-0077",
@@ -989,9 +843,7 @@
       "y": 0.60347,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p06",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p06"
     },
     {
       "id": "he-0078",
@@ -1001,9 +853,7 @@
       "y": 0.64859,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p06",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p06"
     },
     {
       "id": "he-0079",
@@ -1013,9 +863,7 @@
       "y": 0.68181,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p06",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p06"
     },
     {
       "id": "he-0080",
@@ -1025,9 +873,7 @@
       "y": 0.70357,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p06",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p06"
     },
     {
       "id": "he-0081",
@@ -1037,9 +883,7 @@
       "y": 0.71379,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p06",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p06"
     },
     {
       "id": "he-0082",
@@ -1049,9 +893,7 @@
       "y": 0.69994,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p06",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p06"
     },
     {
       "id": "he-0083",
@@ -1061,9 +903,7 @@
       "y": 0.66448,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p06",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p06"
     },
     {
       "id": "he-0084",
@@ -1073,9 +913,7 @@
       "y": 0.62468,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p06",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p06"
     },
     {
       "id": "he-0085",
@@ -1085,9 +923,7 @@
       "y": 0.58337,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p06",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p06"
     },
     {
       "id": "he-0086",
@@ -1097,9 +933,7 @@
       "y": 0.54145,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p06",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p06"
     },
     {
       "id": "he-0087",
@@ -1110,8 +944,7 @@
       "radius": 0.034,
       "kind": 1,
       "phraseId": "hedwig-p06",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0088",
@@ -1121,9 +954,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p07",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p07"
     },
     {
       "id": "he-0089",
@@ -1133,9 +964,7 @@
       "y": 0.46678,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p07",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p07"
     },
     {
       "id": "he-0090",
@@ -1145,9 +974,7 @@
       "y": 0.435,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p07",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p07"
     },
     {
       "id": "he-0091",
@@ -1157,9 +984,7 @@
       "y": 0.42005,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p07",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p07"
     },
     {
       "id": "he-0092",
@@ -1169,9 +994,7 @@
       "y": 0.44153,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p07",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p07"
     },
     {
       "id": "he-0093",
@@ -1181,9 +1004,7 @@
       "y": 0.47921,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p07",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p07"
     },
     {
       "id": "he-0094",
@@ -1193,9 +1014,7 @@
       "y": 0.48993,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p07",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p07"
     },
     {
       "id": "he-0095",
@@ -1205,9 +1024,7 @@
       "y": 0.49562,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p07",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p07"
     },
     {
       "id": "he-0096",
@@ -1217,9 +1034,7 @@
       "y": 0.50043,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p07",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p07"
     },
     {
       "id": "he-0097",
@@ -1229,9 +1044,7 @@
       "y": 0.5054,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p07",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p07"
     },
     {
       "id": "he-0098",
@@ -1241,9 +1054,7 @@
       "y": 0.51167,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p07",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p07"
     },
     {
       "id": "he-0099",
@@ -1253,9 +1064,7 @@
       "y": 0.52395,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p07",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p07"
     },
     {
       "id": "he-0100",
@@ -1265,9 +1074,7 @@
       "y": 0.561,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p07",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p07"
     },
     {
       "id": "he-0101",
@@ -1277,9 +1084,7 @@
       "y": 0.59677,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p07",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p07"
     },
     {
       "id": "he-0102",
@@ -1289,9 +1094,7 @@
       "y": 0.60468,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p07",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p07"
     },
     {
       "id": "he-0103",
@@ -1301,9 +1104,7 @@
       "y": 0.59226,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p07",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p07"
     },
     {
       "id": "he-0104",
@@ -1313,9 +1114,7 @@
       "y": 0.54735,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p07",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p07"
     },
     {
       "id": "he-0105",
@@ -1326,8 +1125,7 @@
       "radius": 0.034,
       "kind": 1,
       "phraseId": "hedwig-p07",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0106",
@@ -1337,9 +1135,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p08",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p08"
     },
     {
       "id": "he-0107",
@@ -1349,9 +1145,7 @@
       "y": 0.52087,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p08",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p08"
     },
     {
       "id": "he-0108",
@@ -1361,9 +1155,7 @@
       "y": 0.55355,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p08",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p08"
     },
     {
       "id": "he-0109",
@@ -1373,9 +1165,7 @@
       "y": 0.59699,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p08",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p08"
     },
     {
       "id": "he-0110",
@@ -1385,9 +1175,7 @@
       "y": 0.64361,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p08",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p08"
     },
     {
       "id": "he-0111",
@@ -1397,9 +1185,7 @@
       "y": 0.67713,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p08",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p08"
     },
     {
       "id": "he-0112",
@@ -1409,9 +1195,7 @@
       "y": 0.69153,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p08",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p08"
     },
     {
       "id": "he-0113",
@@ -1421,9 +1205,7 @@
       "y": 0.68995,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p08",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p08"
     },
     {
       "id": "he-0114",
@@ -1433,9 +1215,7 @@
       "y": 0.67516,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p08",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p08"
     },
     {
       "id": "he-0115",
@@ -1445,9 +1225,7 @@
       "y": 0.64835,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p08",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p08"
     },
     {
       "id": "he-0116",
@@ -1457,9 +1235,7 @@
       "y": 0.60998,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p08",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p08"
     },
     {
       "id": "he-0117",
@@ -1469,9 +1245,7 @@
       "y": 0.56321,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p08",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p08"
     },
     {
       "id": "he-0118",
@@ -1481,9 +1255,7 @@
       "y": 0.52132,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p08",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p08"
     },
     {
       "id": "he-0119",
@@ -1493,9 +1265,7 @@
       "y": 0.49754,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p08",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p08"
     },
     {
       "id": "he-0120",
@@ -1505,9 +1275,7 @@
       "y": 0.49158,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p08",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p08"
     },
     {
       "id": "he-0121",
@@ -1528,9 +1296,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p09",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p09"
     },
     {
       "id": "he-0123",
@@ -1540,9 +1306,7 @@
       "y": 0.54797,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p09",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p09"
     },
     {
       "id": "he-0124",
@@ -1552,9 +1316,7 @@
       "y": 0.59342,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p09",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p09"
     },
     {
       "id": "he-0125",
@@ -1564,9 +1326,7 @@
       "y": 0.58541,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p09",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p09"
     },
     {
       "id": "he-0126",
@@ -1576,9 +1336,7 @@
       "y": 0.54885,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p09",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p09"
     },
     {
       "id": "he-0127",
@@ -1588,9 +1346,7 @@
       "y": 0.50444,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p09",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p09"
     },
     {
       "id": "he-0128",
@@ -1600,9 +1356,7 @@
       "y": 0.48242,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p09",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p09"
     },
     {
       "id": "he-0129",
@@ -1612,9 +1366,7 @@
       "y": 0.49291,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p09",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p09"
     },
     {
       "id": "he-0130",
@@ -1624,9 +1376,7 @@
       "y": 0.50709,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p09",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p09"
     },
     {
       "id": "he-0131",
@@ -1636,9 +1386,7 @@
       "y": 0.51758,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p09",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p09"
     },
     {
       "id": "he-0132",
@@ -1648,9 +1396,7 @@
       "y": 0.49556,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p09",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p09"
     },
     {
       "id": "he-0133",
@@ -1660,9 +1406,7 @@
       "y": 0.45115,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p09",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p09"
     },
     {
       "id": "he-0134",
@@ -1672,9 +1416,7 @@
       "y": 0.41459,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p09",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p09"
     },
     {
       "id": "he-0135",
@@ -1684,9 +1426,7 @@
       "y": 0.40658,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p09",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p09"
     },
     {
       "id": "he-0136",
@@ -1696,9 +1436,7 @@
       "y": 0.45203,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p09",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p09"
     },
     {
       "id": "he-0137",
@@ -1709,8 +1447,7 @@
       "radius": 0.034,
       "kind": 1,
       "phraseId": "hedwig-p09",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0138",
@@ -1720,9 +1457,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p10",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p10"
     },
     {
       "id": "he-0139",
@@ -1732,9 +1467,7 @@
       "y": 0.52586,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p10",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p10"
     },
     {
       "id": "he-0140",
@@ -1744,9 +1477,7 @@
       "y": 0.55443,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p10",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p10"
     },
     {
       "id": "he-0141",
@@ -1756,9 +1487,7 @@
       "y": 0.54763,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p10",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p10"
     },
     {
       "id": "he-0142",
@@ -1768,9 +1497,7 @@
       "y": 0.50702,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p10",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p10"
     },
     {
       "id": "he-0143",
@@ -1780,9 +1507,7 @@
       "y": 0.46123,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p10",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p10"
     },
     {
       "id": "he-0144",
@@ -1792,9 +1517,7 @@
       "y": 0.42626,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p10",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p10"
     },
     {
       "id": "he-0145",
@@ -1804,9 +1527,7 @@
       "y": 0.40684,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p10",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p10"
     },
     {
       "id": "he-0146",
@@ -1816,9 +1537,7 @@
       "y": 0.40791,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p10",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p10"
     },
     {
       "id": "he-0147",
@@ -1828,9 +1547,7 @@
       "y": 0.43455,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p10",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p10"
     },
     {
       "id": "he-0148",
@@ -1840,9 +1557,7 @@
       "y": 0.47975,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p10",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p10"
     },
     {
       "id": "he-0149",
@@ -1852,9 +1567,7 @@
       "y": 0.52526,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p10",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p10"
     },
     {
       "id": "he-0150",
@@ -1864,9 +1577,7 @@
       "y": 0.56067,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p10",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p10"
     },
     {
       "id": "he-0151",
@@ -1876,9 +1587,7 @@
       "y": 0.58063,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p10",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p10"
     },
     {
       "id": "he-0152",
@@ -1888,9 +1597,7 @@
       "y": 0.57779,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p10",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p10"
     },
     {
       "id": "he-0153",
@@ -1900,9 +1607,7 @@
       "y": 0.54406,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p10",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p10"
     },
     {
       "id": "he-0154",
@@ -1912,9 +1617,7 @@
       "y": 0.49815,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p10",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p10"
     },
     {
       "id": "he-0155",
@@ -1924,9 +1627,7 @@
       "y": 0.47199,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p10",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p10"
     },
     {
       "id": "he-0156",
@@ -1937,8 +1638,7 @@
       "radius": 0.034,
       "kind": 1,
       "phraseId": "hedwig-p10",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0157",
@@ -1949,8 +1649,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p11",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0158",
@@ -1961,8 +1660,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p11",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0159",
@@ -1973,8 +1671,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p11",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0160",
@@ -1996,8 +1693,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p11",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0162",
@@ -2008,8 +1704,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p11",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0163",
@@ -2020,8 +1715,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p11",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0164",
@@ -2032,8 +1726,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p11",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0165",
@@ -2044,8 +1737,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p11",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0166",
@@ -2056,8 +1748,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p11",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0167",
@@ -2068,8 +1759,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p11",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0168",
@@ -2080,8 +1770,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p11",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0169",
@@ -2092,8 +1781,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p11",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0170",
@@ -2104,8 +1792,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p11",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0171",
@@ -2116,8 +1803,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p12",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0172",
@@ -2128,8 +1814,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p12",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0173",
@@ -2140,8 +1825,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p12",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0174",
@@ -2152,8 +1836,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p12",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0175",
@@ -2164,8 +1847,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p12",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0176",
@@ -2176,8 +1858,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p12",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0177",
@@ -2188,8 +1869,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p12",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0178",
@@ -2211,8 +1891,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p12",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0180",
@@ -2223,8 +1902,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p12",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0181",
@@ -2235,8 +1913,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p12",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0182",
@@ -2247,8 +1924,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p12",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0183",
@@ -2259,8 +1935,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p12",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0184",
@@ -2271,8 +1946,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p12",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0185",
@@ -2283,8 +1957,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p13",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0186",
@@ -2295,8 +1968,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p13",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0187",
@@ -2307,8 +1979,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p13",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0188",
@@ -2319,8 +1990,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p13",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0189",
@@ -2331,8 +2001,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p13",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0190",
@@ -2343,8 +2012,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p13",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0191",
@@ -2355,8 +2023,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p13",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0192",
@@ -2367,8 +2034,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p13",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0193",
@@ -2379,8 +2045,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p13",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0194",
@@ -2391,8 +2056,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p13",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0195",
@@ -2403,8 +2067,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p13",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0196",
@@ -2415,8 +2078,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p13",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0197",
@@ -2427,8 +2089,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p13",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0198",
@@ -2438,9 +2099,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p14",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p14"
     },
     {
       "id": "he-0199",
@@ -2450,9 +2109,7 @@
       "y": 0.56214,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p14",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p14"
     },
     {
       "id": "he-0200",
@@ -2462,9 +2119,7 @@
       "y": 0.57401,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p14",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p14"
     },
     {
       "id": "he-0201",
@@ -2474,9 +2129,7 @@
       "y": 0.52394,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p14",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p14"
     },
     {
       "id": "he-0202",
@@ -2486,9 +2139,7 @@
       "y": 0.48477,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p14",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p14"
     },
     {
       "id": "he-0203",
@@ -2498,9 +2149,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p14",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p14"
     },
     {
       "id": "he-0204",
@@ -2510,9 +2159,7 @@
       "y": 0.51523,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p14",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p14"
     },
     {
       "id": "he-0205",
@@ -2522,9 +2169,7 @@
       "y": 0.47606,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p14",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p14"
     },
     {
       "id": "he-0206",
@@ -2534,9 +2179,7 @@
       "y": 0.42599,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p14",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p14"
     },
     {
       "id": "he-0207",
@@ -2546,9 +2189,7 @@
       "y": 0.43786,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p14",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p14"
     },
     {
       "id": "he-0208",
@@ -2559,8 +2200,7 @@
       "radius": 0.034,
       "kind": 1,
       "phraseId": "hedwig-p14",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0209",
@@ -2570,9 +2210,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p15",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p15"
     },
     {
       "id": "he-0210",
@@ -2582,9 +2220,7 @@
       "y": 0.54096,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p15",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p15"
     },
     {
       "id": "he-0211",
@@ -2594,9 +2230,7 @@
       "y": 0.52048,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p15",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p15"
     },
     {
       "id": "he-0212",
@@ -2606,9 +2240,7 @@
       "y": 0.45654,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p15",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p15"
     },
     {
       "id": "he-0213",
@@ -2618,9 +2250,7 @@
       "y": 0.42426,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p15",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p15"
     },
     {
       "id": "he-0214",
@@ -2630,9 +2260,7 @@
       "y": 0.4477,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p15",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p15"
     },
     {
       "id": "he-0215",
@@ -2642,9 +2270,7 @@
       "y": 0.51339,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p15",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p15"
     },
     {
       "id": "he-0216",
@@ -2654,9 +2280,7 @@
       "y": 0.55983,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p15",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p15"
     },
     {
       "id": "he-0217",
@@ -2666,9 +2290,7 @@
       "y": 0.55429,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p15",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p15"
     },
     {
       "id": "he-0218",
@@ -2678,9 +2300,7 @@
       "y": 0.49242,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p15",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p15"
     },
     {
       "id": "he-0219",
@@ -2691,8 +2311,7 @@
       "radius": 0.034,
       "kind": 1,
       "phraseId": "hedwig-p15",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0220",
@@ -2702,9 +2321,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p16",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p16"
     },
     {
       "id": "he-0221",
@@ -2714,9 +2331,7 @@
       "y": 0.4947,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p16",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p16"
     },
     {
       "id": "he-0222",
@@ -2726,9 +2341,7 @@
       "y": 0.49398,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p16",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p16"
     },
     {
       "id": "he-0223",
@@ -2738,9 +2351,7 @@
       "y": 0.51311,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p16",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p16"
     },
     {
       "id": "he-0224",
@@ -2750,9 +2361,7 @@
       "y": 0.54632,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p16",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p16"
     },
     {
       "id": "he-0225",
@@ -2762,9 +2371,7 @@
       "y": 0.58803,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p16",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p16"
     },
     {
       "id": "he-0226",
@@ -2774,9 +2381,7 @@
       "y": 0.6221,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p16",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p16"
     },
     {
       "id": "he-0227",
@@ -2786,9 +2391,7 @@
       "y": 0.6379,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p16",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p16"
     },
     {
       "id": "he-0228",
@@ -2798,9 +2401,7 @@
       "y": 0.62165,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p16",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p16"
     },
     {
       "id": "he-0229",
@@ -2810,9 +2411,7 @@
       "y": 0.58307,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p16",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p16"
     },
     {
       "id": "he-0230",
@@ -2822,9 +2421,7 @@
       "y": 0.54164,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p16",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p16"
     },
     {
       "id": "he-0231",
@@ -2845,9 +2442,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p17",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p17"
     },
     {
       "id": "he-0233",
@@ -2857,9 +2452,7 @@
       "y": 0.46241,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p17",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p17"
     },
     {
       "id": "he-0234",
@@ -2869,9 +2462,7 @@
       "y": 0.43493,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p17",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p17"
     },
     {
       "id": "he-0235",
@@ -2881,9 +2472,7 @@
       "y": 0.45957,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p17",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p17"
     },
     {
       "id": "he-0236",
@@ -2893,9 +2482,7 @@
       "y": 0.48996,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p17",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p17"
     },
     {
       "id": "he-0237",
@@ -2905,9 +2492,7 @@
       "y": 0.49682,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p17",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p17"
     },
     {
       "id": "he-0238",
@@ -2917,9 +2502,7 @@
       "y": 0.50228,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p17",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p17"
     },
     {
       "id": "he-0239",
@@ -2929,9 +2512,7 @@
       "y": 0.50885,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p17",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p17"
     },
     {
       "id": "he-0240",
@@ -2941,9 +2522,7 @@
       "y": 0.52621,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p17",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p17"
     },
     {
       "id": "he-0241",
@@ -2953,9 +2532,7 @@
       "y": 0.57361,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p17",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p17"
     },
     {
       "id": "he-0242",
@@ -2965,9 +2542,7 @@
       "y": 0.58387,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p17",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p17"
     },
     {
       "id": "he-0243",
@@ -2977,9 +2552,7 @@
       "y": 0.55356,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p17",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "phraseId": "hedwig-p17"
     },
     {
       "id": "he-0244",
@@ -2990,8 +2563,7 @@
       "radius": 0.034,
       "kind": 1,
       "phraseId": "hedwig-p17",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0245",
@@ -3001,9 +2573,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p18",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p18"
     },
     {
       "id": "he-0246",
@@ -3013,9 +2583,7 @@
       "y": 0.52179,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p18",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p18"
     },
     {
       "id": "he-0247",
@@ -3025,9 +2593,7 @@
       "y": 0.55712,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p18",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p18"
     },
     {
       "id": "he-0248",
@@ -3037,9 +2603,7 @@
       "y": 0.60319,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p18",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p18"
     },
     {
       "id": "he-0249",
@@ -3049,9 +2613,7 @@
       "y": 0.64434,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p18",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p18"
     },
     {
       "id": "he-0250",
@@ -3061,9 +2623,7 @@
       "y": 0.66446,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p18",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p18"
     },
     {
       "id": "he-0251",
@@ -3073,9 +2633,7 @@
       "y": 0.66516,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p18",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p18"
     },
     {
       "id": "he-0252",
@@ -3085,9 +2643,7 @@
       "y": 0.65039,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p18",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p18"
     },
     {
       "id": "he-0253",
@@ -3097,9 +2653,7 @@
       "y": 0.62176,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p18",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p18"
     },
     {
       "id": "he-0254",
@@ -3109,9 +2663,7 @@
       "y": 0.5802,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p18",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p18"
     },
     {
       "id": "he-0255",
@@ -3121,9 +2673,7 @@
       "y": 0.53368,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p18",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p18"
     },
     {
       "id": "he-0256",
@@ -3133,9 +2683,7 @@
       "y": 0.50241,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p18",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p18"
     },
     {
       "id": "he-0257",
@@ -3145,9 +2693,7 @@
       "y": 0.49262,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p18",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "phraseId": "hedwig-p18"
     },
     {
       "id": "he-0258",
@@ -3158,8 +2704,7 @@
       "radius": 0.034,
       "kind": 1,
       "phraseId": "hedwig-p18",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0259",
@@ -3169,9 +2714,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p19",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p19"
     },
     {
       "id": "he-0260",
@@ -3181,9 +2724,7 @@
       "y": 0.5519,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p19",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p19"
     },
     {
       "id": "he-0261",
@@ -3193,9 +2734,7 @@
       "y": 0.58488,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p19",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p19"
     },
     {
       "id": "he-0262",
@@ -3205,9 +2744,7 @@
       "y": 0.55094,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p19",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p19"
     },
     {
       "id": "he-0263",
@@ -3217,9 +2754,7 @@
       "y": 0.50385,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p19",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p19"
     },
     {
       "id": "he-0264",
@@ -3229,9 +2764,7 @@
       "y": 0.48622,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p19",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p19"
     },
     {
       "id": "he-0265",
@@ -3241,9 +2774,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p19",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p19"
     },
     {
       "id": "he-0266",
@@ -3253,9 +2784,7 @@
       "y": 0.51378,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p19",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p19"
     },
     {
       "id": "he-0267",
@@ -3265,9 +2794,7 @@
       "y": 0.49615,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p19",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p19"
     },
     {
       "id": "he-0268",
@@ -3277,9 +2804,7 @@
       "y": 0.44906,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p19",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p19"
     },
     {
       "id": "he-0269",
@@ -3289,9 +2814,7 @@
       "y": 0.41512,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p19",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p19"
     },
     {
       "id": "he-0270",
@@ -3301,9 +2824,7 @@
       "y": 0.4481,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p19",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p19"
     },
     {
       "id": "he-0271",
@@ -3314,8 +2835,7 @@
       "radius": 0.034,
       "kind": 1,
       "phraseId": "hedwig-p19",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0272",
@@ -3325,9 +2845,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p20",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p20"
     },
     {
       "id": "he-0273",
@@ -3337,9 +2855,7 @@
       "y": 0.53237,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p20",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p20"
     },
     {
       "id": "he-0274",
@@ -3349,9 +2865,7 @@
       "y": 0.54216,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p20",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p20"
     },
     {
       "id": "he-0275",
@@ -3361,9 +2875,7 @@
       "y": 0.49971,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p20",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p20"
     },
     {
       "id": "he-0276",
@@ -3373,9 +2885,7 @@
       "y": 0.45261,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p20",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p20"
     },
     {
       "id": "he-0277",
@@ -3385,9 +2895,7 @@
       "y": 0.42623,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p20",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p20"
     },
     {
       "id": "he-0278",
@@ -3397,9 +2905,7 @@
       "y": 0.43072,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p20",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p20"
     },
     {
       "id": "he-0279",
@@ -3409,9 +2915,7 @@
       "y": 0.47206,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p20",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p20"
     },
     {
       "id": "he-0280",
@@ -3421,9 +2925,7 @@
       "y": 0.52271,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p20",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p20"
     },
     {
       "id": "he-0281",
@@ -3433,9 +2935,7 @@
       "y": 0.55765,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p20",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p20"
     },
     {
       "id": "he-0282",
@@ -3445,9 +2945,7 @@
       "y": 0.56404,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p20",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p20"
     },
     {
       "id": "he-0283",
@@ -3457,9 +2955,7 @@
       "y": 0.5265,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p20",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p20"
     },
     {
       "id": "he-0284",
@@ -3469,9 +2965,7 @@
       "y": 0.4824,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p20",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p20"
     },
     {
       "id": "he-0285",
@@ -3492,9 +2986,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p21",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p21"
     },
     {
       "id": "he-0287",
@@ -3504,9 +2996,7 @@
       "y": 0.4947,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p21",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p21"
     },
     {
       "id": "he-0288",
@@ -3516,9 +3006,7 @@
       "y": 0.4911,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p21",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p21"
     },
     {
       "id": "he-0289",
@@ -3528,9 +3016,7 @@
       "y": 0.49694,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p21",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p21"
     },
     {
       "id": "he-0290",
@@ -3540,9 +3026,7 @@
       "y": 0.52211,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p21",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p21"
     },
     {
       "id": "he-0291",
@@ -3552,9 +3036,7 @@
       "y": 0.55563,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p21",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p21"
     },
     {
       "id": "he-0292",
@@ -3564,9 +3046,7 @@
       "y": 0.59525,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p21",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p21"
     },
     {
       "id": "he-0293",
@@ -3576,9 +3056,7 @@
       "y": 0.63762,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p21",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p21"
     },
     {
       "id": "he-0294",
@@ -3588,9 +3066,7 @@
       "y": 0.66334,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p21",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p21"
     },
     {
       "id": "he-0295",
@@ -3600,9 +3076,7 @@
       "y": 0.67591,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p21",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p21"
     },
     {
       "id": "he-0296",
@@ -3612,9 +3086,7 @@
       "y": 0.66097,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p21",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p21"
     },
     {
       "id": "he-0297",
@@ -3624,9 +3096,7 @@
       "y": 0.62397,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p21",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p21"
     },
     {
       "id": "he-0298",
@@ -3636,9 +3106,7 @@
       "y": 0.58333,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p21",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p21"
     },
     {
       "id": "he-0299",
@@ -3648,9 +3116,7 @@
       "y": 0.54155,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p21",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "phraseId": "hedwig-p21"
     },
     {
       "id": "he-0300",
@@ -3661,8 +3127,7 @@
       "radius": 0.034,
       "kind": 1,
       "phraseId": "hedwig-p21",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0301",
@@ -3684,8 +3149,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p22",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0303",
@@ -3696,8 +3160,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p22",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0304",
@@ -3708,8 +3171,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p22",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0305",
@@ -3720,8 +3182,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p22",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0306",
@@ -3732,8 +3193,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p22",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0307",
@@ -3744,8 +3204,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p22",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0308",
@@ -3756,8 +3215,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p22",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0309",
@@ -3768,8 +3226,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p22",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0310",
@@ -3780,8 +3237,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p22",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0311",
@@ -3792,8 +3248,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p22",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0312",
@@ -3804,8 +3259,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p22",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0313",
@@ -3816,8 +3270,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p22",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0314",
@@ -3828,8 +3281,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p22",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0315",
@@ -3840,8 +3292,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p22",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0316",
@@ -3852,8 +3303,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p22",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0317",
@@ -3864,8 +3314,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p22",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0318",
@@ -3876,8 +3325,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p23",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0319",
@@ -3899,8 +3347,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p23",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0321",
@@ -3911,8 +3358,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p23",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0322",
@@ -3923,8 +3369,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p23",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0323",
@@ -3935,8 +3380,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p23",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0324",
@@ -3947,8 +3391,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p23",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0325",
@@ -3959,8 +3402,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p23",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0326",
@@ -3971,8 +3413,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p23",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0327",
@@ -3983,8 +3424,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p23",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0328",
@@ -3995,8 +3435,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p23",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0329",
@@ -4007,8 +3446,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p23",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0330",
@@ -4019,8 +3457,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p23",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0331",
@@ -4031,8 +3468,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p23",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0332",
@@ -4043,8 +3479,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p23",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0333",
@@ -4055,8 +3490,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p23",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0334",
@@ -4067,8 +3501,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p23",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0335",
@@ -4079,8 +3512,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p23",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0336",
@@ -4091,8 +3523,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p24",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0337",
@@ -4103,8 +3534,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p24",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0338",
@@ -4126,8 +3556,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p24",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0340",
@@ -4138,8 +3567,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p24",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0341",
@@ -4150,8 +3578,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p24",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0342",
@@ -4162,8 +3589,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p24",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0343",
@@ -4174,8 +3600,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p24",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0344",
@@ -4186,8 +3611,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p24",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0345",
@@ -4198,8 +3622,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p24",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0346",
@@ -4210,8 +3633,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p24",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0347",
@@ -4222,8 +3644,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p24",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0348",
@@ -4234,8 +3655,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p24",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0349",
@@ -4246,8 +3666,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p24",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0350",
@@ -4258,8 +3677,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p24",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0351",
@@ -4270,8 +3688,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p25",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0352",
@@ -4282,8 +3699,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p25",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0353",
@@ -4294,8 +3710,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p25",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0354",
@@ -4306,8 +3721,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p25",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0355",
@@ -4318,8 +3732,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p25",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0356",
@@ -4341,8 +3754,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p25",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0358",
@@ -4353,8 +3765,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p25",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0359",
@@ -4365,8 +3776,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p25",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0360",
@@ -4377,8 +3787,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p25",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0361",
@@ -4389,8 +3798,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p25",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0362",
@@ -4401,8 +3809,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p25",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0363",
@@ -4413,8 +3820,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p25",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0364",
@@ -4425,8 +3831,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p25",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0365",
@@ -4437,8 +3842,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p25",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0366",
@@ -4449,8 +3853,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p25",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0367",
@@ -4461,8 +3864,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p26",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0368",
@@ -4473,8 +3875,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p26",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0369",
@@ -4485,8 +3886,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p26",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0370",
@@ -4497,8 +3897,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p26",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0371",
@@ -4509,8 +3908,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p26",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0372",
@@ -4521,8 +3919,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p26",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0373",
@@ -4533,8 +3930,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p26",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0374",
@@ -4545,8 +3941,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p26",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0375",
@@ -4568,8 +3963,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p26",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0377",
@@ -4580,8 +3974,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p26",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0378",
@@ -4592,8 +3985,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p26",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0379",
@@ -4604,8 +3996,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p26",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0380",
@@ -4616,8 +4007,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p26",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0381",
@@ -4628,8 +4018,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p26",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0382",
@@ -4640,8 +4029,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p27",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0383",
@@ -4652,8 +4040,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p27",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0384",
@@ -4664,8 +4051,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p27",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0385",
@@ -4676,8 +4062,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p27",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0386",
@@ -4688,8 +4073,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p27",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0387",
@@ -4700,8 +4084,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p27",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0388",
@@ -4712,8 +4095,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p27",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0389",
@@ -4724,8 +4106,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p27",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0390",
@@ -4736,8 +4117,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p27",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0391",
@@ -4759,8 +4139,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p27",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0393",
@@ -4771,8 +4150,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p27",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0394",
@@ -4783,8 +4161,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p27",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0395",
@@ -4795,8 +4172,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p27",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0396",
@@ -4807,8 +4183,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p27",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0397",
@@ -4819,8 +4194,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p27",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0398",
@@ -4831,8 +4205,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p27",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0399",
@@ -4843,8 +4216,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p28",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0400",
@@ -4855,8 +4227,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p28",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0401",
@@ -4867,8 +4238,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p28",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0402",
@@ -4879,8 +4249,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p28",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0403",
@@ -4891,8 +4260,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p28",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0404",
@@ -4903,8 +4271,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p28",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0405",
@@ -4915,8 +4282,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p28",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0406",
@@ -4927,8 +4293,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p28",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0407",
@@ -4939,8 +4304,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p28",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0408",
@@ -4951,8 +4315,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p28",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0409",
@@ -4963,8 +4326,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p28",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0410",
@@ -4986,8 +4348,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p28",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0412",
@@ -4998,8 +4359,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p29",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0413",
@@ -5010,8 +4370,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p29",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0414",
@@ -5022,8 +4381,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p29",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0415",
@@ -5034,8 +4392,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p29",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0416",
@@ -5046,8 +4403,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p29",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0417",
@@ -5058,8 +4414,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p29",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0418",
@@ -5070,8 +4425,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p29",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0419",
@@ -5082,8 +4436,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p29",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0420",
@@ -5094,8 +4447,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p29",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0421",
@@ -5106,8 +4458,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p29",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0422",
@@ -5118,8 +4469,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p29",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0423",
@@ -5130,8 +4480,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p29",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0424",
@@ -5153,8 +4502,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p30",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0426",
@@ -5165,8 +4513,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p30",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0427",
@@ -5177,8 +4524,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p30",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0428",
@@ -5189,8 +4535,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p30",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0429",
@@ -5201,8 +4546,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p30",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0430",
@@ -5213,8 +4557,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p30",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0431",
@@ -5225,8 +4568,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p30",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0432",
@@ -5237,8 +4579,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p30",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0433",
@@ -5249,8 +4590,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p30",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0434",
@@ -5261,8 +4601,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p30",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0435",
@@ -5273,8 +4612,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p30",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0436",
@@ -5285,8 +4623,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p30",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0437",
@@ -5297,8 +4634,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p30",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0438",
@@ -5309,8 +4645,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p30",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0439",
@@ -5321,8 +4656,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p30",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0440",
@@ -5333,8 +4667,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p30",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0441",
@@ -5345,8 +4678,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p31",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0442",
@@ -5357,8 +4689,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p31",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0443",
@@ -5380,8 +4711,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p31",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0445",
@@ -5392,8 +4722,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p31",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0446",
@@ -5404,8 +4733,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p31",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0447",
@@ -5416,8 +4744,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p31",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0448",
@@ -5428,8 +4755,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p31",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0449",
@@ -5440,8 +4766,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p31",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0450",
@@ -5452,8 +4777,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p31",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0451",
@@ -5464,8 +4788,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p31",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0452",
@@ -5476,8 +4799,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p31",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0453",
@@ -5488,8 +4810,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p31",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0454",
@@ -5500,8 +4821,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p31",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0455",
@@ -5512,8 +4832,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p31",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0456",
@@ -5524,8 +4843,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p31",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0457",
@@ -5536,8 +4854,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p32",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0458",
@@ -5548,8 +4865,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p32",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0459",
@@ -5560,8 +4876,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p32",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0460",
@@ -5572,8 +4887,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p32",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0461",
@@ -5584,8 +4898,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p32",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0462",
@@ -5607,8 +4920,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p32",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0464",
@@ -5619,8 +4931,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p32",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0465",
@@ -5631,8 +4942,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p32",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0466",
@@ -5643,8 +4953,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p32",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0467",
@@ -5655,8 +4964,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p32",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0468",
@@ -5667,8 +4975,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p33",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0469",
@@ -5679,8 +4986,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p33",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0470",
@@ -5691,8 +4997,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p33",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0471",
@@ -5703,8 +5008,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p33",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0472",
@@ -5715,8 +5019,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p33",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0473",
@@ -5738,8 +5041,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p33",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0475",
@@ -5750,8 +5052,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p33",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0476",
@@ -5762,8 +5063,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p33",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0477",
@@ -5774,8 +5074,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p33",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0478",
@@ -5786,8 +5085,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p33",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0479",
@@ -5798,8 +5096,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p34",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0480",
@@ -5810,8 +5107,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p34",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0481",
@@ -5822,8 +5118,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p34",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0482",
@@ -5834,8 +5129,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p34",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0483",
@@ -5846,8 +5140,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p34",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0484",
@@ -5858,8 +5151,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p34",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0485",
@@ -5870,8 +5162,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p34",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0486",
@@ -5882,8 +5173,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p34",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0487",
@@ -5894,8 +5184,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p34",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0488",
@@ -5906,8 +5195,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p34",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0489",
@@ -5918,8 +5206,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p34",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0490",
@@ -5930,8 +5217,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p34",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0491",
@@ -5953,8 +5239,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p34",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0493",
@@ -5965,8 +5250,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p35",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0494",
@@ -5977,8 +5261,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p35",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0495",
@@ -5989,8 +5272,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p35",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0496",
@@ -6001,8 +5283,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p35",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0497",
@@ -6013,8 +5294,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p35",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0498",
@@ -6025,8 +5305,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p35",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0499",
@@ -6037,8 +5316,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p35",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0500",
@@ -6049,8 +5327,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p35",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0501",
@@ -6061,8 +5338,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p35",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0502",
@@ -6073,8 +5349,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p35",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0503",
@@ -6085,8 +5360,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p35",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0504",
@@ -6097,8 +5371,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p35",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0505",
@@ -6109,8 +5382,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p35",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0506",
@@ -6121,8 +5393,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p36",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0507",
@@ -6133,8 +5404,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p36",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0508",
@@ -6156,8 +5426,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p36",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0510",
@@ -6168,8 +5437,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p36",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0511",
@@ -6180,8 +5448,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p36",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0512",
@@ -6192,8 +5459,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p36",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0513",
@@ -6204,8 +5470,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p36",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0514",
@@ -6216,8 +5481,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p36",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0515",
@@ -6228,8 +5492,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p36",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0516",
@@ -6240,8 +5503,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p36",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0517",
@@ -6252,8 +5514,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p36",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0518",
@@ -6264,8 +5525,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p36",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0519",
@@ -6276,8 +5536,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p36",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0520",
@@ -6288,8 +5547,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p37",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0521",
@@ -6300,8 +5558,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p37",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0522",
@@ -6312,8 +5569,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p37",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0523",
@@ -6324,8 +5580,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p37",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0524",
@@ -6336,8 +5591,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p37",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0525",
@@ -6348,8 +5602,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p37",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0526",
@@ -6360,8 +5613,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p37",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0527",
@@ -6372,8 +5624,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p37",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0528",
@@ -6395,8 +5646,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p37",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0530",
@@ -6407,8 +5657,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p37",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0531",
@@ -6419,8 +5668,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p37",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0532",
@@ -6431,8 +5679,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p37",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0533",
@@ -6443,8 +5690,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p37",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0534",
@@ -6455,8 +5701,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p37",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0535",
@@ -6467,8 +5712,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p38",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0536",
@@ -6479,8 +5723,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p38",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0537",
@@ -6491,8 +5734,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p38",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0538",
@@ -6503,8 +5745,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p38",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0539",
@@ -6515,8 +5756,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p38",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0540",
@@ -6527,8 +5767,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p38",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0541",
@@ -6539,8 +5778,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p38",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0542",
@@ -6551,8 +5789,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p38",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0543",
@@ -6563,8 +5800,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p38",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0544",
@@ -6575,8 +5811,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p38",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0545",
@@ -6587,8 +5822,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p39",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0546",
@@ -6610,8 +5844,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p39",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0548",
@@ -6622,8 +5855,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p39",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0549",
@@ -6634,8 +5866,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p39",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0550",
@@ -6646,8 +5877,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p39",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0551",
@@ -6658,8 +5888,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p39",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0552",
@@ -6670,8 +5899,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p39",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0553",
@@ -6682,8 +5910,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p39",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0554",
@@ -6694,8 +5921,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p39",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0555",
@@ -6706,8 +5932,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p39",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0556",
@@ -6718,8 +5943,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p39",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0557",
@@ -6730,8 +5954,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p39",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0558",
@@ -6742,8 +5965,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p39",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0559",
@@ -6754,8 +5976,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p39",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0560",
@@ -6766,8 +5987,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p40",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0561",
@@ -6778,8 +5998,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p40",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0562",
@@ -6790,8 +6009,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p40",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0563",
@@ -6802,8 +6020,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p40",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0564",
@@ -6814,8 +6031,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p40",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0565",
@@ -6826,8 +6042,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p40",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0566",
@@ -6838,8 +6053,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p40",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0567",
@@ -6850,8 +6064,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p40",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0568",
@@ -6862,8 +6075,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p40",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0569",
@@ -6874,8 +6086,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p40",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0570",
@@ -6886,8 +6097,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p40",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0571",
@@ -6898,8 +6108,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p40",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0572",
@@ -6921,8 +6130,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p40",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0574",
@@ -6933,8 +6141,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p40",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0575",
@@ -6945,8 +6152,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p40",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0576",
@@ -6957,8 +6163,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p41",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0577",
@@ -6969,8 +6174,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p41",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0578",
@@ -6981,8 +6185,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p41",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0579",
@@ -6993,8 +6196,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p41",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0580",
@@ -7005,8 +6207,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p41",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0581",
@@ -7017,8 +6218,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p41",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0582",
@@ -7029,8 +6229,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p41",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0583",
@@ -7041,8 +6240,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p41",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0584",
@@ -7053,8 +6251,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p41",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0585",
@@ -7065,8 +6262,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p41",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0586",
@@ -7077,8 +6273,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p41",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0587",
@@ -7089,8 +6284,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p41",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0588",
@@ -7101,8 +6295,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p41",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0589",
@@ -7113,8 +6306,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p41",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0590",
@@ -7125,8 +6317,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p41",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0591",
@@ -7137,8 +6328,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p41",
-      "spell": "RuneBeam",
-      "beamTier": "DarkPurple"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0592",
@@ -7149,8 +6339,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p42",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0593",
@@ -7172,8 +6361,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p42",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0595",
@@ -7184,8 +6372,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p42",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0596",
@@ -7196,8 +6383,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p42",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0597",
@@ -7208,8 +6394,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p42",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0598",
@@ -7220,8 +6405,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p42",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0599",
@@ -7232,8 +6416,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p42",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0600",
@@ -7244,8 +6427,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p42",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0601",
@@ -7256,8 +6438,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p42",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0602",
@@ -7268,8 +6449,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p42",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0603",
@@ -7280,8 +6460,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p42",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0604",
@@ -7292,8 +6471,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p42",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0605",
@@ -7304,8 +6482,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p42",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0606",
@@ -7316,8 +6493,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p42",
-      "spell": "RuneBeam",
-      "beamTier": "Magenta"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0607",
@@ -7328,8 +6504,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p43",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0608",
@@ -7340,8 +6515,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p43",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0609",
@@ -7352,8 +6526,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p43",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0610",
@@ -7364,8 +6537,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p43",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0611",
@@ -7387,8 +6559,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p43",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0613",
@@ -7399,8 +6570,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p43",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0614",
@@ -7411,8 +6581,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p43",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0615",
@@ -7423,8 +6592,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p43",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0616",
@@ -7435,8 +6603,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p43",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0617",
@@ -7447,8 +6614,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p43",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0618",
@@ -7459,8 +6625,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p43",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0619",
@@ -7471,8 +6636,7 @@
       "radius": 0.034,
       "kind": 0,
       "phraseId": "hedwig-p43",
-      "spell": "RuneBeam",
-      "beamTier": "BrightYellow"
+      "spell": "RuneBeam"
     },
     {
       "id": "he-0620",
@@ -7482,9 +6646,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p44",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p44"
     },
     {
       "id": "he-0621",
@@ -7494,9 +6656,7 @@
       "y": 0.49298,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p44",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p44"
     },
     {
       "id": "he-0622",
@@ -7506,9 +6666,7 @@
       "y": 0.4339,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p44",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p44"
     },
     {
       "id": "he-0623",
@@ -7518,9 +6676,7 @@
       "y": 0.47181,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p44",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p44"
     },
     {
       "id": "he-0624",
@@ -7530,9 +6686,7 @@
       "y": 0.5523,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p44",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p44"
     },
     {
       "id": "he-0625",
@@ -7542,9 +6696,7 @@
       "y": 0.57192,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p44",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p44"
     },
     {
       "id": "he-0626",
@@ -7554,9 +6706,7 @@
       "y": 0.51338,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p44",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p44"
     },
     {
       "id": "he-0627",
@@ -7566,9 +6716,7 @@
       "y": 0.45493,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p44",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p44"
     },
     {
       "id": "he-0628",
@@ -7589,9 +6737,7 @@
       "y": 0.5,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p45",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p45"
     },
     {
       "id": "he-0630",
@@ -7601,9 +6747,7 @@
       "y": 0.53237,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p45",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p45"
     },
     {
       "id": "he-0631",
@@ -7613,9 +6757,7 @@
       "y": 0.54216,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p45",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p45"
     },
     {
       "id": "he-0632",
@@ -7625,9 +6767,7 @@
       "y": 0.49971,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p45",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p45"
     },
     {
       "id": "he-0633",
@@ -7637,9 +6777,7 @@
       "y": 0.45261,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p45",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p45"
     },
     {
       "id": "he-0634",
@@ -7649,9 +6787,7 @@
       "y": 0.42623,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p45",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p45"
     },
     {
       "id": "he-0635",
@@ -7661,9 +6797,7 @@
       "y": 0.43072,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p45",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p45"
     },
     {
       "id": "he-0636",
@@ -7673,9 +6807,7 @@
       "y": 0.47206,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p45",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p45"
     },
     {
       "id": "he-0637",
@@ -7685,9 +6817,7 @@
       "y": 0.52271,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p45",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p45"
     },
     {
       "id": "he-0638",
@@ -7697,9 +6827,7 @@
       "y": 0.55765,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p45",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p45"
     },
     {
       "id": "he-0639",
@@ -7709,9 +6837,7 @@
       "y": 0.56404,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p45",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p45"
     },
     {
       "id": "he-0640",
@@ -7721,9 +6847,7 @@
       "y": 0.5265,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p45",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p45"
     },
     {
       "id": "he-0641",
@@ -7733,9 +6857,7 @@
       "y": 0.4824,
       "radius": 0.034,
       "kind": 0,
-      "phraseId": "hedwig-p45",
-      "spell": "RuneBeam",
-      "beamTier": "White"
+      "phraseId": "hedwig-p45"
     },
     {
       "id": "he-0642",
