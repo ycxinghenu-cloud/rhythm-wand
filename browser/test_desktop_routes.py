@@ -99,14 +99,15 @@ async def run():
                 assert response.status==200 and launch.call_count==1
                 response=await client.post('/battle/start',json={**body,'mode':'single'})
                 assert response.status==409 and launch.call_count==1
-                response=await client.post('/battle/start',json={**body,'song':battle_launcher.SONGS[1]})
-                assert response.status==409 and launch.call_count==1
-                process.stopped=True;launch.return_value=Process()
-                response=await client.post('/battle/start',json={**body,'song':battle_launcher.SONGS[1]})
-                assert response.status==200 and (await response.json())['song']==battle_launcher.SONGS[1]
-                args=launch.call_args.args[0]
-                assert args[args.index('--rw-song')+1]==battle_launcher.SONGS[1] and launch.call_count==2
-            print('PASS: local-only game launch, both songs, validation, one process and mode/song conflict')
+                for count,song in enumerate(battle_launcher.SONGS[1:],start=2):
+                    response=await client.post('/battle/start',json={**body,'song':song})
+                    assert response.status==409 and launch.call_count==count-1
+                    process.stopped=True;process=Process();launch.return_value=process
+                    response=await client.post('/battle/start',json={**body,'song':song})
+                    assert response.status==200 and (await response.json())['song']==song
+                    args=launch.call_args.args[0]
+                    assert args[args.index('--rw-song')+1]==song and launch.call_count==count
+            print('PASS: local-only game launch, all songs, validation, one process and mode/song conflict')
 
 
 if __name__ == '__main__':

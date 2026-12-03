@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CHARTS = (
     ('hedwig', 'practice-notes.json'),
     ('harry', 'harry-wondrous-world-advanced-draft.json'),
+    ('christmas', 'christmas-at-hogwarts-medium-draft.json'),
 )
 
 

@@ -26,7 +26,12 @@ assert.equal(elements.get('select-song').disabled,false);
 elements.get('select-song').click();assert.equal(library.getSelectedSongId(),"Harry's Wondrous World");
 assert.equal(selections,2);
 library.open();elements.get('song-next').click();
-assert.equal(elements.get('select-song').disabled,true);
-elements.get('select-song').click();assert.equal(selections,2);
+assert.equal(elements.get('song-title').textContent,'Christmas at Hogwarts');
+assert.equal(elements.get('select-song').disabled,false);
+elements.get('select-song').click();assert.equal(selections,3);
+assert.equal(library.getSelectedSongId(),'Christmas at Hogwarts');
+elements.get('select-song').click();assert.equal(selections,3); // hidden library cannot select again
+library.open();elements.get('song-next').click();
+assert.equal(elements.get('song-title').textContent,"Hedwig's Theme");
 library.stop();
-console.log('PASS: both authored charts selectable, correct IDs passed, third song remains preview-only');
+console.log('PASS: all three charts selectable, correct IDs passed, hidden selection blocked and navigation wraps');

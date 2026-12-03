@@ -1,4 +1,4 @@
-"""Build the two dense, attack-aligned drafts. Requires NumPy and Pillow for the preview.
+"""Build the authored, attack-aligned drafts. Requires NumPy and Pillow for the preview.
 
 All times are measured attacks from the exact local audio (SHA-256 checked).
 Run from any directory: python tools/chart-authoring/optimize_spellcharts.py
@@ -6,7 +6,7 @@ The musical section and gesture decisions below are authored, not a tempo detect
 """
 from pathlib import Path
 from collections import Counter
-import hashlib, json, math, uuid
+import argparse, hashlib, json, math, uuid
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -30,7 +30,23 @@ SONGS={
     (55.60,94.00,'旋律展开',False,6,.27), (94.60,124.65,'第一高潮',True,4,.22),
     (126.40,134.30,'间奏收势',False,1,.40), (135,156.80,'加密再现',False,3,.24),
     (157.40,178.18,'终高潮',True,3,.215), (180.40,193.39,'尾声回环',False,2,.30)],
-   phases=[(0,'calm'),(94.35,'climax'),(125,'calm'),(157.20,'climax'),(179,'calm')])
+   phases=[(0,'calm'),(94.35,'climax'),(125,'calm'),(157.20,'climax'),(179,'calm')]),
+ 'christmas':dict(file='christmas-at-hogwarts-medium-draft.json',title='霍格沃茨的圣诞节 · 烛光咒环（中阶草稿）',resource='christmas-at-hogwarts',
+   sections=[
+    (1.18,21.82,'节庆起舞',False,4,.43),
+    (24.60,55.70,'烛光旋律',False,5,.58),
+    (56.00,77.00,'轻声回环',False,3,.48),
+    (77.50,93.00,'旋律渐起',False,3,.46),
+    (93.70,106.30,'第一次齐奏',True,2,.29),
+    (107.40,112.90,'短暂收势',False,1,.43),
+    (113.15,119.38,'节庆强音',True,1,.275),
+    (120.05,139.00,'余韵回落',False,3,.48),
+    (140.00,159.00,'冬夜飘带',False,3,.62),
+    (160.00,172.30,'烛光收束',False,2,.60)],
+   phases=[(0,'calm'),(93.70,'climax'),(106.50,'calm'),(113.15,'climax'),(119.50,'calm')],
+   minimumGap=.25,climaxMinimumGap=.215,attackThreshold=1.0,
+   shapeOffset=1,shapeSequence=['arc','circle','ribbon','circle','arc','ribbon','eight','arc','circle','spiral'],
+   fireCastPhrases=[4,11,21,25],notePrefix='ch',minimumGestureScale=.2)
 }
 
 def meta(file):
@@ -44,8 +60,9 @@ def rhythm(start,end,count,mode):
     return start+np.r_[0,np.cumsum(weights)]/weights.sum()*(end-start)
 
 def select_attacks(events,start,end,count,climax,song):
-    minimum=.175 if song=='harry' else .22
-    threshold=.78 if song=='harry' else 1.12 if end<36 else .88
+    config=SONGS[song]
+    minimum=config.get('climaxMinimumGap' if climax else 'minimumGap',.175 if song=='harry' else .22)
+    threshold=config.get('attackThreshold',.78 if song=='harry' else 1.12 if end<36 else .88)
     attacks=[e for e in events if start<=e['time']<=end and e['strength']>=threshold]
     if len(attacks)<4:raise ValueError(f'Insufficient clear attacks in {song}: {start:.2f}..{end:.2f}')
     # Never invent subdivisions inside a sustained melody tone to meet a note quota.
@@ -85,7 +102,7 @@ def gesture(shape,count,index,song):
     points=np.c_[np.interp(np.linspace(0,length[-1],count),length,points[:,0]),
                  np.interp(np.linspace(0,length[-1],count),length,points[:,1])]
     wanted=(count-1)*(.048 if song=='hedwig' else .045)
-    scale=np.clip(wanted/length[-1],.65,1.65)
+    scale=np.clip(wanted/length[-1],SONGS[song].get('minimumGestureScale',.65),1.65)
     points*=scale
     # Vary handedness/direction in physical viewport coordinates, retaining a central finish.
     angle=(index%5-2)*math.pi/10
@@ -114,24 +131,30 @@ def build(song,config):
         edges=np.linspace(begin,end,repeats+1);first=len(chart['notes'])
         for part in range(repeats):
             serial+=1;start=float(edges[part]);finish=float(edges[part+1]-(.42 if part<repeats-1 else 0))
-            if chart['notes']:start=max(start,chart['notes'][-1]['hitTime']+(.175 if song=='harry' else .22))
+            if chart['notes']:start=max(start,chart['notes'][-1]['hitTime']+config.get('minimumGap',.175 if song=='harry' else .22))
             count=max(10,round((finish-start)/interval)+1)
             chosen=select_attacks(data['events'],start,finish,count,climax,song)
-            shape=SHAPES[(serial-1)%5] if song=='hedwig' else SHAPES[(serial+1)%5]
+            shapes=config.get('shapeSequence',SHAPES)
+            offset=config.get('shapeOffset',-1 if song=='hedwig' else 1)
+            shape=shapes[(serial+offset)%len(shapes)]
+            # Quiet Christmas phrases have fewer audible attacks. Use a short
+            # arc rather than compressing a complex loop into a few corners.
+            if song=='christmas' and len(chosen)<8:shape='arc'
             if begin>=288 and song=='hedwig':shape='spiral'
             positions=gesture(shape,len(chosen),serial,song)
             group=f'{song}-p{serial:02}'
             ids=[]
             for i,(attack,(x,y)) in enumerate(zip(chosen,positions)):
                 cast=not climax and i==len(chosen)-1
-                note=dict(id=f'{song[:2]}-{len(chart["notes"])+1:04}',appearTime=round(max(0,attack['time']-1.6),4),
+                note=dict(id=f'{config.get("notePrefix",song[:2])}-{len(chart["notes"])+1:04}',appearTime=round(max(0,attack['time']-1.6),4),
                     hitTime=attack['time'],x=float(x),y=float(y),radius=.034,kind=int(cast),
                     phraseId=group)
                 # Calm traces describe motion only. The closing Cast owns the
                 # phrase's spell; climax targets each own an independent spell.
                 if cast or climax:note['spell']='RuneBeam'
                 chart['notes'].append(note);ids.append(note['id'])
-            if not climax and (serial%4==0 or (song=='hedwig' and begin>=288 and part==repeats-1)):
+            fire_phrase=serial in config['fireCastPhrases'] if 'fireCastPhrases' in config else (serial%4==0 or (song=='hedwig' and begin>=288 and part==repeats-1))
+            if not climax and fire_phrase:
                 chart['notes'][-1]['spell']='FireZone'
             phrases.append(dict(id=group,section=label,phase='climax' if climax else 'calm',gesture=shape,
                 start=chosen[0]['time'],end=chosen[-1]['time'],noteIds=ids))
@@ -213,8 +236,10 @@ def preview(all_charts):
         im.save(WORK/f'{song}-optimized-overview.png')
 
 def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--song',choices=list(SONGS))
+    args=parser.parse_args()
     WORK.mkdir(parents=True,exist_ok=True)
-    charts={song:build(song,config) for song,config in SONGS.items()}
+    charts={song:build(song,config) for song,config in SONGS.items() if args.song is None or song==args.song}
     results={song:statistics(*pair) for song,pair in charts.items()}
     (WORK/'statistics.json').write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(results,ensure_ascii=False,indent=2))

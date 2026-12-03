@@ -81,7 +81,9 @@ namespace MusicGame.MotionDemo.Editor
             }
             Require(casts>0 && climax>0,"calm Cast phrases and climax per-note spells are present");
             Require(overlaps/(float)links>.9f,"at least 90 percent of gesture links overlap in single-player aspect");
-            Require(notes.Count>=(name=="Hedwig"?600:480),"increased note density retained");
+            // The quieter Christmas arrangement intentionally uses fewer attacks.
+            int minimumNotes=name=="Hedwig"?600:name=="Harry"?480:270;
+            Require(notes.Count>=minimumNotes,"authored attack density retained");
             foreach(var size in new[]{new Vector2(1600,900),new Vector2(800,900)})
             foreach(float lead in new[]{.4f,1.6f})
             foreach(int fps in new[]{30,120})
@@ -122,9 +124,9 @@ namespace MusicGame.MotionDemo.Editor
         public static void Run()
         {
             RunLogic();
-            foreach(var song in new[]{NoteSongCatalog.Hedwig,NoteSongCatalog.Harry}) {
+            foreach(var song in new[]{NoteSongCatalog.Hedwig,NoteSongCatalog.Harry,NoteSongCatalog.Christmas}) {
                 var chart=JsonUtility.FromJson<NoteChart>(File.ReadAllText(Path.Combine(Application.streamingAssetsPath,"Notes",NoteSongCatalog.ChartFile(song))));
-                CheckChart(chart,song==NoteSongCatalog.Hedwig?"Hedwig":"Harry",message=>Debug.Log(message));
+                CheckChart(chart,song==NoteSongCatalog.Hedwig?"Hedwig":song==NoteSongCatalog.Harry?"Harry":"Christmas",message=>Debug.Log(message));
                 var audio=Resources.Load<AudioClip>(chart.musicResource);
                 Require(audio!=null,"chart audio resource imports successfully");
                 foreach(var note in chart.notes)Require(note.hitTime+2+chart.style.feedbackSeconds<audio.length,"player timing settings fit within audio tail");

@@ -2,7 +2,7 @@
 const songs = [
   { title: "Hedwig's Theme", subtitle: "海德薇主题曲 · 中阶连环施法", playable: true },
   { title: "Harry's Wondrous World", subtitle: "哈利的奇妙世界 · 进阶密集咒舞", playable: true },
-  { title: "Christmas at Hogwarts", subtitle: "霍格沃茨的圣诞节 · 烛火与冬日的回响" }
+  { title: "Christmas at Hogwarts", subtitle: "霍格沃茨的圣诞节 · 中阶烛光咒环", playable: true }
 ].map((song) => ({
   ...song,
   cover: `/music/${encodeURIComponent(song.title)}.jpg`,
