@@ -19,12 +19,11 @@ namespace MusicGame.MotionDemo.Editor
             chart.Validate();int casts=0;foreach(var note in chart.notes)if(note.kind==NoteKind.Cast)casts++;
             Require(chart.notes.Length>0&&casts>0,"authored notes include Cast phrases");
             var r=chart.rules.Copy();
-            Require(r.normalPerfectSeconds==r.castPerfectSeconds&&r.normalGreatSeconds==r.castGreatSeconds&&r.normalWindowSeconds==r.castWindowSeconds,"Cast and normal share timing grades");
             // Boundary tests exercise the legacy one-second rule independently of
             // editable charts, which can opt in to tighter linked-note timing.
-            r.normalPerfectSeconds=r.castPerfectSeconds=.3f;
-            r.normalGreatSeconds=r.castGreatSeconds=.6f;
-            r.normalWindowSeconds=r.castWindowSeconds=1;
+            r.normalPerfectSeconds=.3f;
+            r.normalGreatSeconds=.6f;
+            r.normalWindowSeconds=1;
             r.orderedHits=false;r.earlyHitLimitSeconds=0;
             foreach(var offset in new[]{-.9,-.5,-.2,0,.2,.5,.9}) {
                 var note=new NoteDefinition{id="cast",appearTime=2,hitTime=4,kind=NoteKind.Cast};
@@ -115,12 +114,12 @@ namespace MusicGame.MotionDemo.Editor
                 var music = obj.GetComponentInChildren<RoundMusicGain>();
                 Require(music && music.gameObject != obj && obj.GetComponentsInChildren<AudioSource>().Length == 2,
                     "chart reload reuses one music source isolated from hit sounds");
-                var samples = new[] { .5f, -.5f, 1f, -1f };
+                var samples = new[] { .2f, -.2f, 1f, -1f };
                 typeof(RoundMusicGain).GetMethod("OnAudioFilterRead", methods).Invoke(music, new object[] { samples, 2 });
                 var musicVolume = music.GetComponent<AudioSource>().volume;
                 Require(Mathf.Approximately(samples[0] * musicVolume, .55f) &&
                     Mathf.Approximately(samples[1] * musicVolume, -.55f) && Mathf.Approximately(obj.GetComponent<AudioSource>().volume, .55f),
-                    "round music has twice its former amplitude in both channels and hit sounds retain their level");
+                    "round music at a 0.2 input has 2.5 times its previous 0.22 output in both channels; hit sounds retain their level");
                 Require(samples[2] > .97f && samples[2] < 1f && Mathf.Approximately(samples[2], -samples[3]),
                     "loudest music transients stay below full scale without hard clipping");
             }
@@ -149,6 +148,24 @@ namespace MusicGame.MotionDemo.Editor
                 Feed(2,7,"two");Require(receiver.TryConsumeCast("P1",out _),"new connection accepts new clicks");
                 Feed(1,0,player:"P2");Feed(2,8,player:"P2");
                 Require(!receiver.TryConsumeCast("P1",out _)&&receiver.TryConsumeCast("P2",out _),"P2 click cannot trigger P1");
+                var game=obj.GetComponent<ShrinkingNoteGame>();
+                var wand=obj.GetComponent<BrowserWandController>();
+                var first=new NoteDefinition {id="burst-a",x=.5f,y=.5f,hitTime=2,kind=NoteKind.Cast};
+                var second=new NoteDefinition {id="burst-b",x=.5f,y=.5f,hitTime=2,kind=NoteKind.Cast};
+                game.LoadChart(new NoteChart {notes=new[]{first,second}},new PracticeNoteClock());
+                Feed(3,9,"two");Feed(4,10,"two");Feed(5,10,"two");
+                Require(wand.TryAdvanceCast() && wand.LatestCastSequence==9,"first queued phone press is preserved");
+                const BindingFlags fields=BindingFlags.Instance|BindingFlags.NonPublic;
+                var type=typeof(ShrinkingNoteGame);
+                var sequences=(long[])type.GetField("castSequence",fields).GetValue(game);
+                sequences[0]=wand.LatestCastSequence;
+                ((NoteInput[])type.GetField("frameInputs",fields).GetValue(game))[0]=new NoteInput(first.Position,true,true);
+                var timeline=((NoteTimeline[])type.GetField("timelines",fields).GetValue(game))[0];
+                var ids=new System.Collections.Generic.List<long>();
+                timeline.Judged+=j=>{if(j.Grade==NoteGrade.Perfect) ids.Add(sequences[0]);};
+                type.GetMethod("AdvancePlayer",fields).Invoke(game,new object[]{0,2d,new Vector2(800,900)});
+                Require(ids.Count==2 && ids[0]==9 && ids[1]==10 && !wand.TryAdvanceCast(),
+                    "two real presses arriving in one frame each judge a Cast with its original ID; retransmission is ignored");
             } finally {UnityEngine.Object.DestroyImmediate(obj);}
         }
         private static void CheckHitReply(UdpReceiver receiver, MotionPacket press)

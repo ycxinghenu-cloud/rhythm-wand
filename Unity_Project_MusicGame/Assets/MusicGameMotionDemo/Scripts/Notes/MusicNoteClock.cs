@@ -11,8 +11,9 @@ namespace MusicGame.MotionDemo.Notes
         private double position, scheduledAt;
         private bool paused = true;
         public double Duration { get; }
-        public double SongTime => paused ? position :
-            Math.Min(Duration, position + Math.Max(0, dspTime() - scheduledAt));
+        public double RoundEnd { get; private set; }
+        public double SongTime => Math.Min(RoundEnd,
+            paused ? position : position + Math.Max(0, dspTime() - scheduledAt));
 
         public MusicNoteClock(AudioSource source, Func<double> dspTime = null)
         {
@@ -20,9 +21,18 @@ namespace MusicGame.MotionDemo.Notes
             this.source = source;
             this.dspTime = dspTime ?? (() => AudioSettings.dspTime);
             Duration = (double)source.clip.samples / source.clip.frequency;
+            RoundEnd = Duration;
             source.playOnAwake = false;
             source.loop = false;
             source.spatialBlend = 0;
+        }
+
+        // Include time for the last note's judgement and feedback even after the clip ends.
+        public void SetRoundEnd(double endSeconds)
+        {
+            if (double.IsNaN(endSeconds) || double.IsInfinity(endSeconds))
+                throw new ArgumentOutOfRangeException(nameof(endSeconds));
+            RoundEnd = Math.Max(Duration, endSeconds);
         }
 
         public void Reset()
@@ -45,12 +55,16 @@ namespace MusicGame.MotionDemo.Notes
             }
             else
             {
-                // Seek to the frozen sample before scheduling. The note clock waits for the same start.
-                source.timeSamples = Mathf.Clamp((int)Math.Round(position * source.clip.frequency), 0, source.clip.samples - 1);
-                scheduledAt = dspTime() + .06;
-                source.PlayScheduled(scheduledAt);
+                scheduledAt = dspTime();
+                if (position < Duration)
+                {
+                    // Give the audio and note clock the same scheduled start.
+                    source.timeSamples = Mathf.Clamp((int)Math.Round(position * source.clip.frequency), 0, source.clip.samples - 1);
+                    scheduledAt += .06;
+                    source.PlayScheduled(scheduledAt);
+                    Debug.Log($"NOTE MUSIC SCHEDULED: from={position:F3}s duration={Duration:F3}s");
+                }
                 paused = false;
-                Debug.Log($"NOTE MUSIC SCHEDULED: from={position:F3}s duration={Duration:F3}s");
             }
         }
     }

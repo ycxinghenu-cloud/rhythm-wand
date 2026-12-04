@@ -22,10 +22,10 @@ namespace MusicGame.MotionDemo.Notes
         private readonly long[] castSequence = {-1,-1};
         private PlayerScoringSession[] scores = { new PlayerScoringSession(), new PlayerScoringSession() };
         private string roundId;
-        private readonly string[] lastResults = {"等待开始","等待开始"}, recoveryStamp = new string[2];
+        private readonly string[] lastResults = {"等待开始","等待开始"};
+        private readonly MotionPacket[] recoveryBaseline = new MotionPacket[2];
         private readonly string[] inputStamp = new string[2];
         private readonly bool[] recoveryRequired = new bool[2], recalibrated = new bool[2];
-        private readonly bool[] awaitingRecoverySample = new bool[2];
         private readonly NoteStyle cursorStyle = new NoteStyle {
             targetColor = new Color(.65f,1,1), approachColor = new Color(.65f,1,1),
             showRunes = false, lineWidth = 1, approachScale = 1.1f };
@@ -43,10 +43,24 @@ namespace MusicGame.MotionDemo.Notes
         private AudioSource musicSource;
 
         private const string ApproachPreference = "RhythmWand.NotePractice.ApproachSeconds";
+        private const string SizePreference = "RhythmWand.NotePractice.SizeScale";
         private const string TimingPreference = "RhythmWand.NotePractice.Timing.";
         private float approachSeconds = .8f;
-        private Vector3 judgementWindows = new Vector3(.3f,.6f,1f), draftWindows;
-        private bool timingOverride, timingSettingsOpen;
+        private float noteSizeScale = 1f, draftSizeScale = 1f;
+        private Vector3 draftWindows;
+        private Vector2 draftEarlyWindows;
+        private bool draftAllEarlyPerfect, draftUseChartDefaults, timingSettingsOpen;
+        private const string NormalTimingKey = TimingPreference + "NormalProfileV1";
+        private NoteRules authoredRules = new NoteRules();
+        private NormalTimingProfile normalTiming;
+
+        [Serializable]
+        private sealed class NormalTimingProfile
+        {
+            public bool useChartDefaults, allEarlyPerfect;
+            public Vector2 early;
+            public Vector3 late;
+        }
 
         public event Action<NoteJudgement> NoteJudged;
         public event Action<NoteJudgement> NoteHitSoundRequested;
@@ -60,15 +74,27 @@ namespace MusicGame.MotionDemo.Notes
                 string song = PveEnvironment.PveBattleSession.Instance?.SongId;
 #if UNITY_EDITOR
                 if (string.IsNullOrEmpty(song))
+                {
                     song = PlayerPrefs.GetString(NoteSongCatalog.EditorSongKey, NoteSongCatalog.Hedwig);
+                    // Earlier editor sessions may still have the retired preview selected.
+                    if (song == "Hedwig's Theme - Wide Swing Trial") song = NoteSongCatalog.Hedwig;
+                }
 #endif
                 return Path.Combine(Application.streamingAssetsPath, "Notes", NoteSongCatalog.ChartFile(song));
             }
         }
         public double SongTime => clock?.SongTime ?? 0;
         public float ApproachSeconds => approachSeconds;
-        public Vector3 JudgementWindows => timingOverride||chart==null?judgementWindows:
-            new Vector3(chart.rules.normalPerfectSeconds,chart.rules.normalGreatSeconds,chart.rules.normalWindowSeconds);
+        public float NoteSizeScale => noteSizeScale;
+        private Vector3 ChartDefaultLateWindows => new Vector3(authoredRules.normalPerfectSeconds,
+            authoredRules.normalGreatSeconds, authoredRules.normalWindowSeconds);
+        private Vector2 ChartDefaultEarlyWindows => authoredRules.normalUseEarlyWindows
+            ? new Vector2(authoredRules.normalEarlyPerfectSeconds, authoredRules.normalEarlyGreatSeconds)
+            : new Vector2(authoredRules.normalPerfectSeconds, authoredRules.normalGreatSeconds);
+        private bool ChartDefaultAllEarlyPerfect => authoredRules.normalAllEarlyPerfect;
+        public Vector3 JudgementWindows => normalTiming?.late ?? ChartDefaultLateWindows;
+        public Vector2 EarlyJudgementWindows => normalTiming?.early ?? ChartDefaultEarlyWindows;
+        public bool AllEarlyPerfect => normalTiming?.allEarlyPerfect ?? ChartDefaultAllEarlyPerfect;
         public decimal GetScore(int playerIndex) => scores[playerIndex].TotalScore;
         public PlayerScoreSnapshot GetScoreSnapshot(int playerIndex) => scores[playerIndex].Snapshot;
 
@@ -77,12 +103,7 @@ namespace MusicGame.MotionDemo.Notes
             inputs[0]=p1; inputs[1]=p2; cameras[0]=c1; cameras[1]=c2;
             float saved=PlayerPrefs.GetFloat(ApproachPreference,.8f);
             approachSeconds=NoteChart.Finite(saved)?Mathf.Clamp(saved,.4f,2f):.8f;
-            if(PlayerPrefs.HasKey(TimingPreference+"Perfect"))
-            {
-                try { SetJudgementWindows(PlayerPrefs.GetFloat(TimingPreference+"Perfect",.3f),
-                    PlayerPrefs.GetFloat(TimingPreference+"Great",.6f),PlayerPrefs.GetFloat(TimingPreference+"Good",1f)); }
-                catch(ArgumentException) { judgementWindows=new Vector3(.3f,.6f,1f);timingOverride=false; }
-            }
+            LoadJudgementPreferences();
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             // A larger starting window; users can subsequently resize or maximize it.
             float windowScale=Mathf.Min(1,Mathf.Min((Display.main.systemWidth-80)/1600f,(Display.main.systemHeight-100)/900f));
@@ -120,7 +141,7 @@ namespace MusicGame.MotionDemo.Notes
         {
             definition.Validate();
             var snapshot=JsonUtility.FromJson<NoteChart>(JsonUtility.ToJson(definition));
-            ApplyJudgementWindows(snapshot);
+            var sourceRules = snapshot.rules.Copy();
             AudioClip song=null;
             if(musicClock==null && !string.IsNullOrEmpty(snapshot.musicResource))
             {
@@ -130,10 +151,12 @@ namespace MusicGame.MotionDemo.Notes
                     if(note.hitTime+snapshot.rules.WindowSeconds(note.kind)+snapshot.style.feedbackSeconds>=song.length)
                         throw new ArgumentException("Note 判定与反馈必须在音乐结束前完成。");
             }
+            ApplyJudgementWindows(snapshot, sourceRules);
             BeginScoring(snapshot);
             clock?.SetPaused(true);
             if(musicSource) musicSource.Stop();
             chart=snapshot;
+            authoredRules=sourceRules;
             if(song)
             {
                 if (!musicSource)
@@ -148,10 +171,11 @@ namespace MusicGame.MotionDemo.Notes
                 clock=new MusicNoteClock(musicSource);
             }
             else clock=musicClock??new PracticeNoteClock();
+            UpdateRoundEnd();
             clock.Reset();
             for(int p=0;p<2;p++)
             {
-                timelines[p].LoadChart(chart,"P"+(p+1),approachSeconds);
+                timelines[p].LoadChart(chart,"P"+(p+1),approachSeconds,noteSizeScale);
                 foreach(var view in views[p].Values) Destroy(view.gameObject);
                 views[p].Clear();lastResults[p]="等待开始";
                 recoveryRequired[p]=false; recalibrated[p]=false;
@@ -173,7 +197,7 @@ namespace MusicGame.MotionDemo.Notes
         {
             if(chart==null) throw new InvalidOperationException("先调用 LoadChart。");
             NoteChart.ValidateNote(definition);
-            if(clock is MusicNoteClock music && definition.hitTime+chart.rules.WindowSeconds(definition.kind)+chart.style.feedbackSeconds>=music.Duration)
+            if(clock is MusicNoteClock music && definition.hitTime+authoredRules.WindowSeconds(definition.kind)+chart.style.feedbackSeconds>=music.Duration)
                 throw new ArgumentException("新增 Note 必须在本首音乐结束前完成判定与反馈。");
             if(state==Session.Finished || definition.appearTime < SongTime)
                 throw new ArgumentException("只能添加本轮尚未出现的 Note。");
@@ -185,6 +209,7 @@ namespace MusicGame.MotionDemo.Notes
             var nextScores=Array.ConvertAll(scores, score=>score.WithChart(replacement));
             timelines[0].QueueNote(definition);timelines[1].QueueNote(definition);
             chart=replacement;
+            UpdateRoundEnd();
             BindScores(nextScores);
             finishAt=0;
         }
@@ -209,7 +234,16 @@ namespace MusicGame.MotionDemo.Notes
             PlayerPrefs.SetFloat(ApproachPreference,seconds);
         }
 
-        /// <summary>Stage normal-note windows for the next round; never regrade an active round.</summary>
+        /// <summary>Set the next round's circle size relative to the authored layout. 1 means 100%.</summary>
+        public void SetNoteSizeScale(float scale)
+        {
+            if(!NoteLayout.IsValidSizeScale(scale))
+                throw new ArgumentOutOfRangeException(nameof(scale),"光圈大小必须在 50%～150% 之间。");
+            noteSizeScale=scale;
+            PlayerPrefs.SetFloat(SizePreference,scale);
+        }
+
+        /// <summary>Stage shared timing windows for the next round.</summary>
         public void SetJudgementWindows(float perfect,float great,float good)
         {
             if(!NoteChart.Finite(perfect)||!NoteChart.Finite(great)||!NoteChart.Finite(good)||
@@ -219,19 +253,86 @@ namespace MusicGame.MotionDemo.Notes
                 foreach(var note in chart.notes)
                     if(note.hitTime+good+chart.style.feedbackSeconds>=music.Duration)
                         throw new ArgumentException("此谱面结尾预留时间不足，不能把 Good 窗口调得这么长。");
-            judgementWindows=new Vector3(perfect,great,good);timingOverride=true;
+            normalTiming=new NormalTimingProfile {early=new Vector2(perfect,great),late=new Vector3(perfect,great,good)};
         }
 
-        private void ApplyJudgementWindows(NoteChart target)
+        private void LoadJudgementPreferences()
         {
-            if(timingOverride) {
-                target.rules.normalPerfectSeconds=judgementWindows.x;
-                target.rules.normalGreatSeconds=judgementWindows.y;
-                target.rules.normalWindowSeconds=judgementWindows.z;
+            float size=PlayerPrefs.GetFloat(SizePreference,1f);
+            noteSizeScale=NoteLayout.IsValidSizeScale(size)?size:1f;
+            normalTiming=null;
+            if (PlayerPrefs.HasKey(TimingPreference+"Perfect"))
+            {
+                try
+                {
+                    SetJudgementWindows(PlayerPrefs.GetFloat(TimingPreference+"Perfect",.3f),
+                        PlayerPrefs.GetFloat(TimingPreference+"Great",.6f),PlayerPrefs.GetFloat(TimingPreference+"Good",1f));
+                }
+                catch (ArgumentException) { /* Keep chart defaults for invalid legacy values. */ }
             }
-            target.rules.castPerfectSeconds=target.rules.normalPerfectSeconds;
-            target.rules.castGreatSeconds=target.rules.normalGreatSeconds;
-            target.rules.castWindowSeconds=target.rules.normalWindowSeconds;
+            if (!PlayerPrefs.HasKey(NormalTimingKey)) return;
+            try
+            {
+                var saved=JsonUtility.FromJson<NormalTimingProfile>(PlayerPrefs.GetString(NormalTimingKey));
+                if (saved==null) return;
+                if (saved.useChartDefaults) normalTiming=null;
+                else
+                {
+                    ValidateNormalWindows(saved.early,saved.late);
+                    normalTiming=saved;
+                }
+            }
+            catch (ArgumentException) { /* Keep the last valid fallback. */ }
+        }
+
+        private static void ValidateNormalWindows(Vector2 early, Vector3 late)
+        {
+            if (!NoteChart.Finite(early.x) || !NoteChart.Finite(early.y) || early.x<0 || early.x>2 ||
+                early.y-early.x<.0499f || early.y>3 || !NoteChart.Finite(late.x) || !NoteChart.Finite(late.y) ||
+                !NoteChart.Finite(late.z) || late.x<0 || late.x>2 || late.y-late.x<.0499f || late.y>3 ||
+                late.z-late.y<.0499f || late.z>5)
+                throw new ArgumentException("同一侧相邻档位的上限至少相差 0.05 秒。");
+        }
+
+        private void SaveTimingSettings(bool allEarlyPerfect,Vector2 early,Vector3 late,float size,bool useChartDefaults)
+        {
+            if (!NoteLayout.IsValidSizeScale(size)) throw new ArgumentOutOfRangeException(nameof(size));
+            bool timingChanged=allEarlyPerfect!=AllEarlyPerfect || early!=EarlyJudgementWindows || late!=JudgementWindows;
+            if (useChartDefaults || timingChanged)
+            {
+                if (!useChartDefaults) ValidateNormalWindows(early,late);
+                var saved=new NormalTimingProfile {useChartDefaults=useChartDefaults,allEarlyPerfect=allEarlyPerfect,
+                    early=early,late=late};
+                PlayerPrefs.SetString(NormalTimingKey,JsonUtility.ToJson(saved));
+                normalTiming=useChartDefaults?null:saved;
+            }
+            SetNoteSizeScale(size);
+            PlayerPrefs.Save();
+        }
+
+        private void ApplyJudgementWindows(NoteChart target, NoteRules source)
+        {
+            var rules=source.Copy();
+            if (normalTiming!=null)
+            {
+                rules.normalUseEarlyWindows=true;
+                rules.normalAllEarlyPerfect=normalTiming.allEarlyPerfect;
+                rules.normalEarlyPerfectSeconds=normalTiming.early.x;
+                rules.normalEarlyGreatSeconds=normalTiming.early.y;
+                rules.normalPerfectSeconds=normalTiming.late.x;
+                rules.normalGreatSeconds=normalTiming.late.y;
+                rules.normalWindowSeconds=normalTiming.late.z;
+            }
+            target.rules=rules;
+        }
+
+        private void UpdateRoundEnd()
+        {
+            if (!(clock is MusicNoteClock music)) return;
+            double end=music.Duration;
+            foreach(var note in chart.notes)
+                end=Math.Max(end,note.hitTime+chart.rules.WindowSeconds(note.kind)+chart.style.feedbackSeconds);
+            music.SetRoundEnd(end);
         }
 
         public void ReloadChart()
@@ -264,29 +365,7 @@ namespace MusicGame.MotionDemo.Notes
             // An in-progress round keeps its players, so a disconnect still pauses everyone.
             if(!integratedPresentation && (state==Session.Ready || state==Session.Finished))
                 playerCount=!mousePreview && inputs[1]?.IsConnected==true?2:1;
-            bool recoveryActive=state==Session.Reconnecting || (state==Session.Countdown && HasRecovery());
-            if(recoveryActive && Time.realtimeSinceStartupAsDouble >= recoveryDeadline)
-            {Finish("连接中断 · 本轮结束");}
-            else if(state==Session.Playing || state==Session.Countdown || state==Session.Paused)
-            {
-                if(!AllInputsAvailable()) BeginRecovery();
-            }
-            if(state==Session.Reconnecting)
-                for(int p=0;p<playerCount;p++)
-                {
-                    if(!frameInputs[p].Available)
-                    {
-                        if(!recoveryRequired[p]) recoveryStamp[p]=CalibrationStamp(p);
-                        recoveryRequired[p]=true;recalibrated[p]=false;
-                        awaitingRecoverySample[p]=true;
-                    }
-                    else if(recoveryRequired[p])
-                    {
-                        // A new browser session/automatic baseline is not explicit recalibration.
-                        if(awaitingRecoverySample[p]) {recoveryStamp[p]=CalibrationStamp(p);awaitingRecoverySample[p]=false;}
-                        else if(CalibrationStamp(p)!=recoveryStamp[p]) recalibrated[p]=true;
-                    }
-                }
+            UpdateConnectionRecovery(Time.realtimeSinceStartupAsDouble);
             if(state==Session.Countdown && Time.realtimeSinceStartupAsDouble >= countdownEnd)
             {
                 state=Session.Playing;clock.SetPaused(false);BreakHistory();DrainCast();
@@ -297,11 +376,13 @@ namespace MusicGame.MotionDemo.Notes
             if(state==Session.Playing)
             {
                 for(int p=0;p<playerCount;p++)
-                    timelines[p].Advance(now,frameInputs[p],new Vector2(cameras[p].pixelWidth,cameras[p].pixelHeight));
+                    AdvancePlayer(p,now,new Vector2(cameras[p].pixelWidth,cameras[p].pixelHeight));
                 bool complete=timelines[0].Completed && (playerCount==1 || timelines[1].Completed);
                 if(complete)
                 {
-                    if(finishAt==0) finishAt=clock is MusicNoteClock music ? music.Duration : now+chart.style.feedbackSeconds;
+                    if(finishAt==0) finishAt=clock is MusicNoteClock music
+                        ? Math.Min(music.RoundEnd,Math.Max(music.Duration,now+chart.style.feedbackSeconds))
+                        : now+chart.style.feedbackSeconds;
                     if(now>=finishAt) Finish("练习完成",true);
                 }
             }
@@ -312,7 +393,12 @@ namespace MusicGame.MotionDemo.Notes
         {
             var k=Keyboard.current;if(k==null) return;
             if(aimSettingsOpen) return;
-            if(timingSettingsOpen) {if(k.escapeKey.wasPressedThisFrame) timingSettingsOpen=false;return;}
+            if (timingSettingsOpen)
+            {
+                if (k.escapeKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame)
+                    CloseTimingSettings();
+                return;
+            }
             if(k.f3Key.wasPressedThisFrame) ShowDiagnostics=!ShowDiagnostics;
             if(k.f2Key.wasPressedThisFrame) ToggleMouse();
             if(k.rKey.wasPressedThisFrame) ReloadChart();
@@ -339,13 +425,25 @@ namespace MusicGame.MotionDemo.Notes
             bool pressed=available && latest>=0 && latest!=castSequence[p];castSequence[p]=latest;
             return new NoteInput(tip,available,pressed);
         }
+        private void AdvancePlayer(int p,double now,Vector2 viewport)
+        {
+            var input=frameInputs[p];
+            timelines[p].Advance(now,input,viewport);
+            if(mousePreview || !input.Available || !(inputs[p] is BrowserWandController wand)) return;
+            while(wand.TryAdvanceCast())
+            {
+                castSequence[p]=wand.LatestCastSequence;
+                timelines[p].Advance(now,new NoteInput(input.Position,true,true),viewport);
+            }
+        }
         private void BeginRound()
         {
             if(chart==null || !AllInputsAvailable()) return;
-            ApplyJudgementWindows(chart);
+            ApplyJudgementWindows(chart,authoredRules);
+            UpdateRoundEnd();
             BeginScoring(chart);
             clock.Reset();finishAt=0;
-            for(int p=0;p<2;p++) {timelines[p].LoadChart(chart,"P"+(p+1),approachSeconds);lastResults[p]="准备施法";recoveryRequired[p]=false;}
+            for(int p=0;p<2;p++) {timelines[p].LoadChart(chart,"P"+(p+1),approachSeconds,noteSizeScale);lastResults[p]="准备施法";recoveryRequired[p]=false;}
             DrainCast();StartCountdown();
             RoundReset?.Invoke();
         }
@@ -370,20 +468,48 @@ namespace MusicGame.MotionDemo.Notes
             for(int p=0;p<playerCount;p++) if(!mousePreview && inputs[p]?.IsConnected!=true) return false;
             return true;
         }
-        private bool HasRecovery() => recoveryRequired[0]||recoveryRequired[1];
-        private bool ReadyToResume()
+        private bool NeedsRecoveryCalibration()
         {
-            if(!AllInputsAvailable()) return false;
-            for(int p=0;p<playerCount;p++) if(recoveryRequired[p]&&!recalibrated[p]) return false;
-            return true;
+            for(int p=0;p<playerCount;p++) if(recoveryRequired[p]&&!recalibrated[p]) return true;
+            return false;
         }
-        private void BeginRecovery()
+        private void UpdateConnectionRecovery(double now)
         {
-            clock.SetPaused(true);BreakHistory();
-            if(!HasRecovery()) recoveryDeadline=Time.realtimeSinceStartupAsDouble+60;
-            for(int p=0;p<playerCount;p++) if(!frameInputs[p].Available)
-            {recoveryRequired[p]=true;recalibrated[p]=false;awaitingRecoverySample[p]=true;recoveryStamp[p]=CalibrationStamp(p);}
-            state=Session.Reconnecting;
+            if(state==Session.Playing || state==Session.Paused || state==Session.Countdown)
+            {
+                for(int p=0;p<playerCount;p++)
+                {
+                    if(frameInputs[p].Available) continue;
+                    clock.SetPaused(true);BreakHistory();
+                    recoveryDeadline=now+60;
+                    state=Session.Reconnecting;
+                    string lastFrame="no accepted pose";
+                    if(inputs[p]!=null && inputs[p].TryGetLatestPacket(out var last) && last!=null)
+                        lastFrame=last.serverTimestamp>0 ? $"last seq={last.seq}, relay frame age={DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()-last.serverTimestamp} ms"
+                            : $"last seq={last.seq}";
+                    Debug.Log($"ROUND INPUT PAUSED: P{p+1}, {lastFrame}, song={SongTime:F3}s");
+                    break;
+                }
+            }
+            if(state!=Session.Reconnecting) return;
+            if(now>=recoveryDeadline) {Finish("连接中断 · 本轮结束");return;}
+            for(int p=0;p<playerCount;p++) ObserveRecoveryInput(p,frameInputs[p].Available);
+        }
+        private void ObserveRecoveryInput(int p,bool available)
+        {
+            MotionPacket packet=null;
+            inputs[p]?.TryGetLatestPacket(out packet);
+            if(!available)
+            {
+                recoveryBaseline[p]=packet;recoveryRequired[p]=true;recalibrated[p]=false;
+                return;
+            }
+            if(!recoveryRequired[p] || packet==null) return;
+            var previous=recoveryBaseline[p];
+            // A reconnect can change streams and restart the phone calibration counter.
+            if(previous==null || packet.streamId!=previous.streamId) recalibrated[p]=false;
+            else if(packet.calibrationId>previous.calibrationId) recalibrated[p]=true;
+            recoveryBaseline[p]=packet;
         }
         private string CalibrationStamp(int p)
         {
@@ -392,8 +518,24 @@ namespace MusicGame.MotionDemo.Notes
         }
         private void MarkCalibrated(int p) { timelines[p].BreakInputHistory();if(inputs[p]?.IsConnected==true) recalibrated[p]=true; }
         private void Calibrate(int p)
-        {if(inputs[p] is BrowserWandController wand) {wand.Recenter();MarkCalibrated(p);}}
-        private void DrainCast() {for(int p=0;p<2;p++) castSequence[p]=inputs[p]?.LatestCastSequence??-1;}
+        {
+            if(inputs[p]?.IsConnected!=true) return;
+            if(inputs[p] is BrowserWandController wand) wand.Recenter();
+            else if(inputs[p] is VirtualArmController arm) arm.Calibrate();
+            else if(inputs[p] is CylinderMotionController cylinder) cylinder.Calibrate();
+            else return;
+            MarkCalibrated(p);
+        }
+        private string ContinueLabel => state==Session.Reconnecting && AllInputsAvailable() && NeedsRecoveryCalibration()
+            ? "校准并继续" : "确认继续";
+        private void DrainCast()
+        {
+            for(int p=0;p<2;p++)
+            {
+                if(inputs[p] is BrowserWandController wand) wand.DiscardPendingCasts();
+                castSequence[p]=inputs[p]?.LatestCastSequence??-1;
+            }
+        }
         private void BreakHistory() {foreach(var timeline in timelines) timeline.BreakInputHistory();DrainCast();}
         private void Finish(string message,bool completed=false)
         {
@@ -413,7 +555,18 @@ namespace MusicGame.MotionDemo.Notes
             if(state==Session.Ready||state==Session.Finished) BeginRound();
             else if(state==Session.Playing) SetPaused(true);
             else if(state==Session.Paused) SetPaused(false);
-            else if(state==Session.Reconnecting&&ReadyToResume()) StartCountdown();
+            else if(state==Session.Reconnecting && AllInputsAvailable() && Time.realtimeSinceStartupAsDouble<recoveryDeadline)
+            {
+                for(int p=0;p<playerCount;p++)
+                {
+                    ObserveRecoveryInput(p,true);
+                    if(recoveryRequired[p]&&!recalibrated[p]) Calibrate(p);
+                }
+                if(NeedsRecoveryCalibration()) return;
+                Array.Clear(recoveryRequired,0,recoveryRequired.Length);
+                Debug.Log($"ROUND INPUT RESTORED: confirmed, song={SongTime:F3}s");
+                StartCountdown();
+            }
         }
         private void OnJudged(int p,NoteJudgement result)
         {
@@ -455,8 +608,9 @@ namespace MusicGame.MotionDemo.Notes
                     if(!views[p].TryGetValue(note.id,out var view)) {view=CreateGraphic(p,"Note "+note.id);views[p].Add(note.id,view);}
                     view.gameObject.SetActive(true);
                     var rect=view.rectTransform;rect.anchorMin=rect.anchorMax=note.Position;rect.anchoredPosition=Vector2.zero;
-                    rect.sizeDelta=Vector2.one*(note.radius*Mathf.Min(size.x,size.y)*Mathf.Max(3,chart.style.approachScale)*2+30);
-                    view.Present(note.radius*Mathf.Min(size.x,size.y),entry.ApproachTravel(now),chart.style,note.kind,
+                    float pixelRadius=note.radius*Mathf.Min(size.x,size.y);
+                    rect.sizeDelta=Vector2.one*MagicNoteGraphic.GraphicDiameter(pixelRadius,chart.style.approachScale);
+                    view.Present(pixelRadius,entry.ApproachTravel(now),chart.style,note.kind,
                         entry.Grade,(float)((now-entry.JudgedAt)/chart.style.feedbackSeconds),p<playerCount?1:.22f,
                         entry.ApproachOpacity(now),entry.LateProgress(now),palette);
                 }
@@ -500,12 +654,11 @@ namespace MusicGame.MotionDemo.Notes
             GUI.enabled=oldEnabled&&!timingSettingsOpen&&state!=Session.Countdown&&state!=Session.Reconnecting;
             if(GUI.Button(new Rect(28,772,172,34),"判定设置",button))
             {
-                SetPaused(true);
-                draftWindows=JudgementWindows;timingSettingsError="";timingSettingsOpen=true;
+                OpenTimingSettings();
             }
             GUI.enabled=oldEnabled&&!timingSettingsOpen&&chart!=null && state!=Session.Countdown && (state==Session.Playing ||
-                (state==Session.Reconnecting?ReadyToResume():AllInputsAvailable()));
-            string action=state==Session.Playing?"暂停":state==Session.Paused||state==Session.Reconnecting?"确认继续":"开始练习";
+                AllInputsAvailable());
+            string action=state==Session.Playing?"暂停":state==Session.Paused||state==Session.Reconnecting?ContinueLabel:"开始练习";
             if(GUI.Button(new Rect(28,817,185,42),action,button)) PrimaryAction();
             GUI.enabled=oldEnabled&&!timingSettingsOpen;
             if(GUI.Button(new Rect(228,817,210,42),"重新载入谱面",button)) ReloadChart();
@@ -525,54 +678,113 @@ namespace MusicGame.MotionDemo.Notes
             if(Mathf.Abs(duration-approachSeconds)>.001f) SetApproachSeconds(duration);
             var active=chart?.rules;
             GUI.Label(new Rect(730,864,840,32),active==null?"越小缩圈越快":
-                $"本轮：Perfect ±{active.normalPerfectSeconds:0.00}s  Great ±{active.normalGreatSeconds:0.00}s  Good ±{active.normalWindowSeconds:0.00}s",TextStyle(20,soft));
+                $"本轮迟到上限：Perfect {active.normalPerfectSeconds:0.00}s  Great {active.normalGreatSeconds:0.00}s  Good {active.normalWindowSeconds:0.00}s",TextStyle(20,soft));
             GUI.enabled=oldEnabled;
             if(timingSettingsOpen) DrawTimingSettings(gold,soft,button);
             GUI.enabled=oldEnabled;GUI.color=oldColor;GUI.matrix=old;
         }
         private string timingSettingsError="";
-        private void DrawTimingSettings(Color gold,Color soft,GUIStyle button)
+        private void OpenTimingSettings()
         {
-            Fill(new Rect(0,0,1600,900),new Color(.015f,.01f,.03f,.87f));
-            Fill(new Rect(400,205,800,485),new Color(.07f,.045f,.11f,1));
-            Fill(new Rect(400,205,800,2),gold);
-            GUI.Label(new Rect(440,225,720,42),"判定时间窗口",TextStyle(32,gold,true));
-            GUI.Label(new Rect(440,275,720,34),chart?.rules.orderedHits==true?
-                "连贯轨迹按节拍顺序判定 · 下一轮生效":"前后对称 · 下一轮生效 · 缩圈速度单独调节",TextStyle(22,soft,true));
-            draftWindows.x=TimingSlider("Perfect",draftWindows.x,.05f,1f,330,gold,button);
-            draftWindows.y=Mathf.Max(draftWindows.y,draftWindows.x+.05f);
-            draftWindows.y=TimingSlider("Great 上限",draftWindows.y,draftWindows.x+.05f,1.5f,400,gold,button);
-            draftWindows.z=Mathf.Max(draftWindows.z,draftWindows.y+.05f);
-            draftWindows.z=TimingSlider("Good 上限",draftWindows.z,draftWindows.y+.05f,2f,470,gold,button);
-            GUI.Label(new Rect(440,535,720,32),string.IsNullOrEmpty(timingSettingsError)?
-                (chart?.rules.orderedHits==true?"重叠轨迹的迟到判定止于下一拍；档位应用后保存。":
-                "超过 Good 上限为 Miss；应用后自动保存。"):timingSettingsError,TextStyle(21,soft,true));
-            if(GUI.Button(new Rect(440,590,160,44),"恢复默认",button))
-            {draftWindows=new Vector3(.3f,.6f,1f);timingSettingsError="";}
-            if(GUI.Button(new Rect(630,590,270,44),"应用到下一轮",button))
-            {
-                try
-                {
-                    SetJudgementWindows(draftWindows.x,draftWindows.y,draftWindows.z);
-                    PlayerPrefs.SetFloat(TimingPreference+"Perfect",judgementWindows.x);
-                    PlayerPrefs.SetFloat(TimingPreference+"Great",judgementWindows.y);
-                    PlayerPrefs.SetFloat(TimingPreference+"Good",judgementWindows.z);PlayerPrefs.Save();
-                    timingSettingsOpen=false;timingSettingsError="";
-                }
-                catch(ArgumentException e) {timingSettingsError=e.Message;}
-            }
-            if(GUI.Button(new Rect(940,590,220,44),"关闭",button)) {timingSettingsOpen=false;timingSettingsError="";}
-            GUI.Label(new Rect(440,643,720,30),chart?.rules.orderedHits==true?
-                $"普通圈提前最多 {chart.rules.earlyHitLimitSeconds:0.00} 秒；缩圈速度单独调节。":
-                "试玩中打开会暂停；关闭后可确认继续或结束本轮。",TextStyle(20,soft,true));
+            SetPaused(true);
+            draftWindows = JudgementWindows;
+            draftEarlyWindows = EarlyJudgementWindows;
+            draftAllEarlyPerfect = AllEarlyPerfect;
+            draftSizeScale = noteSizeScale;
+            draftUseChartDefaults = false;
+            timingSettingsError = "";
+            timingSettingsOpen = true;
         }
-        private float TimingSlider(string label,float value,float minimum,float maximum,float y,Color gold,GUIStyle button)
+
+        private void CloseTimingSettings()
         {
-            GUI.Label(new Rect(440,y,280,40),$"{label}  ±{value:0.00} 秒",TextStyle(25,gold));
-            if(GUI.Button(new Rect(740,y+4,40,32),"−",button)) value-=.05f;
-            value=GUI.HorizontalSlider(new Rect(800,y+17,260,20),value,minimum,maximum);
-            if(GUI.Button(new Rect(1080,y+4,40,32),"+",button)) value+=.05f;
-            return Mathf.Clamp(Mathf.Round(value*20)/20,minimum,maximum);
+            try
+            {
+                SaveTimingSettings(draftAllEarlyPerfect, draftEarlyWindows, draftWindows,
+                    draftSizeScale, draftUseChartDefaults);
+                timingSettingsError = "";
+                timingSettingsOpen = false;
+            }
+            catch (ArgumentException ex)
+            {
+                timingSettingsError = ex.Message;
+            }
+        }
+
+        private void DrawTimingSettings(Color gold, Color soft, GUIStyle button)
+        {
+            Fill(new Rect(0, 0, 1600, 900), new Color(.015f, .01f, .03f, .87f));
+            Fill(new Rect(210, 116, 1180, 670), new Color(.07f, .045f, .11f, 1));
+            Fill(new Rect(210, 116, 1180, 2), gold);
+            GUI.Label(new Rect(254, 140, 1092, 45), "音符判定与光圈大小", TextStyle(32, gold, true));
+            GUI.Label(new Rect(254, 192, 1092, 38), "以外圈合拢为零点。普通圈按首次入圈时刻，粉色圈按圈内点击「释放」的时刻。", TextStyle(22, soft, true));
+
+            Vector2 oldEarly = draftEarlyWindows;
+            Vector3 oldLate = draftWindows;
+            bool oldAllPerfect = draftAllEarlyPerfect;
+            GUI.Label(new Rect(256, 256, 170, 42), "提前命中", TextStyle(27, gold));
+            if (GUI.Button(new Rect(469, 256, 292, 42),
+                draftAllEarlyPerfect ? "提前全部 Perfect：开" : "提前全部 Perfect：关", button))
+                draftAllEarlyPerfect = !draftAllEarlyPerfect;
+            GUI.Label(new Rect(837, 256, 490, 42), "迟到命中", TextStyle(27, gold));
+            Fill(new Rect(799, 255, 1, 253), new Color(soft.r, soft.g, soft.b, .38f));
+
+            bool previousEnabled = GUI.enabled;
+            GUI.enabled = previousEnabled && !draftAllEarlyPerfect;
+            draftEarlyWindows.x = TimingSlider(256, 328, "Perfect 上限", draftEarlyWindows.x, 0, 2f, gold, button);
+            draftEarlyWindows.y = TimingSlider(256, 399, "Great 上限", Mathf.Max(draftEarlyWindows.y, draftEarlyWindows.x + .05f),
+                draftEarlyWindows.x + .05f, 3f, gold, button);
+            GUI.enabled = previousEnabled;
+            GUI.Label(new Rect(256, 469, 520, 38), draftAllEarlyPerfect
+                ? "提前命中均记 Perfect。" : "提前超过 Great 上限时记 Good。", TextStyle(21, soft));
+
+            draftWindows.x = TimingSlider(837, 328, "Perfect 上限", draftWindows.x, 0, 2f, gold, button);
+            draftWindows.y = TimingSlider(837, 399, "Great 上限", Mathf.Max(draftWindows.y, draftWindows.x + .05f),
+                draftWindows.x + .05f, 3f, gold, button);
+            draftWindows.z = TimingSlider(837, 470, "Good 上限", Mathf.Max(draftWindows.z, draftWindows.y + .05f),
+                draftWindows.y + .05f, 5f, gold, button);
+            if (oldEarly != draftEarlyWindows || oldLate != draftWindows || oldAllPerfect != draftAllEarlyPerfect)
+                draftUseChartDefaults = false;
+
+            Fill(new Rect(256, 534, 1088, 1), new Color(soft.r, soft.g, soft.b, .38f));
+            GUI.Label(new Rect(256, 554, 360, 42), $"光圈大小  {draftSizeScale:0%}", TextStyle(25, gold));
+            draftSizeScale = StepSlider(new Rect(624, 557, 720, 36), draftSizeScale,
+                NoteLayout.MinSizeScale, NoteLayout.MaxSizeScale, button);
+
+            if (!string.IsNullOrEmpty(timingSettingsError))
+                GUI.Label(new Rect(254, 613, 1092, 45), timingSettingsError, TextStyle(21, new Color(1f, .58f, .52f), true));
+            else
+                GUI.Label(new Rect(254, 613, 1092, 45), "迟到超过 Good 上限记 Miss。保存的改动从下一轮起生效。", TextStyle(21, soft, true));
+
+            if (GUI.Button(new Rect(433, 686, 292, 52), "恢复默认", button))
+            {
+                draftEarlyWindows = ChartDefaultEarlyWindows;
+                draftWindows = ChartDefaultLateWindows;
+                draftAllEarlyPerfect = ChartDefaultAllEarlyPerfect;
+                draftSizeScale = 1f;
+                draftUseChartDefaults = true;
+                timingSettingsError = "";
+            }
+            if (GUI.Button(new Rect(851, 686, 315, 52), "保存并关闭", button))
+                CloseTimingSettings();
+        }
+
+        private float TimingSlider(float x, float y, string label, float value, float minimum,
+            float maximum, Color gold, GUIStyle button)
+        {
+            GUI.Label(new Rect(x, y, 224, 42), $"{label}  {value:0.00} 秒", TextStyle(22, gold));
+            return StepSlider(new Rect(x + 225, y + 3, 282, 36), value, minimum, maximum, button);
+        }
+
+        private static float StepSlider(Rect rect, float value, float minimum, float maximum, GUIStyle button)
+        {
+            float previous = value;
+            const float buttonWidth = 39f, gap = 12f;
+            if (GUI.Button(new Rect(rect.x, rect.y, buttonWidth, rect.height), "−", button)) value -= .05f;
+            value = GUI.HorizontalSlider(new Rect(rect.x + buttonWidth + gap, rect.center.y - 3,
+                rect.width - 2 * (buttonWidth + gap), 20), value, minimum, maximum);
+            if (GUI.Button(new Rect(rect.xMax - buttonWidth, rect.y, buttonWidth, rect.height), "+", button)) value += .05f;
+            return Mathf.Approximately(previous, value) ? previous : Mathf.Clamp(Mathf.Round(value * 20) / 20, minimum, maximum);
         }
         private void DrawNoteLabels(int p)
         {
@@ -634,7 +846,16 @@ namespace MusicGame.MotionDemo.Notes
             if(!string.IsNullOrEmpty(loadError)) return loadError;
             if(state==Session.Ready) return chart.title+"  ·  "+(mousePreview?"鼠标测试：移动光标到目标圈，点击开始练习":"连接手机并校准后，点击开始练习");
             if(state==Session.Countdown) return "准备  "+Math.Max(1,Math.Ceiling(countdownEnd-Time.realtimeSinceStartupAsDouble));
-            if(state==Session.Reconnecting) return $"动作连接中断 · 本轮已暂停（{Math.Max(0,Math.Ceiling(recoveryDeadline-Time.realtimeSinceStartupAsDouble))} 秒）  重新连接、校准后确认继续";
+            if(state==Session.Reconnecting)
+            {
+                var remaining=Math.Max(0,Math.Ceiling(recoveryDeadline-Time.realtimeSinceStartupAsDouble));
+                if(!AllInputsAvailable()) {
+                    string missing=inputs[0]?.IsConnected!=true?(playerCount==2 && inputs[1]?.IsConnected!=true?"P1、P2":"P1"):"P2";
+                    return $"本轮已暂停（剩余 {remaining} 秒） · 等待 {missing} 的动作数据，请将手机控制页置于前台";
+                }
+                return NeedsRecoveryCalibration() ? $"动作已恢复（剩余 {remaining} 秒） · 请恢复自然握姿，点击「校准并继续」"
+                    : $"动作已恢复并校准（剩余 {remaining} 秒） · 点击「确认继续」";
+            }
             if(state==Session.Paused) return "已暂停 · 音乐、光圈和判定已同步暂停";
             if(state==Session.Finished) return lastResults[0]+" · 可以重新开始";
             return (mousePreview?"鼠标测试 · ":"")+chart.title+"   "+FormatTime(SongTime)+

@@ -40,7 +40,8 @@ const context=vm.createContext({
   requestAnimationFrame(fn){frame=fn;},setInterval(fn){tick=fn;},
   setTimeout(fn){timers.set(++timerId,fn);return timerId;},clearTimeout(id){timers.delete(id);}
 });
-vm.runInContext(fs.readFileSync(new URL('./web/orientation.mjs',import.meta.url),'utf8'),context);
+const phoneScript=fs.readFileSync(new URL('./web/orientation.mjs',import.meta.url),'utf8');
+vm.runInContext(phoneScript,context);
 const pose={alpha:10,beta:20,gamma:30};
 const poses=()=>direct.sent.filter(p=>p.session);
 const pong=()=>direct.onmessage({data:JSON.stringify({type:'pong',sent:now-1})});
@@ -237,3 +238,27 @@ now+=400;tick();assert.equal(elements.get('cast-main').textContent,'释放');
 assert.equal(sockets.flatMap(s=>s.sent).filter(p=>p.castSequence).length,0,'Cast is never sent through public signaling');
 console.log('PASS: LAN Cast button, redundant id, expiration, calibration and background replay protection');
 console.log('PASS: confirmed Cast feedback, vibration fallback, duplicate and stale confirmations');
+
+function loadRoomInvite(search,hash){
+  const page=vm.createContext({...context,location:{...context.location,search,hash},
+    DeviceOrientationEvent:{},DeviceMotionEvent:{}});
+  vm.runInContext(phoneScript,page);
+}
+loadRoomInvite('?room=test-room&player=P2','#token=invite-secret');
+await elements.get('start').onclick();socket.onopen();
+const publicUrl=new URL(socket.url);
+assert.equal(publicUrl.searchParams.get('room'),'test-room');
+assert.equal(publicUrl.searchParams.get('player'),'P2');
+assert.ok(publicUrl.searchParams.get('client'));
+assert.ok(!publicUrl.searchParams.has('token'));
+assert.deepEqual(socket.sent,[{type:'join',token:'invite-secret'}]);
+await socket.onmessage({data:JSON.stringify({type:'joined'})});
+assert.ok(socket.sent.some(message=>message.type==='offer'),'Negotiate after room admission');
+direct.readyState='connecting';
+socket.onclose({code:4404});
+assert.match(elements.get('status-hint').textContent,/房间已关闭或过期/);
+assert.equal(timers.size,0);
+loadRoomInvite('?room=test-room&player=P2&token=query-must-not-authorize','');
+assert.ok(elements.get('start').disabled);
+assert.match(elements.get('status-hint').textContent,/二维码/);
+console.log('PASS: private room invite, signaling admission, expired room and missing credentials');

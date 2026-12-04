@@ -5,7 +5,7 @@ from update_service import register_update_routes
 from battle_launcher import register_battle_routes
 
 DESKTOP = Path(__file__).resolve().parent / 'web' / 'desktop'
-ASSETS = ('host.js', 'pair-state.mjs', 'song-library.js', 'styles.css', 'menu.css',
+ASSETS = ('host.js', 'pair-state.mjs', 'song-library.js', 'map-library.js', 'map.css', 'styles.css', 'menu.css',
           'arcane.css', 'pairing.css', 'updates.js', 'updates.css', 'rhythm-wand-ui-background.webm')
 
 
@@ -33,5 +33,6 @@ def register_desktop_routes(app, local_only):
     for name in ASSETS:
         app.router.add_get('/' + name, asset)
     app.router.add_get('/music/{filename}', asset)
+    app.router.add_get('/maps/{filename}', asset)
     app.router.add_get('/pics/{filename}', asset)
     app.router.add_get('/images/{filename}', asset)

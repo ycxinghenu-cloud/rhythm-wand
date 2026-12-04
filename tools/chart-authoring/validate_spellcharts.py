@@ -41,7 +41,8 @@ def validate(song, filename):
     require(all(a['startTime'] < b['startTime'] for a, b in zip(sections, sections[1:])), f'{song}: phase order')
     require(all(a['hitTime'] < b['hitTime'] for a, b in zip(notes, notes[1:])), f'{song}: strict beat order')
     require(len({n['id'] for n in notes}) == len(notes), f'{song}: duplicate note IDs')
-    require(chart['rules']['orderedHits'], f'{song}: overlapping targets need ordered judgement')
+    require(chart['rules'].get('normalHitFromAppearance') is True,
+            f'{song}: ordinary notes must accept first contact from appearance')
 
     measured_times = {event['time'] for event in analysis['events']}
     groups = {}

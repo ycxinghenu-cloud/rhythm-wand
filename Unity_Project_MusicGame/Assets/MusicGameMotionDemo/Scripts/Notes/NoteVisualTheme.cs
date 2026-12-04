@@ -24,14 +24,14 @@ namespace MusicGame.MotionDemo.Notes
             new Color32((byte)((rgb >> 16) & 255), (byte)((rgb >> 8) & 255), (byte)(rgb & 255), 255);
 
         // Cool and warm voices keep the two players distinct on the same backdrop.
-        private static readonly NoteVisualTheme HallBlue = new NoteVisualTheme(0x426FED, 0x597EEC, 0xFF8FE0, face: 0x173BA0, light: 0xE7F7FF);
-        private static readonly NoteVisualTheme HallGold = new NoteVisualTheme(0xDF9957, 0xE4AC73, 0xFF91B8, face: 0x623D26, light: 0xFFF0D8);
-        private static readonly NoteVisualTheme ForestMint = new NoteVisualTheme(0xA0FFDD, 0x47DDB1, 0xFFD2F6);
-        private static readonly NoteVisualTheme ForestLantern = new NoteVisualTheme(0xFFF0AC, 0xE7C755, 0xFFADE0);
-        private static readonly NoteVisualTheme ChamberIce = new NoteVisualTheme(0xB6F6FF, 0x4FC3EC, 0xF3A2E2);
-        private static readonly NoteVisualTheme ChamberAmethyst = new NoteVisualTheme(0xE3CAFF, 0xAE87FF, 0xFFA2C1);
-        private static readonly NoteVisualTheme BridgeStorm = new NoteVisualTheme(0xD4D9FF, 0x869DFF, 0xFF93D5);
-        private static readonly NoteVisualTheme BridgeEmber = new NoteVisualTheme(0xFFCCA0, 0xFF8059, 0xFF8CB1);
+        private static readonly NoteVisualTheme HallBlue = new NoteVisualTheme(0x426FED, 0x4185FF, 0xFF8FE0, face: 0x173BA0, light: 0xE7F7FF);
+        private static readonly NoteVisualTheme HallGold = new NoteVisualTheme(0xDF9957, 0xFFAB46, 0xFF91B8, face: 0x623D26, light: 0xFFF0D8);
+        private static readonly NoteVisualTheme ForestMint = new NoteVisualTheme(0xA0FFDD, 0x21F4AE, 0xFFD2F6);
+        private static readonly NoteVisualTheme ForestLantern = new NoteVisualTheme(0xFFF0AC, 0xFFD443, 0xFFADE0);
+        private static readonly NoteVisualTheme ChamberIce = new NoteVisualTheme(0xB6F6FF, 0x2ADFFF, 0xF3A2E2);
+        private static readonly NoteVisualTheme ChamberAmethyst = new NoteVisualTheme(0xE3CAFF, 0xBB8BFF, 0xFFA2C1);
+        private static readonly NoteVisualTheme BridgeStorm = new NoteVisualTheme(0xD4D9FF, 0x819FFF, 0xFF93D5);
+        private static readonly NoteVisualTheme BridgeEmber = new NoteVisualTheme(0xFFCCA0, 0xFF794B, 0xFF8CB1);
 
         public static NoteVisualTheme ForScene(string sceneId, int playerIndex)
         {

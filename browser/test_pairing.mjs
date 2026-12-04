@@ -23,6 +23,19 @@ test('only the ready HTTPS entry for this seat is offered', () => {
   assert.match(pairingNotice(waiting),/限流.*23 秒/);
 });
 
+test('hosted rooms require a seat token in the fragment and the configured HTTPS origin', () => {
+  const sample = info('https://play.example');
+  Object.assign(sample.tunnel, {mode:'hosted', baseUrl:'https://play.example'});
+  const good = 'https://play.example/phone?room=aRoom&player=P1#token=private';
+  for (const url of [good.replace('play.example','other.example'), good.replace('P1','P2'),
+                     good.replace('#token','&token'),good.replace('room=aRoom&','')]) {
+    sample.players.P1.url=url;
+    assert.equal(phoneUrl(sample,'P1'),'');
+  }
+  sample.players.P1.url=good;
+  assert.equal(phoneUrl(sample,'P1'),good);
+});
+
 test('both layouts discard old QR image loads when switching seats or losing the tunnel', () => {
   for (const hasFrame of [true,false]) {
     let current;

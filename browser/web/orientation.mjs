@@ -1,6 +1,10 @@
-const player=new URLSearchParams(location.search).get('player')||'P1';
+const pairingParams=new URLSearchParams(location.search);
+const player=pairingParams.get('player')||'P1';
+const room=pairingParams.get('room');
+const token=room===null?pairingParams.get('token'):
+  new URLSearchParams((location.hash||'').slice(1)).get('token');
+const invalidInvite=!token||room===''||!['P1','P2'].includes(player);
 const $=id=>document.getElementById(id);
-const token=new URLSearchParams(location.search).get('token');
 let clientId; // Assigned on first use and kept for page-level reconnects.
 let ws,active=false,last=null,lastSample=0,lastSent=0,seq=0,calibration=0,session;
 let peer,channel,lastDirectPong=0;
@@ -25,8 +29,8 @@ function present(stage,detail){
   const card=$('state-card');if(card)card.dataset.state=stage;
   if($('status').textContent!==stateTitles[stage])$('status').textContent=stateTitles[stage];
   if($('status-hint').textContent!==detail)$('status-hint').textContent=detail;
-  $('start').hidden=stage==='connected';$('start').disabled=permissionPending;
-  $('start-label').textContent=stage==='authorizing'?'请完成权限授权':stage==='idle'||stage==='denied'?'启用传感器并连接':stage==='paused'?'恢复连接':'重新连接';
+  $('start').hidden=stage==='connected';$('start').disabled=permissionPending||invalidInvite;
+  $('start-label').textContent=invalidInvite?'请重新扫码':stage==='authorizing'?'请完成权限授权':stage==='idle'||stage==='denied'?'启用传感器并连接':stage==='paused'?'恢复连接':'重新连接';
   $('calibrate').disabled=!(active&&directReady()&&last&&seq>0);
   $('calibration-again').disabled=$('calibrate').disabled;
   $('cast').disabled=stage!=='connected'||screen!=='game';
@@ -45,6 +49,7 @@ function present(stage,detail){
   if(stage==='connected'&&previous!=='connected'&&screen==='setup')showScreen('game');
 }
 function refreshConnection(){
+  if(invalidInvite){present('disconnected','请扫描电脑配对页上对应玩家的二维码，获取完整的连接邀请。');return;}
   if(permissionPending){present('authorizing','请在浏览器弹窗中允许动作与方向访问。');return;}
   if(!active){present(uiStage,uiProblem||(uiStage==='connecting'?'正在联系电脑，请稍候。':'点击下方按钮，允许浏览器使用动作与方向传感器。'));return;}
   if(directReady()&&seq>0){
@@ -99,11 +104,11 @@ function stop(message,stage='paused'){
   wanted=false;closeTransport();uiStage=stage;uiProblem=message;hadDirect=false;
   uiNotice='';noticeUntil=0;refreshConnection();
 }
-function retryConnection(reason){
+function retryConnection(reason,finalHint='多次尝试仍未连通。请检查热点、防火墙或 VPN；修复后点击重新连接。'){
   if(!wanted||document.hidden||retryTimer!==null)return;
   closeTransport();
   if(retries>=MAX_RETRIES){
-    stop('多次尝试仍未连通。请检查热点、防火墙或 VPN；修复后点击重新连接。','disconnected');return;
+    stop(finalHint,'disconnected');return;
   }
   retries++;uiStage='connecting';uiProblem=`${reason}，正在自动重试（${retries}/${MAX_RETRIES}）。`;
   refreshConnection();
@@ -169,13 +174,21 @@ function connect(){
   closeTransport();if(!wanted||document.hidden)return;
   active=true;attemptStarted=performance.now();uiStage='connecting';
   if(!retries)uiProblem='';
-  const socket=new WebSocket(`${location.protocol==='https:'?'wss:':'ws:'}//${location.host}/ws?token=${encodeURIComponent(token)}&client=${clientId}&player=${player}`);ws=socket;
-  socket.onopen=()=>{if(ws===socket)negotiate(socket);};
+  const params=new URLSearchParams({client:clientId,player});
+  if(room===null)params.set('token',token);
+  else params.set('room',room);
+  const socket=new WebSocket(`${location.protocol==='https:'?'wss:':'ws:'}//${location.host}/ws?${params}`);ws=socket;
+  socket.onopen=()=>{
+    if(ws!==socket)return;
+    if(room===null)negotiate(socket);
+    else socket.send(JSON.stringify({type:'join',token}));
+  };
   socket.onmessage=async e=>{
     if(ws!==socket)return;
     const pc=peer;
     try{const data=JSON.parse(e.data);
-      if(data.type==='answer'&&pc)await pc.setRemoteDescription({type:'answer',sdp:data.sdp});
+      if(data.type==='joined'&&room!==null&&!pc)await negotiate(socket);
+      else if(data.type==='answer'&&pc)await pc.setRemoteDescription({type:'answer',sdp:data.sdp});
       else if(data.type==='lan-changed')stop('电脑网络已变更，请在电脑重启连接服务并扫描新二维码。','disconnected');
       else if(data.type==='rtc-unavailable')retryConnection('电脑未能完成动作协商');
       else pong(data,false);
@@ -183,15 +196,23 @@ function connect(){
   };
   // onerror is followed by onclose; retry only once. A healthy LAN survives WSS loss.
   socket.onerror=()=>{};
-  socket.onclose=()=>{if(ws!==socket)return;
+  socket.onclose=event=>{if(ws!==socket)return;
     if(channel?.readyState==='open'){
       $('diagnostics').textContent+='；网页连接已断开，局域网动作通道继续工作';refreshConnection();
+    }else if(room!==null&&event?.code===4404){
+      stop('这个房间已关闭或过期。请打开电脑配对页，重新扫描当前二维码。','disconnected');
+    }else if(room!==null&&(event?.code===4401||event?.code===4403)){
+      stop('这个连接邀请已失效。请重新扫描电脑上当前玩家的二维码。','disconnected');
+    }else if(room!==null&&event?.code===4409){
+      stop('该玩家位置已有手机连接。请先在原手机上暂停连接，或扫描另一位玩家的二维码。','disconnected');
+    }else if(room!==null&&event?.code===1013){
+      retryConnection('配对服务暂时不可用','配对服务暂时不可用。请确认电脑配对页已就绪，再点击重新连接。');
     }else retryConnection('网页连接中断');
   };
   refreshConnection();
 }
 $('start').onclick=async()=>{
-  if(permissionPending)return;
+  if(permissionPending||invalidInvite)return;
   stop('', 'authorizing');
   permissionPending=true;refreshConnection();
   try{

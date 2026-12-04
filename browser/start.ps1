@@ -1,5 +1,6 @@
 ﻿param([switch]$NoLaunch, [switch]$Editor, [switch]$NoTunnel, [switch]$NoBrowser,
-      [string]$LanAddress, [ValidateSet('http2','quic','auto')][string]$TunnelProtocol='http2')
+      [string]$LanAddress, [ValidateSet('http2','quic','auto')][string]$TunnelProtocol='http2',
+      [switch]$QuickTunnel, [string]$PairingUrl = $env:WAND_PAIRING_URL)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
 $runtimeDir = Join-Path $PSScriptRoot 'runtime'
@@ -12,9 +13,19 @@ if ($portableBuild) {
     if ($LASTEXITCODE -ne 0) { throw 'An interrupted update could not be restored. See browser/runtime/update-status.json.' }
 }
 $selectedLan = Get-WandLanAddress $LanAddress
-$tunnelMode = if ($NoTunnel) { 'off' } else { 'quick' }
+$tunnelMode = if ($NoTunnel) { 'off' } elseif ($QuickTunnel) { 'quick' } else { 'hosted' }
+$pairingOrigin = ''
+if ($tunnelMode -eq 'hosted') {
+    if (-not $PairingUrl) { $PairingUrl = 'https://play.rhythmwand.dev' }
+    $parsed = $null
+    if (-not [Uri]::TryCreate($PairingUrl, [UriKind]::Absolute, [ref]$parsed) -or
+        $parsed.Scheme -ne 'https' -or $parsed.UserInfo -or $parsed.Query -or $parsed.Fragment -or $parsed.AbsolutePath -ne '/') {
+        throw 'PairingUrl must be an HTTPS origin, for example https://play.rhythmwand.dev.'
+    }
+    $pairingOrigin = $parsed.GetLeftPart([UriPartial]::Authority)
+}
 $tunnelPath = ''
-if (-not $NoTunnel) {
+if ($tunnelMode -eq 'quick') {
     try { $tunnelPath = Get-WandTunnel }
     catch { Write-Warning '未找到扫码工具 cloudflared.exe。电脑菜单仍可使用。请检查 browser\bin 或 WAND_CLOUDFLARED，补齐后再双击启动。' }
 }
@@ -44,7 +55,7 @@ function Start-WandRelay {
     $prior = @{}
     $settings = @{
         WAND_LAN_IP=$selectedLan.Address; WAND_HTTP_PORT='8766'; WAND_POSE_PORT='5005'; WAND_ACK_PORT='8767'
-        WAND_TUNNEL_MODE=$tunnelMode; WAND_TUNNEL_EXE=$tunnelPath; WAND_TUNNEL_PROTOCOL=$TunnelProtocol
+        WAND_TUNNEL_MODE=$tunnelMode; WAND_TUNNEL_EXE=$tunnelPath; WAND_TUNNEL_PROTOCOL=$TunnelProtocol; WAND_PAIRING_URL=$pairingOrigin
     }
     try {
         foreach ($name in $settings.Keys) {
@@ -69,7 +80,7 @@ function Start-WandRelay {
         $timer = [Diagnostics.Stopwatch]::StartNew()
         while ($timer.Elapsed.TotalSeconds -lt 40) {
             if ($relay.HasExited) { throw 'Browser relay exited. See browser/runtime/relay-error.log.' }
-            if (Test-WandRelayReady $helper $selectedLan.Address $tunnelMode $TunnelProtocol $tunnelPath) { return }
+            if (Test-WandRelayReady $helper $selectedLan.Address $tunnelMode $TunnelProtocol $tunnelPath $pairingOrigin) { return }
             Start-Sleep -Milliseconds 200
         }
         throw 'Browser relay is not responding. See browser/runtime/relay-error.log.'
@@ -93,7 +104,7 @@ try {
         }
     }
     $helper = Get-WandRecordedHelpers $PSScriptRoot | Where-Object Role -eq 'relay' | Select-Object -First 1
-    if (Test-WandRelayReady $helper $selectedLan.Address $tunnelMode $TunnelProtocol $tunnelPath) {
+    if (Test-WandRelayReady $helper $selectedLan.Address $tunnelMode $TunnelProtocol $tunnelPath $pairingOrigin) {
         Write-Output '已复用本项目正在运行的连接服务。'
     } else {
         Stop-WandRecordedHelpers $PSScriptRoot
@@ -106,6 +117,7 @@ try {
         Start-WandRelay
     }
     if ($NoTunnel) { Write-Output '本次仅启动本地服务，手机扫码入口已关闭。' }
+    elseif ($tunnelMode -eq 'hosted') { Write-Output "固定域名配对：$pairingOrigin 。请扫描电脑配对页上当前房间的二维码。" }
     else { Write-Output '手机扫码入口由后台维护，可在电脑配对页查看连接状态。' }
     Write-Output "LAN motion only: $($selectedLan.Address) on $($selectedLan.Interface)."
     Write-Output 'Desktop menu: http://127.0.0.1:8766/'

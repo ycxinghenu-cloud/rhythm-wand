@@ -22,6 +22,7 @@ namespace MusicGame.MotionDemo.Editor
 
         public static void CheckHostLifecycle()
         {
+            CheckTimingSettingsPersistence();
             var obj=new GameObject("Scoring host lifecycle check");obj.SetActive(false);
             try
             {
@@ -75,6 +76,125 @@ namespace MusicGame.MotionDemo.Editor
                     "new ordinary practice note scores exactly once without a spell");
             }
             finally {UnityEngine.Object.DestroyImmediate(obj);}
+        }
+
+        private static void CheckTimingSettingsPersistence()
+        {
+            const string prefix = "RhythmWand.NotePractice.Timing.";
+            const string profileKey = prefix + "NormalProfileV1";
+            string[] floatKeys = { prefix + "Perfect", prefix + "Great", prefix + "Good", "RhythmWand.NotePractice.SizeScale" };
+            string savedProfile = PlayerPrefs.HasKey(profileKey) ? PlayerPrefs.GetString(profileKey) : null;
+            float?[] savedFloats = Array.ConvertAll(floatKeys,
+                key => PlayerPrefs.HasKey(key) ? (float?)PlayerPrefs.GetFloat(key) : null);
+            var obj = new GameObject("Shared note timing preference check");
+            obj.SetActive(false);
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var type = typeof(ShrinkingNoteGame);
+            object Invoke(ShrinkingNoteGame host, string method) => type.GetMethod(method, flags).Invoke(host, null);
+            void Set(ShrinkingNoteGame host, string field, object value) => type.GetField(field, flags).SetValue(host, value);
+            T Get<T>(ShrinkingNoteGame host, string field) => (T)type.GetField(field, flags).GetValue(host);
+            void Require(bool condition, string message)
+            {
+                if (!condition) throw new Exception("TIMING SETTINGS CHECK FAILED: " + message);
+            }
+            ShrinkingNoteGame StartHost(NoteChart definition)
+            {
+                var host = obj.AddComponent<ShrinkingNoteGame>();
+                Invoke(host, "LoadJudgementPreferences");
+                host.LoadChart(definition, new PracticeNoteClock());
+                Set(host, "mousePreview", true);
+                return host;
+            }
+            try
+            {
+                PlayerPrefs.DeleteKey(profileKey);
+                var legacy = new Vector3(.20f, .40f, .65f);
+                PlayerPrefs.SetFloat(floatKeys[0], legacy.x);
+                PlayerPrefs.SetFloat(floatKeys[1], legacy.y);
+                PlayerPrefs.SetFloat(floatKeys[2], legacy.z);
+                PlayerPrefs.SetFloat(floatKeys[3], 1f);
+                var definition = new NoteChart {
+                    rules = new NoteRules { normalHitFromAppearance = true, normalPerfectSeconds = .15f,
+                        normalGreatSeconds = .25f, normalWindowSeconds = .45f },
+                    notes = new[] { new NoteDefinition { id = "ordinary", appearTime = 1, hitTime = 2 },
+                        new NoteDefinition { id = "button", appearTime = 3, hitTime = 4, kind = NoteKind.Cast } }
+                };
+                var game = StartHost(definition);
+                Require(game.JudgementWindows == legacy && game.EarlyJudgementWindows == new Vector2(legacy.x, legacy.y)
+                    && !game.AllEarlyPerfect, "existing player preferences initially use the old symmetric grading");
+                var early = new Vector2(.25f, .65f);
+                var late = new Vector3(0f, .80f, 2.5f);
+                Invoke(game, "OpenTimingSettings");
+                Set(game, "draftAllEarlyPerfect", true);
+                Set(game, "draftEarlyWindows", early);
+                Set(game, "draftWindows", late);
+                Set(game, "draftSizeScale", 1.25f);
+                Set(game, "draftUseChartDefaults", false);
+                Invoke(game, "CloseTimingSettings");
+                Require(!Get<bool>(game, "timingSettingsOpen") && PlayerPrefs.HasKey(profileKey),
+                    "closing the panel saves the shared timing profile");
+                Require(Get<NoteChart>(game, "chart").rules.normalWindowSeconds == legacy.z,
+                    "saving leaves the current round's timing alone");
+                Invoke(game, "OpenTimingSettings");
+                Require(Get<bool>(game, "draftAllEarlyPerfect") && Get<Vector3>(game, "draftWindows") == late
+                    && Get<float>(game, "draftSizeScale") == 1.25f, "reopening shows the saved edits");
+                Invoke(game, "CloseTimingSettings");
+                Invoke(game, "BeginRound");
+                var applied = Get<NoteChart>(game, "chart").rules;
+                Require(applied.normalAllEarlyPerfect && applied.normalPerfectSeconds == 0f
+                    && applied.normalWindowSeconds == 2.5f, "starting the next round applies the edited settings");
+                var tracks = Get<NoteTimeline[]>(game, "timelines");
+                var viewport = new Vector2(1600, 900);
+                var button = tracks[0].Entries[1];
+                tracks[0].Advance(3.30, new NoteInput(button.Note.Position, true), viewport);
+                Require(button.Grade == NoteGrade.Pending, "being inside a pink note alone does not judge it");
+                tracks[0].Advance(5.25, new NoteInput(button.Note.Position, true, true), viewport);
+                Require(button.LateWindowSeconds == late.z && button.Grade == NoteGrade.Good && button.JudgedAt == 5.25,
+                    "Cast uses the saved late window and the actual press time, even with legacy settings present");
+                var otherButton = tracks[1].Entries[1];
+                tracks[1].Advance(3.30, new NoteInput(otherButton.Note.Position, true, true), viewport);
+                Require(otherButton.Grade == NoteGrade.Perfect,
+                    "a visible Cast hit early on P2 uses the same all-early-Perfect profile");
+                var restarted = StartHost(definition);
+                Require(restarted.AllEarlyPerfect && restarted.JudgementWindows == late && restarted.NoteSizeScale == 1.25f,
+                    "a fresh instance reads the saved timing and size");
+                Invoke(restarted, "OpenTimingSettings");
+                Set(restarted, "draftAllEarlyPerfect", false);
+                Set(restarted, "draftEarlyWindows", early);
+                Invoke(restarted, "CloseTimingSettings");
+                Require(!restarted.AllEarlyPerfect && restarted.EarlyJudgementWindows == early && restarted.JudgementWindows == late,
+                    "manual early thresholds are independent of the late thresholds");
+                var authored = new Vector3(.15f, .25f, .45f);
+                Invoke(restarted, "OpenTimingSettings");
+                Set(restarted, "draftUseChartDefaults", true);
+                Set(restarted, "draftAllEarlyPerfect", false);
+                Set(restarted, "draftEarlyWindows", new Vector2(authored.x, authored.y));
+                Set(restarted, "draftWindows", authored);
+                Set(restarted, "draftSizeScale", 1f);
+                Invoke(restarted, "CloseTimingSettings");
+                Invoke(restarted, "BeginRound");
+                Require(!restarted.AllEarlyPerfect && restarted.JudgementWindows == authored && restarted.NoteSizeScale == 1f,
+                    "restore returns to the song defaults even after a round with overrides");
+                definition.rules.normalPerfectSeconds = .10f;
+                definition.rules.normalGreatSeconds = .30f;
+                definition.rules.normalWindowSeconds = .55f;
+                restarted.LoadChart(definition, new PracticeNoteClock());
+                Require(restarted.JudgementWindows == new Vector3(.10f, .30f, .55f),
+                    "restored settings follow the defaults of the next loaded chart");
+                Debug.Log("TIMING SETTINGS PERSISTENCE PASS: close, reopen, restart, old preferences, Cast and chart defaults");
+            }
+            finally
+            {
+                if (savedProfile == null) PlayerPrefs.DeleteKey(profileKey);
+                else PlayerPrefs.SetString(profileKey, savedProfile);
+                for (int i = 0; i < floatKeys.Length; i++)
+                {
+                    if (savedFloats[i].HasValue) PlayerPrefs.SetFloat(floatKeys[i], savedFloats[i].Value);
+                    else PlayerPrefs.DeleteKey(floatKeys[i]);
+                }
+                PlayerPrefs.Save();
+                UnityEngine.Object.DestroyImmediate(obj);
+            }
         }
     }
 }

@@ -138,6 +138,19 @@ namespace MusicGame.MotionDemo
         public long LatestCastSequence => latestCastPacket == null ? -1 :
             (latestCastPacket.eventId != 0 ? latestCastPacket.eventId : latestCastPacket.clientTimestamp);
 
+        public bool TryAdvanceCast()
+        {
+            if (receiver == null || !receiver.TryConsumeCast(playerId, out var packet)) return false;
+            latestCastPacket = packet;
+            return true;
+        }
+
+        public void DiscardPendingCasts()
+        {
+            // Also advance the sequence watermark so paused presses cannot replay.
+            while (TryAdvanceCast()) { }
+        }
+
         public void ConfirmCastHit(long eventId)
         {
             if (latestCastPacket == null || latestCastPacket.eventId != eventId || receiver == null) return;
@@ -203,8 +216,9 @@ namespace MusicGame.MotionDemo
                 browser.Step(Time.unscaledDeltaTime,true);
             }
             else browser.Step(Time.unscaledDeltaTime,false);
-            while (receiver != null && receiver.TryConsumeCast(playerId, out var castPacket))
-                latestCastPacket = castPacket;
+            // Expose the first press. The rhythm game consumes any others in this frame
+            // individually, so each judgement acknowledges the corresponding phone press.
+            TryAdvanceCast();
 
             if (!TryGetFreshPacket(out var packet))
             {
