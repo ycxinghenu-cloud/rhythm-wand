@@ -1,4 +1,4 @@
-param([switch]$NoLaunch, [switch]$Editor, [switch]$NoTunnel, [switch]$NoBrowser,
+﻿param([switch]$NoLaunch, [switch]$Editor, [switch]$NoTunnel, [switch]$NoBrowser,
       [string]$LanAddress, [ValidateSet('http2','quic','auto')][string]$TunnelProtocol='http2')
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
@@ -12,7 +12,12 @@ if ($portableBuild) {
     if ($LASTEXITCODE -ne 0) { throw 'An interrupted update could not be restored. See browser/runtime/update-status.json.' }
 }
 $selectedLan = Get-WandLanAddress $LanAddress
-$tunnelPath = if (-not $NoTunnel) { Get-WandTunnel } else { $null }
+$tunnelMode = if ($NoTunnel) { 'off' } else { 'quick' }
+$tunnelPath = ''
+if (-not $NoTunnel) {
+    try { $tunnelPath = Get-WandTunnel }
+    catch { Write-Warning '未找到扫码工具 cloudflared.exe。电脑菜单仍可使用。请检查 browser\bin 或 WAND_CLOUDFLARED，补齐后再双击启动。' }
+}
 $gamePath = Join-Path $projectRoot 'Build\BrowserControl\RhythmWand.exe'
 if (-not $NoLaunch) {
     if ($Editor) { $unityPath = Get-WandUnityEditor }
@@ -21,69 +26,87 @@ if (-not $NoLaunch) {
         & (Join-Path $PSScriptRoot 'build.ps1')
     }
 }
-$reuseGame=$false
-if (-not $NoLaunch) {
-    $owners=@(Get-NetUDPEndpoint -LocalPort 5005 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique)
-    foreach ($ownerId in $owners) {
-        $owner=Get-Process -Id $ownerId -ErrorAction SilentlyContinue
-        if ($owner -and $owner.Path -eq $gamePath) { $reuseGame=$true }
-        else { throw 'UDP 5005 is already used by another game/editor. Close it, or run browser/start.ps1 -NoLaunch to use a Unity scene already in Play mode.' }
-    }
-}
-# Restart only helpers recorded by this folder. Never kill an arbitrary port owner.
-if (Test-Path -LiteralPath (Join-Path $runtimeDir 'processes.json')) { & (Join-Path $PSScriptRoot 'stop.ps1') }
-if (Get-NetTCPConnection -LocalPort 8766 -State Listen -ErrorAction SilentlyContinue) {
-    throw 'TCP 8766 is occupied by another process. Close that instance before starting.'
-}
-if (Get-NetUDPEndpoint -LocalPort 8767 -ErrorAction SilentlyContinue) {
-    throw 'UDP 8767 is occupied by another process. Close that instance before starting.'
-}
-$oldPythonPath=$env:PYTHONPATH
-try {
-    $env:PYTHONPATH=Join-Path $PSScriptRoot 'vendor'
-    & $pythonPath -c 'import aiohttp, aiortc, aioice, qrcode, PIL' 2>$null
-    $dependenciesReady=$LASTEXITCODE -eq 0
-} catch { $dependenciesReady=$false } finally { $env:PYTHONPATH=$oldPythonPath }
-if (-not $dependenciesReady) {
-    if ($portableBuild) { throw 'Bundled connection components are incomplete. Extract the complete playable ZIP; do not install Python or use pip.' }
-    & $pythonPath -m pip install --target (Join-Path $PSScriptRoot 'vendor') -r (Join-Path $PSScriptRoot 'requirements.txt')
-    if ($LASTEXITCODE -ne 0) { throw 'Python dependencies could not be installed. Use Python 3.12 x64; see browser/README.md.' }
-}
-$started=@()
-function Remember-Process($process,[string]$executablePath) {
-    $script:started += [pscustomobject]@{Id=$process.Id;StartTime=$process.StartTime.ToUniversalTime().ToString('o');Path=[IO.Path]::GetFullPath($executablePath)}
-    $script:started | ConvertTo-Json | Set-Content (Join-Path $runtimeDir 'processes.json') -Encoding utf8
-}
-try {
-    'http://127.0.0.1:8766' | Set-Content (Join-Path $runtimeDir 'public-url.txt') -Encoding ascii
-    $prior=@{}
-    foreach ($name in @('WAND_LAN_IP','WAND_HTTP_PORT','WAND_POSE_PORT','WAND_ACK_PORT')) { $prior[$name]=[Environment]::GetEnvironmentVariable($name,'Process') }
+
+function Start-WandRelay {
+    $oldPythonPath = $env:PYTHONPATH
     try {
-        $env:WAND_LAN_IP=$selectedLan.Address
-        $env:WAND_HTTP_PORT='8766'; $env:WAND_POSE_PORT='5005'; $env:WAND_ACK_PORT='8767'
-        $relay=Start-Process -FilePath $pythonPath -ArgumentList @('-u',('"'+(Join-Path $PSScriptRoot 'relay.py')+'"')) -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $runtimeDir 'relay.log') -RedirectStandardError (Join-Path $runtimeDir 'relay-error.log')
-    } finally { foreach ($name in $prior.Keys) { [Environment]::SetEnvironmentVariable($name,$prior[$name],'Process') } }
-    Remember-Process $relay $pythonPath
-    $ready=$false
-    for ($attempt=0;$attempt -lt 30;$attempt++) {
-        if ($relay.HasExited) { throw 'Browser relay exited. See browser/runtime/relay-error.log.' }
-        try { $null=Invoke-RestMethod 'http://127.0.0.1:8766/info' -TimeoutSec 1; $ready=$true; break } catch { Start-Sleep -Milliseconds 200 }
+        $env:PYTHONPATH = Join-Path $PSScriptRoot 'vendor'
+        & $pythonPath -c 'import aiohttp, aiortc, aioice, qrcode, PIL' 2>$null
+        $dependenciesReady = $LASTEXITCODE -eq 0
+    } catch { $dependenciesReady = $false } finally { $env:PYTHONPATH = $oldPythonPath }
+    if (-not $dependenciesReady) {
+        if ($portableBuild) { throw 'Bundled connection components are incomplete. Extract the complete playable ZIP; do not install Python or use pip.' }
+        & $pythonPath -m pip install --target (Join-Path $PSScriptRoot 'vendor') -r (Join-Path $PSScriptRoot 'requirements.txt')
+        if ($LASTEXITCODE -ne 0) { throw 'Python dependencies could not be installed. Use Python 3.12 x64; see browser/README.md.' }
     }
-    if (-not $ready) { throw 'Browser relay is not responding. See browser/runtime/relay-error.log.' }
-    if (-not $NoTunnel) {
-        $tunnel=Start-Process -FilePath $tunnelPath -ArgumentList @('tunnel','--url','http://127.0.0.1:8766','--no-autoupdate','--protocol',$TunnelProtocol,'--edge-ip-version','4') -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $runtimeDir 'tunnel-output.log') -RedirectStandardError (Join-Path $runtimeDir 'tunnel.log')
-        Remember-Process $tunnel $tunnelPath
-        $publicAddress=$null
-        for ($attempt=0;$attempt -lt 45;$attempt++) {
-            Start-Sleep -Seconds 1
-            if ($tunnel.HasExited) { throw 'HTTPS tunnel exited. See browser/runtime/tunnel.log.' }
-            $logText=Get-Content (Join-Path $runtimeDir 'tunnel.log') -Raw -ErrorAction SilentlyContinue
-            $publicAddress=Get-WandTunnelAddress $logText
-            if ($publicAddress -and $logText -match 'Registered tunnel connection') { break }
+
+    $relayPath = Join-Path $PSScriptRoot 'relay.py'
+    $prior = @{}
+    $settings = @{
+        WAND_LAN_IP=$selectedLan.Address; WAND_HTTP_PORT='8766'; WAND_POSE_PORT='5005'; WAND_ACK_PORT='8767'
+        WAND_TUNNEL_MODE=$tunnelMode; WAND_TUNNEL_EXE=$tunnelPath; WAND_TUNNEL_PROTOCOL=$TunnelProtocol
+    }
+    try {
+        foreach ($name in $settings.Keys) {
+            $prior[$name] = [Environment]::GetEnvironmentVariable($name,'Process')
+            [Environment]::SetEnvironmentVariable($name,$settings[$name],'Process')
         }
-        if (-not $publicAddress -or $logText -notmatch 'Registered tunnel connection') { throw 'HTTPS tunnel did not connect within 45 seconds. Check browser/runtime/tunnel.log and Internet access.' }
-        $publicAddress | Set-Content (Join-Path $runtimeDir 'public-url.txt') -Encoding ascii
-    } else { Write-Warning 'NoTunnel is for local testing only. Phones require the HTTPS QR link.' }
+        $relay = Start-Process -FilePath $pythonPath -ArgumentList @('-u',('"'+$relayPath+'"')) -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $runtimeDir 'relay.log') -RedirectStandardError (Join-Path $runtimeDir 'relay-error.log')
+    } finally {
+        foreach ($name in $prior.Keys) { [Environment]::SetEnvironmentVariable($name,$prior[$name],'Process') }
+    }
+    $recordPath = Join-Path $runtimeDir 'processes.json'
+    $recordWritten = $false
+    try {
+        if ($relay.HasExited) { throw 'Browser relay exited. See browser/runtime/relay-error.log.' }
+        $record = [pscustomobject]@{
+            Id=$relay.Id; StartTime=$relay.StartTime.ToUniversalTime().ToString('o')
+            Path=$relay.Path; RelayScript=$relayPath; TunnelExe=$tunnelPath
+        }
+        $record | ConvertTo-Json | Set-Content -LiteralPath $recordPath -Encoding UTF8
+        $recordWritten = $true
+        $helper = [pscustomobject]@{ Process=$relay; Role='relay'; Record=$record }
+        $timer = [Diagnostics.Stopwatch]::StartNew()
+        while ($timer.Elapsed.TotalSeconds -lt 40) {
+            if ($relay.HasExited) { throw 'Browser relay exited. See browser/runtime/relay-error.log.' }
+            if (Test-WandRelayReady $helper $selectedLan.Address $tunnelMode $TunnelProtocol $tunnelPath) { return }
+            Start-Sleep -Milliseconds 200
+        }
+        throw 'Browser relay is not responding. See browser/runtime/relay-error.log.'
+    } catch {
+        # Only the process we just created. Its Windows job closes any live tunnel on exit.
+        if (-not $relay.HasExited) { $relay.Kill(); $null = $relay.WaitForExit(5000) }
+        if ($recordWritten -and $relay.HasExited) { Remove-Item -LiteralPath $recordPath }
+        throw
+    }
+}
+
+$lock = Enter-WandServiceLock
+try {
+    $reuseGame = $false
+    if (-not $NoLaunch) {
+        $owners = @(Get-NetUDPEndpoint -LocalPort 5005 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique)
+        foreach ($ownerId in $owners) {
+            $owner = Get-Process -Id $ownerId -ErrorAction SilentlyContinue
+            if ($owner -and $owner.Path -eq $gamePath) { $reuseGame = $true }
+            else { throw 'UDP 5005 is already used by another game/editor. Close it, or run browser/start.ps1 -NoLaunch to use a Unity scene already in Play mode.' }
+        }
+    }
+    $helper = Get-WandRecordedHelpers $PSScriptRoot | Where-Object Role -eq 'relay' | Select-Object -First 1
+    if (Test-WandRelayReady $helper $selectedLan.Address $tunnelMode $TunnelProtocol $tunnelPath) {
+        Write-Output '已复用本项目正在运行的连接服务。'
+    } else {
+        Stop-WandRecordedHelpers $PSScriptRoot
+        if (Get-NetTCPConnection -LocalPort 8766 -State Listen -ErrorAction SilentlyContinue) {
+            throw 'TCP 8766 is occupied by another process. Close that instance before starting.'
+        }
+        if (Get-NetUDPEndpoint -LocalPort 8767 -ErrorAction SilentlyContinue) {
+            throw 'UDP 8767 is occupied by another process. Close that instance before starting.'
+        }
+        Start-WandRelay
+    }
+    if ($NoTunnel) { Write-Output '本次仅启动本地服务，手机扫码入口已关闭。' }
+    else { Write-Output '手机扫码入口由后台维护，可在电脑配对页查看连接状态。' }
     Write-Output "LAN motion only: $($selectedLan.Address) on $($selectedLan.Interface)."
     Write-Output 'Desktop menu: http://127.0.0.1:8766/'
     Write-Output 'Pairing page: http://127.0.0.1:8766/pair (P1 / P2)'
@@ -92,7 +115,7 @@ try {
         else { Start-Process -FilePath $gamePath -WorkingDirectory (Split-Path $gamePath) -ArgumentList @('-screen-fullscreen','0','-screen-width','1280','-screen-height','720') }
     }
     if (-not $NoBrowser) { Start-Process 'http://127.0.0.1:8766/' }
-} catch {
-    if ($started.Count) { & (Join-Path $PSScriptRoot 'stop.ps1') }
-    throw
+} finally {
+    $lock.ReleaseMutex()
+    $lock.Dispose()
 }

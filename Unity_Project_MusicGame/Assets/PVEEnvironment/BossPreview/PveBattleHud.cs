@@ -90,8 +90,8 @@ namespace PveEnvironment
             singleDisplay.SetActive(visible && singlePlayer);
             dualDisplay.SetActive(visible && !singlePlayer);
         }
-        private void RenderPlayerOne(long score, int combo) { solo.Render(score, combo); left.Render(score, combo); }
-        private void RenderPlayerTwo(long score, int combo) => right.Render(score, combo);
+        private void RenderPlayerOne(decimal score, int combo) { solo.Render(score, combo); left.Render(score, combo); }
+        private void RenderPlayerTwo(decimal score, int combo) => right.Render(score, combo);
         private void Update()
         {
             solo?.Tick(); left?.Tick(); right?.Tick();
@@ -106,9 +106,9 @@ namespace PveEnvironment
             internal readonly TextMeshProUGUI Score, Combo;
             private float pulse;
             internal PlayerDisplay(TextMeshProUGUI score, TextMeshProUGUI combo) { Score = score; Combo = combo; }
-            internal void Render(long score, int combo)
+            internal void Render(decimal score, int combo)
             {
-                Score.text = score.ToString(CultureInfo.InvariantCulture);
+                Score.text = System.Math.Round(score,2,System.MidpointRounding.AwayFromZero).ToString("0.00",CultureInfo.InvariantCulture);
                 Combo.text = combo.ToString(CultureInfo.InvariantCulture);
                 pulse = 1;
             }

@@ -20,6 +20,7 @@ namespace MusicGame.MotionDemo
         private PveBattleSession battle;
         private bool bound;
         private string appliedMode;
+        private readonly NoteBossProgress[] bossProgress = { new NoteBossProgress(), new NoteBossProgress() };
 
         public static string PairPageUrl
         {
@@ -64,10 +65,12 @@ namespace MusicGame.MotionDemo
             var light=key.AddComponent<Light>();light.type=LightType.Directional;light.intensity=1.3f;
             light.cullingMask=(1<<30)|(1<<31);light.transform.rotation=Quaternion.Euler(45,-30,0);
             game=gameObject.AddComponent<ShrinkingNoteGame>();
+            game.RoundReset += ResetBossProgress;
             game.Configure(wands[0],wandCameras[0],wands[1],wandCameras[1]);
-            game.NoteJudged+=OnJudged;
+            game.SpellCast+=OnSpellCast;
             game.SceneSelected+=ChangeScene;
-            game.ReturnRequested+=ReturnToMenu;
+            game.ReturnRequested+=ReturnToSongSelect;
+            game.MainMenuRequested+=ReturnToMainMenu;
             SceneManager.sceneLoaded+=OnSceneLoaded;
             StartCoroutine(BindScene());
         }
@@ -110,17 +113,42 @@ namespace MusicGame.MotionDemo
         {
             if(!bound||!battle) return;
             if(appliedMode!=battle.Mode) ApplyPresentation(battle.Mode=="single");
-            for(int p=0;p<2;p++) battle.GetPlayerStats("P"+(p+1)).SetValues(game.GetScore(p),game.GetCombo(p));
+            for(int p=0;p<2;p++) battle.GetPlayerStats(p==0?"P1":"P2").SetValues(game.GetScore(p),game.GetCombo(p));
+            UpdateBossProgress();
         }
-        private void OnJudged(NoteJudgement result)
+
+        private void ResetBossProgress()
         {
-            if(!bound||!battle||!battle.CombatVfx||result.Grade==NoteGrade.Miss) return;
+            for (int p = 0; p < bossProgress.Length; p++)
+            {
+                bossProgress[p].Reset(game.BossDamagedScoreRatio);
+                if (!bound || !battle || !battle.CombatVfx) continue;
+                var form = battle.CombatVfx.GetBossForm(p == 0 ? "P1" : "P2");
+                if (form && form.IsDamaged) form.SetNormalForm();
+            }
+        }
+
+        private void UpdateBossProgress()
+        {
+            if (!battle.CombatVfx) return;
+            int count = battle.Mode == "single" ? 1 : 2;
+            for (int p = 0; p < count; p++)
+            {
+                bossProgress[p].Observe(game.GetScoreTotals(p));
+                if (!bossProgress[p].IsReached) continue;
+                // A scene switch creates new Boss objects while the player keeps the same round.
+                var form = battle.CombatVfx.GetBossForm(p == 0 ? "P1" : "P2");
+                if (form && !form.IsDamaged) form.SetDamagedForm();
+            }
+        }
+        private void OnSpellCast(NoteJudgement result, SpellVfxId spell)
+        {
+            if(!bound||!battle||!battle.CombatVfx) return;
             int p=result.PlayerId=="P2"?1:0;
             var point=wandCameras[p].WorldToViewportPoint(wands[p].WandTipWorldPosition);
             battle.CombatVfx.SetCastViewport(result.PlayerId,new Vector2(point.x,point.y));
-            var tier=result.Grade==NoteGrade.Perfect?BurstDamageTier.White:
-                result.Grade==NoteGrade.Great?BurstDamageTier.BrightYellow:BurstDamageTier.Magenta;
-            battle.CombatVfx.Play(game.KindOf(result.NoteId)==NoteKind.Cast?SpellVfxId.FireZone:SpellVfxId.RuneBeam,result.PlayerId,tier);
+            var tier=NoteSpellDifficulty.ResolveTier(game.DefinitionOf(result.NoteId),result.Grade);
+            battle.CombatVfx.Play(spell,result.PlayerId,tier);
         }
         private void ChangeScene(int index)
         {
@@ -129,11 +157,21 @@ namespace MusicGame.MotionDemo
             if(battle.CurrentSceneId==PveBattleSession.SceneIds[index]) {bound=true;return;}
             battle.SwitchScene(PveBattleSession.SceneIds[index]);
         }
-        private void ReturnToMenu()
+        private void ReturnToSongSelect()
         {
-            Application.OpenURL(PairPageUrl+"?select=1");
+            Application.OpenURL(PairPageUrl+"?select=1&mode="+(battle.Mode=="single"?"single":"dual"));
             battle.ReturnToMenu();
         }
-        private void OnDestroy() {SceneManager.sceneLoaded-=OnSceneLoaded;if(instance==this)instance=null;}
+        private void ReturnToMainMenu()
+        {
+            Application.OpenURL(PairPageUrl+"?menu=1");
+            battle.ReturnToMenu();
+        }
+        private void OnDestroy()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            if (game) game.RoundReset -= ResetBossProgress;
+            if (instance == this) instance = null;
+        }
     }
 }

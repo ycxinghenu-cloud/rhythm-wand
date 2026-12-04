@@ -7,14 +7,14 @@ namespace PveEnvironment
     [DisallowMultipleComponent]
     public sealed class PveBattleStats : MonoBehaviour
     {
-        public long Score { get; private set; }
+        public decimal Score { get; private set; }
         public int Combo { get; private set; }
-        public event Action<long, int> Changed;
+        public event Action<decimal, int> Changed;
 
-        public void SetScore(long value) => SetValues(value, Combo);
+        public void SetScore(decimal value) => SetValues(value, Combo);
         public void SetCombo(int value) => SetValues(Score, value);
         public void ResetRound() => SetValues(0, 0);
-        public void SetValues(long score, int combo)
+        public void SetValues(decimal score, int combo)
         {
             score = Math.Max(0, score);
             combo = Math.Max(0, combo);

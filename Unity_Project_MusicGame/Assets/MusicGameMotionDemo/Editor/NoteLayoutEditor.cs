@@ -14,13 +14,24 @@ namespace MusicGame.MotionDemo.Editor
         private int selected;
         private Vector2 scroll;
         private string message="";
-        private string PathName=>Path.Combine(Application.streamingAssetsPath,"Notes/practice-notes.json");
+        private int songIndex;
+        private static readonly string[] Songs={NoteSongCatalog.Hedwig,NoteSongCatalog.Harry,NoteSongCatalog.Christmas};
+        private string PathName=>Path.Combine(Application.streamingAssetsPath,"Notes",NoteSongCatalog.ChartFile(Songs[songIndex]));
         [MenuItem("Tools/Rhythm Wand/Note Layout Editor")]
         public static void Open() {var window=GetWindow<NoteLayoutEditor>("Note 时间与位置");window.minSize=new Vector2(580,660);window.Load();}
         private void Load()
-        {try{chart=JsonUtility.FromJson<NoteChart>(File.ReadAllText(PathName));chart.Validate();selected=0;message="";}catch(Exception e){message=e.Message;}}
+        {try{chart=JsonUtility.FromJson<NoteChart>(File.ReadAllText(PathName));chart.Validate();selected=0;message="";}catch(Exception e){chart=null;message=e.Message;}}
         private void OnGUI()
         {
+            int next=EditorGUILayout.Popup("曲目",songIndex,Songs);
+            if(next!=songIndex && (chart==null||EditorUtility.DisplayDialog("切换谱面","切换会丢弃当前未保存的编辑。","切换","取消"))) {
+                if(File.Exists(Path.Combine(Application.streamingAssetsPath,"Notes",NoteSongCatalog.ChartFile(Songs[next])))) {songIndex=next;Load();}
+                else message="找不到曲目的谱面文件："+NoteSongCatalog.ChartFile(Songs[next]);
+            }
+            if(GUILayout.Button("设为 Unity 编辑器试玩曲目")) {
+                PlayerPrefs.SetString(NoteSongCatalog.EditorSongKey,Songs[songIndex]);PlayerPrefs.Save();
+                message="已选择试玩曲目；进入 Play 后点击重载谱面。";
+            }
             EditorGUILayout.HelpBox("选择一个 Note，点击预览区设置位置。时间单位为秒，位置相对于单名玩家画面。保存后在游戏按 R 重新载入。",MessageType.Info);
             if(chart==null) {if(GUILayout.Button("打开练习谱面"))Load();EditorGUILayout.LabelField(message);return;}
             EditorGUILayout.BeginHorizontal();
@@ -38,9 +49,13 @@ namespace MusicGame.MotionDemo.Editor
             EditorGUILayout.EndHorizontal();
             chart.title=EditorGUILayout.TextField("谱面名称",chart.title);
             chart.musicResource=EditorGUILayout.TextField("本地音乐（Resources 路径）",chart.musicResource);
+            if(chart.boss==null)chart.boss=new NoteBossRules();
+            chart.boss.damagedScoreRatio=EditorGUILayout.Slider("Boss 战损得分比例（0 关闭）",chart.boss.damagedScoreRatio,0,1);
             chart.rules.normalPerfectSeconds=EditorGUILayout.FloatField("普通 Note：Perfect ±秒",chart.rules.normalPerfectSeconds);
             chart.rules.normalGreatSeconds=EditorGUILayout.FloatField("普通 Note：Great ±秒",chart.rules.normalGreatSeconds);
             chart.rules.normalWindowSeconds=EditorGUILayout.FloatField("普通 Note：Good ±秒",chart.rules.normalWindowSeconds);
+            chart.rules.orderedHits=EditorGUILayout.Toggle("重叠轨迹按顺序判定",chart.rules.orderedHits);
+            chart.rules.earlyHitLimitSeconds=EditorGUILayout.FloatField("普通圈提前上限（0 为不另限制）",chart.rules.earlyHitLimitSeconds);
             string[] names=Array.ConvertAll(chart.notes,n=>n.id+"   "+n.appearTime.ToString("0.0")+" → "+n.hitTime.ToString("0.0")+" s");
             selected=Mathf.Clamp(EditorGUILayout.Popup("选择 Note",selected,names),0,chart.notes.Length-1);
             var note=chart.notes[selected];
@@ -52,7 +67,22 @@ namespace MusicGame.MotionDemo.Editor
             note.y=EditorGUILayout.Slider("纵坐标 y（下 → 上）",note.y,0,1);
             note.radius=EditorGUILayout.Slider("目标半径 / 画面短边",note.radius,.02f,.25f);
             note.kind=(NoteKind)EditorGUILayout.EnumPopup("类型",note.kind);
-            if(note.kind==NoteKind.Cast) EditorGUILayout.HelpBox("Cast 是预留的按键型 Note，可用鼠标左键测试。现有手机页尚未接入释放按钮，手机试玩请使用 Normal。",MessageType.Warning);
+            note.phraseId=EditorGUILayout.TextField("动作分组",note.phraseId);
+            if(note.kind==NoteKind.Cast) note.action=NoteAction.PhaseDefault;
+            else note.action=(NoteAction)EditorGUILayout.EnumPopup("用途（跟随分段 / 轨迹 / 攻击 / 防御）",note.action);
+            var effect=(RhythmWand.GameplayVFX.SpellVfxId)EditorGUILayout.EnumPopup("施法特效",note.SpellEffect);
+            if(effect!=note.SpellEffect) note.spell=effect.ToString();
+            bool authored=!string.IsNullOrEmpty(note.beamTier);
+            bool useTier=EditorGUILayout.Toggle("按动作难度指定光束档位",authored);
+            if(!useTier) note.beamTier=null;
+            else {
+                var tier=note.AuthoredBeamTier??RhythmWand.GameplayVFX.BurstDamageTier.DarkPurple;
+                note.beamTier=((RhythmWand.GameplayVFX.BurstDamageTier)EditorGUILayout.EnumPopup("Perfect 光束档位",tier)).ToString();
+            }
+            if(note.kind==NoteKind.Cast) EditorGUILayout.HelpBox("杖尖入圈并点击手机释放按钮。平和段还需本组普通 Note 全部命中才施法。",MessageType.Info);
+            else if(note.action==NoteAction.Trace) EditorGUILayout.HelpBox("仅引导轨迹与计分，不发射魔法。",MessageType.Info);
+            else if(note.action==NoteAction.Defense) EditorGUILayout.HelpBox("生成来自 Boss 的光弹；命中后抵御并碎解光弹，不攻击 Boss。",MessageType.Info);
+            else if(note.action==NoteAction.Attack) EditorGUILayout.HelpBox("命中后立即播放上方选择的施法特效，无需手机点按。",MessageType.Info);
             chart.style.targetColor=EditorGUILayout.ColorField("内圈颜色",chart.style.targetColor);
             chart.style.approachColor=EditorGUILayout.ColorField("外圈颜色",chart.style.approachColor);
             chart.style.approachScale=EditorGUILayout.Slider("外圈起始倍数",chart.style.approachScale,1.1f,5f);

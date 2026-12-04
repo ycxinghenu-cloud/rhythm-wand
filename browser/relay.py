@@ -4,6 +4,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'vendor'))
 import asyncio
+from contextlib import suppress
 import io
 import json
 import logging
@@ -20,10 +21,15 @@ from aiortc.sdp import candidate_from_sdp
 from aioice import ice as aioice_ice, mdns
 from lan_rtc import configure_lan
 from desktop_routes import register_desktop_routes
+from tunnel_manager import TunnelManager
 
-RUNTIME = ROOT / 'runtime'
-RUNTIME.mkdir(exist_ok=True)
+RUNTIME = Path(os.environ.get('WAND_RUNTIME_DIR') or ROOT / 'runtime')
 TOKEN = secrets.token_urlsafe(24)
+STOP_KEY = secrets.token_urlsafe(32)
+stop_requested = asyncio.Event()
+tunnel_manager = None
+TUNNEL_MODE = os.getenv('WAND_TUNNEL_MODE', 'off')
+TUNNEL_PROTOCOL = os.getenv('WAND_TUNNEL_PROTOCOL', 'http2')
 latest_ack = {}
 last_ack_time = {}
 active_connections = {}
@@ -45,9 +51,17 @@ udp.bind(('127.0.0.1', ACK_PORT))
 udp.setblocking(False)
 
 def public_url(player='P1'):
-    path = RUNTIME / 'public-url.txt'
-    origin = path.read_text().strip() if path.exists() else f'http://127.0.0.1:{HTTP_PORT}'
-    return origin + '/phone?token=' + TOKEN + '&player=' + player
+    origin = tunnel_manager.public_base if tunnel_manager else ''
+    return f'{origin}/phone?token={TOKEN}&player={player}' if origin else ''
+
+def tunnel_status():
+    if tunnel_manager:
+        status = tunnel_manager.status()
+    elif TUNNEL_MODE == 'off':
+        status = dict(state='disabled', message='本次启动仅供电脑本机使用，手机扫码已关闭。', retryInSeconds=0)
+    else:
+        status = dict(state='unavailable', message='找不到扫码组件。请检查 browser/bin/cloudflared.exe 后重新启动。', retryInSeconds=0)
+    return dict(status, mode=TUNNEL_MODE, protocol=TUNNEL_PROTOCOL)
 
 def local_only(request):
     if request.remote not in ('127.0.0.1','::1') or request.host not in (f'127.0.0.1:{HTTP_PORT}', f'localhost:{HTTP_PORT}'):
@@ -69,26 +83,56 @@ async def info(request):
         live=time.monotonic()-last_ack_time.get(player,0)<2
         players[player]={'url':public_url(player),'unityLive':live,
                          'unity':latest_ack.get(player),'rtc':rtc_diagnostics[player]}
-    return web.json_response({'url':public_url(),'players':players,'packets':pose_count,
+    return web.json_response({'url':players['P1']['url'],'players':players,'packets':pose_count,
+        'relayPid':os.getpid(),'tunnel':tunnel_status(),
         'lanAddress':LAN_IP,'lanAvailable':lan_available(),'transport':'LAN WebRTC only'},headers={'Cache-Control':'no-store'})
 
 async def qr(request):
     local_only(request)
     player=request.query.get('player','P1')
     if player not in ('P1','P2'):raise web.HTTPBadRequest()
-    buffer=io.BytesIO(); qrcode.make(public_url(player)).save(buffer,format='PNG')
+    url = public_url(player)
+    if not url:
+        raise web.HTTPServiceUnavailable(text=tunnel_status()['message'], headers={'Cache-Control': 'no-store'})
+    buffer=io.BytesIO(); qrcode.make(url).save(buffer,format='PNG')
     return web.Response(body=buffer.getvalue(),content_type='image/png',headers={'Cache-Control':'no-store'})
 
 async def pair(request):
     local_only(request)
     return web.FileResponse(ROOT/'web'/'desktop'/'host.html',headers={'Cache-Control':'no-store'})
 
+async def stop_runtime(request):
+    local_only(request)
+    key = request.headers.get('X-Wand-Stop-Key', '')
+    if ('Origin' in request.headers or 'CF-Ray' in request.headers or 'X-Forwarded-For' in request.headers
+            or not secrets.compare_digest(key.encode('utf-8'), STOP_KEY.encode('ascii'))):
+        raise web.HTTPForbidden()
+    stop_requested.set()
+    return web.json_response({'stopping': True})
+
 async def phone(request):
     if request.query.get('token') != TOKEN: raise web.HTTPForbidden(text='Link expired. Scan the new QR code.')
     return web.FileResponse(ROOT / 'web' / 'phone.html',headers={'Cache-Control':'no-store'})
 
 async def script(request):
-    return web.FileResponse(ROOT / 'web' / 'orientation.mjs',headers={'Cache-Control':'no-store'})
+    return web.FileResponse(ROOT / 'web' / 'orientation.mjs',
+                            headers={'Cache-Control': 'no-store', 'Content-Type': 'text/javascript; charset=utf-8'})
+
+PHONE_ASSETS = {
+    'logo.webp': ROOT / 'web' / 'phone-assets' / 'logo.webp',
+    'mode-buttons.webp': ROOT / 'web' / 'phone-assets' / 'mode-buttons.webp',
+    'mode-buttons-hover.webp': ROOT / 'web' / 'phone-assets' / 'mode-buttons-hover.webp',
+    'logo.png': ROOT / 'web' / 'desktop' / 'pics' / 'Logo.png',
+    'mode-buttons.png': ROOT / 'web' / 'desktop' / 'images' / 'mode-buttons.png',
+    'mode-buttons-hover.png': ROOT / 'web' / 'desktop' / 'images' / 'mode-buttons-hover.png',
+}
+
+async def phone_asset(request):
+    asset = PHONE_ASSETS.get(request.match_info['name'])
+    if asset is None:
+        raise web.HTTPNotFound()
+    image_type = 'image/webp' if asset.suffix == '.webp' else 'image/png'
+    return web.FileResponse(asset, headers={'Cache-Control': 'no-store', 'Content-Type': image_type})
 
 def validate(data):
     if not isinstance(data,dict): return False
@@ -193,7 +237,8 @@ async def websocket(request):
     owner=request.query.get('client','')
     if len(owner)>80:raise web.HTTPBadRequest()
     ws=web.WebSocketResponse(heartbeat=10,max_msg_size=65536)
-    connection={'ws':ws,'owner':owner,'peer':None,'revoked':False}
+    connection={'ws':ws,'owner':owner,'peer':None,'revoked':False,
+                'pending_casts':{},'pose_channel':None,'feedback_channel':None}
     async with connection_lock:
         old=active_connections.get(player)
         if old is not None:
@@ -224,6 +269,10 @@ async def websocket(request):
         if cast_seq>last_cast_sequence:
             last_cast_sequence=cast_seq
             cast_event_counter+=1;current_cast_event=cast_event_counter
+            pending = connection['pending_casts']
+            if len(pending) >= 8:
+                del pending[next(iter(pending))]
+            pending[current_cast_event] = (cast_seq, time.monotonic())
         packet={'type':'browser-motion','roomId':'WEB','playerId':player,
                 'streamId':stream,'seq':data['seq'],'calibrationId':data['calibration'],
                 'alpha':data['alpha'],'beta':data['beta'],'gamma':data['gamma'],
@@ -269,6 +318,11 @@ async def websocket(request):
                     print('RTC state: '+json.dumps(diagnostics),flush=True)
                 @peer.on('datachannel')
                 def channel_open(channel):
+                    if channel.label == 'judgements':
+                        connection['feedback_channel'] = channel
+                        return
+                    if channel.label != 'pose':return
+                    connection['pose_channel'] = channel
                     diagnostics['dataChannel']=channel.readyState
                     @channel.on('message')
                     def channel_message(raw):
@@ -322,7 +376,16 @@ async def ack_loop():
             if not isinstance(ack,dict):continue
             player=ack.get('playerId')
             current=active_connections.get(player)
-            if current is None or ack.get('streamId')!=current.get('stream'):continue
+            if current is None or current['revoked'] or ack.get('streamId')!=current.get('stream'):continue
+            if ack.get('type') == 'cast-hit':
+                press = current['pending_casts'].pop(ack.get('eventId'), None)
+                if press is None or time.monotonic() - press[1] > .65:continue
+                channel = current['feedback_channel']
+                if channel is None or channel.readyState != 'open':
+                    channel = current['pose_channel']
+                if channel is not None and channel.readyState == 'open':
+                    channel.send(json.dumps({'type':'cast-hit','castSequence':press[0]}))
+                continue
             if ack.get('type')!='browser-ack':continue
             latest_ack[player]=ack;last_ack_time[player]=time.monotonic()
         except (ValueError,TypeError):pass
@@ -332,17 +395,58 @@ async def background(app):
     yield
     task.cancel()
     await asyncio.gather(task,return_exceptions=True)
+    udp.close()
+
+async def close_phone_connections(app):
     for connection in list(active_connections.values()):
         connection['revoked']=True
         if connection['peer'] is not None:await connection['peer'].close()
         await connection['ws'].close()
-    udp.close()
 
 app=web.Application(client_max_size=2048)
 app.cleanup_ctx.append(background)
+app.on_shutdown.append(close_phone_connections)
 app.add_routes([web.get('/info',info),web.get('/qr.png',qr),web.get('/pair',pair),
-                web.get('/phone',phone),web.get('/orientation.mjs',script),web.get('/ws',websocket)])
+                web.post('/runtime/stop',stop_runtime),
+                web.get('/phone',phone),web.get('/orientation.mjs',script),
+                web.get('/phone-assets/{name}',phone_asset),web.get('/ws',websocket)])
 register_desktop_routes(app,local_only)
-if __name__=='__main__':
-    print(f'Pairing: http://127.0.0.1:{HTTP_PORT}/pair',flush=True)
-    web.run_app(app,host='127.0.0.1',port=HTTP_PORT,access_log=None)
+
+async def main():
+    global tunnel_manager
+    runner = web.AppRunner(app, access_log=None)
+    await runner.setup()
+    key_path = RUNTIME / 'relay-stop.key'
+    pending_key = key_path.with_suffix(f'.{os.getpid()}.tmp')
+    owns_runtime = False
+    try:
+        await web.TCPSite(runner, '127.0.0.1', HTTP_PORT).start()
+        RUNTIME.mkdir(parents=True, exist_ok=True)
+        pending_key.write_text(STOP_KEY, encoding='ascii')
+        pending_key.replace(key_path)
+        owns_runtime = True
+        executable = os.environ.get('WAND_TUNNEL_EXE', '')
+        if TUNNEL_MODE == 'quick' and executable and Path(executable).is_file():
+            tunnel_manager = TunnelManager(executable, f'http://127.0.0.1:{HTTP_PORT}', TUNNEL_PROTOCOL, RUNTIME)
+            tunnel_manager.start()
+        else:
+            # This legacy diagnostic file never determines what the pairing page displays.
+            with suppress(OSError):
+                (RUNTIME / 'public-url.txt').unlink(missing_ok=True)
+        print(f'Pairing: http://127.0.0.1:{HTTP_PORT}/pair', flush=True)
+        await stop_requested.wait()
+    finally:
+        try:
+            if tunnel_manager:
+                await tunnel_manager.close()
+        finally:
+            pending_key.unlink(missing_ok=True)
+            if owns_runtime and key_path.exists() and key_path.read_text(encoding='ascii') == STOP_KEY:
+                key_path.unlink(missing_ok=True)
+            await runner.cleanup()
+
+if __name__ == '__main__':
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        pass

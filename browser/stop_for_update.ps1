@@ -10,14 +10,5 @@ foreach($process in @(Get-Process -Name RhythmWand -ErrorAction SilentlyContinue
         if (-not $process.WaitForExit(5000)) { Stop-Process -Id $process.Id -ErrorAction Stop; $process.WaitForExit(5000) | Out-Null }
     }
 }
-$recordPath=Join-Path $root 'browser\runtime\processes.json'
-if (Test-Path -LiteralPath $recordPath) {
-    $records=Get-Content -LiteralPath $recordPath -Raw | ConvertFrom-Json
-    foreach($item in $records) {
-        $process=Get-Process -Id $item.Id -ErrorAction SilentlyContinue
-        if ($process -and $process.Path -eq $item.Path -and $process.StartTime.ToUniversalTime().Ticks -eq ([datetime]$item.StartTime).ToUniversalTime().Ticks) {
-            Stop-Process -Id $process.Id -ErrorAction Stop
-            $process.WaitForExit(5000) | Out-Null
-        }
-    }
-}
+# The updater runs from a temporary folder. Use the installed project's own stop and ownership checks.
+& (Join-Path $root 'browser\stop.ps1')

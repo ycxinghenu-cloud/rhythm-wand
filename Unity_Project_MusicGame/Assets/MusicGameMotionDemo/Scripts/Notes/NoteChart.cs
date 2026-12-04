@@ -1,11 +1,23 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using RhythmWand.GameplayVFX;
 
 namespace MusicGame.MotionDemo.Notes
 {
     public enum NoteKind { Normal, Cast }
+    // Keep PhaseDefault at zero: JsonUtility defaults omitted enum fields to zero.
+    // Existing charts retain calm/climax rules; newly authored charts can opt in
+    // to Trace=1, Attack=2 or Defense=3 without changing the spell catalogue.
+    public enum NoteAction { PhaseDefault, Trace, Attack, Defense }
     public enum NoteGrade { Pending = -1, Perfect, Great, Good, Miss }
+
+    [Serializable]
+    public sealed class SpellSection
+    {
+        public float startTime;
+        public string phase;
+    }
 
     [Serializable]
     public sealed class NoteDefinition
@@ -18,6 +30,31 @@ namespace MusicGame.MotionDemo.Notes
         // Radius uses the SHORTER side of one player's viewport, not screen width.
         public float radius = .026f;
         public NoteKind kind;
+        public NoteAction action;
+        // Exact chart spelling matches the VFX catalogue. An omitted value casts a beam.
+        public string spell;
+        public string phraseId;
+        // Optional difficulty ceiling. Empty retains the legacy grade-based colors.
+        public string beamTier;
+        public BurstDamageTier? AuthoredBeamTier
+        {
+            get {
+                if(string.IsNullOrEmpty(beamTier)) return null;
+                if(Enum.TryParse(beamTier,out BurstDamageTier value) && Enum.GetName(typeof(BurstDamageTier),value)==beamTier)
+                    return value;
+                throw new ArgumentException($"Note {id} 的 beamTier 无效：{beamTier}");
+            }
+        }
+        public SpellVfxId SpellEffect
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(spell)) return SpellVfxId.RuneBeam;
+                if (Enum.TryParse(spell, out SpellVfxId value) && Enum.GetName(typeof(SpellVfxId), value) == spell)
+                    return value;
+                throw new ArgumentException($"Note {id} 的 spell 无效：{spell}");
+            }
+        }
         public Vector2 Position => new Vector2(x, y);
         public float ApproachSeconds => hitTime - appearTime;
         public NoteDefinition Copy() => (NoteDefinition)MemberwiseClone();
@@ -47,7 +84,18 @@ namespace MusicGame.MotionDemo.Notes
         public float castPerfectSeconds = .08f;
         public float castGreatSeconds = .14f;
         public float castWindowSeconds = .22f;
+        // Opt in for overlapping trajectories. Old charts retain their original rules.
+        public bool orderedHits;
+        public float earlyHitLimitSeconds;
         public float WindowSeconds(NoteKind kind) => kind == NoteKind.Cast ? castWindowSeconds : normalWindowSeconds;
+        public NoteRules Copy() => (NoteRules)MemberwiseClone();
+    }
+
+    [Serializable]
+    public sealed class NoteBossRules
+    {
+        // Fraction of this player's full-song theoretical score. Zero disables the milestone.
+        public float damagedScoreRatio;
     }
 
     [Serializable]
@@ -58,6 +106,8 @@ namespace MusicGame.MotionDemo.Notes
         public string musicResource = "";
         public NoteStyle style = new NoteStyle();
         public NoteRules rules = new NoteRules();
+        public SpellSection[] spellSections;
+        public NoteBossRules boss;
         public NoteDefinition[] notes = Array.Empty<NoteDefinition>();
 
         public void Validate()
@@ -65,9 +115,19 @@ namespace MusicGame.MotionDemo.Notes
             if (notes == null || notes.Length == 0 || notes.Length > 10000)
                 throw new ArgumentException("谱面需包含 1～10000 个 Note。");
             if (style == null || rules == null) throw new ArgumentException("谱面缺少 style 或 rules。");
+            if (boss != null && (!Finite(boss.damagedScoreRatio) || boss.damagedScoreRatio < 0 || boss.damagedScoreRatio > 1))
+                throw new ArgumentException("boss.damagedScoreRatio 须在 0～1 之间，0 表示关闭自动战损切换。");
             if (!string.IsNullOrEmpty(musicResource) &&
                 (musicResource.Contains("..") || musicResource.Contains(":") || musicResource.Contains("\\") || musicResource.StartsWith("/")))
                 throw new ArgumentException("音乐路径应相对于 Resources，且不含扩展名。");
+            float previous = -1;
+            foreach (var section in spellSections ?? Array.Empty<SpellSection>())
+            {
+                if (section == null || !Finite(section.startTime) || section.startTime < 0 ||
+                    section.startTime <= previous || (section.phase != "calm" && section.phase != "climax"))
+                    throw new ArgumentException("spellSections 需按非负起始秒数严格递增，phase 取 calm 或 climax。");
+                previous = section.startTime;
+            }
             var ids = new HashSet<string>();
             foreach (var note in notes)
             {
@@ -79,7 +139,8 @@ namespace MusicGame.MotionDemo.Notes
                 rules.normalGreatSeconds >= rules.normalWindowSeconds ||
                 !Finite(rules.castPerfectSeconds) || !Finite(rules.castGreatSeconds) || !Finite(rules.castWindowSeconds) ||
                 rules.castPerfectSeconds <= 0 || rules.castPerfectSeconds >= rules.castGreatSeconds ||
-                rules.castGreatSeconds >= rules.castWindowSeconds)
+                rules.castGreatSeconds >= rules.castWindowSeconds ||
+                !Finite(rules.earlyHitLimitSeconds) || rules.earlyHitLimitSeconds < 0 || rules.earlyHitLimitSeconds > 2)
                 throw new ArgumentException("判定档位必须从严到宽递增。");
             if (!Finite(style.approachScale) || style.approachScale < 1.1f || style.approachScale > 5 ||
                 !Finite(style.lineWidth) || style.lineWidth < .5f || style.lineWidth > 8 ||
@@ -96,8 +157,12 @@ namespace MusicGame.MotionDemo.Notes
                 !Finite(note.x) || !Finite(note.y) || note.x < 0 || note.x > 1 || note.y < 0 || note.y > 1 ||
                 !Finite(note.radius) || note.radius < .02f || note.radius > .25f ||
                 note.ApproachSeconds < .1f || note.ApproachSeconds > 30 ||
-                (note.kind != NoteKind.Normal && note.kind != NoteKind.Cast))
+                (note.kind != NoteKind.Normal && note.kind != NoteKind.Cast) ||
+                (int)note.action < 0 || (int)note.action > (int)NoteAction.Defense ||
+                (note.kind == NoteKind.Cast && (note.action == NoteAction.Attack || note.action == NoteAction.Defense)))
                 throw new ArgumentException("Note 的 id、时间、坐标、半径或类型无效。");
+            _ = note.SpellEffect;
+            _ = note.AuthoredBeamTier;
         }
         public static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
         private static bool ValidColor(Color c) => Finite(c.r) && Finite(c.g) && Finite(c.b) && Finite(c.a) &&
@@ -113,7 +178,8 @@ namespace MusicGame.MotionDemo.Notes
         { Position = position; Available = available; CastPressed = castPressed; }
     }
 
-    /// <summary>Independent per-player round score. Each note contributes at most once.</summary>
+    /// <summary>Legacy score counter retained for older callers.</summary>
+    [Obsolete("Use PlayerScoringSession for round scoring.")]
     public sealed class NoteScore
     {
         private readonly HashSet<string> counted = new HashSet<string>();

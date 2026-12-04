@@ -8,11 +8,17 @@ namespace MusicGame.MotionDemo.Notes
         private bool integratedPresentation;
         public event Action<int> SceneSelected;
         public event Action ReturnRequested;
+        public event Action MainMenuRequested;
         public int GetCombo(int player) => scores[player].Combo;
         public NoteKind KindOf(string id)
         {
             foreach(var note in chart.notes) if(note.id==id) return note.kind;
             return NoteKind.Normal;
+        }
+        public NoteDefinition DefinitionOf(string id)
+        {
+            if(chart!=null) foreach(var note in chart.notes) if(note.id==id) return note.Copy();
+            return null;
         }
         public void ConfigurePresentation(int players)
         {
@@ -31,6 +37,7 @@ namespace MusicGame.MotionDemo.Notes
         }
         private void DrawIntegratedGui()
         {
+            if(state==Session.Finished) {DrawIntegratedResultGui();return;}
             // Use the same UI event path as the settings buttons. This also works
             // with native injected keys where the raw Input System has no event.
             if(Event.current.type==EventType.KeyDown &&
@@ -44,7 +51,7 @@ namespace MusicGame.MotionDemo.Notes
             var button=new GUIStyle(GUI.skin.button){font=chineseFont,fontSize=21};
             for(int p=0;p<playerCount;p++) {
                 float x=cameras[p].rect.x*1600;
-                GUI.Label(new Rect(x+24,175,710,32),"P"+(p+1)+"  "+(mousePreview?"鼠标测试":inputs[p]?.IsConnected==true?"动作已连接":"等待手机连接")+"  ·  "+lastResults[p],TextStyle(24,gold));
+                GUI.Label(new Rect(x+24,175,710,32),"P"+(p+1)+"  "+(mousePreview?"鼠标测试":inputs[p]?.IsConnected==true?"动作已连接":"等待手机连接")+"  ·  "+lastResults[p],TextStyle(24,gold,richText:true));
                 if(chart!=null) DrawNoteLabels(p);
             }
             Fill(new Rect(0,774,1600,126),new Color(.025f,.018f,.055f,.9f));
