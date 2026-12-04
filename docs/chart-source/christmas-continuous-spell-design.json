@@ -8,14 +8,14 @@
       "start": 1.18,
       "end": 21.82,
       "phase": "calm",
-      "count": 35
+      "count": 37
     },
     {
       "title": "烛光旋律",
       "start": 24.6,
       "end": 55.7,
       "phase": "calm",
-      "count": 45
+      "count": 49
     },
     {
       "title": "轻声回环",
@@ -29,14 +29,14 @@
       "start": 77.5,
       "end": 93.0,
       "phase": "calm",
-      "count": 25
+      "count": 27
     },
     {
       "title": "第一次齐奏",
       "start": 93.7,
       "end": 106.3,
       "phase": "climax",
-      "count": 29
+      "count": 32
     },
     {
       "title": "短暂收势",
@@ -50,28 +50,28 @@
       "start": 113.15,
       "end": 119.38,
       "phase": "climax",
-      "count": 17
+      "count": 18
     },
     {
       "title": "余韵回落",
       "start": 120.05,
       "end": 139.0,
       "phase": "calm",
-      "count": 36
+      "count": 38
     },
     {
       "title": "冬夜飘带",
       "start": 140.0,
       "end": 159.0,
       "phase": "calm",
-      "count": 31
+      "count": 35
     },
     {
       "title": "烛光收束",
       "start": 160.0,
       "end": 172.3,
       "phase": "calm",
-      "count": 17
+      "count": 21
     }
   ],
   "phrases": [
@@ -95,6 +95,92 @@
         "ch-0010",
         "ch-0011"
       ],
+      "coverage": {
+        "width": 0.4355,
+        "height": 0.2333
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0001",
+          "toNoteId": "ch-0002",
+          "mode": "trace",
+          "distance": 0.13099,
+          "seconds": 0.459,
+          "speed": 0.28538
+        },
+        {
+          "fromNoteId": "ch-0002",
+          "toNoteId": "ch-0003",
+          "mode": "trace",
+          "distance": 0.1248,
+          "seconds": 0.429,
+          "speed": 0.29091
+        },
+        {
+          "fromNoteId": "ch-0003",
+          "toNoteId": "ch-0004",
+          "mode": "trace",
+          "distance": 0.12743,
+          "seconds": 0.4191,
+          "speed": 0.30406
+        },
+        {
+          "fromNoteId": "ch-0004",
+          "toNoteId": "ch-0005",
+          "mode": "trace",
+          "distance": 0.10469,
+          "seconds": 0.2295,
+          "speed": 0.45616
+        },
+        {
+          "fromNoteId": "ch-0005",
+          "toNoteId": "ch-0006",
+          "mode": "trace",
+          "distance": 0.14427,
+          "seconds": 0.6185,
+          "speed": 0.23326
+        },
+        {
+          "fromNoteId": "ch-0006",
+          "toNoteId": "ch-0007",
+          "mode": "trace",
+          "distance": 0.1273,
+          "seconds": 0.449,
+          "speed": 0.28352
+        },
+        {
+          "fromNoteId": "ch-0007",
+          "toNoteId": "ch-0008",
+          "mode": "trace",
+          "distance": 0.1117,
+          "seconds": 0.449,
+          "speed": 0.24878
+        },
+        {
+          "fromNoteId": "ch-0008",
+          "toNoteId": "ch-0009",
+          "mode": "trace",
+          "distance": 0.131,
+          "seconds": 0.459,
+          "speed": 0.28541
+        },
+        {
+          "fromNoteId": "ch-0009",
+          "toNoteId": "ch-0010",
+          "mode": "trace",
+          "distance": 0.12941,
+          "seconds": 0.439,
+          "speed": 0.29479
+        },
+        {
+          "fromNoteId": "ch-0010",
+          "toNoteId": "ch-0011",
+          "mode": "trace",
+          "distance": 0.13032,
+          "seconds": 0.4489,
+          "speed": 0.2903
+        }
+      ],
       "releaseMode": "phrase-cast",
       "releaseNoteId": "ch-0011",
       "spell": "RuneBeam"
@@ -103,7 +189,7 @@
       "id": "christmas-p02",
       "section": "节庆起舞",
       "phase": "calm",
-      "gesture": "circle",
+      "gesture": "chevron",
       "start": 6.4905,
       "end": 10.9404,
       "noteIds": [
@@ -114,298 +200,1358 @@
         "ch-0016",
         "ch-0017",
         "ch-0018",
-        "ch-0019"
+        "ch-0019",
+        "ch-0020",
+        "ch-0021"
+      ],
+      "coverage": {
+        "width": 0.4387,
+        "height": 0.2942
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0012",
+          "toNoteId": "ch-0013",
+          "mode": "trace",
+          "distance": 0.1345,
+          "seconds": 0.429,
+          "speed": 0.31353
+        },
+        {
+          "fromNoteId": "ch-0013",
+          "toNoteId": "ch-0014",
+          "mode": "trace",
+          "distance": 0.11017,
+          "seconds": 0.2295,
+          "speed": 0.48003
+        },
+        {
+          "fromNoteId": "ch-0014",
+          "toNoteId": "ch-0015",
+          "mode": "trace",
+          "distance": 0.15136,
+          "seconds": 1.5764,
+          "speed": 0.09602
+        },
+        {
+          "fromNoteId": "ch-0015",
+          "toNoteId": "ch-0016",
+          "mode": "trace",
+          "distance": 0.19254,
+          "seconds": 0.2295,
+          "speed": 0.83897
+        },
+        {
+          "fromNoteId": "ch-0016",
+          "toNoteId": "ch-0017",
+          "mode": "jump",
+          "distance": 0.27438,
+          "seconds": 0.2195,
+          "speed": 1.25002
+        },
+        {
+          "fromNoteId": "ch-0017",
+          "toNoteId": "ch-0018",
+          "mode": "trace",
+          "distance": 0.13037,
+          "seconds": 0.429,
+          "speed": 0.30388
+        },
+        {
+          "fromNoteId": "ch-0018",
+          "toNoteId": "ch-0019",
+          "mode": "trace",
+          "distance": 0.13719,
+          "seconds": 0.459,
+          "speed": 0.29889
+        },
+        {
+          "fromNoteId": "ch-0019",
+          "toNoteId": "ch-0020",
+          "mode": "trace",
+          "distance": 0.1366,
+          "seconds": 0.4489,
+          "speed": 0.3043
+        },
+        {
+          "fromNoteId": "ch-0020",
+          "toNoteId": "ch-0021",
+          "mode": "trace",
+          "distance": 0.13465,
+          "seconds": 0.4291,
+          "speed": 0.31379
+        }
       ],
       "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0019",
+      "releaseNoteId": "ch-0021",
       "spell": "RuneBeam"
     },
     {
       "id": "christmas-p03",
       "section": "节庆起舞",
       "phase": "calm",
-      "gesture": "arc",
+      "gesture": "sweep",
       "start": 11.8882,
       "end": 15.5299,
       "noteIds": [
-        "ch-0020",
-        "ch-0021",
         "ch-0022",
         "ch-0023",
         "ch-0024",
         "ch-0025",
         "ch-0026",
         "ch-0027",
-        "ch-0028"
+        "ch-0028",
+        "ch-0029",
+        "ch-0030"
+      ],
+      "coverage": {
+        "width": 0.4225,
+        "height": 0.411
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0022",
+          "toNoteId": "ch-0023",
+          "mode": "trace",
+          "distance": 0.16659,
+          "seconds": 0.439,
+          "speed": 0.37948
+        },
+        {
+          "fromNoteId": "ch-0023",
+          "toNoteId": "ch-0024",
+          "mode": "trace",
+          "distance": 0.16658,
+          "seconds": 0.439,
+          "speed": 0.37945
+        },
+        {
+          "fromNoteId": "ch-0024",
+          "toNoteId": "ch-0025",
+          "mode": "trace",
+          "distance": 0.16779,
+          "seconds": 0.449,
+          "speed": 0.3737
+        },
+        {
+          "fromNoteId": "ch-0025",
+          "toNoteId": "ch-0026",
+          "mode": "trace",
+          "distance": 0.16776,
+          "seconds": 0.449,
+          "speed": 0.37364
+        },
+        {
+          "fromNoteId": "ch-0026",
+          "toNoteId": "ch-0027",
+          "mode": "trace",
+          "distance": 0.18819,
+          "seconds": 0.6784,
+          "speed": 0.2774
+        },
+        {
+          "fromNoteId": "ch-0027",
+          "toNoteId": "ch-0028",
+          "mode": "trace",
+          "distance": 0.07206,
+          "seconds": 0.2495,
+          "speed": 0.28882
+        },
+        {
+          "fromNoteId": "ch-0028",
+          "toNoteId": "ch-0029",
+          "mode": "trace",
+          "distance": 0.16659,
+          "seconds": 0.439,
+          "speed": 0.37947
+        },
+        {
+          "fromNoteId": "ch-0029",
+          "toNoteId": "ch-0030",
+          "mode": "trace",
+          "distance": 0.17353,
+          "seconds": 0.4988,
+          "speed": 0.3479
+        }
       ],
       "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0028",
+      "releaseNoteId": "ch-0030",
       "spell": "RuneBeam"
     },
     {
       "id": "christmas-p04",
       "section": "节庆起舞",
       "phase": "calm",
-      "gesture": "arc",
+      "gesture": "sweep",
       "start": 18.0043,
       "end": 21.8157,
       "noteIds": [
-        "ch-0029",
-        "ch-0030",
         "ch-0031",
         "ch-0032",
         "ch-0033",
         "ch-0034",
-        "ch-0035"
+        "ch-0035",
+        "ch-0036",
+        "ch-0037"
+      ],
+      "coverage": {
+        "width": 0.2449,
+        "height": 0.3513
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0031",
+          "toNoteId": "ch-0032",
+          "mode": "trace",
+          "distance": 0.10169,
+          "seconds": 0.3293,
+          "speed": 0.30881
+        },
+        {
+          "fromNoteId": "ch-0032",
+          "toNoteId": "ch-0033",
+          "mode": "trace",
+          "distance": 0.11831,
+          "seconds": 0.5288,
+          "speed": 0.22374
+        },
+        {
+          "fromNoteId": "ch-0033",
+          "toNoteId": "ch-0034",
+          "mode": "jump",
+          "distance": 0.33973,
+          "seconds": 0.5387,
+          "speed": 0.63065
+        },
+        {
+          "fromNoteId": "ch-0034",
+          "toNoteId": "ch-0035",
+          "mode": "trace",
+          "distance": 0.02292,
+          "seconds": 1.3969,
+          "speed": 0.01641
+        },
+        {
+          "fromNoteId": "ch-0035",
+          "toNoteId": "ch-0036",
+          "mode": "trace",
+          "distance": 0.12567,
+          "seconds": 0.6385,
+          "speed": 0.19683
+        },
+        {
+          "fromNoteId": "ch-0036",
+          "toNoteId": "ch-0037",
+          "mode": "trace",
+          "distance": 0.10638,
+          "seconds": 0.3792,
+          "speed": 0.28054
+        }
       ],
       "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0035",
+      "releaseNoteId": "ch-0037",
       "spell": "FireZone"
     },
     {
       "id": "christmas-p05",
       "section": "烛光旋律",
       "phase": "calm",
-      "gesture": "eight",
+      "gesture": "stair",
       "start": 24.6891,
       "end": 28.9295,
       "noteIds": [
-        "ch-0036",
-        "ch-0037",
         "ch-0038",
         "ch-0039",
         "ch-0040",
         "ch-0041",
         "ch-0042",
         "ch-0043",
-        "ch-0044"
+        "ch-0044",
+        "ch-0045",
+        "ch-0046",
+        "ch-0047"
+      ],
+      "coverage": {
+        "width": 0.4211,
+        "height": 0.0772
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0038",
+          "toNoteId": "ch-0039",
+          "mode": "trace",
+          "distance": 0.14573,
+          "seconds": 0.4989,
+          "speed": 0.2921
+        },
+        {
+          "fromNoteId": "ch-0039",
+          "toNoteId": "ch-0040",
+          "mode": "trace",
+          "distance": 0.1146,
+          "seconds": 0.2494,
+          "speed": 0.45949
+        },
+        {
+          "fromNoteId": "ch-0040",
+          "toNoteId": "ch-0041",
+          "mode": "trace",
+          "distance": 0.13127,
+          "seconds": 0.3592,
+          "speed": 0.36546
+        },
+        {
+          "fromNoteId": "ch-0041",
+          "toNoteId": "ch-0042",
+          "mode": "trace",
+          "distance": 0.1484,
+          "seconds": 0.9478,
+          "speed": 0.15657
+        },
+        {
+          "fromNoteId": "ch-0042",
+          "toNoteId": "ch-0043",
+          "mode": "trace",
+          "distance": 0.11611,
+          "seconds": 0.2794,
+          "speed": 0.41558
+        },
+        {
+          "fromNoteId": "ch-0043",
+          "toNoteId": "ch-0044",
+          "mode": "trace",
+          "distance": 0.12871,
+          "seconds": 0.3392,
+          "speed": 0.37944
+        },
+        {
+          "fromNoteId": "ch-0044",
+          "toNoteId": "ch-0045",
+          "mode": "trace",
+          "distance": 0.05893,
+          "seconds": 0.3293,
+          "speed": 0.17894
+        },
+        {
+          "fromNoteId": "ch-0045",
+          "toNoteId": "ch-0046",
+          "mode": "trace",
+          "distance": 0.14954,
+          "seconds": 0.5388,
+          "speed": 0.27755
+        },
+        {
+          "fromNoteId": "ch-0046",
+          "toNoteId": "ch-0047",
+          "mode": "trace",
+          "distance": 0.15821,
+          "seconds": 0.6984,
+          "speed": 0.22653
+        }
       ],
       "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0044",
+      "releaseNoteId": "ch-0047",
       "spell": "RuneBeam"
     },
     {
       "id": "christmas-p06",
       "section": "烛光旋律",
       "phase": "calm",
-      "gesture": "arc",
+      "gesture": "ribbon",
       "start": 31.3141,
       "end": 35.1154,
       "noteIds": [
-        "ch-0045",
-        "ch-0046",
-        "ch-0047",
         "ch-0048",
         "ch-0049",
         "ch-0050",
         "ch-0051",
         "ch-0052",
-        "ch-0053"
+        "ch-0053",
+        "ch-0054",
+        "ch-0055",
+        "ch-0056",
+        "ch-0057"
+      ],
+      "coverage": {
+        "width": 0.4227,
+        "height": 0.2335
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0048",
+          "toNoteId": "ch-0049",
+          "mode": "trace",
+          "distance": 0.11924,
+          "seconds": 0.2294,
+          "speed": 0.5198
+        },
+        {
+          "fromNoteId": "ch-0049",
+          "toNoteId": "ch-0050",
+          "mode": "trace",
+          "distance": 0.1342,
+          "seconds": 0.3692,
+          "speed": 0.36348
+        },
+        {
+          "fromNoteId": "ch-0050",
+          "toNoteId": "ch-0051",
+          "mode": "trace",
+          "distance": 0.12853,
+          "seconds": 0.2893,
+          "speed": 0.44429
+        },
+        {
+          "fromNoteId": "ch-0051",
+          "toNoteId": "ch-0052",
+          "mode": "trace",
+          "distance": 0.16433,
+          "seconds": 0.6386,
+          "speed": 0.25733
+        },
+        {
+          "fromNoteId": "ch-0052",
+          "toNoteId": "ch-0053",
+          "mode": "trace",
+          "distance": 0.1253,
+          "seconds": 0.2694,
+          "speed": 0.46512
+        },
+        {
+          "fromNoteId": "ch-0053",
+          "toNoteId": "ch-0054",
+          "mode": "trace",
+          "distance": 0.16213,
+          "seconds": 0.6286,
+          "speed": 0.25792
+        },
+        {
+          "fromNoteId": "ch-0054",
+          "toNoteId": "ch-0055",
+          "mode": "trace",
+          "distance": 0.09712,
+          "seconds": 0.5587,
+          "speed": 0.17383
+        },
+        {
+          "fromNoteId": "ch-0055",
+          "toNoteId": "ch-0056",
+          "mode": "trace",
+          "distance": 0.13531,
+          "seconds": 0.3392,
+          "speed": 0.39891
+        },
+        {
+          "fromNoteId": "ch-0056",
+          "toNoteId": "ch-0057",
+          "mode": "trace",
+          "distance": 0.1511,
+          "seconds": 0.4789,
+          "speed": 0.31552
+        }
       ],
       "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0053",
+      "releaseNoteId": "ch-0057",
       "spell": "RuneBeam"
     },
     {
       "id": "christmas-p07",
       "section": "烛光旋律",
       "phase": "calm",
-      "gesture": "circle",
+      "gesture": "sweep",
       "start": 37.49,
       "end": 42.1694,
       "noteIds": [
-        "ch-0054",
-        "ch-0055",
-        "ch-0056",
-        "ch-0057",
         "ch-0058",
         "ch-0059",
         "ch-0060",
         "ch-0061",
-        "ch-0062"
+        "ch-0062",
+        "ch-0063",
+        "ch-0064",
+        "ch-0065",
+        "ch-0066",
+        "ch-0067"
+      ],
+      "coverage": {
+        "width": 0.4265,
+        "height": 0.2559
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0058",
+          "toNoteId": "ch-0059",
+          "mode": "trace",
+          "distance": 0.15791,
+          "seconds": 0.7084,
+          "speed": 0.22291
+        },
+        {
+          "fromNoteId": "ch-0059",
+          "toNoteId": "ch-0060",
+          "mode": "trace",
+          "distance": 0.15351,
+          "seconds": 0.5887,
+          "speed": 0.26076
+        },
+        {
+          "fromNoteId": "ch-0060",
+          "toNoteId": "ch-0061",
+          "mode": "trace",
+          "distance": 0.12232,
+          "seconds": 0.2893,
+          "speed": 0.4228
+        },
+        {
+          "fromNoteId": "ch-0061",
+          "toNoteId": "ch-0062",
+          "mode": "trace",
+          "distance": 0.11356,
+          "seconds": 0.2295,
+          "speed": 0.49481
+        },
+        {
+          "fromNoteId": "ch-0062",
+          "toNoteId": "ch-0063",
+          "mode": "trace",
+          "distance": 0.12365,
+          "seconds": 0.2993,
+          "speed": 0.41312
+        },
+        {
+          "fromNoteId": "ch-0063",
+          "toNoteId": "ch-0064",
+          "mode": "trace",
+          "distance": 0.1299,
+          "seconds": 0.3492,
+          "speed": 0.37198
+        },
+        {
+          "fromNoteId": "ch-0064",
+          "toNoteId": "ch-0065",
+          "mode": "trace",
+          "distance": 0.10879,
+          "seconds": 1.317,
+          "speed": 0.08261
+        },
+        {
+          "fromNoteId": "ch-0065",
+          "toNoteId": "ch-0066",
+          "mode": "trace",
+          "distance": 0.12871,
+          "seconds": 0.3393,
+          "speed": 0.37934
+        },
+        {
+          "fromNoteId": "ch-0066",
+          "toNoteId": "ch-0067",
+          "mode": "trace",
+          "distance": 0.15098,
+          "seconds": 0.5587,
+          "speed": 0.27023
+        }
       ],
       "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0062",
+      "releaseNoteId": "ch-0067",
       "spell": "RuneBeam"
     },
     {
       "id": "christmas-p08",
       "section": "烛光旋律",
       "phase": "calm",
-      "gesture": "spiral",
+      "gesture": "sweep",
       "start": 44.2547,
       "end": 48.3354,
       "noteIds": [
-        "ch-0063",
-        "ch-0064",
-        "ch-0065",
-        "ch-0066",
-        "ch-0067",
         "ch-0068",
         "ch-0069",
-        "ch-0070"
+        "ch-0070",
+        "ch-0071",
+        "ch-0072",
+        "ch-0073",
+        "ch-0074",
+        "ch-0075"
+      ],
+      "coverage": {
+        "width": 0.3146,
+        "height": 0.3013
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0068",
+          "toNoteId": "ch-0069",
+          "mode": "trace",
+          "distance": 0.10806,
+          "seconds": 0.2594,
+          "speed": 0.41659
+        },
+        {
+          "fromNoteId": "ch-0069",
+          "toNoteId": "ch-0070",
+          "mode": "trace",
+          "distance": 0.11547,
+          "seconds": 0.3192,
+          "speed": 0.36174
+        },
+        {
+          "fromNoteId": "ch-0070",
+          "toNoteId": "ch-0071",
+          "mode": "trace",
+          "distance": 0.14446,
+          "seconds": 1.2871,
+          "speed": 0.11224
+        },
+        {
+          "fromNoteId": "ch-0071",
+          "toNoteId": "ch-0072",
+          "mode": "trace",
+          "distance": 0.14443,
+          "seconds": 0.7583,
+          "speed": 0.19047
+        },
+        {
+          "fromNoteId": "ch-0072",
+          "toNoteId": "ch-0073",
+          "mode": "trace",
+          "distance": 0.12416,
+          "seconds": 0.5887,
+          "speed": 0.21091
+        },
+        {
+          "fromNoteId": "ch-0073",
+          "toNoteId": "ch-0074",
+          "mode": "trace",
+          "distance": 0.1119,
+          "seconds": 0.2893,
+          "speed": 0.38681
+        },
+        {
+          "fromNoteId": "ch-0074",
+          "toNoteId": "ch-0075",
+          "mode": "trace",
+          "distance": 0.13969,
+          "seconds": 0.5787,
+          "speed": 0.24138
+        }
       ],
       "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0070",
+      "releaseNoteId": "ch-0075",
       "spell": "RuneBeam"
     },
     {
       "id": "christmas-p09",
       "section": "烛光旋律",
       "phase": "calm",
-      "gesture": "arc",
+      "gesture": "ribbon",
       "start": 49.6823,
       "end": 55.0501,
       "noteIds": [
-        "ch-0071",
-        "ch-0072",
-        "ch-0073",
-        "ch-0074",
-        "ch-0075",
         "ch-0076",
         "ch-0077",
         "ch-0078",
         "ch-0079",
-        "ch-0080"
+        "ch-0080",
+        "ch-0081",
+        "ch-0082",
+        "ch-0083",
+        "ch-0084",
+        "ch-0085",
+        "ch-0086"
+      ],
+      "coverage": {
+        "width": 0.2991,
+        "height": 0.4276
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0076",
+          "toNoteId": "ch-0077",
+          "mode": "trace",
+          "distance": 0.1148,
+          "seconds": 0.5089,
+          "speed": 0.22559
+        },
+        {
+          "fromNoteId": "ch-0077",
+          "toNoteId": "ch-0078",
+          "mode": "trace",
+          "distance": 0.10433,
+          "seconds": 0.409,
+          "speed": 0.25509
+        },
+        {
+          "fromNoteId": "ch-0078",
+          "toNoteId": "ch-0079",
+          "mode": "trace",
+          "distance": 0.12109,
+          "seconds": 0.5987,
+          "speed": 0.20226
+        },
+        {
+          "fromNoteId": "ch-0079",
+          "toNoteId": "ch-0080",
+          "mode": "trace",
+          "distance": 0.11272,
+          "seconds": 0.4889,
+          "speed": 0.23055
+        },
+        {
+          "fromNoteId": "ch-0080",
+          "toNoteId": "ch-0081",
+          "mode": "trace",
+          "distance": 0.09032,
+          "seconds": 0.2394,
+          "speed": 0.37728
+        },
+        {
+          "fromNoteId": "ch-0081",
+          "toNoteId": "ch-0082",
+          "mode": "trace",
+          "distance": 0.12076,
+          "seconds": 0.7284,
+          "speed": 0.16578
+        },
+        {
+          "fromNoteId": "ch-0082",
+          "toNoteId": "ch-0083",
+          "mode": "trace",
+          "distance": 0.09184,
+          "seconds": 0.5088,
+          "speed": 0.1805
+        },
+        {
+          "fromNoteId": "ch-0083",
+          "toNoteId": "ch-0084",
+          "mode": "trace",
+          "distance": 0.09486,
+          "seconds": 0.2794,
+          "speed": 0.33951
+        },
+        {
+          "fromNoteId": "ch-0084",
+          "toNoteId": "ch-0085",
+          "mode": "trace",
+          "distance": 0.11715,
+          "seconds": 0.5387,
+          "speed": 0.21747
+        },
+        {
+          "fromNoteId": "ch-0085",
+          "toNoteId": "ch-0086",
+          "mode": "trace",
+          "distance": 0.12395,
+          "seconds": 1.0676,
+          "speed": 0.1161
+        }
       ],
       "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0080",
+      "releaseNoteId": "ch-0086",
       "spell": "RuneBeam"
     },
     {
       "id": "christmas-p10",
       "section": "轻声回环",
       "phase": "calm",
-      "gesture": "circle",
+      "gesture": "chevron",
       "start": 56.4469,
       "end": 61.9444,
       "noteIds": [
-        "ch-0081",
-        "ch-0082",
-        "ch-0083",
-        "ch-0084",
-        "ch-0085",
-        "ch-0086",
         "ch-0087",
         "ch-0088",
         "ch-0089",
         "ch-0090",
-        "ch-0091"
+        "ch-0091",
+        "ch-0092",
+        "ch-0093",
+        "ch-0094",
+        "ch-0095",
+        "ch-0096",
+        "ch-0097"
+      ],
+      "coverage": {
+        "width": 0.4113,
+        "height": 0.4198
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0087",
+          "toNoteId": "ch-0088",
+          "mode": "trace",
+          "distance": 0.13996,
+          "seconds": 0.6685,
+          "speed": 0.20937
+        },
+        {
+          "fromNoteId": "ch-0088",
+          "toNoteId": "ch-0089",
+          "mode": "trace",
+          "distance": 0.11083,
+          "seconds": 0.3093,
+          "speed": 0.35833
+        },
+        {
+          "fromNoteId": "ch-0089",
+          "toNoteId": "ch-0090",
+          "mode": "trace",
+          "distance": 0.11391,
+          "seconds": 0.3393,
+          "speed": 0.33571
+        },
+        {
+          "fromNoteId": "ch-0090",
+          "toNoteId": "ch-0091",
+          "mode": "trace",
+          "distance": 0.13482,
+          "seconds": 0.9179,
+          "speed": 0.14688
+        },
+        {
+          "fromNoteId": "ch-0091",
+          "toNoteId": "ch-0092",
+          "mode": "trace",
+          "distance": 0.13365,
+          "seconds": 0.5587,
+          "speed": 0.23921
+        },
+        {
+          "fromNoteId": "ch-0092",
+          "toNoteId": "ch-0093",
+          "mode": "jump",
+          "distance": 0.37757,
+          "seconds": 0.439,
+          "speed": 0.86006
+        },
+        {
+          "fromNoteId": "ch-0093",
+          "toNoteId": "ch-0094",
+          "mode": "trace",
+          "distance": 0.03433,
+          "seconds": 0.3392,
+          "speed": 0.1012
+        },
+        {
+          "fromNoteId": "ch-0094",
+          "toNoteId": "ch-0095",
+          "mode": "trace",
+          "distance": 0.10852,
+          "seconds": 0.2894,
+          "speed": 0.375
+        },
+        {
+          "fromNoteId": "ch-0095",
+          "toNoteId": "ch-0096",
+          "mode": "trace",
+          "distance": 0.1401,
+          "seconds": 0.878,
+          "speed": 0.15956
+        },
+        {
+          "fromNoteId": "ch-0096",
+          "toNoteId": "ch-0097",
+          "mode": "trace",
+          "distance": 0.1401,
+          "seconds": 0.7582,
+          "speed": 0.18477
+        }
       ],
       "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0091",
+      "releaseNoteId": "ch-0097",
       "spell": "RuneBeam"
     },
     {
       "id": "christmas-p11",
       "section": "轻声回环",
       "phase": "calm",
-      "gesture": "ribbon",
+      "gesture": "wave",
       "start": 63.461,
       "end": 69.4973,
       "noteIds": [
-        "ch-0092",
-        "ch-0093",
-        "ch-0094",
-        "ch-0095",
-        "ch-0096",
-        "ch-0097",
         "ch-0098",
         "ch-0099",
         "ch-0100",
-        "ch-0101"
+        "ch-0101",
+        "ch-0102",
+        "ch-0103",
+        "ch-0104",
+        "ch-0105",
+        "ch-0106",
+        "ch-0107"
+      ],
+      "coverage": {
+        "width": 0.4094,
+        "height": 0.3694
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0098",
+          "toNoteId": "ch-0099",
+          "mode": "trace",
+          "distance": 0.16574,
+          "seconds": 0.9079,
+          "speed": 0.18255
+        },
+        {
+          "fromNoteId": "ch-0099",
+          "toNoteId": "ch-0100",
+          "mode": "trace",
+          "distance": 0.13958,
+          "seconds": 0.4889,
+          "speed": 0.28549
+        },
+        {
+          "fromNoteId": "ch-0100",
+          "toNoteId": "ch-0101",
+          "mode": "trace",
+          "distance": 0.16643,
+          "seconds": 0.7483,
+          "speed": 0.22241
+        },
+        {
+          "fromNoteId": "ch-0101",
+          "toNoteId": "ch-0102",
+          "mode": "trace",
+          "distance": 0.12599,
+          "seconds": 0.2694,
+          "speed": 0.46766
+        },
+        {
+          "fromNoteId": "ch-0102",
+          "toNoteId": "ch-0103",
+          "mode": "trace",
+          "distance": 0.16512,
+          "seconds": 0.6785,
+          "speed": 0.24336
+        },
+        {
+          "fromNoteId": "ch-0103",
+          "toNoteId": "ch-0104",
+          "mode": "trace",
+          "distance": 0.1605,
+          "seconds": 0.6884,
+          "speed": 0.23315
+        },
+        {
+          "fromNoteId": "ch-0104",
+          "toNoteId": "ch-0105",
+          "mode": "trace",
+          "distance": 0.10115,
+          "seconds": 0.7882,
+          "speed": 0.12834
+        },
+        {
+          "fromNoteId": "ch-0105",
+          "toNoteId": "ch-0106",
+          "mode": "trace",
+          "distance": 0.16642,
+          "seconds": 0.7084,
+          "speed": 0.23493
+        },
+        {
+          "fromNoteId": "ch-0106",
+          "toNoteId": "ch-0107",
+          "mode": "trace",
+          "distance": 0.16647,
+          "seconds": 0.7583,
+          "speed": 0.21953
+        }
       ],
       "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0101",
+      "releaseNoteId": "ch-0107",
       "spell": "FireZone"
     },
     {
       "id": "christmas-p12",
       "section": "轻声回环",
       "phase": "calm",
-      "gesture": "circle",
+      "gesture": "hook",
       "start": 70.1957,
       "end": 76.9104,
       "noteIds": [
-        "ch-0102",
-        "ch-0103",
-        "ch-0104",
-        "ch-0105",
-        "ch-0106",
-        "ch-0107",
         "ch-0108",
         "ch-0109",
         "ch-0110",
         "ch-0111",
         "ch-0112",
-        "ch-0113"
+        "ch-0113",
+        "ch-0114",
+        "ch-0115",
+        "ch-0116",
+        "ch-0117",
+        "ch-0118",
+        "ch-0119"
+      ],
+      "coverage": {
+        "width": 0.4399,
+        "height": 0.3161
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0108",
+          "toNoteId": "ch-0109",
+          "mode": "trace",
+          "distance": 0.10486,
+          "seconds": 0.2594,
+          "speed": 0.40423
+        },
+        {
+          "fromNoteId": "ch-0109",
+          "toNoteId": "ch-0110",
+          "mode": "trace",
+          "distance": 0.11426,
+          "seconds": 0.3392,
+          "speed": 0.33685
+        },
+        {
+          "fromNoteId": "ch-0110",
+          "toNoteId": "ch-0111",
+          "mode": "trace",
+          "distance": 0.11199,
+          "seconds": 0.3193,
+          "speed": 0.35073
+        },
+        {
+          "fromNoteId": "ch-0111",
+          "toNoteId": "ch-0112",
+          "mode": "trace",
+          "distance": 0.12037,
+          "seconds": 0.3991,
+          "speed": 0.30161
+        },
+        {
+          "fromNoteId": "ch-0112",
+          "toNoteId": "ch-0113",
+          "mode": "trace",
+          "distance": 0.11096,
+          "seconds": 0.3093,
+          "speed": 0.35873
+        },
+        {
+          "fromNoteId": "ch-0113",
+          "toNoteId": "ch-0114",
+          "mode": "trace",
+          "distance": 0.14015,
+          "seconds": 1.5265,
+          "speed": 0.09181
+        },
+        {
+          "fromNoteId": "ch-0114",
+          "toNoteId": "ch-0115",
+          "mode": "trace",
+          "distance": 0.13118,
+          "seconds": 0.7683,
+          "speed": 0.17074
+        },
+        {
+          "fromNoteId": "ch-0115",
+          "toNoteId": "ch-0116",
+          "mode": "trace",
+          "distance": 0.13333,
+          "seconds": 0.7383,
+          "speed": 0.18059
+        },
+        {
+          "fromNoteId": "ch-0116",
+          "toNoteId": "ch-0117",
+          "mode": "trace",
+          "distance": 0.13945,
+          "seconds": 0.7284,
+          "speed": 0.19145
+        },
+        {
+          "fromNoteId": "ch-0117",
+          "toNoteId": "ch-0118",
+          "mode": "trace",
+          "distance": 0.13867,
+          "seconds": 0.7782,
+          "speed": 0.1782
+        },
+        {
+          "fromNoteId": "ch-0118",
+          "toNoteId": "ch-0119",
+          "mode": "trace",
+          "distance": 0.12917,
+          "seconds": 0.5487,
+          "speed": 0.23541
+        }
       ],
       "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0113",
+      "releaseNoteId": "ch-0119",
       "spell": "RuneBeam"
     },
     {
       "id": "christmas-p13",
       "section": "旋律渐起",
       "phase": "calm",
-      "gesture": "arc",
+      "gesture": "sweep",
       "start": 77.5091,
       "end": 81.6896,
       "noteIds": [
-        "ch-0114",
-        "ch-0115",
-        "ch-0116",
-        "ch-0117",
-        "ch-0118",
-        "ch-0119",
         "ch-0120",
-        "ch-0121"
-      ],
-      "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0121",
-      "spell": "RuneBeam"
-    },
-    {
-      "id": "christmas-p14",
-      "section": "旋律渐起",
-      "phase": "calm",
-      "gesture": "ribbon",
-      "start": 82.8669,
-      "end": 86.7082,
-      "noteIds": [
+        "ch-0121",
         "ch-0122",
         "ch-0123",
         "ch-0124",
         "ch-0125",
         "ch-0126",
         "ch-0127",
-        "ch-0128",
-        "ch-0129",
-        "ch-0130"
+        "ch-0128"
+      ],
+      "coverage": {
+        "width": 0.3955,
+        "height": 0.3889
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0120",
+          "toNoteId": "ch-0121",
+          "mode": "trace",
+          "distance": 0.1916,
+          "seconds": 0.6685,
+          "speed": 0.28661
+        },
+        {
+          "fromNoteId": "ch-0121",
+          "toNoteId": "ch-0122",
+          "mode": "trace",
+          "distance": 0.13968,
+          "seconds": 0.2394,
+          "speed": 0.58344
+        },
+        {
+          "fromNoteId": "ch-0122",
+          "toNoteId": "ch-0123",
+          "mode": "trace",
+          "distance": 0.16958,
+          "seconds": 0.439,
+          "speed": 0.3863
+        },
+        {
+          "fromNoteId": "ch-0123",
+          "toNoteId": "ch-0124",
+          "mode": "trace",
+          "distance": 0.15315,
+          "seconds": 0.3193,
+          "speed": 0.47964
+        },
+        {
+          "fromNoteId": "ch-0124",
+          "toNoteId": "ch-0125",
+          "mode": "trace",
+          "distance": 0.15002,
+          "seconds": 0.2993,
+          "speed": 0.50123
+        },
+        {
+          "fromNoteId": "ch-0125",
+          "toNoteId": "ch-0126",
+          "mode": "trace",
+          "distance": 0.02072,
+          "seconds": 1.317,
+          "speed": 0.01573
+        },
+        {
+          "fromNoteId": "ch-0126",
+          "toNoteId": "ch-0127",
+          "mode": "trace",
+          "distance": 0.16045,
+          "seconds": 0.3692,
+          "speed": 0.4346
+        },
+        {
+          "fromNoteId": "ch-0127",
+          "toNoteId": "ch-0128",
+          "mode": "trace",
+          "distance": 0.17999,
+          "seconds": 0.5288,
+          "speed": 0.34037
+        }
       ],
       "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0130",
+      "releaseNoteId": "ch-0128",
       "spell": "RuneBeam"
     },
     {
-      "id": "christmas-p15",
+      "id": "christmas-p14",
       "section": "旋律渐起",
       "phase": "calm",
-      "gesture": "eight",
-      "start": 88.1549,
-      "end": 92.6048,
+      "gesture": "sweep",
+      "start": 82.8669,
+      "end": 86.7082,
       "noteIds": [
+        "ch-0129",
+        "ch-0130",
         "ch-0131",
         "ch-0132",
         "ch-0133",
         "ch-0134",
         "ch-0135",
         "ch-0136",
-        "ch-0137",
-        "ch-0138"
+        "ch-0137"
+      ],
+      "coverage": {
+        "width": 0.2419,
+        "height": 0.345
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0129",
+          "toNoteId": "ch-0130",
+          "mode": "trace",
+          "distance": 0.11151,
+          "seconds": 0.4989,
+          "speed": 0.22351
+        },
+        {
+          "fromNoteId": "ch-0130",
+          "toNoteId": "ch-0131",
+          "mode": "trace",
+          "distance": 0.09471,
+          "seconds": 0.2993,
+          "speed": 0.31643
+        },
+        {
+          "fromNoteId": "ch-0131",
+          "toNoteId": "ch-0132",
+          "mode": "trace",
+          "distance": 0.09366,
+          "seconds": 0.2893,
+          "speed": 0.32374
+        },
+        {
+          "fromNoteId": "ch-0132",
+          "toNoteId": "ch-0133",
+          "mode": "trace",
+          "distance": 0.12092,
+          "seconds": 0.7084,
+          "speed": 0.17069
+        },
+        {
+          "fromNoteId": "ch-0133",
+          "toNoteId": "ch-0134",
+          "mode": "trace",
+          "distance": 0.12093,
+          "seconds": 1.0177,
+          "speed": 0.11883
+        },
+        {
+          "fromNoteId": "ch-0134",
+          "toNoteId": "ch-0135",
+          "mode": "trace",
+          "distance": 0.01363,
+          "seconds": 0.3692,
+          "speed": 0.03691
+        },
+        {
+          "fromNoteId": "ch-0135",
+          "toNoteId": "ch-0136",
+          "mode": "trace",
+          "distance": 0.09262,
+          "seconds": 0.2793,
+          "speed": 0.33163
+        },
+        {
+          "fromNoteId": "ch-0136",
+          "toNoteId": "ch-0137",
+          "mode": "trace",
+          "distance": 0.10214,
+          "seconds": 0.3792,
+          "speed": 0.26936
+        }
       ],
       "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0138",
+      "releaseNoteId": "ch-0137",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p15",
+      "section": "旋律渐起",
+      "phase": "calm",
+      "gesture": "sweep",
+      "start": 88.1549,
+      "end": 92.6048,
+      "noteIds": [
+        "ch-0138",
+        "ch-0139",
+        "ch-0140",
+        "ch-0141",
+        "ch-0142",
+        "ch-0143",
+        "ch-0144",
+        "ch-0145",
+        "ch-0146"
+      ],
+      "coverage": {
+        "width": 0.4289,
+        "height": 0.0236
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0138",
+          "toNoteId": "ch-0139",
+          "mode": "trace",
+          "distance": 0.16796,
+          "seconds": 0.888,
+          "speed": 0.18915
+        },
+        {
+          "fromNoteId": "ch-0139",
+          "toNoteId": "ch-0140",
+          "mode": "trace",
+          "distance": 0.13009,
+          "seconds": 0.2893,
+          "speed": 0.44966
+        },
+        {
+          "fromNoteId": "ch-0140",
+          "toNoteId": "ch-0141",
+          "mode": "trace",
+          "distance": 0.14866,
+          "seconds": 0.439,
+          "speed": 0.33863
+        },
+        {
+          "fromNoteId": "ch-0141",
+          "toNoteId": "ch-0142",
+          "mode": "trace",
+          "distance": 0.14865,
+          "seconds": 0.439,
+          "speed": 0.3386
+        },
+        {
+          "fromNoteId": "ch-0142",
+          "toNoteId": "ch-0143",
+          "mode": "trace",
+          "distance": 0.16795,
+          "seconds": 1.327,
+          "speed": 0.12656
+        },
+        {
+          "fromNoteId": "ch-0143",
+          "toNoteId": "ch-0144",
+          "mode": "trace",
+          "distance": 0.11778,
+          "seconds": 0.5288,
+          "speed": 0.22273
+        },
+        {
+          "fromNoteId": "ch-0144",
+          "toNoteId": "ch-0145",
+          "mode": "trace",
+          "distance": 0.12406,
+          "seconds": 0.2494,
+          "speed": 0.49744
+        },
+        {
+          "fromNoteId": "ch-0145",
+          "toNoteId": "ch-0146",
+          "mode": "trace",
+          "distance": 0.13011,
+          "seconds": 0.2894,
+          "speed": 0.44959
+        }
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0146",
       "spell": "RuneBeam"
     },
     {
@@ -416,36 +1562,13 @@
       "start": 93.7522,
       "end": 99.529,
       "noteIds": [
-        "ch-0139",
-        "ch-0140",
-        "ch-0141",
-        "ch-0142",
-        "ch-0143",
-        "ch-0144",
-        "ch-0145",
-        "ch-0146",
         "ch-0147",
         "ch-0148",
         "ch-0149",
         "ch-0150",
         "ch-0151",
         "ch-0152",
-        "ch-0153"
-      ],
-      "releaseMode": "per-note",
-      "spellCounts": {
-        "FireZone": 1,
-        "RuneBeam": 14
-      }
-    },
-    {
-      "id": "christmas-p17",
-      "section": "第一次齐奏",
-      "phase": "climax",
-      "gesture": "circle",
-      "start": 100.0179,
-      "end": 106.2637,
-      "noteIds": [
+        "ch-0153",
         "ch-0154",
         "ch-0155",
         "ch-0156",
@@ -454,27 +1577,153 @@
         "ch-0159",
         "ch-0160",
         "ch-0161",
-        "ch-0162",
+        "ch-0162"
+      ],
+      "coverage": {
+        "width": 0.5906,
+        "height": 0.513
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0147",
+          "toNoteId": "ch-0148",
+          "mode": "trace",
+          "distance": 0.06716,
+          "seconds": 0.2993,
+          "speed": 0.22439
+        },
+        {
+          "fromNoteId": "ch-0148",
+          "toNoteId": "ch-0149",
+          "mode": "trace",
+          "distance": 0.06944,
+          "seconds": 0.3292,
+          "speed": 0.21094
+        },
+        {
+          "fromNoteId": "ch-0149",
+          "toNoteId": "ch-0150",
+          "mode": "trace",
+          "distance": 0.06904,
+          "seconds": 0.3293,
+          "speed": 0.20967
+        },
+        {
+          "fromNoteId": "ch-0150",
+          "toNoteId": "ch-0151",
+          "mode": "trace",
+          "distance": 0.0683,
+          "seconds": 0.3292,
+          "speed": 0.20746
+        },
+        {
+          "fromNoteId": "ch-0151",
+          "toNoteId": "ch-0152",
+          "mode": "trace",
+          "distance": 0.08529,
+          "seconds": 0.5288,
+          "speed": 0.1613
+        },
+        {
+          "fromNoteId": "ch-0152",
+          "toNoteId": "ch-0153",
+          "mode": "jump",
+          "distance": 0.24375,
+          "seconds": 0.3293,
+          "speed": 0.74021
+        },
+        {
+          "fromNoteId": "ch-0153",
+          "toNoteId": "ch-0154",
+          "mode": "trace",
+          "distance": 0.07047,
+          "seconds": 0.2893,
+          "speed": 0.2436
+        },
+        {
+          "fromNoteId": "ch-0154",
+          "toNoteId": "ch-0155",
+          "mode": "trace",
+          "distance": 0.07985,
+          "seconds": 0.4291,
+          "speed": 0.18608
+        },
+        {
+          "fromNoteId": "ch-0155",
+          "toNoteId": "ch-0156",
+          "mode": "trace",
+          "distance": 0.06257,
+          "seconds": 0.1995,
+          "speed": 0.31362
+        },
+        {
+          "fromNoteId": "ch-0156",
+          "toNoteId": "ch-0157",
+          "mode": "jump",
+          "distance": 0.24373,
+          "seconds": 0.2993,
+          "speed": 0.81433
+        },
+        {
+          "fromNoteId": "ch-0157",
+          "toNoteId": "ch-0158",
+          "mode": "trace",
+          "distance": 0.0909,
+          "seconds": 0.6485,
+          "speed": 0.14017
+        },
+        {
+          "fromNoteId": "ch-0158",
+          "toNoteId": "ch-0159",
+          "mode": "trace",
+          "distance": 0.09075,
+          "seconds": 0.7783,
+          "speed": 0.1166
+        },
+        {
+          "fromNoteId": "ch-0159",
+          "toNoteId": "ch-0160",
+          "mode": "trace",
+          "distance": 0.06635,
+          "seconds": 0.2394,
+          "speed": 0.27716
+        },
+        {
+          "fromNoteId": "ch-0160",
+          "toNoteId": "ch-0161",
+          "mode": "trace",
+          "distance": 0.08339,
+          "seconds": 0.4889,
+          "speed": 0.17057
+        },
+        {
+          "fromNoteId": "ch-0161",
+          "toNoteId": "ch-0162",
+          "mode": "trace",
+          "distance": 0.06806,
+          "seconds": 0.2594,
+          "speed": 0.26237
+        }
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "FireZone": 1,
+        "RuneBeam": 15
+      }
+    },
+    {
+      "id": "christmas-p17",
+      "section": "第一次齐奏",
+      "phase": "climax",
+      "gesture": "ribbon",
+      "start": 100.0179,
+      "end": 106.2637,
+      "noteIds": [
         "ch-0163",
         "ch-0164",
         "ch-0165",
         "ch-0166",
-        "ch-0167"
-      ],
-      "releaseMode": "per-note",
-      "spellCounts": {
-        "RuneBeam": 13,
-        "FireZone": 1
-      }
-    },
-    {
-      "id": "christmas-p18",
-      "section": "短暂收势",
-      "phase": "calm",
-      "gesture": "spiral",
-      "start": 107.5907,
-      "end": 112.8986,
-      "noteIds": [
+        "ch-0167",
         "ch-0168",
         "ch-0169",
         "ch-0170",
@@ -483,22 +1732,150 @@
         "ch-0173",
         "ch-0174",
         "ch-0175",
-        "ch-0176"
+        "ch-0176",
+        "ch-0177",
+        "ch-0178"
       ],
-      "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0176",
-      "spell": "RuneBeam"
+      "coverage": {
+        "width": 0.4389,
+        "height": 0.329
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0163",
+          "toNoteId": "ch-0164",
+          "mode": "trace",
+          "distance": 0.09886,
+          "seconds": 0.2993,
+          "speed": 0.3303
+        },
+        {
+          "fromNoteId": "ch-0164",
+          "toNoteId": "ch-0165",
+          "mode": "trace",
+          "distance": 0.12186,
+          "seconds": 0.6386,
+          "speed": 0.19083
+        },
+        {
+          "fromNoteId": "ch-0165",
+          "toNoteId": "ch-0166",
+          "mode": "trace",
+          "distance": 0.10562,
+          "seconds": 0.3691,
+          "speed": 0.28616
+        },
+        {
+          "fromNoteId": "ch-0166",
+          "toNoteId": "ch-0167",
+          "mode": "trace",
+          "distance": 0.12519,
+          "seconds": 0.7683,
+          "speed": 0.16294
+        },
+        {
+          "fromNoteId": "ch-0167",
+          "toNoteId": "ch-0168",
+          "mode": "trace",
+          "distance": 0.09151,
+          "seconds": 0.2395,
+          "speed": 0.38209
+        },
+        {
+          "fromNoteId": "ch-0168",
+          "toNoteId": "ch-0169",
+          "mode": "jump",
+          "distance": 0.31037,
+          "seconds": 0.3292,
+          "speed": 0.94281
+        },
+        {
+          "fromNoteId": "ch-0169",
+          "toNoteId": "ch-0170",
+          "mode": "trace",
+          "distance": 0.10007,
+          "seconds": 0.3293,
+          "speed": 0.30389
+        },
+        {
+          "fromNoteId": "ch-0170",
+          "toNoteId": "ch-0171",
+          "mode": "trace",
+          "distance": 0.10182,
+          "seconds": 0.3292,
+          "speed": 0.30929
+        },
+        {
+          "fromNoteId": "ch-0171",
+          "toNoteId": "ch-0172",
+          "mode": "trace",
+          "distance": 0.09627,
+          "seconds": 0.2993,
+          "speed": 0.32167
+        },
+        {
+          "fromNoteId": "ch-0172",
+          "toNoteId": "ch-0173",
+          "mode": "trace",
+          "distance": 0.12266,
+          "seconds": 0.6286,
+          "speed": 0.19513
+        },
+        {
+          "fromNoteId": "ch-0173",
+          "toNoteId": "ch-0174",
+          "mode": "trace",
+          "distance": 0.08605,
+          "seconds": 0.1996,
+          "speed": 0.43109
+        },
+        {
+          "fromNoteId": "ch-0174",
+          "toNoteId": "ch-0175",
+          "mode": "trace",
+          "distance": 0.12613,
+          "seconds": 0.6784,
+          "speed": 0.18593
+        },
+        {
+          "fromNoteId": "ch-0175",
+          "toNoteId": "ch-0176",
+          "mode": "jump",
+          "distance": 0.33532,
+          "seconds": 0.459,
+          "speed": 0.73054
+        },
+        {
+          "fromNoteId": "ch-0176",
+          "toNoteId": "ch-0177",
+          "mode": "trace",
+          "distance": 0.11218,
+          "seconds": 0.4789,
+          "speed": 0.23425
+        },
+        {
+          "fromNoteId": "ch-0177",
+          "toNoteId": "ch-0178",
+          "mode": "trace",
+          "distance": 0.08684,
+          "seconds": 0.1995,
+          "speed": 0.43529
+        }
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 15,
+        "FireZone": 1
+      }
     },
     {
-      "id": "christmas-p19",
-      "section": "节庆强音",
-      "phase": "climax",
-      "gesture": "arc",
-      "start": 113.198,
-      "end": 119.364,
+      "id": "christmas-p18",
+      "section": "短暂收势",
+      "phase": "calm",
+      "gesture": "sweep",
+      "start": 107.5907,
+      "end": 112.8986,
       "noteIds": [
-        "ch-0177",
-        "ch-0178",
         "ch-0179",
         "ch-0180",
         "ch-0181",
@@ -507,28 +1884,96 @@
         "ch-0184",
         "ch-0185",
         "ch-0186",
-        "ch-0187",
+        "ch-0187"
+      ],
+      "coverage": {
+        "width": 0.2754,
+        "height": 0.3693
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0179",
+          "toNoteId": "ch-0180",
+          "mode": "trace",
+          "distance": 0.1333,
+          "seconds": 0.6884,
+          "speed": 0.19364
+        },
+        {
+          "fromNoteId": "ch-0180",
+          "toNoteId": "ch-0181",
+          "mode": "trace",
+          "distance": 0.09992,
+          "seconds": 0.3393,
+          "speed": 0.2945
+        },
+        {
+          "fromNoteId": "ch-0181",
+          "toNoteId": "ch-0182",
+          "mode": "trace",
+          "distance": 0.1022,
+          "seconds": 0.3592,
+          "speed": 0.28453
+        },
+        {
+          "fromNoteId": "ch-0182",
+          "toNoteId": "ch-0183",
+          "mode": "trace",
+          "distance": 0.13116,
+          "seconds": 0.6784,
+          "speed": 0.19334
+        },
+        {
+          "fromNoteId": "ch-0183",
+          "toNoteId": "ch-0184",
+          "mode": "trace",
+          "distance": 0.15138,
+          "seconds": 0.3592,
+          "speed": 0.42143
+        },
+        {
+          "fromNoteId": "ch-0184",
+          "toNoteId": "ch-0185",
+          "mode": "trace",
+          "distance": 0.01037,
+          "seconds": 0.3891,
+          "speed": 0.02664
+        },
+        {
+          "fromNoteId": "ch-0185",
+          "toNoteId": "ch-0186",
+          "mode": "trace",
+          "distance": 0.18235,
+          "seconds": 0.6884,
+          "speed": 0.26489
+        },
+        {
+          "fromNoteId": "ch-0186",
+          "toNoteId": "ch-0187",
+          "mode": "trace",
+          "distance": 0.18235,
+          "seconds": 1.8059,
+          "speed": 0.10097
+        }
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0187",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p19",
+      "section": "节庆强音",
+      "phase": "climax",
+      "gesture": "wave",
+      "start": 113.198,
+      "end": 119.364,
+      "noteIds": [
         "ch-0188",
         "ch-0189",
         "ch-0190",
         "ch-0191",
         "ch-0192",
-        "ch-0193"
-      ],
-      "releaseMode": "per-note",
-      "spellCounts": {
-        "RuneBeam": 16,
-        "FireZone": 1
-      }
-    },
-    {
-      "id": "christmas-p20",
-      "section": "余韵回落",
-      "phase": "calm",
-      "gesture": "circle",
-      "start": 120.0624,
-      "end": 125.939,
-      "noteIds": [
+        "ch-0193",
         "ch-0194",
         "ch-0195",
         "ch-0196",
@@ -540,21 +1985,165 @@
         "ch-0202",
         "ch-0203",
         "ch-0204",
-        "ch-0205",
-        "ch-0206"
+        "ch-0205"
       ],
-      "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0206",
-      "spell": "RuneBeam"
+      "coverage": {
+        "width": 0.394,
+        "height": 0.4315
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0188",
+          "toNoteId": "ch-0189",
+          "mode": "trace",
+          "distance": 0.08125,
+          "seconds": 0.2793,
+          "speed": 0.29092
+        },
+        {
+          "fromNoteId": "ch-0189",
+          "toNoteId": "ch-0190",
+          "mode": "trace",
+          "distance": 0.07672,
+          "seconds": 0.2794,
+          "speed": 0.27461
+        },
+        {
+          "fromNoteId": "ch-0190",
+          "toNoteId": "ch-0191",
+          "mode": "trace",
+          "distance": 0.06502,
+          "seconds": 0.2594,
+          "speed": 0.25067
+        },
+        {
+          "fromNoteId": "ch-0191",
+          "toNoteId": "ch-0192",
+          "mode": "trace",
+          "distance": 0.07301,
+          "seconds": 0.2594,
+          "speed": 0.28147
+        },
+        {
+          "fromNoteId": "ch-0192",
+          "toNoteId": "ch-0193",
+          "mode": "trace",
+          "distance": 0.09591,
+          "seconds": 0.3392,
+          "speed": 0.28277
+        },
+        {
+          "fromNoteId": "ch-0193",
+          "toNoteId": "ch-0194",
+          "mode": "trace",
+          "distance": 0.0959,
+          "seconds": 0.3393,
+          "speed": 0.28263
+        },
+        {
+          "fromNoteId": "ch-0194",
+          "toNoteId": "ch-0195",
+          "mode": "jump",
+          "distance": 0.26825,
+          "seconds": 0.2993,
+          "speed": 0.89625
+        },
+        {
+          "fromNoteId": "ch-0195",
+          "toNoteId": "ch-0196",
+          "mode": "trace",
+          "distance": 0.11765,
+          "seconds": 0.9279,
+          "speed": 0.12679
+        },
+        {
+          "fromNoteId": "ch-0196",
+          "toNoteId": "ch-0197",
+          "mode": "trace",
+          "distance": 0.01516,
+          "seconds": 0.449,
+          "speed": 0.03377
+        },
+        {
+          "fromNoteId": "ch-0197",
+          "toNoteId": "ch-0198",
+          "mode": "trace",
+          "distance": 0.09311,
+          "seconds": 0.3093,
+          "speed": 0.30105
+        },
+        {
+          "fromNoteId": "ch-0198",
+          "toNoteId": "ch-0199",
+          "mode": "trace",
+          "distance": 0.08054,
+          "seconds": 0.1995,
+          "speed": 0.4037
+        },
+        {
+          "fromNoteId": "ch-0199",
+          "toNoteId": "ch-0200",
+          "mode": "jump",
+          "distance": 0.30049,
+          "seconds": 0.3093,
+          "speed": 0.97153
+        },
+        {
+          "fromNoteId": "ch-0200",
+          "toNoteId": "ch-0201",
+          "mode": "trace",
+          "distance": 0.0834,
+          "seconds": 0.2195,
+          "speed": 0.37997
+        },
+        {
+          "fromNoteId": "ch-0201",
+          "toNoteId": "ch-0202",
+          "mode": "trace",
+          "distance": 0.09408,
+          "seconds": 0.3193,
+          "speed": 0.29463
+        },
+        {
+          "fromNoteId": "ch-0202",
+          "toNoteId": "ch-0203",
+          "mode": "trace",
+          "distance": 0.09501,
+          "seconds": 0.3392,
+          "speed": 0.28011
+        },
+        {
+          "fromNoteId": "ch-0203",
+          "toNoteId": "ch-0204",
+          "mode": "trace",
+          "distance": 0.11188,
+          "seconds": 0.7284,
+          "speed": 0.1536
+        },
+        {
+          "fromNoteId": "ch-0204",
+          "toNoteId": "ch-0205",
+          "mode": "trace",
+          "distance": 0.09306,
+          "seconds": 0.3093,
+          "speed": 0.30088
+        }
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 17,
+        "FireZone": 1
+      }
     },
     {
-      "id": "christmas-p21",
+      "id": "christmas-p20",
       "section": "余韵回落",
       "phase": "calm",
-      "gesture": "ribbon",
-      "start": 126.4678,
-      "end": 132.085,
+      "gesture": "hook",
+      "start": 120.0624,
+      "end": 125.939,
       "noteIds": [
+        "ch-0206",
         "ch-0207",
         "ch-0208",
         "ch-0209",
@@ -569,17 +2158,127 @@
         "ch-0218",
         "ch-0219"
       ],
+      "coverage": {
+        "width": 0.3094,
+        "height": 0.2259
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0206",
+          "toNoteId": "ch-0207",
+          "mode": "trace",
+          "distance": 0.04465,
+          "seconds": 0.3392,
+          "speed": 0.13162
+        },
+        {
+          "fromNoteId": "ch-0207",
+          "toNoteId": "ch-0208",
+          "mode": "trace",
+          "distance": 0.04633,
+          "seconds": 0.3791,
+          "speed": 0.12221
+        },
+        {
+          "fromNoteId": "ch-0208",
+          "toNoteId": "ch-0209",
+          "mode": "trace",
+          "distance": 0.05667,
+          "seconds": 0.6685,
+          "speed": 0.08477
+        },
+        {
+          "fromNoteId": "ch-0209",
+          "toNoteId": "ch-0210",
+          "mode": "trace",
+          "distance": 0.03445,
+          "seconds": 0.3392,
+          "speed": 0.10157
+        },
+        {
+          "fromNoteId": "ch-0210",
+          "toNoteId": "ch-0211",
+          "mode": "jump",
+          "distance": 0.28451,
+          "seconds": 0.3293,
+          "speed": 0.86398
+        },
+        {
+          "fromNoteId": "ch-0211",
+          "toNoteId": "ch-0212",
+          "mode": "trace",
+          "distance": 0.08746,
+          "seconds": 0.3592,
+          "speed": 0.24349
+        },
+        {
+          "fromNoteId": "ch-0212",
+          "toNoteId": "ch-0213",
+          "mode": "trace",
+          "distance": 0.08024,
+          "seconds": 0.3592,
+          "speed": 0.22339
+        },
+        {
+          "fromNoteId": "ch-0213",
+          "toNoteId": "ch-0214",
+          "mode": "trace",
+          "distance": 0.10275,
+          "seconds": 1.5664,
+          "speed": 0.0656
+        },
+        {
+          "fromNoteId": "ch-0214",
+          "toNoteId": "ch-0215",
+          "mode": "trace",
+          "distance": 0.09109,
+          "seconds": 0.419,
+          "speed": 0.21739
+        },
+        {
+          "fromNoteId": "ch-0215",
+          "toNoteId": "ch-0216",
+          "mode": "trace",
+          "distance": 0.07584,
+          "seconds": 0.2295,
+          "speed": 0.33047
+        },
+        {
+          "fromNoteId": "ch-0216",
+          "toNoteId": "ch-0217",
+          "mode": "trace",
+          "distance": 0.07579,
+          "seconds": 0.2295,
+          "speed": 0.33024
+        },
+        {
+          "fromNoteId": "ch-0217",
+          "toNoteId": "ch-0218",
+          "mode": "trace",
+          "distance": 0.07518,
+          "seconds": 0.2794,
+          "speed": 0.26906
+        },
+        {
+          "fromNoteId": "ch-0218",
+          "toNoteId": "ch-0219",
+          "mode": "trace",
+          "distance": 0.08881,
+          "seconds": 0.3791,
+          "speed": 0.23426
+        }
+      ],
       "releaseMode": "phrase-cast",
       "releaseNoteId": "ch-0219",
-      "spell": "FireZone"
+      "spell": "RuneBeam"
     },
     {
-      "id": "christmas-p22",
+      "id": "christmas-p21",
       "section": "余韵回落",
       "phase": "calm",
-      "gesture": "circle",
-      "start": 132.8333,
-      "end": 138.8197,
+      "gesture": "stair",
+      "start": 126.4678,
+      "end": 132.085,
       "noteIds": [
         "ch-0220",
         "ch-0221",
@@ -590,109 +2289,456 @@
         "ch-0226",
         "ch-0227",
         "ch-0228",
-        "ch-0229"
+        "ch-0229",
+        "ch-0230",
+        "ch-0231",
+        "ch-0232"
+      ],
+      "coverage": {
+        "width": 0.4263,
+        "height": 0.1634
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0220",
+          "toNoteId": "ch-0221",
+          "mode": "trace",
+          "distance": 0.11575,
+          "seconds": 0.6186,
+          "speed": 0.18712
+        },
+        {
+          "fromNoteId": "ch-0221",
+          "toNoteId": "ch-0222",
+          "mode": "trace",
+          "distance": 0.1028,
+          "seconds": 0.439,
+          "speed": 0.23416
+        },
+        {
+          "fromNoteId": "ch-0222",
+          "toNoteId": "ch-0223",
+          "mode": "trace",
+          "distance": 0.09616,
+          "seconds": 0.3492,
+          "speed": 0.27537
+        },
+        {
+          "fromNoteId": "ch-0223",
+          "toNoteId": "ch-0224",
+          "mode": "trace",
+          "distance": 0.10202,
+          "seconds": 0.4191,
+          "speed": 0.24343
+        },
+        {
+          "fromNoteId": "ch-0224",
+          "toNoteId": "ch-0225",
+          "mode": "trace",
+          "distance": 0.09965,
+          "seconds": 0.439,
+          "speed": 0.22698
+        },
+        {
+          "fromNoteId": "ch-0225",
+          "toNoteId": "ch-0226",
+          "mode": "trace",
+          "distance": 0.10933,
+          "seconds": 0.5288,
+          "speed": 0.20676
+        },
+        {
+          "fromNoteId": "ch-0226",
+          "toNoteId": "ch-0227",
+          "mode": "trace",
+          "distance": 0.09298,
+          "seconds": 0.3192,
+          "speed": 0.2913
+        },
+        {
+          "fromNoteId": "ch-0227",
+          "toNoteId": "ch-0228",
+          "mode": "trace",
+          "distance": 0.10209,
+          "seconds": 0.4191,
+          "speed": 0.2436
+        },
+        {
+          "fromNoteId": "ch-0228",
+          "toNoteId": "ch-0229",
+          "mode": "trace",
+          "distance": 0.06967,
+          "seconds": 0.7283,
+          "speed": 0.09565
+        },
+        {
+          "fromNoteId": "ch-0229",
+          "toNoteId": "ch-0230",
+          "mode": "trace",
+          "distance": 0.10063,
+          "seconds": 0.3991,
+          "speed": 0.25215
+        },
+        {
+          "fromNoteId": "ch-0230",
+          "toNoteId": "ch-0231",
+          "mode": "trace",
+          "distance": 0.1164,
+          "seconds": 0.6286,
+          "speed": 0.18518
+        },
+        {
+          "fromNoteId": "ch-0231",
+          "toNoteId": "ch-0232",
+          "mode": "trace",
+          "distance": 0.09463,
+          "seconds": 0.3292,
+          "speed": 0.28746
+        }
       ],
       "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0229",
+      "releaseNoteId": "ch-0232",
+      "spell": "FireZone"
+    },
+    {
+      "id": "christmas-p22",
+      "section": "余韵回落",
+      "phase": "calm",
+      "gesture": "ribbon",
+      "start": 132.8333,
+      "end": 138.8197,
+      "noteIds": [
+        "ch-0233",
+        "ch-0234",
+        "ch-0235",
+        "ch-0236",
+        "ch-0237",
+        "ch-0238",
+        "ch-0239",
+        "ch-0240",
+        "ch-0241",
+        "ch-0242",
+        "ch-0243"
+      ],
+      "coverage": {
+        "width": 0.4289,
+        "height": 0.3223
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0233",
+          "toNoteId": "ch-0234",
+          "mode": "trace",
+          "distance": 0.12484,
+          "seconds": 1.8059,
+          "speed": 0.06913
+        },
+        {
+          "fromNoteId": "ch-0234",
+          "toNoteId": "ch-0235",
+          "mode": "trace",
+          "distance": 0.10527,
+          "seconds": 0.4091,
+          "speed": 0.25733
+        },
+        {
+          "fromNoteId": "ch-0235",
+          "toNoteId": "ch-0236",
+          "mode": "trace",
+          "distance": 0.09104,
+          "seconds": 0.2395,
+          "speed": 0.38013
+        },
+        {
+          "fromNoteId": "ch-0236",
+          "toNoteId": "ch-0237",
+          "mode": "trace",
+          "distance": 0.12427,
+          "seconds": 0.8979,
+          "speed": 0.13841
+        },
+        {
+          "fromNoteId": "ch-0237",
+          "toNoteId": "ch-0238",
+          "mode": "trace",
+          "distance": 0.11044,
+          "seconds": 0.449,
+          "speed": 0.24598
+        },
+        {
+          "fromNoteId": "ch-0238",
+          "toNoteId": "ch-0239",
+          "mode": "jump",
+          "distance": 0.31606,
+          "seconds": 0.3093,
+          "speed": 1.02186
+        },
+        {
+          "fromNoteId": "ch-0239",
+          "toNoteId": "ch-0240",
+          "mode": "trace",
+          "distance": 0.08865,
+          "seconds": 0.6685,
+          "speed": 0.1326
+        },
+        {
+          "fromNoteId": "ch-0240",
+          "toNoteId": "ch-0241",
+          "mode": "trace",
+          "distance": 0.10816,
+          "seconds": 0.409,
+          "speed": 0.26444
+        },
+        {
+          "fromNoteId": "ch-0241",
+          "toNoteId": "ch-0242",
+          "mode": "trace",
+          "distance": 0.11224,
+          "seconds": 0.459,
+          "speed": 0.24454
+        },
+        {
+          "fromNoteId": "ch-0242",
+          "toNoteId": "ch-0243",
+          "mode": "trace",
+          "distance": 0.10189,
+          "seconds": 0.3392,
+          "speed": 0.30038
+        }
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0243",
       "spell": "RuneBeam"
     },
     {
       "id": "christmas-p23",
       "section": "冬夜飘带",
       "phase": "calm",
-      "gesture": "arc",
+      "gesture": "sweep",
       "start": 140.1467,
       "end": 145.6941,
       "noteIds": [
-        "ch-0230",
-        "ch-0231",
-        "ch-0232",
-        "ch-0233",
-        "ch-0234",
-        "ch-0235",
-        "ch-0236",
-        "ch-0237",
-        "ch-0238"
+        "ch-0244",
+        "ch-0245",
+        "ch-0246",
+        "ch-0247",
+        "ch-0248",
+        "ch-0249",
+        "ch-0250",
+        "ch-0251",
+        "ch-0252",
+        "ch-0253"
+      ],
+      "coverage": {
+        "width": 0.4187,
+        "height": 0.4015
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0244",
+          "toNoteId": "ch-0245",
+          "mode": "trace",
+          "distance": 0.13346,
+          "seconds": 0.2794,
+          "speed": 0.47766
+        },
+        {
+          "fromNoteId": "ch-0245",
+          "toNoteId": "ch-0246",
+          "mode": "trace",
+          "distance": 0.13641,
+          "seconds": 0.2993,
+          "speed": 0.45576
+        },
+        {
+          "fromNoteId": "ch-0246",
+          "toNoteId": "ch-0247",
+          "mode": "trace",
+          "distance": 0.17421,
+          "seconds": 0.6585,
+          "speed": 0.26456
+        },
+        {
+          "fromNoteId": "ch-0247",
+          "toNoteId": "ch-0248",
+          "mode": "trace",
+          "distance": 0.14198,
+          "seconds": 0.3392,
+          "speed": 0.41856
+        },
+        {
+          "fromNoteId": "ch-0248",
+          "toNoteId": "ch-0249",
+          "mode": "trace",
+          "distance": 0.17421,
+          "seconds": 1.6762,
+          "speed": 0.10393
+        },
+        {
+          "fromNoteId": "ch-0249",
+          "toNoteId": "ch-0250",
+          "mode": "trace",
+          "distance": 0.08679,
+          "seconds": 1.4368,
+          "speed": 0.06041
+        },
+        {
+          "fromNoteId": "ch-0250",
+          "toNoteId": "ch-0251",
+          "mode": "trace",
+          "distance": 0.12868,
+          "seconds": 0.2494,
+          "speed": 0.51596
+        },
+        {
+          "fromNoteId": "ch-0251",
+          "toNoteId": "ch-0252",
+          "mode": "trace",
+          "distance": 0.12701,
+          "seconds": 0.2394,
+          "speed": 0.53053
+        },
+        {
+          "fromNoteId": "ch-0252",
+          "toNoteId": "ch-0253",
+          "mode": "trace",
+          "distance": 0.1459,
+          "seconds": 0.3692,
+          "speed": 0.39517
+        }
       ],
       "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0238",
+      "releaseNoteId": "ch-0253",
       "spell": "RuneBeam"
     },
     {
       "id": "christmas-p24",
       "section": "冬夜飘带",
       "phase": "calm",
-      "gesture": "ribbon",
+      "gesture": "arc",
       "start": 146.3825,
       "end": 152.1893,
       "noteIds": [
-        "ch-0239",
-        "ch-0240",
-        "ch-0241",
-        "ch-0242",
-        "ch-0243",
-        "ch-0244",
-        "ch-0245",
-        "ch-0246",
-        "ch-0247",
-        "ch-0248",
-        "ch-0249"
-      ],
-      "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0249",
-      "spell": "RuneBeam"
-    },
-    {
-      "id": "christmas-p25",
-      "section": "冬夜飘带",
-      "phase": "calm",
-      "gesture": "eight",
-      "start": 152.9576,
-      "end": 158.6447,
-      "noteIds": [
-        "ch-0250",
-        "ch-0251",
-        "ch-0252",
-        "ch-0253",
         "ch-0254",
         "ch-0255",
         "ch-0256",
         "ch-0257",
         "ch-0258",
         "ch-0259",
-        "ch-0260"
-      ],
-      "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0260",
-      "spell": "FireZone"
-    },
-    {
-      "id": "christmas-p26",
-      "section": "烛光收束",
-      "phase": "calm",
-      "gesture": "arc",
-      "start": 160.5005,
-      "end": 165.6388,
-      "noteIds": [
+        "ch-0260",
         "ch-0261",
         "ch-0262",
         "ch-0263",
         "ch-0264",
-        "ch-0265",
-        "ch-0266"
+        "ch-0265"
+      ],
+      "coverage": {
+        "width": 0.413,
+        "height": 0.4398
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0254",
+          "toNoteId": "ch-0255",
+          "mode": "trace",
+          "distance": 0.14032,
+          "seconds": 0.459,
+          "speed": 0.3057
+        },
+        {
+          "fromNoteId": "ch-0255",
+          "toNoteId": "ch-0256",
+          "mode": "trace",
+          "distance": 0.14024,
+          "seconds": 0.4789,
+          "speed": 0.29284
+        },
+        {
+          "fromNoteId": "ch-0256",
+          "toNoteId": "ch-0257",
+          "mode": "trace",
+          "distance": 0.11384,
+          "seconds": 0.2395,
+          "speed": 0.47532
+        },
+        {
+          "fromNoteId": "ch-0257",
+          "toNoteId": "ch-0258",
+          "mode": "trace",
+          "distance": 0.1137,
+          "seconds": 0.2394,
+          "speed": 0.47492
+        },
+        {
+          "fromNoteId": "ch-0258",
+          "toNoteId": "ch-0259",
+          "mode": "trace",
+          "distance": 0.14933,
+          "seconds": 0.5687,
+          "speed": 0.26258
+        },
+        {
+          "fromNoteId": "ch-0259",
+          "toNoteId": "ch-0260",
+          "mode": "trace",
+          "distance": 0.11677,
+          "seconds": 0.2594,
+          "speed": 0.45016
+        },
+        {
+          "fromNoteId": "ch-0260",
+          "toNoteId": "ch-0261",
+          "mode": "trace",
+          "distance": 0.15527,
+          "seconds": 0.7982,
+          "speed": 0.19452
+        },
+        {
+          "fromNoteId": "ch-0261",
+          "toNoteId": "ch-0262",
+          "mode": "trace",
+          "distance": 0.13512,
+          "seconds": 1.0377,
+          "speed": 0.13021
+        },
+        {
+          "fromNoteId": "ch-0262",
+          "toNoteId": "ch-0263",
+          "mode": "trace",
+          "distance": 0.12704,
+          "seconds": 0.3392,
+          "speed": 0.37451
+        },
+        {
+          "fromNoteId": "ch-0263",
+          "toNoteId": "ch-0264",
+          "mode": "trace",
+          "distance": 0.12624,
+          "seconds": 0.3293,
+          "speed": 0.38337
+        },
+        {
+          "fromNoteId": "ch-0264",
+          "toNoteId": "ch-0265",
+          "mode": "trace",
+          "distance": 0.15636,
+          "seconds": 1.0575,
+          "speed": 0.14786
+        }
       ],
       "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0266",
+      "releaseNoteId": "ch-0265",
       "spell": "RuneBeam"
     },
     {
-      "id": "christmas-p27",
-      "section": "烛光收束",
+      "id": "christmas-p25",
+      "section": "冬夜飘带",
       "phase": "calm",
-      "gesture": "circle",
-      "start": 166.2175,
-      "end": 172.2238,
+      "gesture": "ribbon",
+      "start": 152.9576,
+      "end": 158.6447,
       "noteIds": [
+        "ch-0266",
         "ch-0267",
         "ch-0268",
         "ch-0269",
@@ -703,10 +2749,324 @@
         "ch-0274",
         "ch-0275",
         "ch-0276",
-        "ch-0277"
+        "ch-0277",
+        "ch-0278"
+      ],
+      "coverage": {
+        "width": 0.4307,
+        "height": 0.1543
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0266",
+          "toNoteId": "ch-0267",
+          "mode": "trace",
+          "distance": 0.12138,
+          "seconds": 0.7782,
+          "speed": 0.15597
+        },
+        {
+          "fromNoteId": "ch-0267",
+          "toNoteId": "ch-0268",
+          "mode": "trace",
+          "distance": 0.10311,
+          "seconds": 0.4191,
+          "speed": 0.24603
+        },
+        {
+          "fromNoteId": "ch-0268",
+          "toNoteId": "ch-0269",
+          "mode": "trace",
+          "distance": 0.10081,
+          "seconds": 0.3592,
+          "speed": 0.28064
+        },
+        {
+          "fromNoteId": "ch-0269",
+          "toNoteId": "ch-0270",
+          "mode": "trace",
+          "distance": 0.10672,
+          "seconds": 0.439,
+          "speed": 0.24311
+        },
+        {
+          "fromNoteId": "ch-0270",
+          "toNoteId": "ch-0271",
+          "mode": "trace",
+          "distance": 0.10681,
+          "seconds": 0.439,
+          "speed": 0.24331
+        },
+        {
+          "fromNoteId": "ch-0271",
+          "toNoteId": "ch-0272",
+          "mode": "trace",
+          "distance": 0.09195,
+          "seconds": 0.2694,
+          "speed": 0.34132
+        },
+        {
+          "fromNoteId": "ch-0272",
+          "toNoteId": "ch-0273",
+          "mode": "trace",
+          "distance": 0.10169,
+          "seconds": 0.3891,
+          "speed": 0.26133
+        },
+        {
+          "fromNoteId": "ch-0273",
+          "toNoteId": "ch-0274",
+          "mode": "trace",
+          "distance": 0.10482,
+          "seconds": 0.409,
+          "speed": 0.25627
+        },
+        {
+          "fromNoteId": "ch-0274",
+          "toNoteId": "ch-0275",
+          "mode": "trace",
+          "distance": 0.05484,
+          "seconds": 0.2694,
+          "speed": 0.20356
+        },
+        {
+          "fromNoteId": "ch-0275",
+          "toNoteId": "ch-0276",
+          "mode": "trace",
+          "distance": 0.12154,
+          "seconds": 0.7783,
+          "speed": 0.15616
+        },
+        {
+          "fromNoteId": "ch-0276",
+          "toNoteId": "ch-0277",
+          "mode": "trace",
+          "distance": 0.09311,
+          "seconds": 0.2793,
+          "speed": 0.33338
+        },
+        {
+          "fromNoteId": "ch-0277",
+          "toNoteId": "ch-0278",
+          "mode": "trace",
+          "distance": 0.12157,
+          "seconds": 0.8581,
+          "speed": 0.14167
+        }
       ],
       "releaseMode": "phrase-cast",
-      "releaseNoteId": "ch-0277",
+      "releaseNoteId": "ch-0278",
+      "spell": "FireZone"
+    },
+    {
+      "id": "christmas-p26",
+      "section": "烛光收束",
+      "phase": "calm",
+      "gesture": "sweep",
+      "start": 160.5005,
+      "end": 165.6388,
+      "noteIds": [
+        "ch-0279",
+        "ch-0280",
+        "ch-0281",
+        "ch-0282",
+        "ch-0283",
+        "ch-0284",
+        "ch-0285",
+        "ch-0286"
+      ],
+      "coverage": {
+        "width": 0.3738,
+        "height": 0.1003
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0279",
+          "toNoteId": "ch-0280",
+          "mode": "trace",
+          "distance": 0.10978,
+          "seconds": 0.409,
+          "speed": 0.26842
+        },
+        {
+          "fromNoteId": "ch-0280",
+          "toNoteId": "ch-0281",
+          "mode": "trace",
+          "distance": 0.12414,
+          "seconds": 0.2495,
+          "speed": 0.49756
+        },
+        {
+          "fromNoteId": "ch-0281",
+          "toNoteId": "ch-0282",
+          "mode": "jump",
+          "distance": 0.31176,
+          "seconds": 0.2494,
+          "speed": 1.25003
+        },
+        {
+          "fromNoteId": "ch-0282",
+          "toNoteId": "ch-0283",
+          "mode": "trace",
+          "distance": 0.12684,
+          "seconds": 0.9478,
+          "speed": 0.13383
+        },
+        {
+          "fromNoteId": "ch-0283",
+          "toNoteId": "ch-0284",
+          "mode": "trace",
+          "distance": 0.1049,
+          "seconds": 0.6685,
+          "speed": 0.15691
+        },
+        {
+          "fromNoteId": "ch-0284",
+          "toNoteId": "ch-0285",
+          "mode": "trace",
+          "distance": 0.09933,
+          "seconds": 0.2993,
+          "speed": 0.33186
+        },
+        {
+          "fromNoteId": "ch-0285",
+          "toNoteId": "ch-0286",
+          "mode": "trace",
+          "distance": 0.12686,
+          "seconds": 2.3148,
+          "speed": 0.05481
+        }
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0286",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p27",
+      "section": "烛光收束",
+      "phase": "calm",
+      "gesture": "wave",
+      "start": 166.2175,
+      "end": 172.2238,
+      "noteIds": [
+        "ch-0287",
+        "ch-0288",
+        "ch-0289",
+        "ch-0290",
+        "ch-0291",
+        "ch-0292",
+        "ch-0293",
+        "ch-0294",
+        "ch-0295",
+        "ch-0296",
+        "ch-0297",
+        "ch-0298",
+        "ch-0299"
+      ],
+      "coverage": {
+        "width": 0.4277,
+        "height": 0.275
+      },
+      "links": [
+        {
+          "fromNoteId": "ch-0287",
+          "toNoteId": "ch-0288",
+          "mode": "trace",
+          "distance": 0.10825,
+          "seconds": 0.3192,
+          "speed": 0.33913
+        },
+        {
+          "fromNoteId": "ch-0288",
+          "toNoteId": "ch-0289",
+          "mode": "trace",
+          "distance": 0.11707,
+          "seconds": 0.5388,
+          "speed": 0.21728
+        },
+        {
+          "fromNoteId": "ch-0289",
+          "toNoteId": "ch-0290",
+          "mode": "trace",
+          "distance": 0.11592,
+          "seconds": 0.3991,
+          "speed": 0.29045
+        },
+        {
+          "fromNoteId": "ch-0290",
+          "toNoteId": "ch-0291",
+          "mode": "trace",
+          "distance": 0.13544,
+          "seconds": 0.868,
+          "speed": 0.15604
+        },
+        {
+          "fromNoteId": "ch-0291",
+          "toNoteId": "ch-0292",
+          "mode": "trace",
+          "distance": 0.11144,
+          "seconds": 0.3492,
+          "speed": 0.31914
+        },
+        {
+          "fromNoteId": "ch-0292",
+          "toNoteId": "ch-0293",
+          "mode": "trace",
+          "distance": 0.11895,
+          "seconds": 0.4291,
+          "speed": 0.27722
+        },
+        {
+          "fromNoteId": "ch-0293",
+          "toNoteId": "ch-0294",
+          "mode": "trace",
+          "distance": 0.12605,
+          "seconds": 0.8181,
+          "speed": 0.15408
+        },
+        {
+          "fromNoteId": "ch-0294",
+          "toNoteId": "ch-0295",
+          "mode": "trace",
+          "distance": 0.1079,
+          "seconds": 0.3193,
+          "speed": 0.33791
+        },
+        {
+          "fromNoteId": "ch-0295",
+          "toNoteId": "ch-0296",
+          "mode": "trace",
+          "distance": 0.08652,
+          "seconds": 0.9678,
+          "speed": 0.0894
+        },
+        {
+          "fromNoteId": "ch-0296",
+          "toNoteId": "ch-0297",
+          "mode": "trace",
+          "distance": 0.10134,
+          "seconds": 0.2594,
+          "speed": 0.39067
+        },
+        {
+          "fromNoteId": "ch-0297",
+          "toNoteId": "ch-0298",
+          "mode": "trace",
+          "distance": 0.10137,
+          "seconds": 0.2594,
+          "speed": 0.39079
+        },
+        {
+          "fromNoteId": "ch-0298",
+          "toNoteId": "ch-0299",
+          "mode": "trace",
+          "distance": 0.12334,
+          "seconds": 0.4789,
+          "speed": 0.25755
+        }
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0299",
       "spell": "RuneBeam"
     }
   ]

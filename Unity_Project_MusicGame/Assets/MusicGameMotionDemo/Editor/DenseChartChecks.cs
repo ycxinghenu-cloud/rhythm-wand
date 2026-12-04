@@ -62,12 +62,16 @@ namespace MusicGame.MotionDemo.Editor
             chart.Validate();
             Require(chart.rules.orderedHits && chart.rules.earlyHitLimitSeconds>0,"dense chart enables beat gates and ordering");
             var notes=new List<NoteDefinition>(chart.notes);notes.Sort((a,b)=>a.hitTime.CompareTo(b.hitTime));
-            var byId=new Dictionary<string,NoteDefinition>();int casts=0,climax=0,links=0,overlaps=0;
+            var byId=new Dictionary<string,NoteDefinition>();int casts=0,climax=0,links=0,overlaps=0,calmJumps=0,climaxJumps=0;
+            var gestures=new Dictionary<string,List<NoteDefinition>>();
             for(int i=0;i<notes.Count;i++) {
                 var note=notes[i];byId.Add(note.id,note);
                 Require(note.SpellEffect==SpellVfxId.RuneBeam || note.SpellEffect==SpellVfxId.FireZone,"authored chart contains no shield/heal calls");
                 Require(note.action==NoteAction.PhaseDefault,"two gameplay modes are selected exclusively by sections");
                 Require(!string.IsNullOrEmpty(note.phraseId),"every target belongs to an authored gesture");
+                Require(note.x>=.14f && note.x<=.86f && note.y>=.15f && note.y<=.85f,"target keeps a playable screen margin");
+                if(!gestures.ContainsKey(note.phraseId))gestures.Add(note.phraseId,new List<NoteDefinition>());
+                gestures[note.phraseId].Add(note);
                 bool high=false;
                 foreach(var section in chart.spellSections)if(section.startTime<=note.hitTime)high=section.phase=="climax";
                 if(high){climax++;Require(note.kind==NoteKind.Normal,"climax uses ordinary notes without forced phone clicks");}
@@ -77,13 +81,21 @@ namespace MusicGame.MotionDemo.Editor
                     links++;
                     var delta=Vector2.Scale(note.Position-notes[i-1].Position,new Vector2(16f/9,1));
                     if(delta.magnitude<note.radius+notes[i-1].radius)overlaps++;
+                    float dt=note.hitTime-notes[i-1].hitTime;
+                    if(delta.magnitude>=.2f && dt<=.6f){if(high)climaxJumps++;else calmJumps++;}
                 }
+                if(i>0)foreach(var aspect in new[]{new Vector2(16f/9,1),new Vector2(1,9f/8)})
+                    Require(Vector2.Scale(note.Position-notes[i-1].Position,aspect).magnitude/(note.hitTime-notes[i-1].hitTime)<=1.9f,
+                        "stroke and phrase transitions keep bounded centre-to-centre speed");
             }
             Require(casts>0 && climax>0,"calm Cast phrases and climax per-note spells are present");
-            Require(overlaps/(float)links>.9f,"at least 90 percent of gesture links overlap in single-player aspect");
-            // The quieter Christmas arrangement intentionally uses fewer attacks.
-            int minimumNotes=name=="Hedwig"?600:name=="Harry"?480:270;
-            Require(notes.Count>=minimumNotes,"authored attack density retained");
+            Require(links>0 && overlaps/(float)links<.45f,"wide travelling strokes replace uniformly packed circles");
+            Require(calmJumps>0 && climaxJumps>0,"both phases include quick long-distance accents");
+            foreach(var gesture in gestures.Values) {
+                Vector2 min=gesture[0].Position,max=min;
+                foreach(var n in gesture){min=Vector2.Min(min,n.Position);max=Vector2.Max(max,n.Position);}
+                Require(Mathf.Max(max.x-min.x,max.y-min.y)>=.30f,"each gesture leaves the small central region");
+            }
             foreach(var size in new[]{new Vector2(1600,900),new Vector2(800,900)})
             foreach(float lead in new[]{.4f,1.6f})
             foreach(int fps in new[]{30,120})
