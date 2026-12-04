@@ -1,0 +1,36 @@
+/* P1/P2 selection uses the original desktop theme; phone styles are untouched. */
+.host-body { height: auto; min-height: 100svh; overflow-x: hidden; overflow-y: auto; }
+.seat-switch { display: flex; justify-content: center; gap: 10px; margin: 10px 0 14px; }
+.seat-switch button { min-width: 88px; padding: 8px 14px; cursor: pointer; font: inherit;
+  border: 1px solid #b69ad166; border-radius: var(--arcane-corners);
+  color: var(--arcane-muted); background: var(--arcane-panel); }
+.seat-switch button[aria-pressed="true"] { color: #fff0c7; border-color: var(--arcane-line);
+  background: var(--arcane-primary); box-shadow: 0 0 14px #d8b56c20; }
+.summoning-panel .room-code { margin: 6px 0; }
+.qr-message { display: grid; place-items: center; aspect-ratio: 1; padding: 16px;
+  color: var(--arcane-muted); font-size: 12px; line-height: 1.8; }
+.basic-pair-link { display: inline-block; margin-top: 8px; color: #e5cf9c; }
+
+/* Keep both QR controls and the full instructions visible on laptop screens. */
+@media (max-height: 800px) and (min-width: 681px) {
+  .host-body { padding: 12px; }
+  .room-screen { padding: 0 16px 8px; }
+  .arcane-logo { width: 140px; }
+  .room-heading, .library-heading { margin-top: 6px; }
+  .room-heading .eyebrow, .library-heading .eyebrow { margin: 6px 0; }
+  .room-status { margin: 6px 0 8px; }
+  .room-layout { gap: 12px; }
+  .summoning-panel, .assembly-panel { padding: 14px; }
+  .summoning-panel .room-code { font-size: 32px; margin: 3px 0; }
+  .seat-switch { margin: 6px 0 10px; }
+  .seat-switch button { padding: 6px 14px; }
+  .qr-frame { width: min(192px, 100%); }
+  .scan-caption { margin-top: 10px; }
+  .player { min-height: 55px; padding-top: 10px; padding-bottom: 10px; }
+  .assembly-intro { margin: 6px 0 12px; }
+  .connection-steps { margin-top: 12px; gap: 8px; }
+  .room-footer { margin-top: 14px; }
+  .library-screen { --record-size: 180px; }
+  .library-heading > p:last-child { margin: 6px 0; }
+  .library-footer > p { margin: 6px 0; }
+}

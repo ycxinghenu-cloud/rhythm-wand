@@ -1,0 +1,58 @@
+/* 地图选择：复用曲库的唱片轮播骨架，把圆形唱片换成方形场景缩略图。
+   金框、紫调、法术封印与选曲界面保持一致。 */
+.map-screen { --map-size: clamp(205px, 29vw, 340px); }
+.map-carousel { height: calc(var(--map-size) + 58px); }
+
+/* 方形封印：对应选曲界面的圆形 .record-seal。 */
+.map-seal {
+  position: absolute; width: calc(var(--map-size) + 28px); height: calc(var(--map-size) + 28px);
+  top: 2px; left: 50%; transform: translateX(-50%);
+  border: 1px solid #d8b56c66; border-radius: 3px 18px 3px 18px;
+  box-shadow: 0 0 0 7px #d8b56c08, 0 0 45px #ae68e82b; pointer-events: none;
+}
+.map-seal::before { content: ""; position: absolute; inset: -8px; border: 1px dashed #d8b56c3b; border-radius: 6px 20px 6px 20px; }
+.map-seal span { position: absolute; z-index: 4; top: calc(50% - 10px); left: -10px; color: #f5d99a; font-size: 20px; text-shadow: 0 0 12px #edbc59; }
+.map-seal span:last-child { left: auto; right: -10px; }
+
+/* 方形卡片定位与 .record-card 相同（center/left/right 三段位）。 */
+.map-card {
+  position: absolute; top: 16px; left: 50%; width: var(--map-size);
+  padding: 0; border: 0; background: transparent; color: var(--muted); cursor: pointer;
+  transition: transform .6s cubic-bezier(.22,.68,.22,1), opacity .6s, filter .6s;
+  transform: translateX(-50%); -webkit-tap-highlight-color: transparent;
+}
+.map-card[data-position="left"] { transform: translateX(-142%) scale(.66) rotateY(22deg); opacity: .58; filter: brightness(.72); z-index: 1; }
+.map-card[data-position="right"] { transform: translateX(42%) scale(.66) rotateY(-22deg); opacity: .58; filter: brightness(.72); z-index: 1; }
+.map-card[data-position="center"] { transform: translateX(-50%); opacity: 1; z-index: 3; }
+.map-card:not([data-position="center"]):hover { opacity: .9; filter: brightness(1); }
+
+.map-thumb {
+  position: relative; display: block; width: 100%; aspect-ratio: 1;
+  overflow: hidden; border-radius: 3px 15px 3px 15px;
+  border: 2px solid #d6bd7670; background: #181021;
+  box-shadow: 0 18px 40px #0009, inset 0 0 0 6px #0008;
+}
+.map-thumb::after { content: ""; position: absolute; inset: 0; border: 1px solid #e9c77c44; border-radius: 0 10px 0 10px; pointer-events: none; }
+.map-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.map-card[data-position="center"] .map-thumb {
+  box-shadow: 0 20px 50px #0009, 0 0 50px #e8c56a20, 0 0 0 9px #e8c56a05, 0 0 0 10px #e8c56a25;
+}
+.map-caption { display: block; margin-top: 20px; font-family: Georgia, serif; font-size: 19px; letter-spacing: .03em; }
+.map-card[data-position="center"] .map-caption { visibility: hidden; }
+
+/* 与曲库同步的响应式缩放。 */
+@media (max-height: 850px) and (min-width: 681px) {
+  .map-screen { --map-size: clamp(200px, 34vh, 300px); }
+  .map-carousel { height: calc(var(--map-size) + 45px); }
+}
+@media (max-width: 680px) {
+  .map-screen { --map-size: clamp(170px, 48vw, 260px); }
+  .map-carousel { overflow: hidden; margin-left: -10px; margin-right: -10px; }
+  .map-card[data-position="left"] { transform: translateX(-120%) scale(.6) rotateY(22deg); }
+  .map-card[data-position="right"] { transform: translateX(20%) scale(.6) rotateY(-22deg); }
+  .map-caption { display: none; }
+  .map-seal { width: calc(var(--map-size) + 18px); height: calc(var(--map-size) + 18px); top: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-card { transition: none; }
+}
