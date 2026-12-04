@@ -81,7 +81,8 @@ namespace PveEnvironment
             });
             scoreCaption = ui.Text(root, "ScoreCaption", "P1 SCORE", 24, 409, 260, 26, 17, PveBattleUi.Gold);
             comboCaption = ui.Text(root, "ComboCaption", "P1 COMBO", 306, 409, 270, 26, 17, PveBattleUi.Gold);
-            scoreInput = ui.Input(root, "ScoreInput", 24, 442, 270, 19);
+            scoreInput = ui.Input(root, "ScoreInput", 24, 442, 270, 32);
+            scoreInput.contentType = InputField.ContentType.DecimalNumber;
             comboInput = ui.Input(root, "ComboInput", 306, 442, 270, 10);
             ui.Button(root, "ApplyStats", ui.Local("应用数值", "APPLY VALUES"), 24, 500, 270).onClick.AddListener(ApplyDebugValues);
             ui.Button(root, "ResetStats", "RESET SELECTED PLAYER", 306, 500, 270).onClick.AddListener(() =>
@@ -151,10 +152,10 @@ namespace PveEnvironment
         }
         private void ApplyDebugValues()
         {
-            if (!long.TryParse(scoreInput.text, NumberStyles.None, CultureInfo.InvariantCulture, out var score) ||
+            if (!decimal.TryParse(scoreInput.text, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var score) ||
                 !int.TryParse(comboInput.text, NumberStyles.None, CultureInfo.InvariantCulture, out var combo))
             {
-                feedback.text = ui.Local("请输入有效的非负整数，数值不能超出范围", "Enter valid nonnegative integers within range");
+                feedback.text = ui.Local("分数需为非负数，连击需为非负整数，数值不能超出范围", "Enter a nonnegative score and integer combo within range");
                 return;
             }
             PveBattleSession.Instance.GetPlayerStats(DebugPlayerId).SetValues(score, combo);

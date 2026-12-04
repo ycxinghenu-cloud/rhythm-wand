@@ -2,6 +2,8 @@
 
 职责分离：`NoteChart` 定义可编辑谱面，`NoteTimeline` 检测入圈并按时间误差判级，`MusicNoteClock` 同步音乐和谱面时钟，`ShrinkingNoteGame` 接入现有手机输入并管理练习状态，`MagicNoteGraphic` 仅负责绘制。
 
+当前三首曲目的平和段使用普通音符和按键音符。普通音符命中时触发 `HitWithoutSpell`，播放闭镲。杖尖在圈内且玩家按时点击释放时，按键音符在本次判定中触发一次 `SpellCast`，播放施法声。前面的普通音符命中、漏击或仍在等待判定，都不影响这次施法。`phraseId` 标记谱面上的乐句，供编排连续动作使用。
+
 对外入口为 `ShrinkingNoteGame.LoadChart`、两个 `ScheduleNote` 重载与 `NoteJudged` 事件。出现时间使用秒，坐标使用单名玩家视口中的 0～1，y 从下向上。默认目标半径为视口短边的 0.026，原始谱面缩圈时长 1.2 秒，试玩底部滑块覆盖为默认 0.8 秒（可调 0.4～2.0 秒），外圈起始半径为内圈的 1.55 倍。
 
 默认谱面使用项目已有《Hedwig's Theme》音频，长约 5 分 9 秒，共 336 个普通 Note，覆盖上、中、下、左右区域的 45 个位置，按连续路径依次判定。谱面最外层 `musicResource` 指定 `Resources` 下的音频路径，不含扩展名；本首为 `NoteMusic/hedwig-theme`。音乐和 Note 共用时钟，暂停、断线恢复、重新开始同步处理。时间点由实际起音提取后编排，仍可按试玩结果精修。

@@ -15,6 +15,7 @@ namespace MusicGame.MotionDemo.Editor
         {
             BrowserControlChecks.Run(false);
             ShrinkingNoteChecks.Run(false);
+            ScoringIntegrationChecks.CheckHostLifecycle();
             PveNotesChecks.Run();
             CalibratedScreenAimChecks.Run();
             NaturalWandChecks.Run();

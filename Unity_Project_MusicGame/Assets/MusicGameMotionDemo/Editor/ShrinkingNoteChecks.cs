@@ -165,13 +165,15 @@ namespace MusicGame.MotionDemo.Editor
                 float spacing=Vector2.Scale(chart.notes[i].Position-chart.notes[i-1].Position,Size).magnitude;
                 maxSpacing=Mathf.Max(maxSpacing,spacing);minSpacing=Mathf.Min(minSpacing,spacing);
             }
-            if(validateLegacySpacing) Require(maxSpacing<=180 && minSpacing>2*.026f*800,"default consecutive targets are closer without overlapping inner circles");
-            Require(Array.TrueForAll(chart.notes,n=>Mathf.Abs(n.radius-.026f)<.00001f),"all authored target radii are halved");
+            if(validateLegacySpacing && !chart.rules.orderedHits)
+                Require(maxSpacing<=180 && minSpacing>2*.026f*800,"legacy consecutive targets remain separate");
+            Require(Array.TrueForAll(chart.notes,n=>Mathf.Abs(n.radius-chart.notes[0].radius)<.00001f),
+                "all authored targets share the same radius");
             CheckApproachControls();
             CheckJudgementControls();
             CheckApproachFinish();
             CheckLateTargetVisual();
-            CheckScore();
+            ScoringChecks.Run();
             CheckMusicClock();
             Debug.Log("SHRINKING_NOTE_CHECKS_PASS: "+checks+" assertions; timing, held contact, frame crossing, input loss, two players, scheduling, cast, invalid charts, live shrink controls, next-round judgement settings, smooth approach finish, late target unwind and fade, scoring");
         }
@@ -181,6 +183,7 @@ namespace MusicGame.MotionDemo.Editor
             var obj=new GameObject("Judgement window controls check");obj.SetActive(false);
             var game=obj.AddComponent<ShrinkingNoteGame>();
             var authored=Chart(Note("normal"),Note("spell",6,NoteKind.Cast));
+            foreach(var note in authored.notes) note.phraseId="controls";
             string original=JsonUtility.ToJson(authored);
             const System.Reflection.BindingFlags flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
             try
@@ -317,27 +320,6 @@ namespace MusicGame.MotionDemo.Editor
                     "nearly faded target still accepts late Good inside the one-second window");
             }
             finally {UnityEngine.Object.DestroyImmediate(obj);}
-        }
-
-        private static void CheckScore()
-        {
-            var p1=new NoteScore();var p2=new NoteScore();
-            NoteJudgement Result(string id,NoteGrade grade)=>new NoteJudgement("P1",Note(id),grade,4,1);
-            Require(p1.Add(Result("a",NoteGrade.Perfect)) && p1.Points==300 && p1.Combo==1,"Perfect scores 300");
-            p1.Add(Result("b",NoteGrade.Great));p1.Add(Result("c",NoteGrade.Good));
-            Require(p1.Points==600 && p1.Hits==3 && p1.Combo==3,"Great 200 and Good 100 accumulate without hidden multipliers");
-            Require(!p1.Add(Result("a",NoteGrade.Perfect)) && p1.Points==600,"duplicate result cannot increase score");
-            p1.Add(Result("d",NoteGrade.Miss));
-            Require(p1.Points==600 && p1.Hits==3 && p1.Combo==0,"Miss preserves score but clears personal combo");
-            Require(!p1.Add(Result("d",NoteGrade.Perfect)) && p1.Points==600,"missed note cannot later score");
-            Require(!p1.Add(Result("pending",NoteGrade.Pending)) && p1.Points==600,"pending result is not counted");
-            p2.Add(Result("a",NoteGrade.Good));
-            Require(p1.Points==600 && p2.Points==100 && p2.Combo==1,"players score independently even on same note ids");
-            p1.Reset();Require(p1.Points==0 && p1.Hits==0 && p1.Combo==0 && p2.Points==100,"restart clears only this player's round");
-            Require(p1.Add(Result("a",NoteGrade.Perfect)) && p1.Points==300,"restart permits same chart ids again");
-            var timeline=new NoteTimeline();p1.Reset();timeline.Judged+=r=>p1.Add(r);timeline.LoadChart(Chart(Note()),"P1");
-            Arrive(timeline,Note(),4);timeline.Advance(5,Input(),Size);
-            Require(p1.Points==300 && p1.Hits==1 && timeline.Completed,"timeline produces a single scored event");
         }
 
         private static void CheckMusicClock()

@@ -1,27 +1,48 @@
 const player=new URLSearchParams(location.search).get('player')||'P1';
 const $=id=>document.getElementById(id);
 const token=new URLSearchParams(location.search).get('token');
-const clientId=crypto.randomUUID(); // Stable for this page, including automatic reconnects.
+let clientId; // Assigned on first use and kept for page-level reconnects.
 let ws,active=false,last=null,lastSample=0,lastSent=0,seq=0,calibration=0,session;
 let peer,channel,lastDirectPong=0;
 let castSequence=0,castAt=-Infinity;
+const pendingCasts=new Map();
+let hitVisibleUntil=-Infinity;
 let motionSample=null,motionPermission=false;
 let wanted=false,retryTimer=null,retries=0,attemptStarted=0,openedAt=0;
 const MAX_RETRIES=3,CONNECT_TIMEOUT=20000;
 // Presentation state is separate from transport and pose sampling.
 let uiStage='idle',uiProblem='',hadDirect=false,permissionPending=false,uiNotice='',noticeUntil=0,lastUiUpdate=-Infinity;
+let screen='setup',presentedStage='idle',detailsReturn='setup';
+const screens=['setup','game','settings','calibration','details','pause'];
+function showScreen(next){
+  screen=next;
+  for(const name of screens)$(name+'-screen').hidden=name!==next;
+  $('cast').disabled=next!=='game'||presentedStage!=='connected';
+}
 const stateTitles={idle:'等待授权',authorizing:'等待授权',connecting:'正在连接',connected:'动作已连接',disconnected:'连接已中断',paused:'连接已暂停',denied:'权限未开启'};
 function present(stage,detail){
+  const previous=presentedStage;presentedStage=stage;
   const card=$('state-card');if(card)card.dataset.state=stage;
   if($('status').textContent!==stateTitles[stage])$('status').textContent=stateTitles[stage];
   if($('status-hint').textContent!==detail)$('status-hint').textContent=detail;
   $('start').hidden=stage==='connected';$('start').disabled=permissionPending;
-  $('start').textContent=stage==='authorizing'?'请完成权限授权':stage==='idle'||stage==='denied'?'启用传感器并连接':stage==='paused'?'恢复连接':'重新连接';
+  $('start-label').textContent=stage==='authorizing'?'请完成权限授权':stage==='idle'||stage==='denied'?'启用传感器并连接':stage==='paused'?'恢复连接':'重新连接';
   $('calibrate').disabled=!(active&&directReady()&&last&&seq>0);
-  if($('cast'))$('cast').disabled=stage!=='connected';
-  $('calibrate').className=stage==='connected'?'primary':'';
+  $('calibration-again').disabled=$('calibrate').disabled;
+  $('cast').disabled=stage!=='connected'||screen!=='game';
+  const hit=stage==='connected'&&performance.now()<hitVisibleUntil;
+  $('cast').dataset.hit=String(hit);
+  $('cast-main').textContent=hit?'命中':'释放';
+  $('cast-feedback').textContent=hit?'施法命中':'';
   $('stop').disabled=!wanted&&!active&&!ws;
   $('setup-guide').hidden=stage==='connected';
+  $('game-status').textContent=player+' · '+stateTitles[stage];
+  $('settings-status').textContent=player+' · '+stateTitles[stage];
+  $('details-status').textContent=player+' · '+stateTitles[stage];
+  $('game-warning').hidden=stage==='connected';
+  $('game-warning-text').textContent=detail;
+  $('game-reconnect').disabled=permissionPending;
+  if(stage==='connected'&&previous!=='connected'&&screen==='setup')showScreen('game');
 }
 function refreshConnection(){
   if(permissionPending){present('authorizing','请在浏览器弹窗中允许动作与方向访问。');return;}
@@ -37,14 +58,38 @@ function refreshConnection(){
     present('connecting',directReady()?'等待传感器数据，请保持手机控制页在前台。':'正在建立手机与电脑的动作连接，请稍候。等待较久时可展开连接详情。');
   }
 }
+function newConnectionId(){
+  const crypto=globalThis.crypto;
+  if(typeof crypto?.randomUUID==='function')return crypto.randomUUID();
+  if(typeof crypto?.getRandomValues!=='function')throw Error('此浏览器无法生成安全连接标识，请用 Safari 或 Chrome 重新扫码。');
+  const bytes=crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes,byte=>byte.toString(16).padStart(2,'0')).join('');
+}
 function permissionFor(api){
   if(!api)return Promise.resolve('unavailable');
-  try{return typeof api.requestPermission==='function'?Promise.resolve(api.requestPermission()):Promise.resolve('granted');}
+  if(typeof api.requestPermission!=='function')return Promise.resolve('granted');
+  try{return Promise.resolve(api.requestPermission()).catch(()=>'denied');}
   catch{return Promise.resolve('denied');}
 }
 function directReady(){return channel?.readyState==='open'&&performance.now()-lastDirectPong<1500;}
-function closeTransport(){
+function clearCastFeedback(){
   castAt=-Infinity;
+  pendingCasts.clear();
+  hitVisibleUntil=-Infinity;
+}
+function confirmCast(message){
+  if(message?.type!=='cast-hit'||!active||document.hidden||!directReady())return;
+  const pressedAt=pendingCasts.get(message.castSequence);
+  if(pressedAt===undefined)return;
+  pendingCasts.delete(message.castSequence);
+  const now=performance.now();
+  if(now-pressedAt>650)return;
+  hitVisibleUntil=now+320;
+  refreshConnection();
+  globalThis.navigator?.vibrate?.(30);
+}
+function closeTransport(){
+  clearCastFeedback();
   clearTimeout(retryTimer);retryTimer=null;
   // Invalidate callbacks before close(): old async offers/answers must not affect a new attempt.
   const oldSocket=ws,oldPeer=peer;ws=null;peer=null;channel=null;active=false;
@@ -73,6 +118,11 @@ async function negotiate(socket){
   if(typeof RTCPeerConnection==='undefined'){uiProblem='浏览器不支持动作连接，请换用支持 WebRTC 的浏览器。';refreshConnection();return;}
   const pc=new RTCPeerConnection({iceServers:[]});peer=pc;
   const dc=pc.createDataChannel('pose',{ordered:false,maxRetransmits:0});channel=dc;
+  const feedback=pc.createDataChannel('judgements',{ordered:false});
+  feedback.onmessage=e=>{
+    if(peer!==pc)return;
+    try{confirmCast(JSON.parse(e.data));}catch{}
+  };
   const pending=[];let offerSent=false;
   function signal(candidate){
     if(peer!==pc||ws!==socket||socket.readyState!==WebSocket.OPEN)return;
@@ -96,7 +146,14 @@ async function negotiate(socket){
   dc.addEventListener?.('open',reportRTC);dc.addEventListener?.('close',reportRTC);
   dc.onopen=()=>{if(peer===pc){openedAt=performance.now();lastDirectPong=-Infinity;dc.send(JSON.stringify({type:'ping',sent:performance.now()}));}};
   dc.onclose=()=>{if(peer===pc)retryConnection('动作通道已中断');};
-  dc.onmessage=e=>{if(peer!==pc)return;try{pong(JSON.parse(e.data),true);}catch{}};
+  dc.onmessage=e=>{
+    if(peer!==pc)return;
+    try{
+      const message=JSON.parse(e.data);
+      if(message.type==='cast-hit')confirmCast(message);
+      else pong(message,true);
+    }catch{}
+  };
   try{
     await pc.setLocalDescription(await pc.createOffer());
     if(peer!==pc||ws!==socket||socket.readyState!==WebSocket.OPEN)return;
@@ -138,23 +195,44 @@ $('start').onclick=async()=>{
   stop('', 'authorizing');
   permissionPending=true;refreshConnection();
   try{
-    if(!isSecureContext)throw Error('请通过电脑上的 HTTPS 二维码打开控制页');
+    if(!globalThis.isSecureContext)throw Error('传感器需要安全连接，请用手机浏览器扫描电脑配对页上的 HTTPS 二维码。');
     if(typeof DeviceOrientationEvent==='undefined')throw Error('此设备未提供方向传感器，请使用 iPhone Safari 或安卓 Chrome');
+    if(!clientId)clientId=newConnectionId();
+    session=newConnectionId();
     // Invoke both permission requests in the button gesture before awaiting either (iOS).
-    const [orientation,movement]=await Promise.allSettled([
+    const [orientation,movement]=await Promise.all([
       permissionFor(DeviceOrientationEvent),
       permissionFor(typeof DeviceMotionEvent==='undefined'?null:DeviceMotionEvent)
     ]);
-    if(orientation.status!=='fulfilled'||orientation.value!=='granted')throw Error('方向权限未允许');
-    motionPermission=movement.status==='fulfilled'&&movement.value==='granted';
-    last=null;motionSample=null;seq=0;lastSent=-Infinity;session=crypto.randomUUID();lastSample=performance.now();
+    if(orientation!=='granted')throw Error('方向权限未开启。请允许浏览器访问动作与方向，然后重新连接。');
+    motionPermission=movement==='granted';
+    last=null;motionSample=null;seq=0;lastSent=-Infinity;lastSample=performance.now();
     wanted=true;retries=0;
     if(document.hidden){uiStage='paused';uiProblem='返回本页后自动恢复连接。';}else connect();
-  }catch(e){uiStage=e.message.includes('权限')?'denied':'disconnected';uiProblem=e.message;}
+  }catch(e){
+    const message=e?.message||'连接未能启动，请重新扫码后再试。';
+    stop(message,message.includes('权限')?'denied':'disconnected');
+  }
   finally{permissionPending=false;refreshConnection();}
 };
-$('calibrate').onclick=()=>{if(!active||!last)return;calibration++;motionSample=null;castAt=-Infinity;uiNotice='已请求校准，请保持当前姿态片刻。';noticeUntil=performance.now()+2500;refreshConnection();};
-$('stop').onclick=()=>stop('准备好后，点击恢复连接。');
+function calibrate(){
+  if(!active||!directReady()||!last||seq===0)return;
+  calibration++;motionSample=null;clearCastFeedback();uiNotice='已请求校准，请保持当前姿态片刻。';noticeUntil=performance.now()+2500;
+  showScreen('calibration');refreshConnection();
+}
+$('calibrate').onclick=calibrate;
+$('calibration-again').onclick=calibrate;
+$('open-settings').onclick=()=>showScreen('settings');
+$('back-game').onclick=()=>showScreen('game');
+$('calibration-back').onclick=()=>showScreen('settings');
+$('calibration-game').onclick=()=>showScreen('game');
+$('setup-details').onclick=()=>{detailsReturn='setup';showScreen('details');};
+$('open-details').onclick=()=>{detailsReturn='settings';showScreen('details');};
+$('details-back').onclick=()=>showScreen(detailsReturn==='setup'&&presentedStage==='connected'?'game':detailsReturn);
+$('open-pause').onclick=()=>showScreen('pause');
+$('pause-back').onclick=$('pause-cancel').onclick=()=>showScreen('settings');
+$('game-reconnect').onclick=()=>$('start').onclick();
+$('stop').onclick=()=>{stop('准备好后，点击恢复连接。');showScreen('setup');};
 window.addEventListener('deviceorientation',event=>{
   if(!active||![event.alpha,event.beta,event.gamma].every(Number.isFinite))return;
   last={alpha:event.alpha,beta:event.beta,gamma:event.gamma};lastSample=performance.now();
@@ -167,9 +245,12 @@ window.addEventListener('devicemotion',event=>{
   motionSample=a&&[a.x,a.y,a.z].every(Number.isFinite)?{ax:a.x,ay:a.y,az:a.z,time:performance.now()}:null;
   sendPose();
 });
-if($('cast'))$('cast').onclick=()=>{
-  if(!active||!directReady()||document.hidden||!last)return;
-  castSequence++;castAt=performance.now();sendPose(true);
+$('cast').onclick=()=>{
+  if(screen!=='game'||presentedStage!=='connected'||!active||!directReady()||document.hidden||!last)return;
+  castSequence++;castAt=performance.now();
+  if(pendingCasts.size>=8)pendingCasts.delete(pendingCasts.keys().next().value);
+  pendingCasts.set(castSequence,castAt);
+  sendPose(true);
 };
 function sendPose(force=false){
   const now=performance.now();

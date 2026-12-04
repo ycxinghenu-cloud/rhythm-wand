@@ -1,4 +1,4 @@
-function Get-WandLanAddress([string]$RequestedAddress) {
+﻿function Get-WandLanAddress([string]$RequestedAddress) {
     $physical = @(Get-NetAdapter -Physical | Where-Object Status -eq 'Up' | Select-Object -ExpandProperty ifIndex)
     $candidates = @(Get-NetIPConfiguration | Where-Object {
         $_.InterfaceIndex -in $physical -and $_.IPv4DefaultGateway -and $_.IPv4Address
@@ -51,7 +51,7 @@ function Get-WandUnityEditor {
 function Get-WandTunnel {
     if ($env:WAND_CLOUDFLARED) {
         if (-not (Test-Path -LiteralPath $env:WAND_CLOUDFLARED -PathType Leaf)) { throw 'WAND_CLOUDFLARED must point to an existing cloudflared.exe.' }
-        return $env:WAND_CLOUDFLARED
+        return (Get-Item -LiteralPath $env:WAND_CLOUDFLARED).FullName
     }
     $localTool = Join-Path $PSScriptRoot 'bin\cloudflared.exe'
     if (Test-Path -LiteralPath $localTool -PathType Leaf) { return $localTool }
@@ -60,13 +60,85 @@ function Get-WandTunnel {
     throw 'cloudflared.exe missing. Download the official Windows amd64 build into browser/bin/cloudflared.exe. See README.md.'
 }
 
-function Get-WandTunnelAddress([string]$LogText) {
-    # Quick Tunnel prints its public URL in a boxed success message.
-    # Never extract URLs from errors such as https://api.trycloudflare.com/tunnel.
-    foreach ($line in ($LogText -split '\r?\n')) {
-        if ($line -match '\|\s*(https://(?!api\.)[a-z0-9-]+\.trycloudflare\.com)\s*\|') {
-            return $Matches[1]
+function Enter-WandServiceLock {
+    # All project copies share these ports. Serialize starts and stops per Windows session.
+    $lock = New-Object System.Threading.Mutex($false, 'Local\RhythmWand.Browser.8766')
+    try {
+        try { $acquired = $lock.WaitOne(120000) }
+        catch [System.Threading.AbandonedMutexException] { $acquired = $true }
+        if (-not $acquired) { throw '另一项试玩启动或停止操作仍在执行，请稍后再试。' }
+        return $lock
+    } catch { $lock.Dispose(); throw }
+}
+
+function Get-WandRecordedHelpers([string]$BrowserDir) {
+    $recordPath = Join-Path $BrowserDir 'runtime\processes.json'
+    if (-not (Test-Path -LiteralPath $recordPath)) { return }
+    $relayPath = Join-Path $BrowserDir 'relay.py'
+    $records = @(Get-Content -LiteralPath $recordPath -Raw -Encoding UTF8 | ConvertFrom-Json)
+    $legacy = @()
+    $legacyLauncher = $null
+    foreach ($record in $records) {
+        $proc = Get-Process -Id $record.Id -ErrorAction SilentlyContinue
+        if (-not $proc -or $proc.Path -ne $record.Path -or
+            $proc.StartTime.ToUniversalTime().Ticks -ne ([datetime]$record.StartTime).ToUniversalTime().Ticks) { continue }
+        if ($record.RelayScript) {
+            # A copied runtime directory can point to a still-running process in the original project.
+            if ($record.RelayScript -eq $relayPath) {
+                [pscustomobject]@{ Process=$proc; Role='relay'; Record=$record }
+            }
+            continue
+        }
+        # Old records have no project path. Verify the live command before migrating them.
+        $details = Get-CimInstance Win32_Process -Filter "ProcessId=$($proc.Id)" -ErrorAction SilentlyContinue
+        if ($details.CommandLine -match ('(?:^|\s)"?' + [regex]::Escape($relayPath) + '"?(?=\s|$)')) {
+            $legacyLauncher = $details.ParentProcessId
+            [pscustomobject]@{ Process=$proc; Role='relay'; Record=$record }
+        }
+        elseif ($details.CommandLine -match '\btunnel\s+--url\s+"?http://127\.0\.0\.1:8766"?(?=\s|$)') {
+            $legacy += [pscustomobject]@{ Process=$proc; Role='tunnel'; Record=$record; Parent=$details.ParentProcessId }
         }
     }
-    return $null
+    foreach ($helper in $legacy) {
+        if ($helper.Process.Path -eq (Join-Path $BrowserDir 'bin\cloudflared.exe') -or
+            ($legacyLauncher -and $helper.Parent -eq $legacyLauncher)) { $helper }
+    }
+}
+
+function Test-WandRelayReady($Helper, [string]$LanAddress, [string]$Mode, [string]$Protocol, [string]$TunnelExe) {
+    if (-not $Helper -or $Helper.Role -ne 'relay' -or $Helper.Process.HasExited -or
+        -not $Helper.Record.RelayScript -or [string]$Helper.Record.TunnelExe -ne $TunnelExe) { return $false }
+    try {
+        $info = Invoke-RestMethod 'http://127.0.0.1:8766/info' -MaximumRedirection 0 -TimeoutSec 1 -ErrorAction Stop
+        return ($info.relayPid -eq $Helper.Process.Id -and $info.lanAddress -eq $LanAddress -and
+                $info.tunnel.mode -eq $Mode -and ($Mode -eq 'off' -or $info.tunnel.protocol -eq $Protocol))
+    } catch { return $false }
+}
+
+function Stop-WandRecordedHelpers([string]$BrowserDir) {
+    $helpers = @(Get-WandRecordedHelpers $BrowserDir)
+    foreach ($helper in $helpers) {
+        $proc = $helper.Process
+        if ($proc.HasExited) { continue }
+        if ($helper.Role -eq 'relay' -and $helper.Record.RelayScript) {
+            $keyPath = Join-Path $BrowserDir 'runtime\relay-stop.key'
+            $listener = Get-NetTCPConnection -LocalPort 8766 -State Listen -ErrorAction SilentlyContinue
+            if ($proc.Id -in @($listener.OwningProcess) -and (Test-Path -LiteralPath $keyPath)) {
+                try {
+                    $key = (Get-Content -LiteralPath $keyPath -Raw).Trim()
+                    $null = Invoke-RestMethod 'http://127.0.0.1:8766/runtime/stop' -Method Post -Headers @{'X-Wand-Stop-Key'=$key} -TimeoutSec 2 -MaximumRedirection 0 -ErrorAction Stop
+                    $null = $proc.WaitForExit(6000)
+                } catch { Write-Verbose 'Relay did not acknowledge graceful shutdown.' }
+            }
+        }
+        if (-not $proc.HasExited) {
+            # The new relay owns cloudflared in a Windows kill-on-close job; old tunnels have separate records.
+            try { $proc.Kill() } catch { if (-not $proc.HasExited) { throw } }
+            if (-not $proc.WaitForExit(5000)) { throw "未能停止本项目的连接进程 $($proc.Id)。" }
+        }
+        Write-Output "已停止本项目的连接进程 $($proc.Id)。"
+    }
+    if ($helpers.Count -gt 0) {
+        Remove-Item -LiteralPath (Join-Path $BrowserDir 'runtime\processes.json')
+    }
 }

@@ -63,6 +63,22 @@ namespace MusicGame.MotionDemo
         public bool IsFresh(PlayerMotionSample sample, float timeoutSeconds = 0.5f) =>
             sample != null && sample.Connected && Time.realtimeSinceStartup - sample.LastReceivedRealtime <= timeoutSeconds;
 
+        public void SendCastHit(MotionPacket press)
+        {
+            var hit = new MotionPacket {
+                type = "cast-hit", playerId = press.playerId, streamId = press.streamId, eventId = press.eventId
+            };
+            SendToRelay(press.ackPort, hit);
+        }
+
+        private void SendToRelay(int relayPort, MotionPacket message)
+        {
+            if (relayPort <= 1024 || relayPort > 65535) return;
+            var bytes = Encoding.UTF8.GetBytes(JsonUtility.ToJson(message));
+            try { client?.Send(bytes, bytes.Length, new IPEndPoint(IPAddress.Loopback, relayPort)); }
+            catch (SocketException) { }
+        }
+
         private bool AcceptRoom(string roomId)
         {
             if (string.IsNullOrWhiteSpace(roomId)) return false;
@@ -110,9 +126,7 @@ namespace MusicGame.MotionDemo
             {
                 ackTimes[packet.playerId] = Time.realtimeSinceStartup;
                 var ack = new MotionPacket { type="browser-ack", playerId=packet.playerId, streamId=packet.streamId, seq=packet.seq };
-                var bytes=Encoding.UTF8.GetBytes(JsonUtility.ToJson(ack));
-                try { client?.Send(bytes, bytes.Length, new IPEndPoint(IPAddress.Loopback, packet.ackPort)); }
-                catch (SocketException) { }
+                SendToRelay(packet.ackPort, ack);
             }
             var elapsed = Time.realtimeSinceStartup - sample.RateWindowStart;
             if (elapsed >= 1f)

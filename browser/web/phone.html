@@ -3,65 +3,165 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0e1420">
+  <meta name="theme-color" content="#160e27">
   <title>律动魔杖 · 手机控制器</title>
   <style>
-    :root{color-scheme:dark;--bg:#0e1420;--card:#172231;--line:#2b3b4c;--text:#eff7ff;--muted:#a0b3c6;--accent:#64e3d4;--warm:#ffc078}
+    :root{color-scheme:dark;--gold:#e5c47d;--text:#fff0c7;--muted:#d0bdd8}
     *{box-sizing:border-box}
-    body{margin:0;background:radial-gradient(ellipse at 85% 0,#18383c 0,transparent 45%),var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Microsoft YaHei",sans-serif;min-height:100svh}
-    main{max-width:520px;margin:auto;padding:32px 22px max(28px,env(safe-area-inset-bottom))}
-    header{margin-bottom:24px}.eyebrow{font-size:13px;color:var(--accent);letter-spacing:2px;margin:0 0 5px}
-    h1{font-size:32px;line-height:1.3;letter-spacing:2px;margin:0 0 6px}p{margin:0}header>p:last-child{color:var(--muted);font-size:15px}
-    .card{padding:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;margin:16px 0}
-    .status-top{display:flex;align-items:center;gap:10px;font-weight:650;font-size:20px}
-    .dot{width:9px;height:9px;border-radius:50%;background:var(--warm);flex:none;box-shadow:0 0 16px #ffc07833}
-    #state-card[data-state="connected"] .dot{background:var(--accent);box-shadow:0 0 16px #64e3d455}
-    #state-card[data-state="disconnected"] .dot,#state-card[data-state="denied"] .dot{background:#ff9b92}
-    #state-card[data-state="connecting"] .dot,#state-card[data-state="authorizing"] .dot{animation:breathe 1.5s ease-in-out infinite}
-    #status-hint{color:var(--muted);font-size:15px;line-height:1.75;margin-top:9px}
-    .steps{display:flex;gap:8px;justify-content:space-between;list-style:none;padding:0;margin:0 0 12px;color:#d9e7f4;font-size:14px}
-    .steps span{color:var(--accent);margin-right:5px}.guide{font-size:15px;color:var(--muted)}
-    button{width:100%;min-height:54px;border:1px solid var(--line);border-radius:14px;font-family:inherit;font-size:17px;font-weight:600;line-height:1.4;color:var(--text);background:#213246;padding:14px 16px;cursor:pointer;margin:6px 0;touch-action:manipulation}
-    button.primary{background:var(--accent);color:#102a2c;border-color:var(--accent)}button:active{transform:translateY(1px)}button:disabled{opacity:.4;cursor:default;transform:none}
-    button:focus-visible,summary:focus-visible{outline:3px solid #b5fff3;outline-offset:4px}
-    #stop{background:transparent;color:var(--muted)}.holding{color:var(--muted);font-size:14px;text-align:center;margin:10px 8px 0}
-    details{border-top:1px solid var(--line);margin-top:24px;padding-top:16px;color:var(--muted);font-size:13px}
-    summary{cursor:pointer;font-size:15px;color:#c8d8e7;padding:7px 0}details p{margin:10px 0;overflow-wrap:anywhere}#readings{font-family:ui-monospace,monospace;white-space:pre-line}
-    footer{text-align:center;font-size:13px;color:var(--muted);margin-top:28px}[hidden]{display:none!important}
-    @keyframes breathe{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){.dot{animation:none!important}}
-    @media(max-width:360px){main{padding:24px 16px}.card{padding:16px}.steps{font-size:12px;gap:4px}}
+    [hidden]{display:none!important}
+    body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 75% 30%,#50346388,transparent 50%),linear-gradient(150deg,#241531,#160e23 52%,#291735);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Microsoft YaHei",sans-serif}
+    main{position:relative;max-width:520px;min-height:100svh;margin:auto;padding:max(20px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
+    main::before{content:"";position:absolute;inset:8px;border:1px solid #d8b56c88;border-radius:4px 18px;box-shadow:inset 0 0 0 4px #160c2580,inset 0 0 0 5px #d8b56c36,0 0 22px #a855c42c;pointer-events:none}
+    .screen{position:relative}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#f5dc9d;font-size:13px}
+    .topbar>span{min-width:0}
+    .logo{display:block;width:min(100%,360px);height:auto;margin:22px auto 0}
+    .subtitle{text-align:center;color:#e3cda9;letter-spacing:2px;font:16px/1.6 "STKaiti","KaiTi",serif}
+    .divider{text-align:center;color:#efd089;margin:14px 0}
+    .card{position:relative;padding:16px;margin:12px 0;border:1px solid #e1bc7299;border-radius:4px 16px;background:radial-gradient(ellipse at 85% 15%,#8053a74d,transparent 58%),linear-gradient(130deg,#342043ed,#160f24f2);box-shadow:inset 0 0 0 4px #0f0b1888,inset 0 0 0 5px #d8b56c33,0 0 18px #aa60dc20}
+    .card::before,.card::after{content:"❧";position:absolute;color:#dfbd78aa;font:20px Georgia,serif;pointer-events:none}
+    .card::before{top:3px;right:9px}.card::after{bottom:3px;left:9px;transform:rotate(180deg)}
+    .card strong,.status-top{color:#f5dcaa;font-size:18px;font-weight:650}
+    .hint,.card p{color:var(--muted);font-size:14px;line-height:1.75}
+    .card p{margin:8px 0 0}
+    #retry-load{display:inline-block;padding:8px 0;color:var(--gold)}
+    .steps{padding:0;margin:8px 0 0;list-style:none;color:var(--muted);font-size:14px}
+    .steps span{color:var(--gold);margin-right:12px}
+    button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    button:focus-visible,summary:focus-visible{outline:2px solid #ffe4a1;outline-offset:4px}
+    button:disabled{opacity:.45;cursor:default}
+    .mini{min-height:44px;padding:8px 14px;border:1px solid #caaa69;border-radius:4px 12px;color:var(--text);background:#1e122ae8}
+    .art-button{position:relative;display:block;width:100%;min-height:76px;padding:0;border:0;background:transparent url("/phone-assets/mode-buttons.webp") center 13.2013% / 100% 226.25% no-repeat;color:var(--text)}
+    .art-button .button-label{position:absolute;top:26%;bottom:22%;left:24%;right:8%;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 50% 70%,#694082,#261630 70%);font-family:"STKaiti","KaiTi",serif;font-size:18px;letter-spacing:2px;text-shadow:0 0 8px #f4c778}
+    .art-button:active:not(:disabled){background-image:url("/phone-assets/mode-buttons-hover.webp");transform:scale(.98)}
+    .art-button small{color:#d6c3d4;font:12px/1.4 system-ui,sans-serif;letter-spacing:0;text-shadow:none}
+    .secondary{display:block;width:100%;min-height:48px;margin:10px 0;border:1px solid #9c80b2;border-radius:4px 12px;color:var(--text);background:#24182e}
+    .foot{text-align:center;color:var(--muted);font-size:12px;margin:12px 0}
+    .game-screen{min-height:calc(100svh - max(20px,env(safe-area-inset-top)) - max(24px,env(safe-area-inset-bottom)));display:flex;flex-direction:column}
+    .game-title{text-align:center;color:#e8cf9d;font:12px Georgia,serif;letter-spacing:3px;margin:24px 0 0}
+    .game-area{flex:1;min-height:280px;display:flex;align-items:center;justify-content:center;padding-top:min(12svh,85px)}
+    .ring{position:relative;width:min(66vw,242px);aspect-ratio:1;border:1px solid #eac87ab5;border-radius:50%;box-shadow:0 0 0 8px #d8b56c18,0 0 0 9px #e4c27a70,0 0 35px #ae68e853;display:grid;place-items:center}
+    .ring::before{content:"✦";position:absolute;top:-20px;color:#ffdf92;font-size:25px;text-shadow:0 0 14px #f8c46b;pointer-events:none}
+    .ring-art{position:absolute;inset:-9%;width:118%;height:118%;pointer-events:none;fill:none;stroke:#e9c47d;opacity:.72}
+    #cast{position:relative;width:76%;height:76%;border-radius:50%;border:2px solid #f4d18c;background:linear-gradient(#22142a44,#170e2488),url("/phone-assets/mode-buttons-hover.webp") 12% 25% / 760% auto no-repeat;box-shadow:inset 0 0 0 7px #190e25,inset 0 0 0 8px #d1a96b99,0 0 24px #a76ce94d;color:var(--text);transition:transform .1s,box-shadow .1s,filter .1s}
+    #cast:active:not(:disabled){transform:scale(.93);filter:brightness(1.35);box-shadow:inset 0 0 0 7px #190e25,inset 0 0 0 9px #ffe4a1,0 0 38px #f3c878cc}
+    #cast[data-hit="true"]{filter:brightness(1.4);box-shadow:inset 0 0 0 7px #190e25,inset 0 0 0 9px #ffe4a1,0 0 38px #f3c878dd}
+    #cast strong{display:block;font:38px "STKaiti","KaiTi",serif;letter-spacing:8px;text-shadow:0 0 15px #f8c76d}
+    #cast span{font:12px Georgia,serif;letter-spacing:5px;color:#e6c690}
+    #game-warning{margin:12px 0 0;padding:12px;border:1px solid #e6a581;border-radius:4px 12px;background:#35202a;color:#ffe4d8;font-size:14px}
+    #game-warning p{margin:0 0 8px}
+    #game-warning button{width:100%}
+    details{border-top:1px solid #d8b56c55;margin-top:16px;padding-top:12px;color:var(--muted)}
+    summary{cursor:pointer;color:var(--text);padding:8px 0}
+    details p{overflow-wrap:anywhere}
+    #readings{font-family:ui-monospace,monospace;white-space:pre-line}
+    @media(max-width:360px){main{padding-left:16px;padding-right:16px}.art-button .button-label{font-size:16px}.art-button small{font-size:11px}}
+    @media(max-height:600px){.game-title{margin-top:8px}.game-area{min-height:200px;padding-top:30px}.ring{width:min(52vw,210px)}}
+    @media(prefers-reduced-motion:reduce){#cast{transition:none}}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   </style>
 </head>
 <body>
 <main>
-  <header><p class="eyebrow" id="player-label">手机体感控制器</p><h1>律动魔杖</h1><p>握住手机，让魔杖随你而动</p></header>
-  <section class="card" id="state-card" data-state="idle" aria-live="polite" aria-atomic="true">
-    <div class="status-top"><span class="dot" aria-hidden="true"></span><p id="status">等待授权</p></div>
-    <p id="status-hint">点击下方按钮，允许浏览器使用动作与方向传感器。</p>
+  <section class="screen" id="setup-screen" aria-label="连接魔杖">
+    <div class="topbar"><span id="player-label">手机体感控制器</span></div>
+    <img class="logo" src="/phone-assets/logo.webp" width="720" height="240" alt="律动魔杖">
+    <p class="subtitle">握住手机，让魔法随你而动</p>
+    <div class="divider" aria-hidden="true">──── ✧ ────</div>
+    <div class="card" id="state-card" data-state="loading" aria-live="polite" aria-atomic="true">
+      <div class="status-top" id="status">正在加载控制器</div>
+      <p id="status-hint">加载完成后即可启用手机传感器。</p>
+      <noscript>请在浏览器中启用 JavaScript，然后重新加载。</noscript>
+      <a id="retry-load" href="">重新加载控制页</a>
+    </div>
+    <div class="card" id="setup-guide">
+      <strong>连接准备</strong>
+      <ol class="steps"><li><span>01</span>电脑与手机连接同一网络</li><li><span>02</span>启用传感器</li><li><span>03</span>竖屏握持，顶部朝上，屏幕朝自己</li></ol>
+    </div>
+    <button class="art-button" id="start" disabled><span class="button-label" id="start-label">正在加载控制器…</span></button>
+    <button class="secondary" id="setup-details">连接详情</button>
+    <p class="foot">以旋律为咒，以魔杖为声</p>
   </section>
-  <section class="card" id="setup-guide" aria-label="连接步骤">
-    <ol class="steps"><li><span>01</span>扫码</li><li><span>02</span>启用传感器</li><li><span>03</span>校准</li></ol>
-    <p class="guide">电脑和手机先连接同一 Wi-Fi 或热点。竖屏握持，手机顶部朝上、屏幕朝自己；启用后保持静止片刻。</p>
+
+  <section class="screen game-screen" id="game-screen" aria-label="游戏控制" hidden>
+    <div class="topbar"><span id="game-status" aria-live="polite">动作已连接</span><button class="mini" id="open-settings">⚙ 设置</button></div>
+    <p class="game-title">RHYTHM WAND</p>
+    <div id="game-warning" role="status" hidden><p id="game-warning-text"></p><button class="mini" id="game-reconnect">重新连接</button></div>
+    <div class="game-area"><div class="ring">
+      <svg class="ring-art" viewBox="0 0 300 300" aria-hidden="true">
+        <circle cx="150" cy="150" r="143" stroke-width="1" stroke-dasharray="2 7"/>
+        <circle cx="150" cy="150" r="130" stroke-width="1"/>
+        <path d="M150 14 286 150 150 286 14 150Z M54 54H246V246H54Z" stroke-width=".8" opacity=".55"/>
+        <path d="M31 99 Q42 69 72 56 Q91 50 86 66 Q81 76 72 69 Q68 63 76 62 M269 99 Q258 69 228 56 Q209 50 214 66 Q219 76 228 69 Q232 63 224 62 M31 201 Q42 231 72 244 Q91 250 86 234 Q81 224 72 231 Q68 237 76 238 M269 201 Q258 231 228 244 Q209 250 214 234 Q219 224 228 231 Q232 237 224 238" stroke-width="1.5"/>
+        <path d="M150 4V20 M150 280V296 M4 150H20 M280 150H296" stroke-width="2"/>
+      </svg>
+      <button id="cast" disabled><strong id="cast-main">释放</strong><span>NOTE</span></button>
+    </div></div>
+    <span class="sr-only" id="cast-feedback" aria-live="polite"></span>
+    <p class="foot">粉色光圈内 · 按节拍点击释放</p>
   </section>
-  <section aria-label="控制操作">
-    <button class="primary" id="start">启用传感器并连接</button>
-    <button id="cast" class="primary" disabled style="min-height:90px;font-size:26px;touch-action:manipulation">释放 · NOTE</button>
-<p>粉色 CAST 光圈：杖尖进入目标后，按节拍点释放。普通光圈无需点击。</p>
-<button id="calibrate" disabled>重新校准</button>
-    <button id="stop" disabled>暂停连接</button>
-    <p class="holding">姿态不舒服时，握稳手机后重新校准。</p>
+
+  <section class="screen" id="settings-screen" aria-label="魔杖设置" hidden>
+    <div class="topbar"><span id="settings-status">动作已连接</span><button class="mini" id="back-game">返回游戏</button></div>
+    <img class="logo" src="/phone-assets/logo.webp" width="720" height="240" alt="律动魔杖"><p class="subtitle">魔杖设置</p>
+    <div class="divider" aria-hidden="true">──── ✧ ────</div>
+    <button class="art-button" id="calibrate" disabled><span class="button-label">重新校准<small>握稳手机，重置姿态</small></span></button>
+    <button class="art-button" id="open-details"><span class="button-label">连接详情<small>查看传感器与网络状态</small></span></button>
+    <button class="art-button" id="open-pause"><span class="button-label">暂停连接<small>暂停手机动作传输</small></span></button>
+    <p class="foot">设置期间不触发释放</p>
   </section>
-  <details id="connection-details">
-    <summary>连接详情</summary>
-    <p id="transport">动作通过局域网直连，网页加载与连接协商需要互联网。</p>
-    <p id="network">尚无局域网往返数据</p>
-    <p id="diagnostics">连接诊断：尚未启用</p>
-    <p id="readings">等待传感器数据</p>
-    <p>连接失败时，确认电脑连接了当前手机热点，连接服务与防火墙设置已就绪。动作不会改走公网。</p>
-    <p>显示的网络往返时间不等于完整动作到画面的延迟。位移是有限范围的游戏效果，不对应现实距离。</p>
-  </details>
-  <footer>保持本页在前台 · 握稳手机 · 留出活动空间</footer>
+
+  <section class="screen" id="calibration-screen" aria-label="重新校准" hidden>
+    <div class="topbar"><span>重新校准</span><button class="mini" id="calibration-back">返回设置</button></div>
+    <img class="logo" src="/phone-assets/logo.webp" width="720" height="240" alt="律动魔杖"><p class="subtitle">重新校准</p>
+    <div class="divider" aria-hidden="true">──── ✧ ────</div>
+    <div class="card" role="status"><strong>已请求校准</strong><p>请保持当前姿态片刻，并观察电脑中的魔杖。</p></div>
+    <button class="art-button" id="calibration-game"><span class="button-label">返回游戏</span></button>
+    <button class="secondary" id="calibration-again">再次校准</button>
+  </section>
+
+  <section class="screen" id="details-screen" aria-label="连接详情" hidden>
+    <div class="topbar"><span>连接详情</span><button class="mini" id="details-back">返回</button></div>
+    <img class="logo" src="/phone-assets/logo.webp" width="720" height="240" alt="律动魔杖"><p class="subtitle">魔力通道</p>
+    <div class="divider" aria-hidden="true">──── ✧ ────</div>
+    <div class="card">
+      <strong id="details-status">等待授权</strong>
+      <p id="transport">动作通过局域网直连，网页加载与连接协商需要互联网。</p>
+      <p id="network">尚无局域网往返数据</p>
+      <p id="diagnostics">连接诊断：尚未启用</p>
+      <p id="readings">等待传感器数据</p>
+      <details><summary>连接说明</summary><p>连接失败时，请检查网络和防火墙设置。动作不会改走公网。</p><p>网络往返时间不等于完整动作到画面的延迟。位移是有限范围的游戏效果，不对应现实距离。</p></details>
+    </div>
+  </section>
+
+  <section class="screen" id="pause-screen" aria-label="暂停连接" hidden>
+    <div class="topbar"><span>暂停连接</span><button class="mini" id="pause-back">返回设置</button></div>
+    <img class="logo" src="/phone-assets/logo.webp" width="720" height="240" alt="律动魔杖"><p class="subtitle">暂停魔杖？</p>
+    <div class="divider" aria-hidden="true">──── ✧ ────</div>
+    <div class="card"><strong>暂停后停止发送动作</strong><p>需要重新连接才能继续使用手机控制。</p></div>
+    <button class="art-button" id="stop" disabled><span class="button-label">确认暂停</span></button>
+    <button class="secondary" id="pause-cancel">取消</button>
+  </section>
 </main>
-<script type="module" src="/orientation.mjs?v=bounded-smoothing-20261114"></script>
+<script>
+  const retryLoad = document.getElementById('retry-load');
+  const statusHint = document.getElementById('status-hint');
+  retryLoad.hidden = true;
+  const slowLoad = setTimeout(() => {
+    statusHint.textContent = '控制器脚本加载较慢，可以继续等待或重新加载。';
+    retryLoad.hidden = false;
+  }, 8000);
+  import('/orientation.mjs?v=phone-20261204').then(() => {
+    clearTimeout(slowLoad);
+    retryLoad.hidden = true;
+  }).catch(() => {
+    clearTimeout(slowLoad);
+    document.getElementById('start').disabled = true;
+    document.getElementById('start-label').textContent = '控制器未就绪';
+    document.getElementById('status').textContent = '控制器加载失败';
+    statusHint.textContent = '请重新加载。如果仍然失败，请用 Safari 或 Chrome 扫描电脑上当前的二维码。';
+    retryLoad.hidden = false;
+  });
+</script>
 </body>
 </html>

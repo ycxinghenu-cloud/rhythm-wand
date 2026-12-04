@@ -20,7 +20,8 @@ namespace MusicGame.MotionDemo.Notes
         private readonly MagicNoteGraphic[] cursors = new MagicNoteGraphic[2];
         private readonly NoteInput[] frameInputs = new NoteInput[2];
         private readonly long[] castSequence = {-1,-1};
-        private readonly NoteScore[] scores = { new NoteScore(), new NoteScore() };
+        private PlayerScoringSession[] scores = { new PlayerScoringSession(), new PlayerScoringSession() };
+        private string roundId;
         private readonly string[] lastResults = {"等待开始","等待开始"}, recoveryStamp = new string[2];
         private readonly string[] inputStamp = new string[2];
         private readonly bool[] recoveryRequired = new bool[2], recalibrated = new bool[2];
@@ -32,12 +33,15 @@ namespace MusicGame.MotionDemo.Notes
         private INoteClock clock;
         private NoteChart chart;
         private Font chineseFont, latinFont;
+        private GUIStyle gradeLabelStyle;
+        private static readonly GUIContent PerfectCaption = new GUIContent(nameof(NoteGrade.Perfect));
         private bool configured, mousePreview;
         private int playerCount = 1;
         private double recoveryDeadline, countdownEnd, finishAt;
         private string loadError = "";
         private Canvas canvas;
         private AudioSource musicSource;
+
         private const string ApproachPreference = "RhythmWand.NotePractice.ApproachSeconds";
         private const string TimingPreference = "RhythmWand.NotePractice.Timing.";
         private float approachSeconds = .8f;
@@ -45,13 +49,28 @@ namespace MusicGame.MotionDemo.Notes
         private bool timingOverride, timingSettingsOpen;
 
         public event Action<NoteJudgement> NoteJudged;
+        public event Action<NoteJudgement> NoteHitSoundRequested;
+        public event Action<SpellResolution> SpellResolved;
+        public event Action<NoteJudgement, RhythmWand.GameplayVFX.SpellVfxId> SpellCast;
         public bool ShowDiagnostics { get; private set; }
-        public string ChartPath => Path.Combine(Application.streamingAssetsPath,"Notes","practice-notes.json");
+        public string ChartPath
+        {
+            get
+            {
+                string song = PveEnvironment.PveBattleSession.Instance?.SongId;
+#if UNITY_EDITOR
+                if (string.IsNullOrEmpty(song))
+                    song = PlayerPrefs.GetString(NoteSongCatalog.EditorSongKey, NoteSongCatalog.Hedwig);
+#endif
+                return Path.Combine(Application.streamingAssetsPath, "Notes", NoteSongCatalog.ChartFile(song));
+            }
+        }
         public double SongTime => clock?.SongTime ?? 0;
         public float ApproachSeconds => approachSeconds;
         public Vector3 JudgementWindows => timingOverride||chart==null?judgementWindows:
             new Vector3(chart.rules.normalPerfectSeconds,chart.rules.normalGreatSeconds,chart.rules.normalWindowSeconds);
-        public int GetScore(int playerIndex) => scores[playerIndex].Points;
+        public decimal GetScore(int playerIndex) => scores[playerIndex].TotalScore;
+        public PlayerScoreSnapshot GetScoreSnapshot(int playerIndex) => scores[playerIndex].Snapshot;
 
         public void Configure(IMotionGestureSource p1, Camera c1, IMotionGestureSource p2, Camera c2)
         {
@@ -76,6 +95,7 @@ namespace MusicGame.MotionDemo.Notes
             canvas=go.GetComponent<Canvas>(); canvas.renderMode=RenderMode.ScreenSpaceOverlay; canvas.sortingOrder=120;
             var scaler=go.GetComponent<CanvasScaler>(); scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution=new Vector2(1600,900);scaler.matchWidthOrHeight=.5f;
+            LoadHitSounds();
             for(int p=0;p<2;p++)
             {
                 var panel=new GameObject("P"+(p+1)+" Note Viewport",typeof(RectTransform),typeof(RectMask2D));
@@ -84,6 +104,12 @@ namespace MusicGame.MotionDemo.Notes
                 panels[p].offsetMin=panels[p].offsetMax=Vector2.zero;
                 cursors[p]=CreateGraphic(p,"Wand Tip Cursor");
                 int player=p; timelines[p].Judged+=r=>OnJudged(player,r);
+                timelines[p].HitWithoutSpell += _ => hitSoundSource.PlayOneShot(hatSound, HatGain);
+                timelines[p].SpellCast += (result, spell) =>
+                {
+                    hitSoundSource.PlayOneShot(spellSound, SpellGain);
+                    SpellCast?.Invoke(result, spell);
+                };
             }
             configured=true;
             ReloadChart();
@@ -104,13 +130,21 @@ namespace MusicGame.MotionDemo.Notes
                     if(note.hitTime+snapshot.rules.WindowSeconds(note.kind)+snapshot.style.feedbackSeconds>=song.length)
                         throw new ArgumentException("Note 判定与反馈必须在音乐结束前完成。");
             }
+            BeginScoring(snapshot);
             clock?.SetPaused(true);
             if(musicSource) musicSource.Stop();
             chart=snapshot;
             if(song)
             {
-                if(!musicSource) musicSource=gameObject.AddComponent<AudioSource>();
-                musicSource.clip=song;musicSource.volume=.55f;musicSource.playOnAwake=false;
+                if (!musicSource)
+                {
+                    var music = new GameObject("Round Music");
+                    music.transform.SetParent(transform, false);
+                    musicSource = music.AddComponent<AudioSource>();
+                    musicSource.playOnAwake = false;
+                    music.AddComponent<RoundMusicGain>();
+                }
+                musicSource.clip = song;
                 clock=new MusicNoteClock(musicSource);
             }
             else clock=musicClock??new PracticeNoteClock();
@@ -119,10 +153,11 @@ namespace MusicGame.MotionDemo.Notes
             {
                 timelines[p].LoadChart(chart,"P"+(p+1),approachSeconds);
                 foreach(var view in views[p].Values) Destroy(view.gameObject);
-                views[p].Clear();scores[p].Reset();lastResults[p]="等待开始";
+                views[p].Clear();lastResults[p]="等待开始";
                 recoveryRequired[p]=false; recalibrated[p]=false;
             }
             DrainCast();loadError="";state=Session.Ready;
+            RoundReset?.Invoke();
         }
 
         /// <summary>Times are seconds from the start of the round; position is per-player 0..1.</summary>
@@ -144,10 +179,14 @@ namespace MusicGame.MotionDemo.Notes
                 throw new ArgumentException("只能添加本轮尚未出现的 Note。");
             foreach(var e in timelines[0].Entries)
                 if(e.Note.id==definition.id) throw new ArgumentException("重复 Note id："+definition.id);
+            var replacement=JsonUtility.FromJson<NoteChart>(JsonUtility.ToJson(chart));
+            var list=new List<NoteDefinition>(replacement.notes) {definition.Copy()};
+            replacement.notes=list.ToArray();
+            var nextScores=Array.ConvertAll(scores, score=>score.WithChart(replacement));
             timelines[0].QueueNote(definition);timelines[1].QueueNote(definition);
+            chart=replacement;
+            BindScores(nextScores);
             finishAt=0;
-            // Keep the definition in the round snapshot, so restart retains scheduled notes.
-            var list=new List<NoteDefinition>(chart.notes) {definition.Copy()};chart.notes=list.ToArray();
         }
 
         public void SetPaused(bool paused)
@@ -254,19 +293,19 @@ namespace MusicGame.MotionDemo.Notes
                 for(int p=0;p<2;p++)
                 {recoveryRequired[p]=false;frameInputs[p]=new NoteInput(frameInputs[p].Position,frameInputs[p].Available,false);}
             }
+            double now=SongTime;
             if(state==Session.Playing)
             {
-                double now=clock.SongTime;
                 for(int p=0;p<playerCount;p++)
                     timelines[p].Advance(now,frameInputs[p],new Vector2(cameras[p].pixelWidth,cameras[p].pixelHeight));
                 bool complete=timelines[0].Completed && (playerCount==1 || timelines[1].Completed);
                 if(complete)
                 {
                     if(finishAt==0) finishAt=clock is MusicNoteClock music ? music.Duration : now+chart.style.feedbackSeconds;
-                    if(now>=finishAt) Finish("练习完成");
+                    if(now>=finishAt) Finish("练习完成",true);
                 }
             }
-            RenderNotes();
+            RenderNotes(now);
         }
 
         private void HandleKeys()
@@ -304,10 +343,27 @@ namespace MusicGame.MotionDemo.Notes
         {
             if(chart==null || !AllInputsAvailable()) return;
             ApplyJudgementWindows(chart);
+            BeginScoring(chart);
             clock.Reset();finishAt=0;
-            for(int p=0;p<2;p++) {timelines[p].LoadChart(chart,"P"+(p+1),approachSeconds);scores[p].Reset();lastResults[p]="准备施法";recoveryRequired[p]=false;}
+            for(int p=0;p<2;p++) {timelines[p].LoadChart(chart,"P"+(p+1),approachSeconds);lastResults[p]="准备施法";recoveryRequired[p]=false;}
             DrainCast();StartCountdown();
+            RoundReset?.Invoke();
         }
+        private void BeginScoring(NoteChart definition)
+        {
+            var nextId=Guid.NewGuid().ToString("N");
+            var next=new[]{new PlayerScoringSession(),new PlayerScoringSession()};
+            for(int p=0;p<next.Length;p++) next[p].BeginGameplayRound(nextId,"P"+(p+1),definition);
+            roundId=nextId;
+            BindScores(next);
+            ResetResultHistory();
+        }
+        private void BindScores(PlayerScoringSession[] next)
+        {
+            scores=next;
+            foreach(var score in scores) score.SpellResolved+=ForwardResolution;
+        }
+        private void ForwardResolution(SpellResolution result) => SpellResolved?.Invoke(result);
         private void StartCountdown() {clock.SetPaused(true);countdownEnd=Time.realtimeSinceStartupAsDouble+3;state=Session.Countdown;DrainCast();}
         private bool AllInputsAvailable()
         {
@@ -339,8 +395,17 @@ namespace MusicGame.MotionDemo.Notes
         {if(inputs[p] is BrowserWandController wand) {wand.Recenter();MarkCalibrated(p);}}
         private void DrainCast() {for(int p=0;p<2;p++) castSequence[p]=inputs[p]?.LatestCastSequence??-1;}
         private void BreakHistory() {foreach(var timeline in timelines) timeline.BreakInputHistory();DrainCast();}
-        private void Finish(string message)
-        {clock.SetPaused(true);state=Session.Finished;for(int p=0;p<playerCount;p++) lastResults[p]=message;}
+        private void Finish(string message,bool completed=false)
+        {
+            if(state==Session.Finished) return;
+            clock?.SetPaused(true);state=Session.Finished;
+            for(int p=0;p<playerCount;p++) {
+                var result=scores[p].EndRound(completed).Snapshot;
+                if(integratedPresentation) RecordResultHistory(p,result.TotalScore);
+                lastResults[p]=message+" · "+(result.Completed?result.Rank:"未完成")+" · "+
+                    PlayerScoringSession.FormatScore(result.TotalScore);
+            }
+        }
         private void ToggleMouse()
         {mousePreview=!mousePreview;if(chart!=null)LoadChart(chart);}
         private void PrimaryAction()
@@ -352,9 +417,16 @@ namespace MusicGame.MotionDemo.Notes
         }
         private void OnJudged(int p,NoteJudgement result)
         {
-            if(!scores[p].Add(result)) return;
-            int points=NoteScore.PointsFor(result.Grade);
-            lastResults[p]=result.Grade+(points>0?" +"+points:"");
+            var status=scores[p].Submit(roundId,result,Math.Max(SongTime,result.JudgedAt));
+            if(status==SubmissionStatus.Rejected||status==SubmissionStatus.Duplicate) return;
+            lastResults[p]=$"<color=#{ColorUtility.ToHtmlStringRGB(GradeColor(result.Grade))}>{result.Grade}</color>";
+            if (result.Grade != NoteGrade.Miss)
+            {
+                bool isCast = result.Kind == NoteKind.Cast;
+                NoteHitSoundRequested?.Invoke(result);
+                if (isCast && !mousePreview && inputs[p] is BrowserWandController wand)
+                    wand.ConfirmCastHit(castSequence[p]);
+            }
             NoteJudged?.Invoke(result);
         }
         private MagicNoteGraphic CreateGraphic(int p,string label)
@@ -364,17 +436,19 @@ namespace MusicGame.MotionDemo.Notes
             rect.sizeDelta=new Vector2(600,600);
             return go.GetComponent<MagicNoteGraphic>();
         }
-        private void RenderNotes()
+        private void RenderNotes(double now)
         {
-            double now=SongTime;
+            var session = PveEnvironment.PveBattleSession.Instance;
+            string sceneId = integratedPresentation && session ? session.CurrentSceneId : null;
             for(int p=0;p<2;p++)
             {
                 Vector2 size=panels[p].rect.size;
+                NoteVisualTheme? palette = sceneId == null ? null : NoteVisualTheme.ForScene(sceneId, p);
                 foreach(var entry in timelines[p].Entries)
                 {
                     var note=entry.Note;
-                    bool visible=SongTime>=note.appearTime && SongTime<=note.hitTime+chart.rules.WindowSeconds(note.kind)+chart.style.feedbackSeconds;
-                    if(entry.Grade!=NoteGrade.Pending) visible=SongTime-entry.JudgedAt<=chart.style.feedbackSeconds;
+                    bool visible=now>=note.appearTime && now<=note.hitTime+chart.rules.WindowSeconds(note.kind)+chart.style.feedbackSeconds;
+                    if(entry.Grade!=NoteGrade.Pending) visible=now-entry.JudgedAt<=chart.style.feedbackSeconds;
                     // Show just the first target as a static preview before a round.
                     if(state==Session.Ready) visible=entry==timelines[p].Entries[0];
                     if(!visible) {if(views[p].TryGetValue(note.id,out var hidden))hidden.gameObject.SetActive(false);continue;}
@@ -384,19 +458,20 @@ namespace MusicGame.MotionDemo.Notes
                     rect.sizeDelta=Vector2.one*(note.radius*Mathf.Min(size.x,size.y)*Mathf.Max(3,chart.style.approachScale)*2+30);
                     view.Present(note.radius*Mathf.Min(size.x,size.y),entry.ApproachTravel(now),chart.style,note.kind,
                         entry.Grade,(float)((now-entry.JudgedAt)/chart.style.feedbackSeconds),p<playerCount?1:.22f,
-                        entry.ApproachOpacity(now),entry.LateProgress(now));
+                        entry.ApproachOpacity(now),entry.LateProgress(now),palette);
                 }
+                RenderBossAttacks(p,now);
                 var point=frameInputs[p].Position;
                 bool cursorVisible=frameInputs[p].Available && point.x>=0&&point.x<=1&&point.y>=0&&point.y<=1;
                 cursors[p].gameObject.SetActive(cursorVisible);
                 if(cursorVisible) cursors[p].rectTransform.anchorMin=cursors[p].rectTransform.anchorMax=point;
                 cursors[p].rectTransform.anchoredPosition=Vector2.zero;cursors[p].transform.SetAsLastSibling();
-                cursors[p].Present(8,1,cursorStyle,NoteKind.Normal);
+                cursors[p].PresentCursor(8,cursorStyle);
             }
         }
 
-        private GUIStyle TextStyle(int size,Color color,bool center=false,bool latin=false)
-        {return new GUIStyle(GUI.skin.label) {font=latin?latinFont:chineseFont,fontSize=size,alignment=center?TextAnchor.MiddleCenter:TextAnchor.MiddleLeft,normal={textColor=color}};}
+        private GUIStyle TextStyle(int size,Color color,bool center=false,bool latin=false,bool richText=false)
+        {return new GUIStyle(GUI.skin.label) {font=latin?latinFont:chineseFont,fontSize=size,richText=richText,alignment=center?TextAnchor.MiddleCenter:TextAnchor.MiddleLeft,normal={textColor=color}};}
         private void OnGUI()
         {
             if(!configured||ShowDiagnostics) return;
@@ -413,9 +488,9 @@ namespace MusicGame.MotionDemo.Notes
             {
                 float x=30+p*800;
                 GUI.Label(new Rect(x,15,310,38),"星辉试炼  /  P"+(p+1),TextStyle(32,gold));
-                GUI.Label(new Rect(x+310,17,235,36),"得分 "+scores[p].Points,TextStyle(28,gold));
+                GUI.Label(new Rect(x+310,17,235,36),"得分 "+PlayerScoringSession.FormatScore(GetScore(p)),TextStyle(28,gold));
                 GUI.Label(new Rect(x,58,430,32),p<playerCount?$"命中 {scores[p].Hits}   ·   连击 {scores[p].Combo}":"连接 P2 后共同开始",TextStyle(24,soft));
-                GUI.Label(new Rect(x+555,17,205,34),p<playerCount?lastResults[p]:"P2",TextStyle(24,gold,false,true));
+                GUI.Label(new Rect(x+555,17,205,34),p<playerCount?lastResults[p]:"P2",TextStyle(24,gold,latin:true,richText:true));
                 GUI.Label(new Rect(x+480,58,280,32),mousePreview?"鼠标测试中":inputs[p]?.IsConnected==true?"手机已连接":"等待手机连接",TextStyle(22,soft));
                 if(chart!=null) DrawNoteLabels(p);
             }
@@ -462,14 +537,16 @@ namespace MusicGame.MotionDemo.Notes
             Fill(new Rect(400,205,800,485),new Color(.07f,.045f,.11f,1));
             Fill(new Rect(400,205,800,2),gold);
             GUI.Label(new Rect(440,225,720,42),"判定时间窗口",TextStyle(32,gold,true));
-            GUI.Label(new Rect(440,275,720,34),"前后对称 · 下一轮生效 · 缩圈速度单独调节",TextStyle(22,soft,true));
+            GUI.Label(new Rect(440,275,720,34),chart?.rules.orderedHits==true?
+                "连贯轨迹按节拍顺序判定 · 下一轮生效":"前后对称 · 下一轮生效 · 缩圈速度单独调节",TextStyle(22,soft,true));
             draftWindows.x=TimingSlider("Perfect",draftWindows.x,.05f,1f,330,gold,button);
             draftWindows.y=Mathf.Max(draftWindows.y,draftWindows.x+.05f);
             draftWindows.y=TimingSlider("Great 上限",draftWindows.y,draftWindows.x+.05f,1.5f,400,gold,button);
             draftWindows.z=Mathf.Max(draftWindows.z,draftWindows.y+.05f);
             draftWindows.z=TimingSlider("Good 上限",draftWindows.z,draftWindows.y+.05f,2f,470,gold,button);
             GUI.Label(new Rect(440,535,720,32),string.IsNullOrEmpty(timingSettingsError)?
-                "超过 Good 上限为 Miss；应用后自动保存。":timingSettingsError,TextStyle(22,soft,true));
+                (chart?.rules.orderedHits==true?"重叠轨迹的迟到判定止于下一拍；档位应用后保存。":
+                "超过 Good 上限为 Miss；应用后自动保存。"):timingSettingsError,TextStyle(21,soft,true));
             if(GUI.Button(new Rect(440,590,160,44),"恢复默认",button))
             {draftWindows=new Vector3(.3f,.6f,1f);timingSettingsError="";}
             if(GUI.Button(new Rect(630,590,270,44),"应用到下一轮",button))
@@ -485,7 +562,9 @@ namespace MusicGame.MotionDemo.Notes
                 catch(ArgumentException e) {timingSettingsError=e.Message;}
             }
             if(GUI.Button(new Rect(940,590,220,44),"关闭",button)) {timingSettingsOpen=false;timingSettingsError="";}
-            GUI.Label(new Rect(440,643,720,30),"试玩中打开会暂停；关闭后可确认继续或结束本轮。",TextStyle(20,soft,true));
+            GUI.Label(new Rect(440,643,720,30),chart?.rules.orderedHits==true?
+                $"普通圈提前最多 {chart.rules.earlyHitLimitSeconds:0.00} 秒；缩圈速度单独调节。":
+                "试玩中打开会暂停；关闭后可确认继续或结束本轮。",TextStyle(20,soft,true));
         }
         private float TimingSlider(string label,float value,float minimum,float maximum,float y,Color gold,GUIStyle button)
         {
@@ -497,18 +576,58 @@ namespace MusicGame.MotionDemo.Notes
         }
         private void DrawNoteLabels(int p)
         {
-            int index=0;
+            if (Event.current.type != EventType.Repaint) return;
+            double now = SongTime;
             foreach(var entry in timelines[p].Entries)
             {
-                index++;var n=entry.Note;
+                if(entry.Grade==NoteGrade.Pending) continue;
+                var n=entry.Note;
                 if(!views[p].TryGetValue(n.id,out var view)||!view.gameObject.activeSelf)continue;
                 var viewport=cameras[p].rect;
                 float x=(viewport.x+n.x*viewport.width)*1600,y=(1-viewport.y-n.y*viewport.height)*900;
-                if(entry.Grade==NoteGrade.Pending)
-                    GUI.Label(new Rect(x-45,y-23,90,46),n.kind==NoteKind.Cast?"CAST":index.ToString("00"),TextStyle(Mathf.Clamp(Mathf.RoundToInt(26*n.radius/.052f),13,40),new Color(1,.88f,.62f,(p<playerCount?1:.25f)*entry.TargetOpacity(SongTime)),true,true));
-                else if(SongTime-entry.JudgedAt<chart.style.feedbackSeconds)
-                    GUI.Label(new Rect(x-100,y-25,200,50),entry.Grade.ToString(),TextStyle(26,entry.Grade==NoteGrade.Miss?chart.style.missColor:chart.style.hitColor,true,true));
+                float age=(float)(now-entry.JudgedAt);
+                if(age>=0 && age<chart.style.feedbackSeconds)
+                    DrawGradeLabel(new Rect(x-100,y-25,200,50),entry.Grade,age,chart.style.feedbackSeconds);
             }
+        }
+
+        private static Color32 GradeColor(NoteGrade grade)
+        {
+            switch (grade)
+            {
+                case NoteGrade.Perfect: return new Color32(255, 210, 74, 255);
+                case NoteGrade.Great:   return new Color32(216, 180, 255, 255);
+                case NoteGrade.Good:    return new Color32(101, 239, 140, 255);
+                case NoteGrade.Miss:    return new Color32(255, 86, 96, 255);
+                default:                return new Color32(255, 255, 255, 255);
+            }
+        }
+
+        private void DrawGradeLabel(Rect bounds, NoteGrade grade, float age, float duration)
+        {
+            if (gradeLabelStyle == null)
+            {
+                gradeLabelStyle = TextStyle(26, Color.white, center:true, latin:true);
+                gradeLabelStyle.fontStyle = FontStyle.Bold;
+            }
+            string label = grade.ToString();
+            Rect shadow = bounds;
+            shadow.position += new Vector2(1.5f, 2f);
+            gradeLabelStyle.normal.textColor = new Color32(30, 17, 39, 235);
+            GUI.Label(shadow, label, gradeLabelStyle);
+            gradeLabelStyle.normal.textColor = GradeColor(grade);
+            GUI.Label(bounds, label, gradeLabelStyle);
+
+            // A single glint crosses the gold letters, clipped to the glyphs.
+            float shineDuration = Mathf.Min(.22f, duration);
+            if (grade != NoteGrade.Perfect || age >= shineDuration) return;
+            float width = gradeLabelStyle.CalcSize(PerfectCaption).x;
+            float band = width * .18f;
+            float left = bounds.center.x - width * .5f - band + (width + band) * (age / shineDuration);
+            GUI.BeginClip(new Rect(left, bounds.y, band, bounds.height));
+            gradeLabelStyle.normal.textColor = new Color32(255, 249, 206, 255);
+            GUI.Label(new Rect(bounds.x - left, 0, bounds.width, bounds.height), PerfectCaption, gradeLabelStyle);
+            GUI.EndClip();
         }
         private string StateHint()
         {

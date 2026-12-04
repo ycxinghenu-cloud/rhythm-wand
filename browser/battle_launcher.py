@@ -9,6 +9,7 @@ from aiohttp import web
 ROOT=Path(__file__).resolve().parent.parent
 SCENES=('GreatHall','ForbiddenForest','Chamber','BattleBridge')
 SONG="Hedwig's Theme"
+SONGS=(SONG,"Harry's Wondrous World","Christmas at Hogwarts")
 
 def register_battle_routes(app,local_only):
     child=None
@@ -30,12 +31,12 @@ def register_battle_routes(app,local_only):
         except (ValueError,TypeError):raise web.HTTPBadRequest(text='无效请求。')
         if not isinstance(data,dict):raise web.HTTPBadRequest(text='无效请求。')
         mode=data.get('mode','dual');scene=data.get('scene','GreatHall');song=data.get('song')
-        if mode not in ('single','dual') or scene not in SCENES or song!=SONG:
+        if mode not in ('single','dual') or scene not in SCENES or song not in SONGS:
             raise web.HTTPBadRequest(text='这首曲目目前只有试听资源，尚未接入可玩谱面。')
         async with lock:
             if current()['running']:
-                if mode!=selected.get('mode'):
-                    raise web.HTTPConflict(text='游戏仍在运行，请先在游戏中返回选曲，再切换模式。')
+                if mode!=selected.get('mode') or song!=selected.get('song'):
+                    raise web.HTTPConflict(text='游戏仍在运行，请先关闭旧游戏窗口，再切换模式或曲目。')
                 return web.json_response(current())
             exe=ROOT/'Build/BrowserControl/RhythmWand.exe'
             if not exe.is_file():raise web.HTTPConflict(text='尚未生成游戏，请关闭 Unity 后运行“启动整合试玩.cmd”。')
@@ -51,10 +52,10 @@ def register_battle_routes(app,local_only):
                 startup=subprocess.STARTUPINFO()
                 startup.dwFlags|=subprocess.STARTF_USESHOWWINDOW
                 startup.wShowWindow=1
-            child=subprocess.Popen([str(exe),'--rw-mode',mode,'--rw-song',SONG,'--rw-scene',scene,
+            child=subprocess.Popen([str(exe),'--rw-mode',mode,'--rw-song',song,'--rw-scene',scene,
                 '-screen-fullscreen','0','-screen-width','1600','-screen-height','900','-logFile',str(runtime/'game.log')],
                 cwd=ROOT,startupinfo=startup,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-            selected={'mode':mode,'song':SONG,'scene':scene}
+            selected={'mode':mode,'song':song,'scene':scene}
             return web.json_response(current())
     app.router.add_get('/battle/status',status)
     app.router.add_post('/battle/start',start)
