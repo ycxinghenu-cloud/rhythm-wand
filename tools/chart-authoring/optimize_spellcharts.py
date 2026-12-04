@@ -202,7 +202,8 @@ def build(song,config):
                    missColor=color(.8,.3,.4),castColor=color(1,.85,.12),approachScale=1.7,lineWidth=1.4,feedbackSeconds=.28,showRunes=False),
         rules=dict(normalPerfectSeconds=.15,normalGreatSeconds=.25,normalWindowSeconds=.45,
                    castPerfectSeconds=.15,castGreatSeconds=.25,castWindowSeconds=.45,orderedHits=True,earlyHitLimitSeconds=.065),
-        spellSections=[dict(startTime=t,phase=p) for t,p in config['phases']],notes=[])
+        spellSections=[dict(startTime=t,phase=p) for t,p in config['phases']],
+        boss=dict(damagedScoreRatio=.70),notes=[])
     phrases=[];sections=[];serial=0
     for begin,end,label,climax,repeats,interval in config['sections']:
         edges=np.linspace(begin,end,repeats+1);first=len(chart['notes'])

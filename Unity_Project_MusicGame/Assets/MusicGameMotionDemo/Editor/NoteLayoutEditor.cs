@@ -49,6 +49,8 @@ namespace MusicGame.MotionDemo.Editor
             EditorGUILayout.EndHorizontal();
             chart.title=EditorGUILayout.TextField("谱面名称",chart.title);
             chart.musicResource=EditorGUILayout.TextField("本地音乐（Resources 路径）",chart.musicResource);
+            if(chart.boss==null)chart.boss=new NoteBossRules();
+            chart.boss.damagedScoreRatio=EditorGUILayout.Slider("Boss 战损得分比例（0 关闭）",chart.boss.damagedScoreRatio,0,1);
             chart.rules.normalPerfectSeconds=EditorGUILayout.FloatField("普通 Note：Perfect ±秒",chart.rules.normalPerfectSeconds);
             chart.rules.normalGreatSeconds=EditorGUILayout.FloatField("普通 Note：Great ±秒",chart.rules.normalGreatSeconds);
             chart.rules.normalWindowSeconds=EditorGUILayout.FloatField("普通 Note：Good ±秒",chart.rules.normalWindowSeconds);

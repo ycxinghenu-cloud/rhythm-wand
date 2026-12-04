@@ -20,6 +20,7 @@ namespace MusicGame.MotionDemo
         private PveBattleSession battle;
         private bool bound;
         private string appliedMode;
+        private readonly NoteBossProgress[] bossProgress = { new NoteBossProgress(), new NoteBossProgress() };
 
         public static string PairPageUrl
         {
@@ -65,6 +66,8 @@ namespace MusicGame.MotionDemo
             light.cullingMask=(1<<30)|(1<<31);light.transform.rotation=Quaternion.Euler(45,-30,0);
             game=gameObject.AddComponent<ShrinkingNoteGame>();
             game.Configure(wands[0],wandCameras[0],wands[1],wandCameras[1]);
+            game.RoundReset+=ResetBossProgress;
+            ResetBossProgress();
             game.SpellCast+=OnSpellCast;
             game.SceneSelected+=ChangeScene;
             game.ReturnRequested+=ReturnToMenu;
@@ -111,6 +114,29 @@ namespace MusicGame.MotionDemo
             if(!bound||!battle) return;
             if(appliedMode!=battle.Mode) ApplyPresentation(battle.Mode=="single");
             for(int p=0;p<2;p++) battle.GetPlayerStats("P"+(p+1)).SetValues(game.GetScore(p),game.GetCombo(p));
+            UpdateBossProgress();
+        }
+        private void ResetBossProgress()
+        {
+            for(int p=0;p<2;p++) {
+                bossProgress[p].Reset(game.BossDamagedScoreRatio);
+                if(bound && battle && battle.CombatVfx) {
+                    var form=battle.CombatVfx.GetBossForm("P"+(p+1));
+                    if(form && form.IsDamaged) form.SetNormalForm();
+                }
+            }
+        }
+        private void UpdateBossProgress()
+        {
+            if(!battle.CombatVfx) return;
+            int count=battle.Mode=="single"?1:2;
+            for(int p=0;p<count;p++) {
+                bossProgress[p].Observe(game.GetScoreTotals(p));
+                var form=battle.CombatVfx.GetBossForm("P"+(p+1));
+                // Reapply a latched milestone after a scene change, without
+                // restarting an already damaged animation on every frame.
+                if(bossProgress[p].IsReached && form && !form.IsDamaged) form.SetDamagedForm();
+            }
         }
         private void OnSpellCast(NoteJudgement result, SpellVfxId spell)
         {
@@ -133,6 +159,6 @@ namespace MusicGame.MotionDemo
             Application.OpenURL(PairPageUrl+"?select=1");
             battle.ReturnToMenu();
         }
-        private void OnDestroy() {SceneManager.sceneLoaded-=OnSceneLoaded;if(instance==this)instance=null;}
+        private void OnDestroy() {SceneManager.sceneLoaded-=OnSceneLoaded;if(game)game.RoundReset-=ResetBossProgress;if(instance==this)instance=null;}
     }
 }

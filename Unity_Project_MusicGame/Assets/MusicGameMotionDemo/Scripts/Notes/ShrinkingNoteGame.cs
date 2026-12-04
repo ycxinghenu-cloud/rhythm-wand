@@ -140,6 +140,7 @@ namespace MusicGame.MotionDemo.Notes
                 recoveryRequired[p]=false; recalibrated[p]=false;
             }
             DrainCast();loadError="";state=Session.Ready;
+            RoundReset?.Invoke();
         }
 
         /// <summary>Times are seconds from the start of the round; position is per-player 0..1.</summary>
@@ -324,6 +325,7 @@ namespace MusicGame.MotionDemo.Notes
             clock.Reset();finishAt=0;
             for(int p=0;p<2;p++) {timelines[p].LoadChart(chart,"P"+(p+1),approachSeconds);scores[p].Reset();lastResults[p]="准备施法";recoveryRequired[p]=false;}
             DrainCast();StartCountdown();
+            RoundReset?.Invoke();
         }
         private void StartCountdown() {clock.SetPaused(true);countdownEnd=Time.realtimeSinceStartupAsDouble+3;state=Session.Countdown;DrainCast();}
         private bool AllInputsAvailable()

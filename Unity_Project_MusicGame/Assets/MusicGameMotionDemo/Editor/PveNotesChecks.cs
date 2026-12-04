@@ -41,6 +41,7 @@ namespace MusicGame.MotionDemo.Editor
             CheckSpellPhrases();
             NoteCombatChecks.RunInEditor();
             DenseChartChecks.Run();
+            BossScoreProgressChecks.Run();
             CheckCastReceiver();
             Debug.Log("PVE NOTES CHECKS PASS: authored chart, timing, spell phases, hit sound hook, confirmed Cast replies and player isolation");
         }

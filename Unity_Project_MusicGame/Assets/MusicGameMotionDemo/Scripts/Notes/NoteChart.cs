@@ -92,6 +92,14 @@ namespace MusicGame.MotionDemo.Notes
     }
 
     [Serializable]
+    public sealed class NoteBossRules
+    {
+        // Fraction of the full-song theoretical score, not judgement accuracy
+        // or playback progress. Zero/omitted disables automatic form switching.
+        public float damagedScoreRatio;
+    }
+
+    [Serializable]
     public sealed class NoteChart
     {
         public string title = "星辉练习";
@@ -100,6 +108,7 @@ namespace MusicGame.MotionDemo.Notes
         public NoteStyle style = new NoteStyle();
         public NoteRules rules = new NoteRules();
         public SpellSection[] spellSections;
+        public NoteBossRules boss;
         public NoteDefinition[] notes = Array.Empty<NoteDefinition>();
 
         public void Validate()
@@ -107,6 +116,8 @@ namespace MusicGame.MotionDemo.Notes
             if (notes == null || notes.Length == 0 || notes.Length > 10000)
                 throw new ArgumentException("谱面需包含 1～10000 个 Note。");
             if (style == null || rules == null) throw new ArgumentException("谱面缺少 style 或 rules。");
+            if (boss != null && (!Finite(boss.damagedScoreRatio) || boss.damagedScoreRatio < 0 || boss.damagedScoreRatio > 1))
+                throw new ArgumentException("boss.damagedScoreRatio 应在 0～1 之间；0 表示关闭自动战损切换。");
             if (!string.IsNullOrEmpty(musicResource) &&
                 (musicResource.Contains("..") || musicResource.Contains(":") || musicResource.Contains("\\") || musicResource.StartsWith("/")))
                 throw new ArgumentException("音乐路径应相对于 Resources，且不含扩展名。");
