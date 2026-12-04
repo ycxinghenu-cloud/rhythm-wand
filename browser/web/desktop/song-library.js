@@ -18,6 +18,9 @@ export function initSongLibrary({ onCancel, onSelect }) {
   let current = 0;
   let loaded = -1;
   let selected = -1;
+  let selectedSongId = "";
+  const trialSongId = "Hedwig's Theme - Wide Swing Trial";
+  const isTrial = () => current === 0 && get("hedwig-chart-variant").value === "wide-swing";
   let playRequest = 0;
   let audioContext = null, previewGain = null;
   let fadeTimer = null, fadeInterval = null;
@@ -148,19 +151,23 @@ export function initSongLibrary({ onCancel, onSelect }) {
     get("song-number").textContent = `TRACK ${number}`;
     get("song-title").textContent = songs[current].title;
     get("song-subtitle").textContent = songs[current].subtitle;
+    get("hedwig-variant-control").hidden = current !== 0;
+    if (isTrial()) get("song-subtitle").textContent = "28 秒动作实验 · 大幅横扫与斜切 · 关键落点宽松判定";
     get("select-song").setAttribute("aria-label", `选择此曲：${songs[current].title}`);
     get("select-song").disabled = !songs[current].playable;
     get("select-song").textContent = songs[current].playable ? "选择此曲 ↗" : "仅供试听 · 暂无谱面";
+    if (isTrial()) get("select-song").textContent = "试玩大幅挥动片段 ↗";
   }
 
   function preview(index) {
     current = (index + songs.length) % songs.length;
     render();
-    if (loaded !== current) {
+    const version = isTrial() ? "hedwig-wide-swing" : current;
+    if (loaded !== version) {
       ++playRequest;
       audio.pause();
-      audio.src = songs[current].audio;
-      loaded = current;
+      audio.src = isTrial() ? "/music/hedwig-wide-swing-trial.ogg" : songs[current].audio;
+      loaded = version;
       updateProgress();
     }
     void play();
@@ -187,9 +194,11 @@ export function initSongLibrary({ onCancel, onSelect }) {
   get("song-next").addEventListener("click", () => preview(current + 1));
   get("preview-toggle").addEventListener("click", togglePlayback);
   get("library-back").addEventListener("click", cancel);
+  get("hedwig-chart-variant").addEventListener("change", () => preview(current));
   get("select-song").addEventListener("click", () => {
     if (screen.hidden || !songs[current].playable) return;
     selected = current;
+    selectedSongId = isTrial() ? trialSongId : songs[current].title;
     fadeOutPreview();
     screen.hidden = true;
     onSelect();
@@ -216,7 +225,7 @@ export function initSongLibrary({ onCancel, onSelect }) {
   });
 
   return {
-    getSelectedSongId() { return selected < 0 ? "" : songs[selected].title; },
+    getSelectedSongId() { return selectedSongId; },
     stop: stopPreview,
     open() {
       screen.hidden = false;

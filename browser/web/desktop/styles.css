@@ -140,6 +140,8 @@ h1 { margin: 8px 0 14px; font-size: clamp(1.6rem, 6vw, 2.3rem); }
 .preview-player progress::-moz-progress-bar { background: var(--gold); }
 .preview-status { min-height: 16px; margin: 5px 0 0; color: var(--muted); font-size: 10px; }
 .library-footer { margin-top: 12px; }
+.chart-variant-control { display: block; margin: 10px auto 14px; color: #e8d9b2; font-size: 13px; }
+.chart-variant-control select { margin-left: 10px; padding: 8px 12px; border: 1px solid #a88b56; border-radius: 5px; background: #1b1730; color: #fff1cf; font: inherit; }
 .song-dots { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; }
 .song-dots button { width: 26px; height: 24px; padding: 8px; border: 0; background: transparent; cursor: pointer; }
 .song-dots button::before { content: ""; display: block; width: 7px; height: 7px; border: 1px solid #e8c56a8c; border-radius: 50%; }

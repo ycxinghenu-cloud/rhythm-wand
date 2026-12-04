@@ -91,7 +91,7 @@ async def run():
                 response = await client.get(url)
                 assert response.status == 200, (url, response.status)
                 assert await response.read() == path.read_bytes(), url
-                if path.suffix in ('.webm', '.mp3'):
+                if path.suffix in ('.webm', '.mp3', '.ogg'):
                     partial = await client.get(url, headers={'Range': 'bytes=0-31'})
                     assert partial.status == 206 and len(await partial.read()) == 32
                 if path.suffix in ('.js', '.mjs'):

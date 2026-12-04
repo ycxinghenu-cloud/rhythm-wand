@@ -9,7 +9,7 @@ from aiohttp import web
 ROOT=Path(__file__).resolve().parent.parent
 SCENES=('GreatHall','ForbiddenForest','Chamber','BattleBridge')
 SONG="Hedwig's Theme"
-SONGS=(SONG,"Harry's Wondrous World","Christmas at Hogwarts")
+SONGS=(SONG,"Harry's Wondrous World","Christmas at Hogwarts","Hedwig's Theme - Wide Swing Trial")
 
 def register_battle_routes(app,local_only):
     child=None

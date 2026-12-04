@@ -1,0 +1,127 @@
+{
+  "song": "hedwig-wide-swing",
+  "audioSourceSha256": "1979c081bab739c72fc7ca4e536825744d40aac5dcc8c76703812356b9b69d14",
+  "sourceStart": 70.5,
+  "sourceEnd": 98.8,
+  "duration": 28.299999999999997,
+  "phrases": [
+    {
+      "id": "hw-calm-01",
+      "label": "横扫接斜挑",
+      "phase": "calm",
+      "noteIds": [
+        "hw-001",
+        "hw-002",
+        "hw-003",
+        "hw-004",
+        "hw-005"
+      ],
+      "start": 2.629,
+      "end": 4.3352
+    },
+    {
+      "id": "hw-calm-02",
+      "label": "右下起势、左上掠挥",
+      "phase": "calm",
+      "noteIds": [
+        "hw-006",
+        "hw-007",
+        "hw-008",
+        "hw-009",
+        "hw-010",
+        "hw-011"
+      ],
+      "start": 4.9537,
+      "end": 7.7274
+    },
+    {
+      "id": "hw-high-01",
+      "label": "跨屏斜挑、长扫",
+      "phase": "climax",
+      "noteIds": [
+        "hw-012",
+        "hw-013",
+        "hw-014",
+        "hw-015",
+        "hw-016",
+        "hw-017",
+        "hw-018"
+      ],
+      "start": 8.6054,
+      "end": 10.9401
+    },
+    {
+      "id": "hw-high-02",
+      "label": "长扫转快速横斩",
+      "phase": "climax",
+      "noteIds": [
+        "hw-019",
+        "hw-020",
+        "hw-021",
+        "hw-022",
+        "hw-023",
+        "hw-024",
+        "hw-025",
+        "hw-026"
+      ],
+      "start": 12.1973,
+      "end": 15.38
+    },
+    {
+      "id": "hw-high-03",
+      "label": "上挑接跨区甩击",
+      "phase": "climax",
+      "noteIds": [
+        "hw-027",
+        "hw-028",
+        "hw-029",
+        "hw-030",
+        "hw-031",
+        "hw-032"
+      ],
+      "start": 15.9986,
+      "end": 18.3732
+    },
+    {
+      "id": "hw-high-04",
+      "label": "低位横扫、向上折返",
+      "phase": "climax",
+      "noteIds": [
+        "hw-033",
+        "hw-034",
+        "hw-035",
+        "hw-036",
+        "hw-037",
+        "hw-038",
+        "hw-039"
+      ],
+      "start": 19.0218,
+      "end": 21.6558
+    },
+    {
+      "id": "hw-high-05",
+      "label": "斜挑收势",
+      "phase": "climax",
+      "noteIds": [
+        "hw-040",
+        "hw-041",
+        "hw-042",
+        "hw-043",
+        "hw-044"
+      ],
+      "start": 22.5537,
+      "end": 25.4671
+    }
+  ],
+  "audioSha256": "1d91b8e391072e76900e79f149cd12213765839b1920d24e93ff0eb37e9f377e",
+  "statistics": {
+    "notes": 44,
+    "casts": 2,
+    "climax": 33,
+    "medianCentreSpeed": 0.6877852482193452,
+    "baselineExcerptMedianSpeed": 0.2682711813682909,
+    "speedRatio": 2.5637686638995802,
+    "maxCentreSpeed": 1.618469206705614,
+    "uniquePositions": 43
+  }
+}
