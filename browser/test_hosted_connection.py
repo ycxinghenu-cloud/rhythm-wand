@@ -152,9 +152,30 @@ async def run(address, tmp, decode_qr, live_origin=None):
                 for ws in phones:
                     await ws.close()
                 return
+            # Returning to the web menu closes Unity's UDP port while both phones keep sending.
+            endpoint = udp.getsockname()
+            udp.close()
+            for seq in range(2, 6):
+                for seat, channel in channels.items():
+                    channel.send(json.dumps(dict(session=seat, seq=seq, calibration=0, alpha=1, beta=2, gamma=3)))
+            for _ in range(40):
+                current = await (await client.get(base+'/info')).json()
+                if all(current['players'][seat]['rtc']['directMessages'] >= 5 for seat in channels):
+                    break
+                await asyncio.sleep(.05)
+            else:
+                raise AssertionError('Paired phones stopped transmitting while on the menu')
+            assert current['relayPid'] == info['relayPid']
+            assert all(current['players'][seat]['url'] == info['players'][seat]['url'] for seat in channels)
+            udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            udp.bind(endpoint)
+            udp.setblocking(False)
+            await move('P1',6)
+            await move('P2',6)
+            print('PASS: both paired phones retained their room, motion and cast feedback across a native game restart.')
             await cloud.cleanup()
-            await move('P1',2)
-            await move('P2',2)
+            await move('P1',7)
+            await move('P2',7)
             for _ in range(50):
                 async with client.get(base+'/info') as response:
                     if not (await response.json())['url']:

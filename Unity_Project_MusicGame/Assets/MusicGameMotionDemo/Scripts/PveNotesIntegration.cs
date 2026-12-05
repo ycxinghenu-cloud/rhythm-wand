@@ -1,4 +1,8 @@
 using System.Collections;
+using System.Net;
+using System.Net.Http;
+using System.Text;
+using System.Threading.Tasks;
 using MusicGame.MotionDemo.Notes;
 using PveEnvironment;
 using RhythmWand.GameplayVFX;
@@ -19,6 +23,7 @@ namespace MusicGame.MotionDemo
         private ShrinkingNoteGame game;
         private PveBattleSession battle;
         private bool bound;
+        private bool returningToDesktop;
         private string appliedMode;
         private readonly NoteBossProgress[] bossProgress = { new NoteBossProgress(), new NoteBossProgress() };
 
@@ -68,10 +73,11 @@ namespace MusicGame.MotionDemo
             light.cullingMask=(1<<30)|(1<<31);light.transform.rotation=Quaternion.Euler(45,-30,0);
             game=gameObject.AddComponent<ShrinkingNoteGame>();
             game.RoundReset += ResetBossProgress;
-            game.Configure(wands[0],wandCameras[0],wands[1],wandCameras[1]);
+            game.Configure(wands[0],wandCameras[0],wands[1],wandCameras[1],fixedPlaytestRules: true);
             game.SpellCast+=OnSpellCast;
             game.SceneSelected+=ChangeScene;
-            game.ReturnRequested+=ReturnToSongSelect;
+            game.ReturnRequested += ReturnToSongSelect;
+            game.MainMenuRequested += ReturnToMainMenu;
             game.ResultsReady += OpenResults;
             SceneManager.sceneLoaded+=OnSceneLoaded;
             StartCoroutine(BindScene());
@@ -159,15 +165,51 @@ namespace MusicGame.MotionDemo
             if(battle.CurrentSceneId==PveBattleSession.SceneIds[index]) {bound=true;return;}
             battle.SwitchScene(PveBattleSession.SceneIds[index]);
         }
+        private void ReturnToMainMenu()
+        {
+            StartCoroutine(ShowDesktopPage("menu", "{}", DesktopOrigin + "/?menu=1", true));
+        }
         private void ReturnToSongSelect()
         {
-            Application.OpenURL(PairPageUrl+"?select=1&mode="+(battle.Mode=="single"?"single":"dual"));
-            battle.ReturnToMenu();
+            string fallback = PairPageUrl + "?select=1&mode=" + (battle.Mode == "single" ? "single" : "dual");
+            StartCoroutine(ShowDesktopPage("select", "{}", fallback, true));
         }
         private void OpenResults(string json)
         {
-            Application.OpenURL(DesktopOrigin + "/results?result=" + System.Uri.EscapeDataString(json));
-            if (!Application.isEditor) battle.ReturnToMenu();
+            string fallback = DesktopOrigin + "/results?result=" + System.Uri.EscapeDataString(json);
+            StartCoroutine(ShowDesktopPage("results", json, fallback, !Application.isEditor));
+        }
+        private IEnumerator ShowDesktopPage(string view, string json, string fallback, bool leaveGame)
+        {
+            if (returningToDesktop) yield break;
+            returningToDesktop = true;
+            var key = System.Environment.GetEnvironmentVariable("WAND_DESKTOP_RETURN_KEY");
+            bool received = false;
+            if (!string.IsNullOrEmpty(key))
+            {
+                var delivery = NotifyDesktop(DesktopOrigin + "/battle/return/" + view, key, json);
+                while (!delivery.IsCompleted) yield return null;
+                received = delivery.Status == TaskStatus.RanToCompletion && delivery.Result;
+            }
+            if (!received) Application.OpenURL(fallback);
+            if (leaveGame) battle.ReturnToMenu();
+            else returningToDesktop = false;
+        }
+        private static async Task<bool> NotifyDesktop(string url, string key, string json)
+        {
+            try
+            {
+                using (var client = new HttpClient(new HttpClientHandler { UseProxy = false, AllowAutoRedirect = false }))
+                using (var content = new StringContent(json, Encoding.UTF8, "application/json"))
+                {
+                    client.Timeout = System.TimeSpan.FromSeconds(8);
+                    client.DefaultRequestHeaders.Add("X-Wand-Return-Key", key);
+                    using (var response = await client.PostAsync(url, content).ConfigureAwait(false))
+                        return response.StatusCode == HttpStatusCode.NoContent;
+                }
+            }
+            catch (HttpRequestException) { return false; }
+            catch (System.OperationCanceledException) { return false; }
         }
         private void OnDestroy()
         {

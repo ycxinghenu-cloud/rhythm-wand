@@ -11,6 +11,10 @@ let stopPairing, userNavigated=false;
 let historyRows=[],historySort='date',historyDescending=true,savePending=Promise.resolve(true),lastResult=null;
 let resultRetained=false, historyNotice='';
 let libraryPurpose='play',historySong='',historyExtras=[],navigationVersion=0;
+const exitKey='RhythmWand.lastExitedInstance';
+const exitAtLoad=storedExit();
+let desktopInstance, exitNotice=null, exited=false, exitChannel;
+let returnSocket=null, returnRetry, returnKey=history.state?.wandReturnKey;
 const updateQr=qrDisplay($('qr'),$('qr-frame'));
 const library=initSongLibrary({onCancel:()=>show('menu'),onSelect:()=>{
   if(libraryPurpose==='history'){
@@ -195,7 +199,7 @@ async function openHistory(){
     notice=archived.size?'部分战绩待补存。'+error.message+'。'
       :'当前显示本浏览器留存的战绩。'+error.message+'。';
   }
-  $('history-open').disabled=false;
+  $('history-open').disabled=exited;
   if(version!==navigationVersion) return;
   historyNotice=notice;
   historyRows=[...combined.values()].flatMap(result=>result.players.map((item,index)=>({
@@ -246,6 +250,63 @@ function leaveResults(destination){
   if(destination==='library')openLibrary('play');
   else show(destination);
 }
+function displayRound(result){
+  resultRetained=false;
+  lastResult=result;
+  renderResults(result);
+  savePending=rememberResult(result);
+}
+function disconnectReturnPage(){
+  clearTimeout(returnRetry);
+  const socket=returnSocket;
+  returnSocket=null;
+  if(socket)socket.close();
+}
+function listenForReturn(key,occupiedRetries=0){
+  if(!key || exited || typeof WebSocket==='undefined')return;
+  if(returnSocket && key===returnKey)return;
+  disconnectReturnPage();
+  returnKey=key;
+  history.replaceState({...history.state,wandReturnKey:key},'');
+  const socket=new WebSocket('ws://'+location.host+'/battle/desktop/'+encodeURIComponent(key));
+  returnSocket=socket;
+  let received=false;
+  socket.onmessage=event=>{
+    if(socket!==returnSocket || exited)return;
+    const data=JSON.parse(event.data);
+    if(!received){
+      if(data.view==='results'){
+        const json=JSON.stringify(data.result);
+        const result=readResult(json);
+        if(!result)return;
+        history.replaceState(null,'','/results?result='+encodeURIComponent(json));
+        displayRound(result);
+      }else if(data.view==='menu'){
+        history.replaceState(null,'','/?menu=1');
+        show('menu');
+      }else if(data.view==='select'){
+        mode=data.mode==='single'?'single':'dual';
+        history.replaceState(null,'','/?select=1&mode='+mode);
+        openLibrary('play');
+      }else return;
+      userNavigated=true;
+      received=true;
+    }
+    socket.send('received');
+    window.focus();
+  };
+  socket.onclose=event=>{
+    if(socket!==returnSocket)return;
+    returnSocket=null;
+    if(event.code===4001 || (event.code===4002 && occupiedRetries>=3) || (received && event.wasClean)){
+      returnKey=null;
+      if(history.state?.wandReturnKey)history.replaceState(null,'');
+    }else if(!exited){
+      // During reload, the previous page's socket can outlive the new page briefly.
+      returnRetry=setTimeout(()=>listenForReturn(key,event.code===4002?occupiedRetries+1:0),750);
+    }
+  };
+}
 function choosePlayer(id){
   player=id;
   for(const p of ['P1','P2'])$('qr-'+p).setAttribute('aria-pressed',String(p===id));
@@ -253,38 +314,49 @@ function choosePlayer(id){
 }
 function paint(info, loading=false){
   lastInfo=info;
+  const paired=[];
   for(const p of ['P1','P2']) {
     const state=info?.players?.[p];const live=state?.unityLive;
     const direct=state?.rtc?.connection==='connected' && state.rtc.dataChannel==='open';
+    if(direct && (p==='P1' || mode==='dual'))paired.push(p);
     $(p).textContent=p+'：'+(live?'动作已连接':direct?'手机已直连 · 等待游戏接收':'等待手机连接');
     $(p).classList.toggle('connected',!!live);
   }
   const url=updateQr(info,player);
   $('controller-url').textContent=url;
   $('controller-url').hidden=!url;
-  $('qr-caption').textContent=url?'请用 '+player+' 的手机扫码':
+  $('qr-caption').textContent=paired.includes(player)?player+' 手机已配对':url?'请用 '+player+' 的手机扫码':
     loading?'正在获取扫码入口…':pairingNotice(info);
-  $('status').textContent=launchError||(url?'扫码 → 启用传感器并连接 → 校准 → 在游戏窗口开始本轮':
+  const ready=paired.length===(mode==='dual'?2:1);
+  $('controller-instructions').textContent=ready?'手机配对已就绪，可在游戏窗口查看校准状态并开始本轮。':
+    paired.length?'请用 '+(paired[0]==='P1'?'P2':'P1')+' 的手机扫码连接。':
+    mode==='single'?'扫描 P1 二维码，点击“启用传感器并连接”，允许动作权限。':'两台手机分别扫描 P1、P2 二维码，点击“启用传感器并连接”，允许动作权限。';
+  $('status').textContent=launchError||(ready?'手机已配对 · 可以在游戏窗口继续':url?'扫码 → 启用传感器并连接 → 校准 → 在游戏窗口开始本轮':
     '可在游戏窗口按 F2 使用鼠标试玩。');
 }
-async function enterRoom(){
+async function enterRoom(startGame=true){
   show('room');$('room-panel').hidden=false;$('room-title').textContent=mode==='single'?'单人模式':'双人模式';
   $('assembly-title').textContent=mode==='single'?'独自练习':'结伴施法';
   $('P2').hidden=mode==='single';$('qr-P2').hidden=mode==='single';
   $('room-code').textContent='P1 / '+(mode==='dual'?'P2':'SOLO');
-  $('controller-instructions').textContent=mode==='single'?'扫描 P1 二维码，点击“启用传感器并连接”，允许动作权限。':
-    '两台手机分别扫描 P1、P2 二维码，点击“启用传感器并连接”，允许动作权限。';
   $('room-footer').textContent=song+' · 手机与电脑连接同一 Wi-Fi 或热点';
   lastInfo=null;launchError='';
   choosePlayer('P1');paint(null,true);
   stopPairing=watchPairing(paint);
-  await launch();
+  if(startGame)await launch();
+  else $('launch-battle').textContent='游戏窗口已打开';
 }
 async function launch(){
   if(busy)return;busy=true;launchError='';$('launch-battle').disabled=true;
   try{
-    const response=await fetch('/battle/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,song,scene})});
+    const headers={'Content-Type':'application/json','X-Wand-Return-Page':'1'};
+    const response=await fetch('/battle/start',{method:'POST',headers,body:JSON.stringify({mode,song,scene})});
     if(!response.ok)throw Error(await response.text());
+    const started=await response.json();
+    if(started.returnKey){
+      history.replaceState({wandReturnKey:started.returnKey},'','/pair');
+      listenForReturn(started.returnKey);
+    }
     $('launch-battle').textContent='游戏窗口已打开';
   }catch(error){launchError=error.message;$('status').textContent=launchError;$('launch-battle').textContent='重试打开游戏';}
   finally{busy=false;$('launch-battle').disabled=false;}
@@ -300,23 +372,100 @@ $('results-menu').onclick=()=>leaveResults('menu');
 $('results-retry-save').onclick=()=>{savePending=rememberResult(lastResult);};
 $('history-open').onclick=openHistory;
 $('history-back').onclick=()=>openLibrary('history');
+
+function storedExit(){
+  try{return localStorage.getItem(exitKey);}catch{return null;}
+}
+function showExited(){
+  if(exited)return;
+  exited=true;userNavigated=true;
+  if(returnSocket || returnKey){
+    disconnectReturnPage();
+    returnKey=null;
+    if(history.state?.wandReturnKey)history.replaceState(null,'');
+  }
+  if(!$('library').hidden)library.stop();
+  show('menu');
+  updateQr(null,player);
+  $('controller-url').textContent='';$('controller-url').hidden=true;
+  const quit=$('quit-game');
+  for(const button of document.querySelectorAll('.menu button'))button.disabled=button!==quit;
+  quit.disabled=false;quit.setAttribute('aria-label','关闭此页');
+  $('quit-label').textContent='关闭此页';$('quit-english').textContent='CLOSE TAB';$('quit-link').textContent='关闭 ↗';
+  $('menu-status').textContent='游戏已退出。可以关闭这个标签页。';
+}
+function receiveExit(id){
+  if(typeof id!=='string' || !id)return;
+  exitNotice=id;
+  if(desktopInstance===undefined)return;
+  // Prior desktop services have no instance ID. Only accept a new notice on such pages.
+  if(desktopInstance ? id===desktopInstance : id!==exitAtLoad)showExited();
+}
+function closeTab(){
+  try{window.close();}catch{ /* The user can close a browser-owned tab manually. */ }
+}
+async function readBattleStatus(){
+  try{
+    const response=await fetch('/battle/status',{cache:'no-store',signal:AbortSignal.timeout(2500)});
+    return response.ok?await response.json():null;
+  }catch{return null;}
+}
+try{
+  exitChannel=new BroadcastChannel(exitKey);
+  exitChannel.onmessage=event=>receiveExit(event.data);
+}catch{ /* Storage events also reach other tabs. */ }
+window.addEventListener('storage',event=>{if(event.key===exitKey)receiveExit(event.newValue);});
+window.addEventListener('pagehide',()=>{if(returnSocket || returnKey)disconnectReturnPage();});
+window.addEventListener('pageshow',()=>{receiveExit(storedExit());listenForReturn(returnKey);});
+listenForReturn(returnKey);
+const startupStatus=readBattleStatus().then(status=>{
+  desktopInstance=status?.instanceId || '';
+  receiveExit(exitNotice || storedExit());
+  return status;
+});
+
 $('quit-game').onclick=async()=>{
+  if(exited){closeTab();return;}
   userNavigated=true;$('quit-game').disabled=true;
+  $('menu-status').textContent='正在退出游戏…';
   try{
     await savePending;
-    const response=await fetch('/battle/quit',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+    await startupStatus;
+    receiveExit(storedExit());
+    if(exited){closeTab();return;}
+    const headers={'Content-Type':'application/json'};
+    if(desktopInstance)headers['X-Wand-Instance']=desktopInstance;
+    let response;
+    try{
+      response=await fetch('/battle/quit',{method:'POST',headers,body:'{}',signal:AbortSignal.timeout(12000)});
+    }catch{
+      const status=await readBattleStatus();
+      receiveExit(storedExit());
+      if(exited || (desktopInstance && status?.instanceId && desktopInstance!==status.instanceId)){
+        showExited();closeTab();return;
+      }
+      $('menu-status').textContent=status?'本机游戏服务仍在运行，请重试退出。':'当前连不上本机游戏服务。如果游戏窗口已经关闭，可以直接关闭此页。';
+      return;
+    }
     if(!response.ok)throw Error(await response.text());
-    $('menu-status').textContent='游戏和连接服务已退出。请关闭此浏览器页面。';
-    for(const button of document.querySelectorAll('.menu button'))button.disabled=true;
-    window.close();
-  }catch(error){$('menu-status').textContent='退出失败：'+error.message;$('quit-game').disabled=false;}
+    const reply=await response.json();
+    if(reply.stopping===true){
+      const id=desktopInstance || 'legacy-'+Date.now();
+      try{localStorage.setItem(exitKey,id);}catch{}
+      try{exitChannel?.postMessage(id);}catch{}
+    }else if(reply.alreadyStopped!==true)throw Error('本机游戏服务未确认退出，请重试。');
+    showExited();closeTab();
+  }catch(error){
+    receiveExit(storedExit());
+    if(!exited)$('menu-status').textContent='退出失败：'+error.message;
+  }finally{$('quit-game').disabled=false;}
 };
 (async()=>{
   const params=new URLSearchParams(location.search);
   if(params.has('result')){
     const result=readResult(params.get('result'));
     if(result){
-      lastResult=result;renderResults(result);savePending=rememberResult(result);return;
+      displayRound(result);return;
     }
   }
   if(params.get('demo')==='1'){
@@ -339,6 +488,6 @@ $('quit-game').onclick=async()=>{
     openLibrary('play');return;
   }
   if(params.has('menu')){show('menu');return;}
-  try{const data=await (await fetch('/battle/status')).json();if(data.running&&!userNavigated){mode=data.mode;song=data.song;scene=data.scene||'GreatHall';await enterRoom();}}
+  try{const data=await startupStatus;if(data?.running&&!data.returning&&!userNavigated){mode=data.mode;song=data.song;scene=data.scene||'GreatHall';await enterRoom(false);}}
   catch{}
 })();

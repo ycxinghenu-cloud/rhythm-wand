@@ -76,7 +76,7 @@ class QuitRouteTest(unittest.IsolatedAsyncioTestCase):
             async def stop_relay(port):
                 self.assertEqual(port, client.server.port)
                 stopped.set()
-            with patch.object(battle_launcher, 'stop_local_relay', side_effect=stop_relay), \
+            with patch.object(battle_launcher, 'stop_local_relay', side_effect=stop_relay) as stop, \
                  patch.object(Path, 'is_file', return_value=True), \
                  patch.object(battle_launcher.subprocess, 'Popen', return_value=process), \
                  patch.dict('os.environ', {'WAND_POSE_PORT': '0'}):
@@ -84,8 +84,17 @@ class QuitRouteTest(unittest.IsolatedAsyncioTestCase):
                     'song': battle_launcher.SONG, 'mode': 'single'}, headers=origin)
                 self.assertEqual(response.status, 200)
                 self.assertEqual((await client.post('/battle/quit', headers={'Origin': 'http://other'})).status, 403)
+                stale = await client.post('/battle/quit', headers={**origin, 'X-Wand-Instance': 'earlier-launch'})
+                self.assertEqual(await stale.json(), {'stopping': False, 'alreadyStopped': True})
                 self.assertTrue(process.running)
-                self.assertEqual((await client.post('/battle/quit', headers=origin)).status, 200)
+                stop.assert_not_awaited()
+                status = await (await client.get('/battle/status')).json()
+                headers = {**origin, 'X-Wand-Instance': status['instanceId']}
+                responses = await asyncio.gather(*(client.post('/battle/quit', headers=headers) for _ in range(2)))
+                for response in responses:
+                    self.assertEqual(response.status, 200)
+                    self.assertEqual(await response.json(), {'stopping': True})
+                stop.assert_awaited_once()
                 self.assertFalse(process.running)
                 await asyncio.wait_for(stopped.wait(), timeout=2)
 

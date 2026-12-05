@@ -32,7 +32,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header('Content-Type', 'application/json')
         self.end_headers()
-        body = {'running': (runtime / 'in-game').exists()} if self.path == '/battle/status' else info
+        if self.path == '/battle/status':
+            body = {'running': (runtime / 'in-game').exists(), 'desktopReturn': not (runtime / 'old-menu').exists()}
+        else:
+            body = dict(info, players={'P1': {'rtc': {'dataChannel': 'open' if (runtime / 'paired').exists() else 'closed'}}})
         self.wfile.write(json.dumps(body).encode())
     def do_POST(self):
         if self.path != '/runtime/stop' or self.headers.get('X-Wand-Stop-Key') != key:
@@ -131,6 +134,17 @@ class LauncherTests(unittest.TestCase):
                 first = upgraded
                 start()
                 self.assertEqual(info()['relayPid'], first['relayPid'])
+
+                # Keep a paired phone on the old desktop service until the user ends that session.
+                (runtime / 'old-menu').touch()
+                (runtime / 'paired').touch()
+                start()
+                self.assertEqual(info()['relayPid'], first['relayPid'])
+                (runtime / 'paired').unlink()
+                start()
+                self.assertNotEqual(info()['relayPid'], first['relayPid'])
+                (runtime / 'old-menu').unlink()
+                first = info()
 
                 # A copied runtime record must not authorize stopping the original project.
                 other = folder.parent / 'copy' / 'browser'

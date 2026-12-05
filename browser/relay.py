@@ -300,7 +300,11 @@ async def websocket(request):
                     'x':data.get('ax',0) if data.get('motion') else 0,
                     'y':data.get('ay',0) if data.get('motion') else 0,
                     'z':data.get('az',0) if data.get('motion') else 0}}
-        udp.sendto(json.dumps(packet).encode(),('127.0.0.1',POSE_PORT));pose_count+=1
+        try:
+            udp.sendto(json.dumps(packet).encode(),('127.0.0.1',POSE_PORT))
+        except (ConnectionResetError, ConnectionRefusedError):
+            return  # The native game may be closed while its phone stays paired.
+        pose_count+=1
     try:
         async for message in ws:
             if connection['revoked']:break
@@ -425,7 +429,11 @@ async def ack_loop():
     global latest_ack,last_ack_time
     loop=asyncio.get_running_loop()
     while True:
-        data,peer=await loop.sock_recvfrom(udp,2048)
+        try:
+            data,peer=await loop.sock_recvfrom(udp,2048)
+        except (ConnectionResetError, ConnectionRefusedError):
+            # Windows can report a previous pose sent between games as a UDP reset here.
+            continue
         if peer!=('127.0.0.1',POSE_PORT):continue
         try:
             ack=json.loads(data)

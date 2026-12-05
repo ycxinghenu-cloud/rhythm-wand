@@ -107,15 +107,19 @@ try {
     $reuseRelay = Test-WandRelayReady $helper $selectedLan.Address $tunnelMode $TunnelProtocol $tunnelPath $pairingOrigin
     if ($reuseRelay) {
         # Static pages update on disk; Python registers its routes only at startup.
+        $battle = Invoke-RestMethod 'http://127.0.0.1:8766/battle/status' -MaximumRedirection 0 -TimeoutSec 2 -ErrorAction Stop
+        $needsUpgrade = -not $battle.desktopReturn
         try {
             $null = Invoke-WebRequest 'http://127.0.0.1:8766/history' -Method Head -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 2 -ErrorAction Stop
         } catch {
-            if ([int]$_.Exception.Response.StatusCode -eq 404) {
-                $battle = Invoke-RestMethod 'http://127.0.0.1:8766/battle/status' -MaximumRedirection 0 -TimeoutSec 2 -ErrorAction Stop
-                $reuseRelay = $battle.running
-                if ($reuseRelay) { Write-Output '当前游戏仍在运行，结束游戏后再次启动即可更新战绩服务。' }
-                else { Write-Output '正在更新本项目的本机战绩服务。' }
-            }
+            if ([int]$_.Exception.Response.StatusCode -eq 404) { $needsUpgrade = $true }
+        }
+        if ($needsUpgrade) {
+            $info = Invoke-RestMethod 'http://127.0.0.1:8766/info' -MaximumRedirection 0 -TimeoutSec 2 -ErrorAction Stop
+            $paired = $info.players.P1.rtc.dataChannel -eq 'open' -or $info.players.P2.rtc.dataChannel -eq 'open'
+            $reuseRelay = $battle.running -or $paired
+            if ($reuseRelay) { Write-Output '本轮或手机连接仍在使用旧服务。退出游戏后再次启动，即可在原网页返回主菜单。' }
+            else { Write-Output '正在更新本机战绩和网页返回服务。' }
         }
     }
     if ($reuseRelay) {

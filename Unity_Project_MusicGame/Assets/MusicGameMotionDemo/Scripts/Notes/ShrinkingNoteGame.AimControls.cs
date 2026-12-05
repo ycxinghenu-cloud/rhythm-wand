@@ -141,7 +141,7 @@ namespace MusicGame.MotionDemo.Notes
                 AimWand?.SetScreenAimTargetFrozen(false);
                 aimCalibrationStage=-1;aimMessage="已取消，保留之前的范围。";
             }
-            if(GUI.Button(new Rect(1100,705,180,37),"关闭设置 F4",button)) CloseAimControls();
+            if(GUI.Button(new Rect(1100,705,180,37),"关闭设置 F1",button)) CloseAimControls();
             DrawAimPreview(wand,gold,soft);
         }
         private float AimSlider(string label,float value,float y,Color gold,GUIStyle button)
