@@ -2,9 +2,13 @@ export function phoneUrl(data, player) {
   if (data?.lanAvailable === false || data?.tunnel?.state !== 'ready') return '';
   try {
     const url = new URL(data?.players?.[player]?.url);
-    return url.protocol === 'https:' && url.pathname === '/phone' &&
-      url.searchParams.get('player') === player && Boolean(url.searchParams.get('token'))
-      ? url.href : '';
+    if (url.protocol !== 'https:' || url.pathname !== '/phone' ||
+        url.searchParams.get('player') !== player || url.username || url.password) return '';
+    if (data.tunnel.mode === 'hosted') {
+      const token = new URLSearchParams(url.hash.slice(1)).get('token');
+      return url.origin === data.tunnel.baseUrl && url.searchParams.get('room') && token ? url.href : '';
+    }
+    return url.searchParams.get('token') ? url.href : '';
   } catch { return ''; }
 }
 

@@ -22,14 +22,17 @@ from aioice import ice as aioice_ice, mdns
 from lan_rtc import configure_lan
 from desktop_routes import register_desktop_routes
 from tunnel_manager import TunnelManager
+from room_bridge import RoomBridge
 
 RUNTIME = Path(os.environ.get('WAND_RUNTIME_DIR') or ROOT / 'runtime')
 TOKEN = secrets.token_urlsafe(24)
 STOP_KEY = secrets.token_urlsafe(32)
 stop_requested = asyncio.Event()
 tunnel_manager = None
+room_bridge = None
 TUNNEL_MODE = os.getenv('WAND_TUNNEL_MODE', 'off')
 TUNNEL_PROTOCOL = os.getenv('WAND_TUNNEL_PROTOCOL', 'http2')
+PAIRING_URL = os.getenv('WAND_PAIRING_URL', '')
 latest_ack = {}
 last_ack_time = {}
 active_connections = {}
@@ -51,11 +54,18 @@ udp.bind(('127.0.0.1', ACK_PORT))
 udp.setblocking(False)
 
 def public_url(player='P1'):
+    if room_bridge:
+        return room_bridge.urls.get(player, '')
     origin = tunnel_manager.public_base if tunnel_manager else ''
     return f'{origin}/phone?token={TOKEN}&player={player}' if origin else ''
 
 def tunnel_status():
-    if tunnel_manager:
+    if room_bridge:
+        status = room_bridge.status()
+    elif TUNNEL_MODE == 'hosted':
+        status = dict(state='unavailable', message='固定配对服务地址配置无效，请检查 WAND_PAIRING_URL。',
+                      retryInSeconds=0, baseUrl=PAIRING_URL)
+    elif tunnel_manager:
         status = tunnel_manager.status()
     elif TUNNEL_MODE == 'off':
         status = dict(state='disabled', message='本次启动仅供电脑本机使用，手机扫码已关闭。', retryInSeconds=0)
@@ -229,6 +239,8 @@ async def accept_candidates(peer,queue,diagnostics):
 
 async def websocket(request):
     global pose_count
+    if TUNNEL_MODE == 'hosted':
+        local_only(request)
     if request.query.get('token') != TOKEN: raise web.HTTPForbidden()
     origin=request.headers.get('Origin')
     if origin and origin.split('://',1)[-1] != request.host:raise web.HTTPForbidden()
@@ -324,6 +336,10 @@ async def websocket(request):
                     if channel.label != 'pose':return
                     connection['pose_channel'] = channel
                     diagnostics['dataChannel']=channel.readyState
+                    @channel.on('close')
+                    def channel_closed():
+                        if connection.get('pose_channel') is channel:
+                            diagnostics['dataChannel']='closed'
                     @channel.on('message')
                     def channel_message(raw):
                         nonlocal last_direct
@@ -362,7 +378,11 @@ async def websocket(request):
             candidate_task.cancel()
             await asyncio.gather(candidate_task,return_exceptions=True)
         if peer is not None:await peer.close()
-        if active_connections.get(player) is connection:active_connections.pop(player,None)
+        if active_connections.get(player) is connection:
+            diagnostics['dataChannel']='closed'
+            active_connections.pop(player,None)
+            last_ack_time.pop(player,None)
+            latest_ack.pop(player,None)
     return ws
 
 async def ack_loop():
@@ -413,7 +433,7 @@ app.add_routes([web.get('/info',info),web.get('/qr.png',qr),web.get('/pair',pair
 register_desktop_routes(app,local_only)
 
 async def main():
-    global tunnel_manager
+    global tunnel_manager, room_bridge
     runner = web.AppRunner(app, access_log=None)
     await runner.setup()
     key_path = RUNTIME / 'relay-stop.key'
@@ -433,10 +453,19 @@ async def main():
             # This legacy diagnostic file never determines what the pairing page displays.
             with suppress(OSError):
                 (RUNTIME / 'public-url.txt').unlink(missing_ok=True)
+            if TUNNEL_MODE == 'hosted':
+                try:
+                    room_bridge = RoomBridge(PAIRING_URL, HTTP_PORT, TOKEN)
+                except ValueError:
+                    print('Invalid WAND_PAIRING_URL; desktop gameplay remains available.', flush=True)
+                else:
+                    room_bridge.start()
         print(f'Pairing: http://127.0.0.1:{HTTP_PORT}/pair', flush=True)
         await stop_requested.wait()
     finally:
         try:
+            if room_bridge:
+                await room_bridge.close()
             if tunnel_manager:
                 await tunnel_manager.close()
         finally:

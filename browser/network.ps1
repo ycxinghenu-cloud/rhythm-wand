@@ -105,13 +105,14 @@ function Get-WandRecordedHelpers([string]$BrowserDir) {
     }
 }
 
-function Test-WandRelayReady($Helper, [string]$LanAddress, [string]$Mode, [string]$Protocol, [string]$TunnelExe) {
+function Test-WandRelayReady($Helper, [string]$LanAddress, [string]$Mode, [string]$Protocol, [string]$TunnelExe, [string]$PairingOrigin) {
     if (-not $Helper -or $Helper.Role -ne 'relay' -or $Helper.Process.HasExited -or
         -not $Helper.Record.RelayScript -or [string]$Helper.Record.TunnelExe -ne $TunnelExe) { return $false }
     try {
         $info = Invoke-RestMethod 'http://127.0.0.1:8766/info' -MaximumRedirection 0 -TimeoutSec 1 -ErrorAction Stop
         return ($info.relayPid -eq $Helper.Process.Id -and $info.lanAddress -eq $LanAddress -and
-                $info.tunnel.mode -eq $Mode -and ($Mode -eq 'off' -or $info.tunnel.protocol -eq $Protocol))
+                $info.tunnel.mode -eq $Mode -and ($Mode -ne 'quick' -or $info.tunnel.protocol -eq $Protocol) -and
+                ($Mode -ne 'hosted' -or $info.tunnel.baseUrl -eq $PairingOrigin))
     } catch { return $false }
 }
 

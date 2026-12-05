@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/menu.css">
   <link rel="stylesheet" href="/arcane.css">
+  <link rel="stylesheet" href="/map.css">
+  <link rel="stylesheet" href="/results.css">
 </head>
 <body class="host-body">
   <video class="host-video-background" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
@@ -87,6 +89,37 @@
   </main>
   <audio id="song-audio" preload="metadata" loop></audio>
 
+  <main class="library-screen arcane-screen map-screen" id="map" aria-labelledby="map-title" hidden>
+    <div class="arcane-aura" aria-hidden="true"><span class="magic-mote"></span><span class="magic-mote"></span><span class="magic-mote"></span><span class="magic-mote"></span></div>
+    <header class="library-header arcane-topbar">
+      <button id="map-back" class="library-back arcane-back">← <span>返回选曲</span></button>
+      <img class="arcane-logo" src="/pics/Logo.png" alt="律动魔杖" width="2172" height="724">
+      <span class="library-count arcane-badge" id="map-count" aria-label="当前场景序号"></span>
+    </header>
+    <div class="library-heading">
+      <p class="eyebrow">CHOOSE YOUR BATTLEGROUND</p>
+      <h1 id="map-title">选择战场</h1>
+      <p id="map-mode">转动场景，选定你的施法之地</p>
+    </div>
+    <div class="menu-divider arcane-divider" aria-hidden="true"><span></span>✧<span></span></div>
+    <section class="record-carousel map-carousel" aria-label="场景选择" aria-roledescription="轮播">
+      <div class="record-orbit" aria-hidden="true"></div>
+      <div class="map-seal" aria-hidden="true"><span>✦</span><span>✧</span></div>
+      <div class="record-deck" id="map-deck"></div>
+      <button class="record-arrow record-arrow-prev" id="map-prev" aria-label="上一个场景">❮</button>
+      <button class="record-arrow record-arrow-next" id="map-next" aria-label="下一个场景">❯</button>
+    </section>
+    <section class="song-details" aria-live="polite" aria-atomic="true">
+      <p class="song-kicker">BATTLEGROUND <span>·</span> <span id="map-number"></span></p>
+      <h2 id="map-name"></h2>
+      <p class="song-subtitle" id="map-subtitle"></p>
+    </section>
+    <footer class="library-footer">
+      <div class="song-dots" id="map-dots" aria-label="场景快捷选择"></div>
+      <button class="select-song arcane-action" id="select-map">进入此场景 <span aria-hidden="true">↗</span></button>
+    </footer>
+  </main>
+
   <!-- 选曲确认后 · 手机连接与战斗窗口 -->
   <main class="room-screen arcane-screen" id="room" aria-labelledby="room-title" hidden>
     <div class="arcane-aura" aria-hidden="true"><span class="magic-mote"></span><span class="magic-mote"></span><span class="magic-mote"></span><span class="magic-mote"></span></div>
@@ -129,6 +162,27 @@
       </div>
     </section>
     <footer class="room-footer" id="room-footer">双人合作 · 以旋律为咒，以魔杖为声</footer>
+  </main>
+
+  <main class="results-screen arcane-screen" id="results" aria-labelledby="results-song" hidden>
+    <div class="results-layout">
+      <aside class="results-song-panel" aria-label="本局曲目">
+        <div class="results-cover-frame">
+          <img id="results-cover" class="results-cover" alt="本局曲目封面">
+        </div>
+      </aside>
+      <div class="results-parchment">
+        <header class="results-header">
+          <h1 class="results-song" id="results-song"></h1>
+        </header>
+        <section class="results-players" id="results-players" aria-live="polite" aria-atomic="true"></section>
+        <p class="results-note" id="results-note" hidden></p>
+      </div>
+    </div>
+    <footer class="results-footer">
+      <button class="arcane-action results-action" id="results-select">返回选曲 <span aria-hidden="true">↗</span></button>
+      <button class="arcane-action results-action results-action-secondary" id="results-menu">返回主菜单</button>
+    </footer>
   </main>
 
   <script type="module" src="/host.js"></script>

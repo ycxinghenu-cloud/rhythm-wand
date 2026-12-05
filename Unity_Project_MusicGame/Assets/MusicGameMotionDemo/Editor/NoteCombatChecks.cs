@@ -121,9 +121,9 @@ namespace MusicGame.MotionDemo.Editor
             var timeline=new NoteTimeline();timeline.LoadChart(mutable,"P1");
             mutable.rules.normalWindowSeconds=.001f;mutable.spellSections[0].phase="climax";attack.spell="FireZone";
             int count=0;timeline.SpellCast+=(_,spell)=>{Require(spell==SpellVfxId.Heal,"note snapshot retains original spell");count++;};
-            timeline.Advance(3.1,new NoteInput(attack.Position,true),Size);
+            timeline.Advance(3.1,new NoteInput(new Vector2(.05f,attack.y),true),Size);
             timeline.BreakInputHistory();
-            timeline.Advance(3.11,new NoteInput(attack.Position,true),Size);
+            timeline.Advance(3.11,new NoteInput(new Vector2(.95f,attack.y),true),Size);
             Require(count==0,"pause/calibration cannot fabricate a sweep");
             timeline.Advance(3.12,new NoteInput(attack.Position,true),Size);
             Require(count==1,"normal input resumes using loaded timing windows");

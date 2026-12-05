@@ -31,7 +31,7 @@
 
 当前交付是源码工程与本机构建，不是新的免安装发行包。已有本目录构建时无需为了试玩安装 Unity；换电脑仍需可用的 Python 3.12 x64。需要免安装分发时，应另行打包完整 Python 运行环境和许可证。
 
-依赖：Windows、Python 3.12 x64、cloudflared；从源码构建还需要 Unity 6000.3.24f1 和 Windows Build Support。
+固定域名模式需要 Windows 和 Python 3.12 x64；从源码构建游戏还需要 Unity 6000.3.24f1 和 Windows Build Support。cloudflared 用于手动启用的备用模式。
 
 1. 安装 Python 并勾选加入 PATH；或把环境变量 `WAND_PYTHON` 设为该电脑的 python.exe 路径。
 2. 仓库已附带 Windows x64 版 `browser/bin/cloudflared.exe`，无需单独下载或安装；版本、官方来源与校验值见 `bin/README.md`。也支持 PATH 或 `WAND_CLOUDFLARED` 指定路径。
@@ -71,11 +71,13 @@ Git 包含 `browser/bin/cloudflared.exe` 及其许可证、来源说明；`vendo
 
 页面/协商入口为 TCP 8766；8767 和 5005 只用于电脑本机。WebRTC 的 UDP 端口由连接动态选择，通过当前物理 LAN 网卡通信。没有 STUN/TURN 中继，没有公网动作兜底。HTTPS 临时入口只负责让浏览器进入可信安全上下文，并不改善传感器定位精度。
 
-无需购买域名或自己部署服务器，但启动和加载页面仍依赖互联网及 Cloudflare 临时隧道服务，不能承诺所有网络稳定可达。
+默认配对地址为 https://play.rhythmwand.dev 。每台电脑通过出站 WSS 创建一个房间，P1、P2 各有自己的二维码。房间断开后电脑会重新申请并刷新二维码。手机和电脑须连接可互通的同一 Wi-Fi 或热点。在电脑上运行 `powershell -ExecutionPolicy Bypass -File browser/start-integrated.ps1 -QuickTunnel` 可改用临时隧道。
+
+Cloud Run 的源代码包可用 `python browser/hosted/make_cloud_bundle.py RhythmWand-CloudRun.zip` 生成。压缩包内包含房间服务及手机端资源。解压后在该目录用 `gcloud run deploy rhythm-wand-pair --source . --project project-2151d077-f04f-4a57-bf8 --region asia-east1 --max 1 --concurrency 200 --timeout 3600` 部署到现有服务。房间保存在单实例内存中，发布新版本后请从电脑重新扫码。可打开固定域名的 `/phone` 检查手机页面。公网双人配对可用 `test_hosted_connection.py --lan-ip <电脑局域网地址> --decode-qr --live-origin https://play.rhythmwand.dev` 验证，解码需安装测试依赖 zxing-cpp。Windows 试玩包也须包含新版 browser/room_bridge.py、relay.py、启动脚本和网页。
 
 ## 五、连接排查
 
-- **电脑能打开、手机还没有二维码**：留在配对页看状态。遇到连接超时或隧道进程退出时，程序会自动重试。遇到 Cloudflare 429（临时网址请求受限）时，页面会显示等待时间，重新打开启动脚本也会保留冷却时间。如果页面提示缺少扫码组件，请检查 `browser/bin/cloudflared.exe`；持续失败可查看 `browser/runtime/tunnel.log`。
+- **电脑能打开、手机还没有二维码**：先看配对页上的状态，再检查固定域名的 `/phone` 是否显示“律动魔杖”手机控制页。联网恢复后电脑会自动重新申请房间。在临时隧道模式下，Cloudflare 429 表示请求受限，页面显示下次重试的时间，日志在 `browser/runtime/tunnel.log`。
 - **网页打开，一直连接中 / ICE checking**：检查同一 Wi-Fi/热点、访客隔离、Windows 防火墙和选中的物理网卡。手机开热点、电脑连该热点也支持。校园/访客网络可能禁止设备互通，可换个人热点验证。
 - **手机显示已连接，电脑仍等数据**：启动此版本游戏或在正确场景按 Play；排查 UDP 5005 是否被另一个游戏占用。
 - **只有旋转，没有明显位移**：允许动作传感器权限；连接详情的读数若无有效线性加速度，则只能使用轻量挥动模拟。网页不使用含重力加速度冒充平移。

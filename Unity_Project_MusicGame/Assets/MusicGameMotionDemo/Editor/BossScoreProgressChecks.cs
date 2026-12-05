@@ -31,11 +31,11 @@ namespace MusicGame.MotionDemo.Editor
         private static void CheckDecimalBoundary()
         {
             var milestone = new NoteBossProgress();
-            milestone.Reset(.7f);
+            milestone.Reset(.4f);
             milestone.Observe(default);
-            milestone.Observe(new NoteScoreTotals(700.069m, 1000.1m));
+            milestone.Observe(new NoteScoreTotals(400.039m, 1000.1m));
             Require(!milestone.IsReached, "display rounding cannot cross the threshold");
-            milestone.Observe(new NoteScoreTotals(700.07m, 1000.1m));
+            milestone.Observe(new NoteScoreTotals(400.04m, 1000.1m));
             Require(milestone.IsReached, "exact fractional threshold is inclusive");
             milestone.Reset(0f);
             milestone.Observe(new NoteScoreTotals(100, 100));
@@ -48,7 +48,7 @@ namespace MusicGame.MotionDemo.Editor
             {
                 string path = Path.Combine(Application.streamingAssetsPath, "Notes", NoteSongCatalog.ChartFile(song));
                 var chart = JsonUtility.FromJson<NoteChart>(File.ReadAllText(path));
-                Require(chart.boss?.damagedScoreRatio == .7f, song + " must configure 70 percent");
+                Require(chart.boss?.damagedScoreRatio == .4f, song + " must configure 40 percent");
                 var scoring = new PlayerScoringSession();
                 scoring.BeginGameplayRound("boss-check", "P1", chart);
                 decimal maximum = scoring.Snapshot.TheoreticalMaxScore;
@@ -97,7 +97,7 @@ namespace MusicGame.MotionDemo.Editor
                 var forms = CreateForms(root, combat);
                 game.RoundReset += () => Call(integration, "ResetBossProgress");
                 var chart = new NoteChart {
-                    boss = new NoteBossRules { damagedScoreRatio = .7f },
+                    boss = new NoteBossRules { damagedScoreRatio = .4f },
                     spellSections = new[] { new SpellSection { startTime = 0, phase = "climax" } },
                     notes = new NoteDefinition[5]
                 };
@@ -111,20 +111,22 @@ namespace MusicGame.MotionDemo.Editor
                     var note = chart.notes[index];
                     Call(game, "OnJudged", player, new NoteJudgement("P" + (player + 1), note, grade, note.hitTime, 0));
                 }
-                for (int i = 0; i < 3; i++) { Hit(0, i, NoteGrade.Perfect); Hit(1, i, NoteGrade.Perfect); }
-                Hit(1, 3, NoteGrade.Great);
+                Hit(0, 0, NoteGrade.Perfect);
+                Hit(1, 0, NoteGrade.Perfect);
+                Hit(1, 1, NoteGrade.Perfect);
+                Hit(1, 2, NoteGrade.Great);
                 Refresh();
-                Require(game.GetScore(0) == 105m && !forms[0].IsDamaged && !forms[1].IsDamaged,
+                Require(game.GetScore(0) == 35m && !forms[0].IsDamaged && !forms[1].IsDamaged,
                     "below-threshold P1 and inactive P2 retain normal forms");
                 SetField(battle, "<Mode>k__BackingField", "dual");
                 Refresh();
                 Require(!forms[0].IsDamaged && forms[1].IsDamaged, "above-threshold P2 changes independently");
-                Hit(0, 3, NoteGrade.Good);
+                Hit(0, 1, NoteGrade.Perfect);
                 Refresh();
                 var atBoundary = game.GetScoreSnapshot(0);
-                Require(atBoundary.RawScore == 70m && atBoundary.BonusScore == 52.5m &&
-                        atBoundary.TotalScore == 122.5m && atBoundary.TheoreticalMaxScore == 175m && forms[0].IsDamaged,
-                    "70 percent uses exact gameplay points including spell bonuses and the full-song maximum");
+                Require(atBoundary.RawScore == 40m && atBoundary.BonusScore == 30m &&
+                        atBoundary.TotalScore == 70m && atBoundary.TheoreticalMaxScore == 175m && forms[0].IsDamaged,
+                    "40 percent uses exact gameplay points including spell bonuses and the full-song maximum");
                 var animator = forms[0].GetComponent<PveBossFrameAnimator>();
                 SetField(animator, "startTime", -100f);
                 Refresh();

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using System.IO;
 using System.Reflection;
+using MusicGame.MotionDemo.Notes;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
@@ -230,7 +231,7 @@ namespace MusicGame.MotionDemo.Editor
                 Send(Sample(4,20,20)); // A newer sequence with an old calibration is still stale.
                 Send(calibrated); // Duplicate.
                 Require(first.LastSequence==3 && first.CalibrationId==1,"old calibration and duplicate samples ignored");
-                first.LastReceivedRealtime=Time.realtimeSinceStartup-1; Frame();
+                first.LastReceivedRealtime=Time.unscaledTime-1; Frame();
                 Require(!controller.IsConnected && controller2.IsConnected,"P1 timeout leaves P2 live");
                 Send(Sample(0,20,120,"reconnected")); Frame();
                 Require(controller.IsConnected && first.LastSequence==0,"new page session can restart its sequence");
@@ -238,8 +239,56 @@ namespace MusicGame.MotionDemo.Editor
                 Send(Sample(1,0,160,"reconnected")); Frame();
                 controller.Recenter(); Frame();
                 Require(controller.VirtualDisplacement.magnitude<.001f && Quaternion.Angle(wand.transform.localRotation,BrowserWandController.NeutralWandRotation)<.01f,"desktop recenter survives the unchanged latest sample");
+                CheckRoundRecovery(root,controller,controller2,first,second,Send);
             }
             finally { UnityEngine.Object.DestroyImmediate(root);UnityEngine.Object.DestroyImmediate(customPrefab); }
+        }
+
+        private static void CheckRoundRecovery(GameObject root, BrowserWandController p1, BrowserWandController p2,
+            PlayerMotionSample first, PlayerMotionSample second, Action<MotionPacket> send)
+        {
+            var game=root.AddComponent<ShrinkingNoteGame>();
+            game.LoadChart(new NoteChart {notes=new[]{new NoteDefinition {id="a",appearTime=1,hitTime=2}}}, new PracticeNoteClock());
+            const BindingFlags flags=BindingFlags.NonPublic|BindingFlags.Instance;
+            var type=typeof(ShrinkingNoteGame);
+            var state=type.GetField("state",flags);
+            string State()=>state.GetValue(game).ToString();
+            string Label()=>(string)type.GetProperty("ContinueLabel",flags).GetValue(game);
+            var inputs=(IMotionGestureSource[])type.GetField("inputs",flags).GetValue(game);
+            var frames=(NoteInput[])type.GetField("frameInputs",flags).GetValue(game);
+            inputs[0]=p1;inputs[1]=p2;
+            var tick=type.GetMethod("UpdateConnectionRecovery",flags);
+            void Frame(double time)
+            {
+                frames[0]=new NoteInput(Vector2.zero,p1.IsConnected);
+                frames[1]=new NoteInput(Vector2.zero,p2.IsConnected);
+                tick.Invoke(game,new object[]{time});
+            }
+            var now=Time.realtimeSinceStartupAsDouble;
+            var round=game.GetScoreSnapshot(0).RoundId;
+            state.SetValue(game,Enum.Parse(state.FieldType,"Playing"));
+            second.LastReceivedRealtime=Time.unscaledTime-1;
+            Frame(now);
+            Require(State()=="Playing","solo ignores stale P2");
+            first.LastReceivedRealtime=Time.unscaledTime-1;Frame(now);
+            Call(game,"PrimaryAction");
+            Require(State()=="Reconnecting","missing required pose blocks confirmation");
+            var explicitCalibration=Sample(2,0,160,"reconnected");explicitCalibration.calibrationId=1;
+            send(explicitCalibration);Frame(now+.2);
+            Require(Label()=="确认继续","explicit phone calibration on the first recovered packet is retained");
+            Call(game,"PrimaryAction");Frame(now+60.1);
+            Require(State()=="Countdown","a confirmed countdown may cross the old recovery deadline");
+            type.GetField("playerCount",flags).SetValue(game,2);
+            first.LastReceivedRealtime=Time.unscaledTime-1;Frame(now+61);
+            var replacement=Sample(0,0,45,"new-P1");send(replacement);Frame(now+61.2);
+            Call(game,"PrimaryAction");Require(State()=="Reconnecting","dual waits for both seats");
+            var other=Sample(0,0,90,"new-P2");other.playerId="P2";send(other);Frame(now+61.3);
+            Require(Label()=="校准并继续","fresh replacement streams can confirm and recenter");
+            Call(game,"PrimaryAction");
+            Require(State()=="Countdown" && game.GetScoreSnapshot(0).RoundId==round,"one click resumes the same round");
+            first.LastReceivedRealtime=Time.unscaledTime-1;Frame(now+65);Frame(now+125);
+            Require(State()=="Finished" && !game.GetScoreSnapshot(0).Completed,"unconfirmed interruption still expires");
+            Debug.Log("ROUND RECOVERY CHECKS PASS: same-stream calibration, new streams, dual seats, confirm, countdown, timeout");
         }
 
         public static void Build()

@@ -199,11 +199,12 @@ def build(song,config):
     color=lambda r,g,b:dict(r=r,g=g,b=b,a=1)
     chart=dict(title=config['title'],musicResource='NoteMusic/'+config['resource'],
         style=dict(targetColor=color(.95,.77,.38),approachColor=color(.67,.49,1),hitColor=color(.29,.91,1),
-                   missColor=color(.78,.32,.43),castColor=color(.95,.55,.91),approachScale=1.55,lineWidth=1.1,feedbackSeconds=.35,showRunes=True),
+                   missColor=color(.78,.32,.43),castColor=color(.95,.55,.91),radiusScale=2.0,positionSpread=1.10,
+                   approachScale=1.825,lineWidth=1.1,feedbackSeconds=.35,showRunes=True),
         rules=dict(normalPerfectSeconds=.15,normalGreatSeconds=.25,normalWindowSeconds=.45,
-                   castPerfectSeconds=.15,castGreatSeconds=.25,castWindowSeconds=.45,orderedHits=True,earlyHitLimitSeconds=.065),
+                   castPerfectSeconds=.15,castGreatSeconds=.25,castWindowSeconds=.45,normalHitFromAppearance=True),
         spellSections=[dict(startTime=t,phase=p) for t,p in config['phases']],
-        boss=dict(damagedScoreRatio=.70),notes=[])
+        boss=dict(damagedScoreRatio=.40),notes=[])
     phrases=[];sections=[];serial=0
     for begin,end,label,climax,repeats,interval in config['sections']:
         edges=np.linspace(begin,end,repeats+1);first=len(chart['notes'])

@@ -33,6 +33,7 @@ assert.equal(library.getSelectedSongId(),'Christmas at Hogwarts');
 elements.get('select-song').click();assert.equal(selections,3); // hidden library cannot select again
 library.open();elements.get('song-next').click();
 assert.equal(elements.get('song-title').textContent,"Hedwig's Theme");
+assert.equal(elements.get('song-audio').src,"/music/Hedwig's%20Theme.mp3");
 assert.equal(elements.get('hedwig-variant-control').hidden,false);
 elements.get('hedwig-chart-variant').value='wide-swing';
 elements.get('hedwig-chart-variant').events.change();
@@ -45,7 +46,7 @@ assert.equal(elements.get('hedwig-variant-control').hidden,true);
 elements.get('select-song').click();assert.equal(library.getSelectedSongId(),"Harry's Wondrous World");
 library.open();elements.get('song-prev').click();
 elements.get('hedwig-chart-variant').value='full';elements.get('hedwig-chart-variant').events.change();
-assert.match(elements.get('song-audio').src,/Hedwig/);
+assert.equal(elements.get('song-audio').src,"/music/Hedwig's%20Theme.mp3");
 elements.get('select-song').click();assert.equal(library.getSelectedSongId(),"Hedwig's Theme");
 library.stop();
 console.log('PASS: full charts and Hedwig trial selectable, correct preview/IDs, hidden selection blocked and navigation wraps');

@@ -32,7 +32,9 @@
       "b": 0.91,
       "a": 1.0
     },
-    "approachScale": 1.55,
+    "radiusScale": 2.0,
+    "positionSpread": 1.10,
+    "approachScale": 1.825,
     "lineWidth": 1.1,
     "feedbackSeconds": 0.35,
     "showRunes": true
@@ -44,8 +46,7 @@
     "castPerfectSeconds": 0.15,
     "castGreatSeconds": 0.25,
     "castWindowSeconds": 0.45,
-    "orderedHits": true,
-    "earlyHitLimitSeconds": 0.065
+    "normalHitFromAppearance": true
   },
   "spellSections": [
     {
@@ -70,7 +71,7 @@
     }
   ],
   "boss": {
-    "damagedScoreRatio": 0.7
+    "damagedScoreRatio": 0.4
   },
   "notes": [
     {

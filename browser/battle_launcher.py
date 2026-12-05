@@ -35,8 +35,9 @@ def register_battle_routes(app,local_only):
             raise web.HTTPBadRequest(text='这首曲目目前只有试听资源，尚未接入可玩谱面。')
         async with lock:
             if current()['running']:
-                if mode!=selected.get('mode') or song!=selected.get('song'):
-                    raise web.HTTPConflict(text='游戏仍在运行，请先关闭旧游戏窗口，再切换模式或曲目。')
+                same_scene = 'scene' not in data or scene == selected['scene']
+                if mode != selected['mode'] or song != selected['song'] or not same_scene:
+                    raise web.HTTPConflict(text='游戏仍在运行，请先关闭旧游戏窗口，再切换模式、曲目或地图。')
                 return web.json_response(current())
             exe=ROOT/'Build/BrowserControl/RhythmWand.exe'
             if not exe.is_file():raise web.HTTPConflict(text='尚未生成游戏，请关闭 Unity 后运行“启动整合试玩.cmd”。')

@@ -23,6 +23,7 @@ namespace MusicGame.MotionDemo.Editor
         {try{chart=JsonUtility.FromJson<NoteChart>(File.ReadAllText(PathName));chart.Validate();selected=0;message="";}catch(Exception e){chart=null;message=e.Message;}}
         private void OnGUI()
         {
+            if (songIndex >= Songs.Length) { songIndex = 0; Load(); }
             int next=EditorGUILayout.Popup("曲目",songIndex,Songs);
             if(next!=songIndex && (chart==null||EditorUtility.DisplayDialog("切换谱面","切换会丢弃当前未保存的编辑。","切换","取消"))) {
                 if(File.Exists(Path.Combine(Application.streamingAssetsPath,"Notes",NoteSongCatalog.ChartFile(Songs[next])))) {songIndex=next;Load();}
@@ -49,13 +50,19 @@ namespace MusicGame.MotionDemo.Editor
             EditorGUILayout.EndHorizontal();
             chart.title=EditorGUILayout.TextField("谱面名称",chart.title);
             chart.musicResource=EditorGUILayout.TextField("本地音乐（Resources 路径）",chart.musicResource);
+            chart.style.radiusScale=EditorGUILayout.FloatField(new GUIContent("全谱光圈大小倍率","作用于所有音符的半径，范围 0～2，0 等同于 1。"),chart.style.radiusScale);
             if(chart.boss==null)chart.boss=new NoteBossRules();
             chart.boss.damagedScoreRatio=EditorGUILayout.Slider("Boss 战损得分比例（0 关闭）",chart.boss.damagedScoreRatio,0,1);
-            chart.rules.normalPerfectSeconds=EditorGUILayout.FloatField("普通 Note：Perfect ±秒",chart.rules.normalPerfectSeconds);
-            chart.rules.normalGreatSeconds=EditorGUILayout.FloatField("普通 Note：Great ±秒",chart.rules.normalGreatSeconds);
-            chart.rules.normalWindowSeconds=EditorGUILayout.FloatField("普通 Note：Good ±秒",chart.rules.normalWindowSeconds);
-            chart.rules.orderedHits=EditorGUILayout.Toggle("重叠轨迹按顺序判定",chart.rules.orderedHits);
-            chart.rules.earlyHitLimitSeconds=EditorGUILayout.FloatField("普通圈提前上限（0 为不另限制）",chart.rules.earlyHitLimitSeconds);
+            chart.rules.normalPerfectSeconds=EditorGUILayout.FloatField("共用 Perfect 上限（秒）",chart.rules.normalPerfectSeconds);
+            chart.rules.normalGreatSeconds=EditorGUILayout.FloatField("共用 Great 上限（秒）",chart.rules.normalGreatSeconds);
+            chart.rules.normalHitFromAppearance=EditorGUILayout.Toggle("两种音符均从出现起接受命中",chart.rules.normalHitFromAppearance);
+            chart.rules.normalWindowSeconds=EditorGUILayout.FloatField(chart.rules.normalHitFromAppearance ?
+                "共用迟到 Good 上限（秒）" : "共用 Good 上限（秒）",chart.rules.normalWindowSeconds);
+            if (!chart.rules.normalHitFromAppearance)
+            {
+                chart.rules.orderedHits=EditorGUILayout.Toggle("重叠轨迹按顺序判定",chart.rules.orderedHits);
+                chart.rules.earlyHitLimitSeconds=EditorGUILayout.FloatField("共用提前上限（0 为不另限制）",chart.rules.earlyHitLimitSeconds);
+            }
             string[] names=Array.ConvertAll(chart.notes,n=>n.id+"   "+n.appearTime.ToString("0.0")+" → "+n.hitTime.ToString("0.0")+" s");
             selected=Mathf.Clamp(EditorGUILayout.Popup("选择 Note",selected,names),0,chart.notes.Length-1);
             var note=chart.notes[selected];
@@ -65,7 +72,7 @@ namespace MusicGame.MotionDemo.Editor
             EditorGUILayout.LabelField("缩圈时长",(note.hitTime-note.appearTime).ToString("0.00")+" 秒（默认 1.2 秒）");
             note.x=EditorGUILayout.Slider("横坐标 x（左 → 右）",note.x,0,1);
             note.y=EditorGUILayout.Slider("纵坐标 y（下 → 上）",note.y,0,1);
-            note.radius=EditorGUILayout.Slider("目标半径 / 画面短边",note.radius,.02f,.25f);
+            note.radius=EditorGUILayout.Slider("基础半径 / 画面短边",note.radius,.02f,.25f);
             note.kind=(NoteKind)EditorGUILayout.EnumPopup("类型",note.kind);
             note.phraseId=EditorGUILayout.TextField("动作分组",note.phraseId);
             if(note.kind==NoteKind.Cast) note.action=NoteAction.PhaseDefault;
@@ -79,7 +86,7 @@ namespace MusicGame.MotionDemo.Editor
                 var tier=note.AuthoredBeamTier??RhythmWand.GameplayVFX.BurstDamageTier.DarkPurple;
                 note.beamTier=((RhythmWand.GameplayVFX.BurstDamageTier)EditorGUILayout.EnumPopup("Perfect 光束档位",tier)).ToString();
             }
-            if(note.kind==NoteKind.Cast) EditorGUILayout.HelpBox("杖尖入圈并点击手机释放按钮。平和段还需本组普通 Note 全部命中才施法。",MessageType.Info);
+            if(note.kind==NoteKind.Cast) EditorGUILayout.HelpBox("杖尖在圈内时点击手机「释放」，按点击时刻使用与普通圈相同的提前和迟到档位。",MessageType.Info);
             else if(note.action==NoteAction.Trace) EditorGUILayout.HelpBox("仅引导轨迹与计分，不发射魔法。",MessageType.Info);
             else if(note.action==NoteAction.Defense) EditorGUILayout.HelpBox("生成来自 Boss 的光弹；命中后抵御并碎解光弹，不攻击 Boss。",MessageType.Info);
             else if(note.action==NoteAction.Attack) EditorGUILayout.HelpBox("命中后立即播放上方选择的施法特效，无需手机点按。",MessageType.Info);
@@ -92,19 +99,29 @@ namespace MusicGame.MotionDemo.Editor
             Rect area=GUILayoutUtility.GetRect(400,360,GUILayout.ExpandWidth(true));
             float width=Mathf.Min(area.width,320);Rect board=new Rect(area.center.x-width*.5f,area.y,width,width*900/800);
             EditorGUI.DrawRect(board,new Color(.035f,.025f,.075f));
+            var layout = chart.style.Layout;
             Handles.BeginGUI();
             for(int i=0;i<chart.notes.Length;i++)
             {
-                var n=chart.notes[i];Vector2 center=new Vector2(board.x+n.x*board.width,board.y+(1-n.y)*board.height);
+                var n=chart.notes[i];
+                Vector2 position=layout.Center(n);
+                Vector2 center=new Vector2(board.x+position.x*board.width,board.y+(1-position.y)*board.height);
+                float radius=n.radius*layout.RadiusScale*width;
                 Handles.color=i==selected?chart.style.targetColor:new Color(.5f,.5f,.6f,.3f);
-                Handles.DrawWireDisc(center,Vector3.forward,n.radius*width);
-                if(i==selected) {Handles.color=chart.style.approachColor;Handles.DrawWireDisc(center,Vector3.forward,n.radius*width*chart.style.approachScale);}
+                Handles.DrawWireDisc(center,Vector3.forward,radius);
+                if(i==selected) {Handles.color=chart.style.approachColor;Handles.DrawWireDisc(center,Vector3.forward,radius*chart.style.approachScale);}
                 GUI.Label(new Rect(center.x-12,center.y-10,55,20),(i+1).ToString("00"));
             }
             Handles.EndGUI();
             var pointerEvent=Event.current;
             if(pointerEvent.type==EventType.MouseDown&&pointerEvent.button==0&&board.Contains(pointerEvent.mousePosition))
-            {note.x=(pointerEvent.mousePosition.x-board.x)/board.width;note.y=1-(pointerEvent.mousePosition.y-board.y)/board.height;pointerEvent.Use();Repaint();}
+            {
+                float x=(pointerEvent.mousePosition.x-board.x)/board.width;
+                float y=1-(pointerEvent.mousePosition.y-board.y)/board.height;
+                note.x=Mathf.Clamp01(.5f+(x-.5f)/layout.PositionSpread);
+                note.y=Mathf.Clamp01(.5f+(y-.5f)/layout.PositionSpread);
+                pointerEvent.Use();Repaint();
+            }
             EditorGUILayout.EndScrollView();
             if(!string.IsNullOrEmpty(message)) EditorGUILayout.HelpBox(message,MessageType.Info);
         }
