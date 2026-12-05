@@ -8,7 +8,7 @@ namespace MusicGame.MotionDemo.Notes
         private bool integratedPresentation;
         public event Action<int> SceneSelected;
         public event Action ReturnRequested;
-        public event Action MainMenuRequested;
+        public event Action<string> ResultsReady;
         public int GetCombo(int player) => scores[player].Combo;
         public NoteKind KindOf(string id)
         {
@@ -37,7 +37,7 @@ namespace MusicGame.MotionDemo.Notes
         }
         private void DrawIntegratedGui()
         {
-            if(state==Session.Finished) {DrawIntegratedResultGui();return;}
+            if (state == Session.Finished && !Application.isEditor) return;
             // Use the same UI event path as the settings buttons. This also works
             // with native injected keys where the raw Input System has no event.
             if(Event.current.type==EventType.KeyDown &&

@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Globalization;
 using System.Reflection;
 using MusicGame.MotionDemo.Notes;
 using UnityEditor;
@@ -23,6 +25,7 @@ namespace MusicGame.MotionDemo.Editor
         public static void CheckHostLifecycle()
         {
             CheckTimingSettingsPersistence();
+            CheckWebResultDelivery();
             var obj=new GameObject("Scoring host lifecycle check");obj.SetActive(false);
             try
             {
@@ -76,6 +79,99 @@ namespace MusicGame.MotionDemo.Editor
                     "new ordinary practice note scores exactly once without a spell");
             }
             finally {UnityEngine.Object.DestroyImmediate(obj);}
+        }
+
+        [Serializable]
+        private sealed class ResultPageData
+        {
+            public string mode;
+            public string title;
+            public ResultPageSeat[] players;
+        }
+
+        [Serializable]
+        private sealed class ResultPageSeat
+        {
+            public string id;
+            public string score;
+            public string historicalBest;
+            public bool isNewBest;
+            public string rank;
+            public bool completed;
+        }
+
+        private static void CheckWebResultDelivery()
+        {
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var hostType = typeof(ShrinkingNoteGame);
+            var obj = new GameObject("Web settlement delivery check");
+            obj.SetActive(false);
+            var originalValues = new Dictionary<string, string>();
+            try
+            {
+                var game = obj.AddComponent<ShrinkingNoteGame>();
+                var note = new NoteDefinition { id = "normal", appearTime = 1, hitTime = 2 };
+                var chart = new NoteChart { title = "网页 & #1 " + Guid.NewGuid().ToString("N"), notes = new[] { note } };
+                ResultPageData page = null;
+                int deliveries = 0;
+                game.ResultsReady += json => { page = JsonUtility.FromJson<ResultPageData>(json); deliveries++; };
+                hostType.GetField("integratedPresentation", flags).SetValue(game, true);
+                var rounds = new[] { (1, NoteGrade.Perfect), (1, NoteGrade.Perfect),
+                    (1, NoteGrade.Great), (2, NoteGrade.Perfect) };
+                for (int round = 0; round < rounds.Length; round++)
+                {
+                    var (count, grade) = rounds[round];
+                    hostType.GetField("playerCount", flags).SetValue(game, count);
+                    game.LoadChart(chart, new PracticeNoteClock());
+                    var keys = new string[count];
+                    var previous = new decimal[count];
+                    for (int seat = 0; seat < count; seat++)
+                    {
+                        var key = (string)hostType.GetMethod("ResultHistoryKey", flags).Invoke(game, new object[] { seat });
+                        keys[seat] = key;
+                        if (!originalValues.ContainsKey(key))
+                        {
+                            originalValues[key] = PlayerPrefs.HasKey(key) ? PlayerPrefs.GetString(key) : null;
+                            PlayerPrefs.SetString(key, seat == 0 ? "5.75" : "42.25");
+                        }
+                        previous[seat] = decimal.Parse(PlayerPrefs.GetString(key), CultureInfo.InvariantCulture);
+                    }
+                    hostType.GetMethod("OnJudged", flags).Invoke(game, new object[] {
+                        0, new NoteJudgement("P1", note, grade, note.hitTime, 0) });
+                    bool completed = count == 1;
+                    var finish = hostType.GetMethod("Finish", flags);
+                    finish.Invoke(game, new object[] { "ending", completed });
+                    finish.Invoke(game, new object[] { "duplicate", completed });
+                    if (deliveries != round + 1 || page?.players?.Length != count || page.title != chart.title ||
+                        page.mode != (completed ? "single" : "dual"))
+                        throw new Exception("Expected one browser settlement per round with the selected chart and seats.");
+                    for (int seat = 0; seat < count; seat++)
+                    {
+                        var row = page.players[seat];
+                        var snapshot = game.GetScoreSnapshot(seat);
+                        decimal expectedBest = Math.Max(previous[seat], snapshot.TotalScore);
+                        if (row.isNewBest != (snapshot.TotalScore > previous[seat]) ||
+                            row.historicalBest != PlayerScoringSession.FormatScore(expectedBest) ||
+                            decimal.Parse(PlayerPrefs.GetString(keys[seat]), CultureInfo.InvariantCulture) != expectedBest)
+                            throw new Exception("Incorrect browser or stored best for " + row.id + " in round " + round);
+                        if (row.id != "P" + (seat + 1) || row.completed != completed ||
+                            row.rank != (snapshot.Rank ?? "D") ||
+                            row.score != PlayerScoringSession.FormatScore(snapshot.TotalScore))
+                            throw new Exception("Browser settlement diverged from the scoring snapshot for " + row.id);
+                    }
+                }
+                Debug.Log("WEB SETTLEMENT RECORD PASS: improved, tied and lower scores; independent seats");
+            }
+            finally
+            {
+                foreach (var entry in originalValues)
+                {
+                    if (entry.Value == null) PlayerPrefs.DeleteKey(entry.Key);
+                    else PlayerPrefs.SetString(entry.Key, entry.Value);
+                }
+                PlayerPrefs.Save();
+                UnityEngine.Object.DestroyImmediate(obj);
+            }
         }
 
         private static void CheckTimingSettingsPersistence()

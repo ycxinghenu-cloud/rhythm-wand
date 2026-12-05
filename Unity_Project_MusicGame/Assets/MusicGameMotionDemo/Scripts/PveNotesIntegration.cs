@@ -22,12 +22,14 @@ namespace MusicGame.MotionDemo
         private string appliedMode;
         private readonly NoteBossProgress[] bossProgress = { new NoteBossProgress(), new NoteBossProgress() };
 
-        public static string PairPageUrl
+        public static string PairPageUrl => DesktopOrigin + "/pair";
+
+        private static string DesktopOrigin
         {
             get {
                 int port;
                 if(!int.TryParse(System.Environment.GetEnvironmentVariable("WAND_HTTP_PORT"),out port)||port<1||port>65535) port=8766;
-                return "http://127.0.0.1:"+port+"/pair";
+                return "http://127.0.0.1:"+port;
             }
         }
 
@@ -70,7 +72,7 @@ namespace MusicGame.MotionDemo
             game.SpellCast+=OnSpellCast;
             game.SceneSelected+=ChangeScene;
             game.ReturnRequested+=ReturnToSongSelect;
-            game.MainMenuRequested+=ReturnToMainMenu;
+            game.ResultsReady += OpenResults;
             SceneManager.sceneLoaded+=OnSceneLoaded;
             StartCoroutine(BindScene());
         }
@@ -162,10 +164,10 @@ namespace MusicGame.MotionDemo
             Application.OpenURL(PairPageUrl+"?select=1&mode="+(battle.Mode=="single"?"single":"dual"));
             battle.ReturnToMenu();
         }
-        private void ReturnToMainMenu()
+        private void OpenResults(string json)
         {
-            Application.OpenURL(PairPageUrl+"?menu=1");
-            battle.ReturnToMenu();
+            Application.OpenURL(DesktopOrigin + "/results?result=" + System.Uri.EscapeDataString(json));
+            if (!Application.isEditor) battle.ReturnToMenu();
         }
         private void OnDestroy()
         {

@@ -34,7 +34,7 @@ def validate(song, filename):
     analysis = json.loads((Path(__file__).parent / 'analysis' / f'{song}-attacks.json').read_text(encoding='utf-8'))
     notes = chart['notes']
     sections = chart['spellSections']
-    require(chart.get('boss', {}).get('damagedScoreRatio') == .70, song + ': expected a 70% full-score Boss milestone')
+    require(chart.get('boss', {}).get('damagedScoreRatio') == .40, song + ': expected a 40% full-score Boss milestone')
     require(bool(notes) and bool(sections), f'{song}: empty notes/sections')
     require(sections[0]['startTime'] == 0, f'{song}: explicit opening phase required')
     require(all(s['phase'] in ('calm', 'climax') for s in sections), f'{song}: unknown phase')

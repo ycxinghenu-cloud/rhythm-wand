@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="/menu.css">
   <link rel="stylesheet" href="/arcane.css">
   <link rel="stylesheet" href="/map.css">
+  <link rel="stylesheet" href="/results.css">
 </head>
 <body class="host-body">
   <video class="host-video-background" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
@@ -154,6 +155,27 @@
       </div>
     </section>
     <footer class="room-footer" id="room-footer">双人合作 · 以旋律为咒，以魔杖为声</footer>
+  </main>
+
+  <main class="results-screen arcane-screen" id="results" aria-labelledby="results-song" hidden>
+    <div class="results-layout">
+      <aside class="results-song-panel" aria-label="本局曲目">
+        <div class="results-cover-frame">
+          <img id="results-cover" class="results-cover" alt="本局曲目封面">
+        </div>
+      </aside>
+      <div class="results-parchment">
+        <header class="results-header">
+          <h1 class="results-song" id="results-song"></h1>
+        </header>
+        <section class="results-players" id="results-players" aria-live="polite" aria-atomic="true"></section>
+        <p class="results-note" id="results-note" hidden></p>
+      </div>
+    </div>
+    <footer class="results-footer">
+      <button class="arcane-action results-action" id="results-select">返回选曲 <span aria-hidden="true">↗</span></button>
+      <button class="arcane-action results-action results-action-secondary" id="results-menu">返回主菜单</button>
+    </footer>
   </main>
 
   <script type="module" src="/host.js"></script>

@@ -27,7 +27,7 @@ async def run():
         relay.HTTP_PORT = server.port
         async with TestClient(server) as client:
             desktop = (ROOT / 'web/desktop/host.html').read_bytes()
-            for url in ('/', '/host.html', '/pair'):
+            for url in ('/', '/host.html', '/pair', '/results'):
                 response = await client.get(url)
                 assert response.status == 200, (url, response.status)
                 assert await response.read() == desktop
@@ -100,7 +100,8 @@ async def run():
 
             for url in ('/', '/host.html', '/pair', '/pair/basic', '/info', '/host.js',
                         '/styles.css', '/pics/Logo.png', '/map-library.js', '/map.css',
-                        '/maps/Chamber.jpg', '/qr.png?player=P1'):
+                        '/maps/Chamber.jpg', '/qr.png?player=P1', '/results',
+                        '/results.css', '/images/results-parchment.png'):
                 response = await client.get(url, headers={'Host': 'public-tunnel.example'})
                 assert response.status == 403, (url, response.status)
             response = await client.get('/phone?token=' + relay.TOKEN + '&player=P2',

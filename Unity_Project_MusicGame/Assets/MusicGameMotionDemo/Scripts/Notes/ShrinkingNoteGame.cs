@@ -128,7 +128,7 @@ namespace MusicGame.MotionDemo.Notes
                 timelines[p].HitWithoutSpell += _ => hitSoundSource.PlayOneShot(hatSound, HatGain);
                 timelines[p].SpellCast += (result, spell) =>
                 {
-                    hitSoundSource.PlayOneShot(spellSound, SpellGain);
+                    hitSoundSource.PlayOneShot(spellSound);
                     SpellCast?.Invoke(result, spell);
                 };
             }
@@ -547,6 +547,7 @@ namespace MusicGame.MotionDemo.Notes
                 lastResults[p]=message+" · "+(result.Completed?result.Rank:"未完成")+" · "+
                     PlayerScoringSession.FormatScore(result.TotalScore);
             }
+            if (integratedPresentation) ResultsReady?.Invoke(BuildWebResultJson());
         }
         private void ToggleMouse()
         {mousePreview=!mousePreview;if(chart!=null)LoadChart(chart);}

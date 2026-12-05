@@ -103,8 +103,16 @@ namespace MusicGame.MotionDemo.Editor
                 var spell = (AudioClip)typeof(ShrinkingNoteGame).GetField("spellSound", methods).GetValue(game);
                 Require(hat && hat.name == "808-closed-hat" && Mathf.Abs(hat.length - .25f) < .01f,
                     "all non-casting hits use the same dry closed hat");
-                Require(spell && spell.name == "magic-missiles" && Mathf.Abs(spell.length - 1.402f) < .01f,
-                    "all confirmed spells use the single dry Magic Missiles excerpt");
+                Require(spell && spell.name == "magic-missiles" && spell.samples == 70057 &&
+                    spell.frequency == 44100 && spell.channels == 2,
+                    "all confirmed spells use the selected stereo Magic Missiles tail");
+                var spellSamples = new float[spell.samples * spell.channels];
+                Require(spell.GetData(spellSamples, 0), "spell PCM can be read after import");
+                float spellPeak = 0;
+                foreach (float sample in spellSamples)
+                    spellPeak = Mathf.Max(spellPeak, Mathf.Abs(sample));
+                Require(spellPeak > .69f && spellPeak < .74f,
+                    "the imported spell cue retains its boosted peak and headroom");
                 var chart = new NoteChart {
                     musicResource = "NoteMusic/hedwig-theme",
                     notes = new[] { new NoteDefinition { id = "test", hitTime = 2f } }
@@ -118,8 +126,11 @@ namespace MusicGame.MotionDemo.Editor
                 typeof(RoundMusicGain).GetMethod("OnAudioFilterRead", methods).Invoke(music, new object[] { samples, 2 });
                 var musicVolume = music.GetComponent<AudioSource>().volume;
                 Require(Mathf.Approximately(samples[0] * musicVolume, .55f) &&
-                    Mathf.Approximately(samples[1] * musicVolume, -.55f) && Mathf.Approximately(obj.GetComponent<AudioSource>().volume, .55f),
-                    "round music at a 0.2 input has 2.5 times its previous 0.22 output in both channels; hit sounds retain their level");
+                    Mathf.Approximately(samples[1] * musicVolume, -.55f),
+                    "round music at a 0.2 input has 2.5 times its previous 0.22 output in both channels");
+                var hitSource = obj.GetComponent<AudioSource>();
+                Require(hitSource && !hitSource.mute && Mathf.Approximately(hitSource.volume, 1f) && hitSource.spatialBlend == 0f,
+                    "note feedback plays at full source volume in both player viewports");
                 Require(samples[2] > .97f && samples[2] < 1f && Mathf.Approximately(samples[2], -samples[3]),
                     "loudest music transients stay below full scale without hard clipping");
             }

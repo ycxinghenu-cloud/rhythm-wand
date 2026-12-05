@@ -83,10 +83,13 @@ namespace MusicGame.MotionDemo.Editor
             for(int i=0;i<values.Length;i++) Require(PlayerScoringSession.BeamQuality(values[i],100)==tiers[i],"quality threshold "+values[i]);
             foreach(int c in new[]{9,10,19,20,29,30,39,40,49,50,51,100})
                 Require(PlayerScoringSession.ComboMultiplier(c)==1+Math.Min(c/10,5)*.1m,"combo threshold "+c);
-            foreach(var row in new[]{(55m,"C"),(70m,"B"),(85m,"A"),(95m,"S"),(100m,"φ")})
+            const decimal maximum = 195m;
+            Require(PlayerScoringSession.RankFor(0, maximum) == "D", "zero score earns D");
+            foreach(var row in new[]{(30m,"C","D"),(45m,"B","C"),(65m,"A","B"),(85m,"S","A"),(100m,"φ","S")})
             {
-                Require(PlayerScoringSession.RankFor(row.Item1,100)==row.Item2,"rank boundary "+row.Item1);
-                Require(PlayerScoringSession.RankFor(row.Item1-.001m,100)!=row.Item2,"rank immediately below boundary");
+                decimal threshold = maximum * row.Item1 / 100m;
+                Require(PlayerScoringSession.RankFor(threshold, maximum) == row.Item2, "rank at "+row.Item1+"%");
+                Require(PlayerScoringSession.RankFor(threshold - .001m, maximum) == row.Item3, "rank just below "+row.Item1+"%");
             }
             Reject(()=>PlayerScoringSession.RankFor(101,100),"overflow score is an error");
             var chart=High(11);chart.notes[9].phraseId=chart.notes[10].phraseId="calm";chart.notes[10].kind=NoteKind.Cast;
