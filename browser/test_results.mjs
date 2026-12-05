@@ -11,16 +11,16 @@ const songs = ["Hedwig's Theme", "Harry's Wondrous World", 'Christmas at Hogwart
 const player = {id:'P1', score:'900.00', totalScore:'1000', historicalBest:'900.00', isNewBest:true,
   rank:'S', completion:'90.00%', maxCombo:12, perfect:8, great:4, good:2, miss:3, completed:true};
 
-function page({payload, cached, path='/results', demo=false}={}) {
+function page({payload, cached, path='/results', demo=false, records=[], failSave=false}={}) {
   function element() {
-    return {children:[], hidden:true, classList:{toggle(){}}, style:{setProperty(){}}, setAttribute(){},
+    return {children:[], attributes:{}, hidden:true, classList:{toggle(){}}, style:{setProperty(){}}, setAttribute(key,value){this.attributes[key]=value;},
       replaceChildren(){this.children=[];}, append(child){this.children.push(child);}};
   }
   const elements = new Map(Array.from(html.matchAll(/\bid="([^"]+)"/g), match => [match[1],element()]));
   const get = id => elements.get(id);
   const storage = new Map(cached ? [[latest, JSON.stringify(cached)]] : []);
   const requests = [];
-  const navigation = {};
+  const navigation = {selectedSong:songs[1]};
   const params = new URLSearchParams();
   if (payload) params.set('result', JSON.stringify(payload));
   if (demo) params.set('demo','1');
@@ -29,17 +29,25 @@ function page({payload, cached, path='/results', demo=false}={}) {
     document:{getElementById:get, createElement:element, querySelectorAll:()=>[]},
     initSongLibrary({onSelect}) {
       navigation.pickSong=onSelect;
-      return {open(){}, getSelectedSongId:()=>songs[1]};
+      return {open(options){navigation.libraryOptions=options;}, getSelectedSongId:()=>navigation.selectedSong};
     },
     initMapLibrary({onSelect}) {
       navigation.pickMap=onSelect;
       return {open(){}, getSelectedScene:()=>'Chamber'};
     },
     qrDisplay:()=>()=>'', watchPairing:()=>()=>{}, pairingNotice:()=>'',
-    URLSearchParams, location, history:{replaceState(){}},
+    URLSearchParams, location, history:{replaceState(){}}, window:{close(){}},
     localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,val)=>storage.set(key,val)},
     fetch:async (url, options)=>{
       requests.push({url, options});
+      if(url==='/history' && options?.method==='POST'){
+        if(failSave)return {ok:false,text:async()=>'磁盘写入失败'};
+        const result=JSON.parse(options.body);
+        const id=result.resultId||JSON.stringify(result);
+        if(!records.some(record=>record.historyId===id))records.push({historyId:id,result});
+        return {ok:true};
+      }
+      if(url==='/history')return {ok:true,json:async()=>records};
       return {ok:true, json:async()=>({running:false})};
     }
   };
@@ -47,7 +55,7 @@ function page({payload, cached, path='/results', demo=false}={}) {
   return {get, storage, navigation, requests};
 }
 
-test('all three song covers and both sets of Unity statistics reach the results page',()=>{
+test('all three song covers and both sets of Unity statistics reach the results page',async()=>{
   for (const songId of songs) {
     const second = {...player,id:'P2',score:'650.00',rank:'A',completion:'65.00%',maxCombo:27,perfect:21,isNewBest:false};
     const payload = {songId,title:'chart subtitle',mode:'dual',players:[player,second]};
@@ -62,8 +70,9 @@ test('all three song covers and both sets of Unity statistics reach the results 
     for (const text of ['650.00','65.00%','>A<','>27<','>21<'])
       assert.ok(cards[1].innerHTML.includes(text),text);
     assert.ok(!cards[1].innerHTML.includes('New Record'));
+    await new Promise(resolve=>setImmediate(resolve));
     assert.deepEqual(JSON.parse(storage.get(latest)),payload);
-    assert.deepEqual(requests,[]);
+    assert.equal(requests[0].url,'/history');
   }
 });
 
@@ -102,9 +111,11 @@ test('incomplete solo rounds keep the Unity rank and show the early-end status',
   assert.match(cards[0].innerHTML,/900\.00/);
 });
 
-test('the latest real result reopens, while preview and empty history stay distinct',()=>{
+test('the latest real result reopens, while preview and empty history stay distinct',async()=>{
   const payload={songId:songs[2],mode:'single',players:[player]};
-  assert.equal(page().get('library').hidden,false);
+  const empty=page();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(empty.get('library').hidden,false);
   const {get}=page({cached:payload});
   assert.equal(get('results-song').textContent,songs[2]);
   const demo=page({demo:true,cached:payload});
@@ -112,24 +123,105 @@ test('the latest real result reopens, while preview and empty history stay disti
   assert.deepEqual(JSON.parse(demo.storage.get(latest)),payload);
 });
 
-test('returning to song selection keeps the current mode and still requires map selection',()=>{
+test('returning to song selection keeps the current mode and still requires map selection',async()=>{
   const payload={songId:songs[0],mode:'single',players:[player]};
   const {get,navigation,requests}=page({payload});
-  get('results-select').onclick();
+  await get('results-select').onclick();
   assert.equal(get('results').hidden,true);
   assert.equal(get('library').hidden,false);
   navigation.pickSong();
   assert.equal(get('map').hidden,false);
-  assert.deepEqual(requests,[]);
+  assert.equal(requests.filter(request=>request.url==='/battle/start').length,0);
   navigation.pickMap();
   assert.equal(get('room').hidden,false);
-  assert.equal(requests.length,1);
-  assert.equal(requests[0].url,'/battle/start');
-  assert.deepEqual(JSON.parse(requests[0].options.body),{mode:'single',song:songs[1],scene:'Chamber'});
+  const launch=requests.find(request=>request.url==='/battle/start');
+  assert.ok(launch);
+  assert.deepEqual(JSON.parse(launch.options.body),{mode:'single',song:songs[1],scene:'Chamber'});
 
   const other=page({payload});
-  other.get('results-menu').onclick();
+  await other.get('results-menu').onclick();
   assert.equal(other.get('results').hidden,true);
   assert.equal(other.get('menu').hidden,false);
-  assert.deepEqual(other.requests,[]);
+  assert.equal(other.requests.filter(request=>request.url==='/battle/start').length,0);
+});
+
+test('history migrates the old latest result, shows both players, and sorts each column',async()=>{
+  const old={songId:songs[0],mode:'single',players:[{...player,score:'100',rank:'D'}]};
+  const records=[
+    {historyId:'1',result:{resultId:'1',finishedAt:'2026-01-01T10:00:00Z',songId:songs[0],mode:'dual',
+      players:[{...player,score:'1,000.00',rank:'φ'}, {...player,id:'P2',score:'80',rank:'A',completed:false}]}},
+    {historyId:'2',result:{resultId:'2',finishedAt:'2026-02-01T10:00:00Z',songId:songs[1],mode:'single',players:[player]}}
+  ];
+  const {get,navigation,requests}=page({cached:old,path:'/',records});
+  await get('history-open').onclick();
+  assert.equal(get('library').hidden,false);
+  assert.equal(navigation.libraryOptions.history,true);
+  navigation.selectedSong=songs[0];navigation.pickSong();
+  assert.equal(get('history').hidden,false);
+  assert.equal(get('history-song-title').textContent,songs[0]);
+  assert.equal(requests.filter(request=>request.url==='/battle/start').length,0);
+  const body=get('history-body'),head=get('history-head');
+  assert.equal(body.children.length,3);
+  assert.equal(get('history-message').hidden,true);
+  assert.equal(get('history-message').textContent,'');
+  assert.equal(body.children[0].children[1].textContent,'双人');
+  assert.equal(body.children[1].children[2].textContent,'P2');
+  assert.equal(body.children[1].children[11].textContent,'提前结束');
+  assert.equal(body.children[2].children[0].textContent,'未知');
+  head.children[0].children[4].children[0].onclick();
+  assert.equal(body.children[0].children[4].textContent,'1,000.00');
+  head.children[0].children[4].children[0].onclick();
+  assert.equal(body.children[0].children[4].textContent,'80');
+  head.children[0].children[3].children[0].onclick();
+  assert.equal(body.children[0].children[3].textContent,'φ');
+  head.children[0].children[3].children[0].onclick();
+  assert.equal(body.children[0].children[3].textContent,'D');
+  get('history-back').onclick();
+  assert.equal(get('library').hidden,false);
+  navigation.selectedSong=songs[1];navigation.pickSong();
+  assert.equal(body.children.length,1);
+  assert.equal(head.children[0].children[0].attributes['aria-sort'],'descending');
+  get('history-back').onclick();navigation.selectedSong=songs[2];navigation.pickSong();
+  assert.equal(get('history-table-wrap').hidden,true);
+  assert.equal(get('history-message').hidden,false);
+  assert.equal(get('history-message').textContent,'此曲目暂无战绩');
+  get('history-back').onclick();navigation.selectedSong=songs[0];navigation.pickSong();
+  assert.equal(get('history-table-wrap').hidden,false);
+  get('history-back').onclick();
+  assert.equal(navigation.libraryOptions.history,true);
+  await get('history-open').onclick();
+  assert.equal(records.length,3);
+});
+
+test('saving errors are shown without overwriting the old latest result',async()=>{
+  const old={songId:songs[0],mode:'single',players:[player]};
+  const newer={songId:songs[1],mode:'single',players:[player]};
+  const {get,storage}=page({cached:old,payload:newer,failSave:true});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.match(get('results-note').textContent,/保存本局战绩失败/);
+  assert.equal(get('results-retry-save').hidden,false);
+  await get('results-menu').onclick();
+  assert.equal(get('results').hidden,false);
+  assert.deepEqual(JSON.parse(storage.get(latest)),old);
+});
+
+test('legacy songs remain selectable in history without entering gameplay',async()=>{
+  const records=[{historyId:'legacy',result:{songId:'Old Song',players:[player]}}];
+  const {get,navigation,requests}=page({path:'/',records});
+  await get('history-open').onclick();
+  assert.ok(navigation.libraryOptions.extraSongs.includes('Old Song'));
+  navigation.selectedSong='Old Song';navigation.pickSong();
+  assert.equal(get('history-song-title').textContent,'Old Song');
+  assert.equal(get('history-body').children.length,1);
+  assert.equal(get('map').hidden,true);
+  assert.equal(requests.filter(request=>request.url==='/battle/start').length,0);
+});
+
+test('failed history loading remains on the menu and reports the error',async()=>{
+  const old={songId:songs[0],players:[player]};
+  const {get}=page({cached:old,path:'/',failSave:true});
+  await get('history-open').onclick();
+  assert.match(get('menu-status').textContent,/战绩读取失败/);
+  assert.equal(get('history-open').disabled,false);
+  assert.equal(get('library').hidden,true);
 });

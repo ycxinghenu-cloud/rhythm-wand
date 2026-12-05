@@ -1,6 +1,6 @@
 """Keep this relay's WebRTC sockets and mDNS discovery on the selected LAN.
 
-aiortc/aioice do not expose an interface selector. Install these two process-local
+aiortc/aioice do not expose an interface selector. Install these process-local
 adapters before creating peers; never edit the installed dependency or OS routes.
 """
 import asyncio
@@ -8,6 +8,32 @@ import ipaddress
 import socket
 
 from aioice import ice, mdns
+from aiortc import rtcicetransport
+
+
+class LanIceConnection(ice.Connection):
+    def check_complete(self, pair):
+        # aioice 0.10.2 can fail the entire checklist even while the answerer
+        # is still accepting candidates. Keep the failed pair failed; a later
+        # authenticated check from the hotspot may nominate a different pair.
+        if (not self.ice_controlling and not self._remote_candidates_end
+                and pair.state is ice.CandidatePair.State.FAILED):
+            pair.task = None
+            return
+        super().check_complete(pair)
+
+    def check_periodic(self):
+        if self._closed:
+            return False
+        checking = super().check_periodic()
+        if (not checking and not self.ice_controlling and self._remote_candidates_end
+                and not self._check_list_done and self._check_list):
+            # The relay ends candidate collection at its existing 20 s deadline.
+            # If all checks already failed, none will call check_complete again.
+            if all(pair.state is ice.CandidatePair.State.FAILED and pair.task is None
+                   for pair in self._check_list):
+                super().check_complete(self._check_list[-1])
+        return checking
 
 
 async def create_lan_mdns_protocol(address):
@@ -62,3 +88,4 @@ def configure_lan(address):
 
     ice.get_host_addresses = addresses
     mdns.create_mdns_protocol = discovery
+    rtcicetransport.Connection = LanIceConnection

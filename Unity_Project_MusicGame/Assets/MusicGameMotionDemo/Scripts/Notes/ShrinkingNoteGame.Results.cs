@@ -58,6 +58,8 @@ namespace MusicGame.MotionDemo.Notes
         [Serializable]
         private sealed class WebResultPayload
         {
+            public string resultId;
+            public string finishedAt;
             public string songId;
             public string title;
             public string mode;
@@ -94,6 +96,8 @@ namespace MusicGame.MotionDemo.Notes
             };
             var payload = new WebResultPayload
             {
+                resultId = Guid.NewGuid().ToString("N"),
+                finishedAt = DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture),
                 songId = songId,
                 title = string.IsNullOrWhiteSpace(chart?.title) ? songId : chart.title,
                 mode = count == 1 ? "single" : "dual",

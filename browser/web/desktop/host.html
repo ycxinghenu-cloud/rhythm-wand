@@ -39,6 +39,14 @@
     <nav class="menu" aria-label="选择游戏模式">
       <button class="menu-btn" data-action="solo" aria-label="单人模式，进入选曲"></button>
       <button class="menu-btn" data-action="coop" aria-label="双人模式，进入选曲"></button>
+      <button class="menu-extra" id="history-open" aria-label="战绩查询">
+        <span class="menu-extra-heading" aria-hidden="true"><span>战绩查询</span><small>RECORDS</small></span>
+        <span class="menu-extra-link" aria-hidden="true">查看 ↗</span>
+      </button>
+      <button class="menu-extra" id="quit-game" aria-label="退出游戏">
+        <span class="menu-extra-heading" aria-hidden="true"><span>退出游戏</span><small>EXIT GAME</small></span>
+        <span class="menu-extra-link" aria-hidden="true">退出 ↗</span>
+      </button>
     </nav>
     <p id="menu-status" class="room-status" role="status"></p>
   </main>
@@ -157,6 +165,23 @@
     <footer class="room-footer" id="room-footer">双人合作 · 以旋律为咒，以魔杖为声</footer>
   </main>
 
+  <main class="results-screen history-screen" id="history" aria-labelledby="history-title" hidden>
+    <div class="history-paper">
+      <h1 id="history-title">战绩查询</h1>
+      <p class="history-song-title" id="history-song-title"></p>
+      <p id="history-message" role="status"></p>
+      <div class="history-table-wrap" id="history-table-wrap">
+        <table class="history-table">
+          <thead id="history-head"></thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <footer class="results-footer">
+      <button class="arcane-action results-action" id="history-back">返回选曲</button>
+    </footer>
+  </main>
+
   <main class="results-screen arcane-screen" id="results" aria-labelledby="results-song" hidden>
     <div class="results-layout">
       <aside class="results-song-panel" aria-label="本局曲目">
@@ -170,6 +195,7 @@
         </header>
         <section class="results-players" id="results-players" aria-live="polite" aria-atomic="true"></section>
         <p class="results-note" id="results-note" hidden></p>
+        <button class="arcane-action" id="results-retry-save" hidden>重试保存战绩</button>
       </div>
     </div>
     <footer class="results-footer">

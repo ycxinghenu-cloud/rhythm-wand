@@ -17,7 +17,7 @@ import time
 from aiohttp import web
 import qrcode
 from aiortc import RTCPeerConnection, RTCSessionDescription, RTCConfiguration
-from aiortc.sdp import candidate_from_sdp
+from aiortc.sdp import SessionDescription, candidate_from_sdp
 from aioice import ice as aioice_ice, mdns
 from lan_rtc import configure_lan
 from desktop_routes import register_desktop_routes
@@ -40,6 +40,8 @@ connection_lock = asyncio.Lock()
 pose_count = 0
 cast_event_counter = int(time.time()*1000)
 rtc_diagnostics = {'P1':{},'P2':{}}
+# At most one short-lived retry hint per seat, scoped to the same phone page.
+dtls_retry = {}
 LAN_IP = os.environ.get('WAND_LAN_IP','')
 HTTP_PORT = int(os.environ.get('WAND_HTTP_PORT','8766'))
 POSE_PORT = int(os.environ.get('WAND_POSE_PORT','5005'))
@@ -49,6 +51,7 @@ if LAN_IP:
 # Record ICE/mDNS routing failures without logging SDP credentials or phone poses.
 logging.basicConfig(level=logging.WARNING)
 logging.getLogger('aioice.ice').setLevel(logging.INFO)
+logging.getLogger('aiortc.rtcdtlstransport').setLevel(logging.DEBUG)
 udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 udp.bind(('127.0.0.1', ACK_PORT))
 udp.setblocking(False)
@@ -263,6 +266,7 @@ async def websocket(request):
             await old['ws'].close()
         await ws.prepare(request);active_connections[player]=connection
         latest_ack.pop(player,None);last_ack_time.pop(player,None)
+    signaling_started = time.monotonic()
     diagnostics=dict(signaling='connected',dataChannel='not-created',directMessages=0,resolvedPhoneCandidates=[])
     rtc_diagnostics[player]=diagnostics
     last_seq=-1;session=None;peer=None;last_direct=0
@@ -355,6 +359,28 @@ async def websocket(request):
                 try:
                     await peer.setRemoteDescription(RTCSessionDescription(sdp=description,type='offer'))
                     if connection['revoked']:break
+                    if peer.sctp is not None:
+                        dtls = peer.sctp.transport
+                        hint = dtls_retry.pop(player, None)
+                        if owner and hint and hint[0] == owner and time.monotonic() < hint[1]:
+                            media = SessionDescription.parse(description).media
+                            if (len(media) == 1 and media[0].kind == 'application'
+                                    and media[0].dtls and media[0].dtls.role == 'auto'):
+                                # An actpass offer permits the phone to send ClientHello.
+                                # Configure the transport before generating its SDP answer.
+                                dtls._set_role('server')
+
+                        @dtls.on('statechange')
+                        def handshake_changed():
+                            if connection['revoked'] or rtc_diagnostics[player] is not diagnostics:
+                                return
+                            diagnostics.update(dtls=dtls.state, dtlsRole=dtls._role)
+                            if (dtls.state == 'connecting' and dtls.transport.state == 'completed'
+                                    and dtls._role == 'client' and owner):
+                                dtls_retry[player] = (owner, time.monotonic() + 90)
+                            elif dtls.state == 'connected':
+                                dtls_retry.pop(player, None)
+                            print(f'RTC handshake {player}: DTLS {dtls._role} {dtls.state}', flush=True)
                     await peer.setLocalDescription(await peer.createAnswer())
                     if connection['revoked']:break
                     answer=lan_answer(peer.localDescription.sdp)
@@ -371,6 +397,15 @@ async def websocket(request):
             # The public WebSocket carries signaling/health only, never gameplay poses.
     finally:
         diagnostics['signaling']='closed'
+        if peer is not None and peer.sctp is not None:
+            transport = peer.sctp.transport
+            stats = next(iter(transport._get_stats().values()))
+            print(f'RTC signaling closed {player}: elapsed={time.monotonic()-signaling_started:.1f}s '
+                  f'wsCode={ws.close_code} ice={peer.iceConnectionState} '
+                  f'dtls={transport.state} sctp={peer.sctp.state} '
+                  f'transportPacketsOut={stats.packetsSent} transportPacketsIn={stats.packetsReceived} '
+                  f'channel={diagnostics["dataChannel"]} messages={diagnostics["directMessages"]}',
+                  flush=True)
         # Loss of public signaling must not tear down an already healthy LAN channel.
         while not connection['revoked'] and peer is not None and peer.connectionState=='connected' and time.monotonic()-last_direct<3:
             await asyncio.sleep(.25)
@@ -424,6 +459,7 @@ async def close_phone_connections(app):
         await connection['ws'].close()
 
 app=web.Application(client_max_size=2048)
+app['request_stop'] = stop_requested.set
 app.cleanup_ctx.append(background)
 app.on_shutdown.append(close_phone_connections)
 app.add_routes([web.get('/info',info),web.get('/qr.png',qr),web.get('/pair',pair),

@@ -84,6 +84,8 @@ namespace MusicGame.MotionDemo.Editor
         [Serializable]
         private sealed class ResultPageData
         {
+            public string resultId;
+            public string finishedAt;
             public string mode;
             public string title;
             public ResultPageSeat[] players;
@@ -113,6 +115,7 @@ namespace MusicGame.MotionDemo.Editor
                 var note = new NoteDefinition { id = "normal", appearTime = 1, hitTime = 2 };
                 var chart = new NoteChart { title = "网页 & #1 " + Guid.NewGuid().ToString("N"), notes = new[] { note } };
                 ResultPageData page = null;
+                var ids = new HashSet<string>();
                 int deliveries = 0;
                 game.ResultsReady += json => { page = JsonUtility.FromJson<ResultPageData>(json); deliveries++; };
                 hostType.GetField("integratedPresentation", flags).SetValue(game, true);
@@ -145,6 +148,10 @@ namespace MusicGame.MotionDemo.Editor
                     if (deliveries != round + 1 || page?.players?.Length != count || page.title != chart.title ||
                         page.mode != (completed ? "single" : "dual"))
                         throw new Exception("Expected one browser settlement per round with the selected chart and seats.");
+                    if (!Guid.TryParse(page.resultId, out _) || !ids.Add(page.resultId) ||
+                        !DateTimeOffset.TryParse(page.finishedAt, CultureInfo.InvariantCulture,
+                            DateTimeStyles.RoundtripKind, out _))
+                        throw new Exception("Expected a unique result ID and UTC completion timestamp.");
                     for (int seat = 0; seat < count; seat++)
                     {
                         var row = page.players[seat];

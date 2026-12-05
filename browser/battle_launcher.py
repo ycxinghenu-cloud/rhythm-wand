@@ -58,5 +58,19 @@ def register_battle_routes(app,local_only):
                 cwd=ROOT,startupinfo=startup,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
             selected={'mode':mode,'song':song,'scene':scene}
             return web.json_response(current())
+    async def quit_game(request):
+        check(request)
+        if request.headers.get('Origin') != 'http://' + request.host:
+            raise web.HTTPForbidden(text='请在本机游戏页面操作。')
+        async with lock:
+            if current()['running']:
+                child.terminate()
+                try:
+                    await asyncio.to_thread(child.wait, timeout=5)
+                except subprocess.TimeoutExpired:
+                    raise web.HTTPServiceUnavailable(text='游戏窗口未能退出，请手动关闭后重试。')
+            asyncio.get_running_loop().call_later(.25, app['request_stop'])
+            return web.json_response({'stopping': True})
     app.router.add_get('/battle/status',status)
     app.router.add_post('/battle/start',start)
+    app.router.add_post('/battle/quit',quit_game)
