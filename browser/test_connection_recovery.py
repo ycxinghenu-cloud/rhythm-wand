@@ -65,7 +65,13 @@ async def run(address):
                 sockets.append(ws)
                 return ws
 
-            async def handshake(ws, hidden_candidates=False, trickle=False):
+            async def p1_ice_state():
+                async with client.get(base + '/info') as response:
+                    return (await response.json())['players']['P1']['rtc']['ice']
+
+            async def handshake(ws, hidden_candidates=False, trickle=False, first_candidate=None,
+                                withhold_answer=False, stall_dtls=False, expected_setup='passive',
+                                offer_setup='actpass'):
                 pc = RTCPeerConnection(RTCConfiguration(iceServers=[])); peers.append(pc)
                 dc = pc.createDataChannel('pose', ordered=False, maxRetransmits=0)
                 opened = asyncio.Event(); messages = asyncio.Queue()
@@ -78,28 +84,65 @@ async def run(address):
                 dc.on('message', lambda raw: messages.put_nowait(json.loads(raw)))
                 await pc.setLocalDescription(await pc.createOffer())
                 sdp = pc.localDescription.sdp
+                sdp = sdp.replace('a=setup:actpass', 'a=setup:' + offer_setup)
                 candidates = []; lines = []
                 for line in sdp.splitlines():
                     if line.startswith('a=candidate:'):
                         candidates.append({'candidate':line[2:], 'sdpMid':'0', 'sdpMLineIndex':0})
-                        if hidden_candidates:
+                        if first_candidate:
+                            line = first_candidate
+                        elif trickle:
+                            continue
+                        elif hidden_candidates:
                             parts = line.split(); parts[4] = str(uuid.uuid4()) + '.local'
                             line = ' '.join(parts)
-                        if trickle: continue
                     if trickle and line == 'a=end-of-candidates': continue
                     lines.append(line)
+                log_offset = log_path.stat().st_size
                 before = time.monotonic()
                 await ws.send_json({'type':'offer','sdp':'\r\n'.join(lines)+'\r\n'})
                 answer = await ws.receive_json(timeout=5)
                 assert answer['type'] == 'answer', answer
+                assert 'a=setup:' + expected_setup in answer['sdp'].splitlines()
                 elapsed = time.monotonic()-before
                 assert elapsed < 1.5, ('Answer blocked by mDNS', elapsed)
+                if first_candidate:
+                    # The other local ICE endpoint has different session credentials.
+                    # Wait for the desktop to reject it before the real phone sees the answer.
+                    port = first_candidate.split()[5]
+                    failed = f", {port})) State.IN_PROGRESS -> State.FAILED".encode()
+                    with log_path.open('rb') as checks:
+                        for _ in range(100):
+                            checks.seek(log_offset)
+                            if failed in checks.read():
+                                break
+                            await asyncio.sleep(.03)
+                        else:
+                            raise AssertionError('First LAN candidate never failed')
+                    ice_state = await p1_ice_state()
+                    assert ice_state == 'checking', ('First candidate ended negotiation', ice_state)
+                if withhold_answer:
+                    return
                 if trickle:
                     # Later than the SDP, still in the same ICE generation.
                     await asyncio.sleep(.2)
                     for item in candidates: await ws.send_json({'type':'ice-candidate','candidate':item})
                     await ws.send_json({'type':'ice-candidate','candidate':None})
+                if stall_dtls:
+                    # This test phone performs real ICE, but never starts its DTLS stack.
+                    async def skip_handshake(remote_parameters):
+                        pass
+                    pc.sctp.transport.start = skip_handshake
                 await pc.setRemoteDescription(RTCSessionDescription(sdp=answer['sdp'],type='answer'))
+                if stall_dtls:
+                    for _ in range(100):
+                        async with client.get(base + '/info') as response:
+                            status = (await response.json())['players']['P1']['rtc']
+                        if status.get('dtls') == 'connecting' and status.get('ice') == 'completed':
+                            assert status['dataChannel'] == 'not-created'
+                            return
+                        await asyncio.sleep(.03)
+                    raise AssertionError('Did not reproduce ICE completed with DTLS pending')
                 await asyncio.wait_for(opened.wait(),5)
                 await asyncio.wait_for(feedback_open.wait(),5)
                 dc.send(json.dumps({'type':'ping','sent':1}))
@@ -238,6 +281,53 @@ async def run(address):
             else: raise AssertionError('Cross-origin signaling accepted')
             async with client.get(base+'/info',headers={'Host':'remote.example'}) as response: assert response.status==403
             print('PASS: calibration forwarding, duplicate/out-of-order/invalid samples blocked, no WSS poses, token/origin/local-only access')
+
+            # A second local endpoint stands in for the phone's unusable advertised address.
+            # The real endpoint is never signaled; the relay must learn it from ICE.
+            other = RTCPeerConnection(RTCConfiguration(iceServers=[])); peers.append(other)
+            other.createDataChannel('pose')
+            await other.setLocalDescription(await other.createOffer())
+            first_candidate = next(line for line in other.localDescription.sdp.splitlines()
+                                   if line.startswith('a=candidate:'))
+            hotspot = await handshake(await new_ws(), first_candidate=first_candidate)
+            pose['seq'] += 1
+            hotspot.send(json.dumps(pose))
+            await receive_pose(pose)
+            print('PASS: first address rejected, unannounced LAN address then carries ping, pong and a Unity pose')
+
+            trickled = await handshake(await new_ws(), first_candidate=first_candidate, trickle=True)
+            pose['seq'] += 1
+            trickled.send(json.dumps(pose))
+            await receive_pose(pose)
+            print('PASS: a later signaled LAN address also succeeds after the first failed check')
+
+            stalled = await new_ws()
+            started = time.monotonic()
+            await handshake(stalled, first_candidate=first_candidate, withhold_answer=True)
+            # aiohttp's client processes WebSocket heartbeat frames while reading.
+            # Keep signaling alive for the entire window, as a browser would.
+            reader = asyncio.create_task(stalled.receive())
+            try:
+                while (state := await p1_ice_state()) != 'failed':
+                    assert state == 'checking' and time.monotonic() - started < 25, state
+                    await asyncio.sleep(.15)
+            finally:
+                await stalled.close()
+                await reader
+            elapsed = time.monotonic() - started
+            assert 19.5 <= elapsed < 25, ('Unexpected ICE timeout', elapsed)
+            await handshake(await new_ws())
+            print(f'PASS: failed-only attempt ended after {elapsed:.1f} s; the seat reconnected normally')
+
+            await handshake(await new_ws(), stall_dtls=True)
+            recovered = await handshake(await new_ws(), expected_setup='active')
+            pose['seq'] += 1
+            recovered.send(json.dumps(pose))
+            await receive_pose(pose)
+            await handshake(await new_ws(), expected_setup='passive')
+            await handshake(await new_ws(), offer_setup='passive', expected_setup='active')
+            await handshake(await new_ws(), offer_setup='active', expected_setup='passive')
+            print('PASS: phone initiates first, desktop initiates a stalled retry, new sessions reset and explicit phone roles are honored')
     finally:
         for pc in peers: await pc.close()
         for ws in sockets: await ws.close()
