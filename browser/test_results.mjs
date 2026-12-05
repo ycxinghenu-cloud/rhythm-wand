@@ -11,7 +11,8 @@ const songs = ["Hedwig's Theme", "Harry's Wondrous World", 'Christmas at Hogwart
 const player = {id:'P1', score:'900.00', totalScore:'1000', historicalBest:'900.00', isNewBest:true,
   rank:'S', completion:'90.00%', maxCombo:12, perfect:8, great:4, good:2, miss:3, completed:true};
 
-function page({payload, cached, path='/results', demo=false, records=[], failSave=false, missingHistory=false, holdSave, sharedStorage}={}) {
+function page({payload, cached, path='/results', demo=false, records=[], failSave=false, missingHistory=false, holdSave,
+  sharedStorage, instanceId='test-instance', quitResponse, statusUnavailable=false, returnKey}={}) {
   function element() {
     return {children:[], attributes:{}, hidden:true, classList:{toggle(){}}, style:{setProperty(){}}, setAttribute(key,value){this.attributes[key]=value;},
       replaceChildren(){this.children=[];}, append(child){this.children.push(child);}};
@@ -20,7 +21,13 @@ function page({payload, cached, path='/results', demo=false, records=[], failSav
   const get = id => elements.get(id);
   const storage = sharedStorage ?? new Map(cached ? [[latest, JSON.stringify(cached)]] : []);
   const requests = [];
-  const navigation = {selectedSong:songs[1]};
+  const navigation = {selectedSong:songs[1],closeAttempts:0,pairing:false};
+  class DesktopSocket {
+    constructor(){navigation.socket=this;this.sent=[];}
+    send(value){this.sent.push(value);}
+    close(){}
+  }
+  const listeners = new Map();
   const params = new URLSearchParams();
   if (payload) params.set('result', JSON.stringify(payload));
   if (demo) params.set('demo','1');
@@ -29,18 +36,26 @@ function page({payload, cached, path='/results', demo=false, records=[], failSav
     document:{getElementById:get, createElement:element, querySelectorAll:()=>[]},
     initSongLibrary({onSelect}) {
       navigation.pickSong=onSelect;
-      return {open(options){navigation.libraryOptions=options;}, getSelectedSongId:()=>navigation.selectedSong};
+      return {open(options){navigation.libraryOptions=options;}, stop(){}, getSelectedSongId:()=>navigation.selectedSong};
     },
     initMapLibrary({onSelect}) {
       navigation.pickMap=onSelect;
       return {open(){}, getSelectedScene:()=>'Chamber'};
     },
-    qrDisplay:()=>()=>'', watchPairing:()=>()=>{}, pairingNotice:()=>'',
-    URLSearchParams, AbortSignal, location, history:{replaceState(){}}, window:{close(){}},
+    qrDisplay:()=>()=>'', watchPairing:()=>{navigation.pairing=true;return ()=>{navigation.pairing=false;};}, pairingNotice:()=>'',
+    URLSearchParams, AbortSignal, location, clearTimeout, setTimeout, WebSocket:DesktopSocket,
+    history:{replaceState(state,_title,url){this.state=state;if(url)navigation.url=url;}},
+    window:{addEventListener:(type,callback)=>listeners.set(type,callback),close(){navigation.closeAttempts++;},focus(){}},
     localStorage:{get length(){return storage.size;}, key:i=>[...storage.keys()][i],
       getItem:key=>storage.get(key)??null,setItem:(key,val)=>storage.set(key,val),removeItem:key=>storage.delete(key)},
     fetch:async (url, options)=>{
       requests.push({url, options});
+      if(url==='/battle/status'){
+        if(statusUnavailable)throw TypeError('Failed to fetch');
+        return {ok:true,json:async()=>({running:false,instanceId})};
+      }
+      if(url==='/battle/quit')return quitResponse?quitResponse():{ok:true,json:async()=>({stopping:true})};
+      if(url==='/battle/start')return {ok:true,json:async()=>({running:true,returnKey})};
       if(url==='/history' && missingHistory)return {ok:false,status:404,text:async()=>'404: Not Found'};
       if(url==='/history' && options?.method==='POST'){
         if(holdSave)await holdSave;
@@ -55,8 +70,30 @@ function page({payload, cached, path='/results', demo=false, records=[], failSav
     }
   };
   vm.runInNewContext(hostScript,context,{filename:'host.js'});
-  return {get, storage, navigation, requests};
+  return {get, storage, navigation, requests, emit:(type,event)=>listeners.get(type)?.(event)};
 }
+
+test('native return uses the launching page for its menu, library and scored settlement',async()=>{
+  for(const view of ['menu','select','results']){
+    const {navigation,get,requests}=page({path:'/',returnKey:'round-key'});
+    navigation.pickSong();navigation.pickMap();
+    await new Promise(resolve=>setImmediate(resolve));
+    const socket=navigation.socket;
+    assert.ok(socket);
+    const result={songId:songs[1],resultId:'same-tab',players:[player]};
+    socket.onmessage({data:JSON.stringify({view,mode:'dual',result})});
+    assert.deepEqual(socket.sent,['received']);
+    assert.equal(get(view==='select'?'library':view).hidden,false);
+    if(view==='results'){
+      assert.equal(get('results-song').textContent,songs[1]);
+      get('results-menu').onclick();
+      assert.equal(get('menu').hidden,false);
+      assert.equal(requests.filter(r=>r.url==='/history'&&r.options?.method==='POST').length,1);
+    }
+    assert.equal(navigation.closeAttempts,0);
+    assert.ok(!requests.some(r=>r.url==='/battle/quit'));
+  }
+});
 
 test('all three song covers and both sets of Unity statistics reach the results page',async()=>{
   for (const songId of songs) {
@@ -75,7 +112,7 @@ test('all three song covers and both sets of Unity statistics reach the results 
     assert.ok(!cards[1].innerHTML.includes('New Record'));
     await new Promise(resolve=>setImmediate(resolve));
     assert.deepEqual(JSON.parse(storage.get(latest)),payload);
-    assert.equal(requests[0].url,'/history');
+    assert.ok(requests.some(request=>request.url==='/history' && request.options?.method==='POST'));
   }
 });
 
@@ -230,6 +267,63 @@ test('navigation takes effect even before the history request completes',async()
     release();
     await new Promise(resolve=>setImmediate(resolve));
   }
+});
+
+test('quitting the Unity menu also retires the pairing tab; its close button sends no second quit',async()=>{
+  const storage=new Map();
+  const pairing=page({path:'/',sharedStorage:storage});
+  const menu=page({path:'/',sharedStorage:storage});
+  pairing.navigation.pickMap();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(pairing.navigation.pairing,true);
+  await menu.get('quit-game').onclick();
+  const key='RhythmWand.lastExitedInstance';
+  assert.equal(storage.get(key),'test-instance');
+  pairing.emit('storage',{key,newValue:storage.get(key)});
+  assert.equal(pairing.get('room').hidden,true);
+  assert.equal(pairing.get('menu').hidden,false);
+  assert.equal(pairing.navigation.pairing,false);
+  assert.equal(pairing.get('quit-label').textContent,'关闭此页');
+  await pairing.get('quit-game').onclick();
+  assert.equal(pairing.navigation.closeAttempts,1);
+  assert.equal(pairing.requests.some(r=>r.url==='/battle/quit'),false);
+  assert.equal(menu.requests.filter(r=>r.url==='/battle/quit').length,1);
+});
+
+test('a suspended page observes the exit on click and a new launch ignores the old receipt',async()=>{
+  const storage=new Map();
+  const stale=page({path:'/',sharedStorage:storage});
+  await page({path:'/',sharedStorage:storage}).get('quit-game').onclick();
+  await stale.get('quit-game').onclick();
+  assert.equal(stale.requests.some(r=>r.url==='/battle/quit'),false);
+  const fresh=page({path:'/',sharedStorage:storage,instanceId:'second-instance'});
+  await fresh.get('quit-game').onclick();
+  assert.equal(fresh.requests.find(r=>r.url==='/battle/quit').options.headers['X-Wand-Instance'],'second-instance');
+  assert.equal(storage.get('RhythmWand.lastExitedInstance'),'second-instance');
+});
+
+test('a refused quit stays retryable; an unreachable service is not reported as a confirmed exit',async()=>{
+  const rejected=page({path:'/',quitResponse:()=>({ok:false,text:async()=>'游戏窗口未能退出'})});
+  await rejected.get('quit-game').onclick();
+  assert.match(rejected.get('menu-status').textContent,/游戏窗口未能退出/);
+  assert.equal(rejected.get('quit-game').disabled,false);
+  assert.equal(rejected.storage.has('RhythmWand.lastExitedInstance'),false);
+  const offline=page({path:'/',statusUnavailable:true,quitResponse:()=>{throw TypeError('Failed to fetch');}});
+  await offline.get('quit-game').onclick();
+  assert.match(offline.get('menu-status').textContent,/当前连不上本机游戏服务/);
+  assert.equal(offline.navigation.closeAttempts,0);
+  assert.equal(offline.storage.has('RhythmWand.lastExitedInstance'),false);
+});
+
+test('legacy services with no instance ID synchronize only new exit notices',async()=>{
+  const key='RhythmWand.lastExitedInstance',storage=new Map([[key,'older-run']]);
+  const old=page({path:'/',sharedStorage:storage,instanceId:null});
+  const current=page({path:'/',sharedStorage:storage,instanceId:null});
+  await current.get('quit-game').onclick();
+  assert.ok(current.requests.some(r=>r.url==='/battle/quit'));
+  old.emit('pageshow',{});
+  await old.get('quit-game').onclick();
+  assert.equal(old.requests.some(r=>r.url==='/battle/quit'),false);
 });
 
 test('legacy songs remain selectable in history without entering gameplay',async()=>{

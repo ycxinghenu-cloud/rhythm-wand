@@ -155,7 +155,35 @@ async def run():
                     assert response.status==200 and (await response.json())['song']==song
                     args=launch.call_args.args[0]
                     assert args[args.index('--rw-song')+1]==song and launch.call_count==count
+                origin = str(client.make_url('/')).rstrip('/')
+                headers = {'Origin':origin,'X-Wand-Return-Page':'1'}
+                for view in ('menu','select','results'):
+                    process.stopped=True;process=Process();launch.return_value=process
+                    started=await (await client.post('/battle/start',json=body,headers=headers)).json()
+                    key=started['returnKey']
+                    assert key == launch.call_args.kwargs['env']['WAND_DESKTOP_RETURN_KEY']
+                    other=await (await client.post('/battle/start',json=body,headers=headers)).json()
+                    assert 'returnKey' not in other and 'returnKey' not in await (await client.get('/battle/status')).json()
+                    url='/battle/return/'+view
+                    assert (await client.post(url,json={},headers={'X-Wand-Return-Key':'stale'})).status==410
+                    result={'songId':body['song'],'players':[{'score':'30.00'},{'score':'42.00'}]}
+                    delivery=asyncio.create_task(client.post(url,json=result if view=='results' else {},
+                                                             headers={'X-Wand-Return-Key':key}))
+                    async with client.ws_connect('/battle/desktop/'+key,origin=origin) as page:
+                        event=await page.receive_json(timeout=2)
+                        assert event['view']==view and event['mode']=='dual'
+                        if view=='results': assert event['result']==result
+                        assert not delivery.done()
+                        await page.send_str('received')
+                        assert (await delivery).status==204
+                process.stopped=True;process=Process();launch.return_value=process
+                key=(await (await client.post('/battle/start',json=body,headers=headers)).json())['returnKey']
+                async with client.ws_connect('/battle/desktop/'+key,origin=origin):
+                    pass  # The player closed the original tab before returning.
+                response=await client.post('/battle/return/menu',json={},headers={'X-Wand-Return-Key':key})
+                assert response.status==410 and not relay.stop_requested.is_set()
             print('PASS: local-only game launch, all songs, validation, one process and mode/song/scene conflicts')
+            print('PASS: originating tab alone receives menu, song selection and scores; closed tab permits fallback')
 
 
 if __name__ == '__main__':

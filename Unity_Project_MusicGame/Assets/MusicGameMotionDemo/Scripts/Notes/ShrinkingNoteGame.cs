@@ -94,12 +94,23 @@ namespace MusicGame.MotionDemo.Notes
         public decimal GetScore(int playerIndex) => scores[playerIndex].TotalScore;
         public PlayerScoreSnapshot GetScoreSnapshot(int playerIndex) => scores[playerIndex].Snapshot;
 
-        public void Configure(IMotionGestureSource p1, Camera c1, IMotionGestureSource p2, Camera c2)
+        public void Configure(IMotionGestureSource p1, Camera c1, IMotionGestureSource p2, Camera c2, bool fixedPlaytestRules = false)
         {
             inputs[0]=p1; inputs[1]=p2; cameras[0]=c1; cameras[1]=c2;
-            float saved=PlayerPrefs.GetFloat(ApproachPreference,NoteRules.DefaultApproachSeconds);
-            approachSeconds=NoteChart.Finite(saved)?Mathf.Clamp(saved,.4f,2f):NoteRules.DefaultApproachSeconds;
-            LoadJudgementPreferences();
+            if (fixedPlaytestRules)
+            {
+                approachSeconds = .6f;
+                noteSizeScale = 1.1f;
+                normalTiming = new NormalTimingProfile {
+                    early = new Vector2(.2f, 3f), late = new Vector3(.2f, .4f, .6f)
+                };
+            }
+            else
+            {
+                float saved=PlayerPrefs.GetFloat(ApproachPreference,NoteRules.DefaultApproachSeconds);
+                approachSeconds=NoteChart.Finite(saved)?Mathf.Clamp(saved,.4f,2f):NoteRules.DefaultApproachSeconds;
+                LoadJudgementPreferences();
+            }
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             // A larger starting window; users can subsequently resize or maximize it.
             float windowScale=Mathf.Min(1,Mathf.Min((Display.main.systemWidth-80)/1600f,(Display.main.systemHeight-100)/900f));
