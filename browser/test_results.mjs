@@ -348,7 +348,7 @@ test('failed writes do not hide readable archived results or the cached round',a
   assert.match(get('history-message').textContent,/待补存/);
 });
 
-test('Hedwig trial launches and queries its own history independently of the full chart',async()=>{
+test('Archived trial scores remain separate from full-song scores',async()=>{
   const trial="Hedwig's Theme - Wide Swing Trial";
   const payload={resultId:'trial-round',songId:trial,mode:'single',players:[player]};
   const full={resultId:'full-round',songId:songs[0],players:[player]};
@@ -361,8 +361,4 @@ test('Hedwig trial launches and queries its own history independently of the ful
   navigation.pickSong();
   assert.equal(get('history-body').children.length,1);
   assert.equal(get('history-song-title').textContent,'海德薇 · 大幅挥动测试（28秒）');
-  await get('results-select').onclick();
-  navigation.pickSong();navigation.pickMap();
-  const launch=requests.find(entry=>entry.url==='/battle/start');
-  assert.deepEqual(JSON.parse(launch.options.body),{mode:'single',song:trial,scene:'Chamber'});
 });

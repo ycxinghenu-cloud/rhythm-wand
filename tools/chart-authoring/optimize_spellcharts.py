@@ -8,7 +8,15 @@ from pathlib import Path
 from collections import Counter
 import argparse, hashlib, json, math, uuid
 import numpy as np
-from build_hedwig_swing_trial import PHRASES as TRIAL_STROKES
+STROKE_PATTERNS = [
+    ('hw-calm-01', '横扫接斜挑', [(0.18, 0.35), (0.39, 0.49), (0.62, 0.67), (0.82, 0.58), (0.5, 0.5)]),
+    ('hw-calm-02', '右下起势、左上掠挥', [(0.76, 0.31), (0.6, 0.45), (0.37, 0.65), (0.19, 0.71), (0.34, 0.58), (0.5, 0.5)]),
+    ('hw-high-01', '跨屏斜挑、长扫', [(0.16, 0.3), (0.27, 0.34), (0.39, 0.44), (0.52, 0.55), (0.63, 0.65), (0.74, 0.69), (0.84, 0.61)]),
+    ('hw-high-02', '长扫转快速横斩', [(0.79, 0.34), (0.66, 0.27), (0.51, 0.3), (0.36, 0.44), (0.25, 0.6), (0.18, 0.7), (0.39, 0.67), (0.7, 0.39)]),
+    ('hw-high-03', '上挑接跨区甩击', [(0.81, 0.27), (0.61, 0.34), (0.4, 0.51), (0.17, 0.7), (0.42, 0.66), (0.67, 0.43)]),
+    ('hw-high-04', '低位横扫、向上折返', [(0.83, 0.29), (0.69, 0.34), (0.55, 0.47), (0.39, 0.65), (0.28, 0.71), (0.16, 0.61), (0.36, 0.34)]),
+    ('hw-high-05', '斜挑收势', [(0.16, 0.27), (0.34, 0.46), (0.56, 0.67), (0.78, 0.57), (0.64, 0.3)]),
+]
 
 ROOT=Path(__file__).resolve().parents[2]
 NOTES=ROOT/'Unity_Project_MusicGame/Assets/StreamingAssets/Notes'
@@ -319,15 +327,15 @@ def arrange_wide_swings(song, chart, phrases, sections, events):
     for index, (phrase, full, sparse) in enumerate(arrangements):
         trace = phrase['id'] in chains
         selected = full if trace else sparse
-        pattern, label, _, _, poses = TRIAL_STROKES[index % len(TRIAL_STROKES)]
+        pattern, label, poses = STROKE_PATTERNS[index % len(STROKE_PATTERNS)]
         if trace:
             goals = [(note['x'],note['y']) for note in selected]
         else:
             ordinary = len(selected)-(phrase['phase']=='calm')
-            controls = np.array([(x,y) for _,x,y in poses])
+            controls = np.array(poses)
             if pattern.startswith('hw-calm'):
                 controls = controls[:-1]  # The Cast is added at the real phrase end.
-            # Sample the trial's broad motions at the sparser musical accents.
+            # Sample the broad motion patterns at the sparser musical accents.
             # Repeat as a mirrored return stroke for longer phrases.
             strokes = [controls, controls[::-1]*[1,-1]+[0,1]]
             blocks = max(1,round(ordinary/6))
