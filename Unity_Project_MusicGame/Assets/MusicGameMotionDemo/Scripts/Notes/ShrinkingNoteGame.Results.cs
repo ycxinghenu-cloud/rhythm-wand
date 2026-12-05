@@ -90,7 +90,6 @@ namespace MusicGame.MotionDemo.Notes
             string songId = chart?.musicResource switch
             {
                 "NoteMusic/hedwig-theme" => NoteSongCatalog.Hedwig,
-                "NoteMusic/hedwig-wide-swing-trial" => NoteSongCatalog.HedwigSwingTrial,
                 "NoteMusic/harry-wondrous-world" => NoteSongCatalog.Harry,
                 "NoteMusic/christmas-at-hogwarts" => NoteSongCatalog.Christmas,
                 _ => chart?.title ?? "Unknown song"

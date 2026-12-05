@@ -19,10 +19,6 @@ export function initSongLibrary({ onCancel, onSelect }) {
   const selectedIds = { play: "", history: "" };
   const currentIds = { play: catalog[0].title, history: catalog[0].title };
   let current = 0;
-  const variant = get("hedwig-chart-variant");
-  const trialId = "Hedwig's Theme - Wide Swing Trial";
-  const isTrial = () => songs[current].title === catalog[0].title && variant.value === "wide-swing";
-  const chartId = () => isTrial() ? trialId : songs[current].title;
   let loaded = "";
   let playRequest = 0;
   let audioContext = null, previewGain = null;
@@ -158,21 +154,19 @@ export function initSongLibrary({ onCancel, onSelect }) {
     get("library-count").textContent = `${number} / ${String(songs.length).padStart(2, "0")}`;
     get("song-number").textContent = `TRACK ${number}`;
     get("song-title").textContent = songs[current].title;
-    get("hedwig-variant-control").hidden = songs[current].title !== catalog[0].title;
-    get("song-subtitle").textContent = isTrial() ? "28 秒动作实验 · 大幅横扫与斜切" : songs[current].subtitle;
-    get("select-song").setAttribute("aria-label", `${historyMode ? "查看战绩" : "选择此曲"}：${chartId()}`);
+    get("song-subtitle").textContent = songs[current].subtitle;
+    get("select-song").setAttribute("aria-label", `${historyMode ? "查看战绩" : "选择此曲"}：${songs[current].title}`);
     get("select-song").disabled = !historyMode && !songs[current].playable;
     get("select-song").textContent = historyMode ? "查看战绩 ↗" :
       songs[current].playable ? "选择此曲 ↗" : "仅供试听 · 暂无谱面";
-    if (!historyMode && isTrial()) get("select-song").textContent = "试玩大幅挥动片段 ↗";
     get("preview-toggle").disabled = !songs[current].audio;
   }
 
   function preview(index) {
     current = (index + songs.length) % songs.length;
-    currentIds[historyMode ? "history" : "play"] = chartId();
+    currentIds[historyMode ? "history" : "play"] = songs[current].title;
     render();
-    const source = isTrial() ? "/music/hedwig-wide-swing-trial.ogg" : songs[current].audio;
+    const source = songs[current].audio;
     if (!source) {
       stopPreview();
       loaded = "";
@@ -214,17 +208,16 @@ export function initSongLibrary({ onCancel, onSelect }) {
   get("song-next").addEventListener("click", () => preview(current + 1));
   get("preview-toggle").addEventListener("click", togglePlayback);
   get("library-back").addEventListener("click", cancel);
-  variant.addEventListener("change", () => preview(current));
   get("select-song").addEventListener("click", () => {
     if (screen.hidden || (!historyMode && !songs[current].playable)) return;
-    selectedIds[historyMode ? "history" : "play"] = chartId();
+    selectedIds[historyMode ? "history" : "play"] = songs[current].title;
     fadeOutPreview();
     screen.hidden = true;
     onSelect();
   });
   document.addEventListener("keydown", (event) => {
     if (screen.hidden || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.target !== variant && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+    if ((event.key === "ArrowLeft" || event.key === "ArrowRight")) {
       event.preventDefault();
       preview(current + (event.key === "ArrowLeft" ? -1 : 1));
     } else if (event.key === "Escape") {
@@ -251,16 +244,14 @@ export function initSongLibrary({ onCancel, onSelect }) {
       songs = catalog.slice();
       if (history) {
         for (const title of new Set(extraSongs)) {
-          if (title !== trialId && !songs.some(song => song.title === title)) {
+          if (!songs.some(song => song.title === title)) {
             songs.push({ title, subtitle: "旧版记录 · 暂无试听音频", playable: false, cover: "/pics/Logo.png", audio: "" });
           }
         }
       }
       const mode = history ? "history" : "play";
       const lastId = selectedIds[mode] || currentIds[mode];
-      const album = lastId === trialId ? catalog[0].title : lastId;
-      current = Math.max(0, songs.findIndex(song => song.title === album));
-      variant.value = lastId === trialId ? "wide-swing" : "full";
+      current = Math.max(0, songs.findIndex(song => song.title === lastId));
       loaded = "";
       buildRecords();
       get("library-title").textContent = history ? "战绩查询" : "曲库与谱面";

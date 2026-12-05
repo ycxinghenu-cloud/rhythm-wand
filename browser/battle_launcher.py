@@ -10,7 +10,7 @@ from aiohttp import ClientError, ClientSession, ClientTimeout, WSMsgType, web
 ROOT=Path(__file__).resolve().parent.parent
 SCENES=('GreatHall','ForbiddenForest','Chamber','BattleBridge')
 SONG="Hedwig's Theme"
-SONGS=(SONG,"Harry's Wondrous World","Christmas at Hogwarts","Hedwig's Theme - Wide Swing Trial")
+SONGS=(SONG,"Harry's Wondrous World","Christmas at Hogwarts")
 
 
 class DesktopReturn:
