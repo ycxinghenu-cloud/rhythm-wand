@@ -1,0 +1,713 @@
+{
+  "song": "christmas",
+  "audioSha256": "7885e336e48e5639bb8288e86ec3ca44aba5b841dcc08854640b1619b7d4ac2b",
+  "duration": 175.533628,
+  "sections": [
+    {
+      "title": "节庆起舞",
+      "start": 1.18,
+      "end": 21.82,
+      "phase": "calm",
+      "count": 35
+    },
+    {
+      "title": "烛光旋律",
+      "start": 24.6,
+      "end": 55.7,
+      "phase": "calm",
+      "count": 45
+    },
+    {
+      "title": "轻声回环",
+      "start": 56.0,
+      "end": 77.0,
+      "phase": "calm",
+      "count": 33
+    },
+    {
+      "title": "旋律渐起",
+      "start": 77.5,
+      "end": 93.0,
+      "phase": "calm",
+      "count": 25
+    },
+    {
+      "title": "第一次齐奏",
+      "start": 93.7,
+      "end": 106.3,
+      "phase": "climax",
+      "count": 29
+    },
+    {
+      "title": "短暂收势",
+      "start": 107.4,
+      "end": 112.9,
+      "phase": "calm",
+      "count": 9
+    },
+    {
+      "title": "节庆强音",
+      "start": 113.15,
+      "end": 119.38,
+      "phase": "climax",
+      "count": 17
+    },
+    {
+      "title": "余韵回落",
+      "start": 120.05,
+      "end": 139.0,
+      "phase": "calm",
+      "count": 36
+    },
+    {
+      "title": "冬夜飘带",
+      "start": 140.0,
+      "end": 159.0,
+      "phase": "calm",
+      "count": 31
+    },
+    {
+      "title": "烛光收束",
+      "start": 160.0,
+      "end": 172.3,
+      "phase": "calm",
+      "count": 17
+    }
+  ],
+  "phrases": [
+    {
+      "id": "christmas-p01",
+      "section": "节庆起舞",
+      "phase": "calm",
+      "gesture": "ribbon",
+      "start": 1.1825,
+      "end": 5.5825,
+      "noteIds": [
+        "ch-0001",
+        "ch-0002",
+        "ch-0003",
+        "ch-0004",
+        "ch-0005",
+        "ch-0006",
+        "ch-0007",
+        "ch-0008",
+        "ch-0009",
+        "ch-0010",
+        "ch-0011"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0011",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p02",
+      "section": "节庆起舞",
+      "phase": "calm",
+      "gesture": "circle",
+      "start": 6.4905,
+      "end": 10.9404,
+      "noteIds": [
+        "ch-0012",
+        "ch-0013",
+        "ch-0014",
+        "ch-0015",
+        "ch-0016",
+        "ch-0017",
+        "ch-0018",
+        "ch-0019"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0019",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p03",
+      "section": "节庆起舞",
+      "phase": "calm",
+      "gesture": "arc",
+      "start": 11.8882,
+      "end": 15.5299,
+      "noteIds": [
+        "ch-0020",
+        "ch-0021",
+        "ch-0022",
+        "ch-0023",
+        "ch-0024",
+        "ch-0025",
+        "ch-0026",
+        "ch-0027",
+        "ch-0028"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0028",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p04",
+      "section": "节庆起舞",
+      "phase": "calm",
+      "gesture": "arc",
+      "start": 18.0043,
+      "end": 21.8157,
+      "noteIds": [
+        "ch-0029",
+        "ch-0030",
+        "ch-0031",
+        "ch-0032",
+        "ch-0033",
+        "ch-0034",
+        "ch-0035"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0035",
+      "spell": "FireZone"
+    },
+    {
+      "id": "christmas-p05",
+      "section": "烛光旋律",
+      "phase": "calm",
+      "gesture": "eight",
+      "start": 24.6891,
+      "end": 28.9295,
+      "noteIds": [
+        "ch-0036",
+        "ch-0037",
+        "ch-0038",
+        "ch-0039",
+        "ch-0040",
+        "ch-0041",
+        "ch-0042",
+        "ch-0043",
+        "ch-0044"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0044",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p06",
+      "section": "烛光旋律",
+      "phase": "calm",
+      "gesture": "arc",
+      "start": 31.3141,
+      "end": 35.1154,
+      "noteIds": [
+        "ch-0045",
+        "ch-0046",
+        "ch-0047",
+        "ch-0048",
+        "ch-0049",
+        "ch-0050",
+        "ch-0051",
+        "ch-0052",
+        "ch-0053"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0053",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p07",
+      "section": "烛光旋律",
+      "phase": "calm",
+      "gesture": "circle",
+      "start": 37.49,
+      "end": 42.1694,
+      "noteIds": [
+        "ch-0054",
+        "ch-0055",
+        "ch-0056",
+        "ch-0057",
+        "ch-0058",
+        "ch-0059",
+        "ch-0060",
+        "ch-0061",
+        "ch-0062"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0062",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p08",
+      "section": "烛光旋律",
+      "phase": "calm",
+      "gesture": "spiral",
+      "start": 44.2547,
+      "end": 48.3354,
+      "noteIds": [
+        "ch-0063",
+        "ch-0064",
+        "ch-0065",
+        "ch-0066",
+        "ch-0067",
+        "ch-0068",
+        "ch-0069",
+        "ch-0070"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0070",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p09",
+      "section": "烛光旋律",
+      "phase": "calm",
+      "gesture": "arc",
+      "start": 49.6823,
+      "end": 55.0501,
+      "noteIds": [
+        "ch-0071",
+        "ch-0072",
+        "ch-0073",
+        "ch-0074",
+        "ch-0075",
+        "ch-0076",
+        "ch-0077",
+        "ch-0078",
+        "ch-0079",
+        "ch-0080"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0080",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p10",
+      "section": "轻声回环",
+      "phase": "calm",
+      "gesture": "circle",
+      "start": 56.4469,
+      "end": 61.9444,
+      "noteIds": [
+        "ch-0081",
+        "ch-0082",
+        "ch-0083",
+        "ch-0084",
+        "ch-0085",
+        "ch-0086",
+        "ch-0087",
+        "ch-0088",
+        "ch-0089",
+        "ch-0090",
+        "ch-0091"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0091",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p11",
+      "section": "轻声回环",
+      "phase": "calm",
+      "gesture": "ribbon",
+      "start": 63.461,
+      "end": 69.4973,
+      "noteIds": [
+        "ch-0092",
+        "ch-0093",
+        "ch-0094",
+        "ch-0095",
+        "ch-0096",
+        "ch-0097",
+        "ch-0098",
+        "ch-0099",
+        "ch-0100",
+        "ch-0101"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0101",
+      "spell": "FireZone"
+    },
+    {
+      "id": "christmas-p12",
+      "section": "轻声回环",
+      "phase": "calm",
+      "gesture": "circle",
+      "start": 70.1957,
+      "end": 76.9104,
+      "noteIds": [
+        "ch-0102",
+        "ch-0103",
+        "ch-0104",
+        "ch-0105",
+        "ch-0106",
+        "ch-0107",
+        "ch-0108",
+        "ch-0109",
+        "ch-0110",
+        "ch-0111",
+        "ch-0112",
+        "ch-0113"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0113",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p13",
+      "section": "旋律渐起",
+      "phase": "calm",
+      "gesture": "arc",
+      "start": 77.5091,
+      "end": 81.6896,
+      "noteIds": [
+        "ch-0114",
+        "ch-0115",
+        "ch-0116",
+        "ch-0117",
+        "ch-0118",
+        "ch-0119",
+        "ch-0120",
+        "ch-0121"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0121",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p14",
+      "section": "旋律渐起",
+      "phase": "calm",
+      "gesture": "ribbon",
+      "start": 82.8669,
+      "end": 86.7082,
+      "noteIds": [
+        "ch-0122",
+        "ch-0123",
+        "ch-0124",
+        "ch-0125",
+        "ch-0126",
+        "ch-0127",
+        "ch-0128",
+        "ch-0129",
+        "ch-0130"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0130",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p15",
+      "section": "旋律渐起",
+      "phase": "calm",
+      "gesture": "eight",
+      "start": 88.1549,
+      "end": 92.6048,
+      "noteIds": [
+        "ch-0131",
+        "ch-0132",
+        "ch-0133",
+        "ch-0134",
+        "ch-0135",
+        "ch-0136",
+        "ch-0137",
+        "ch-0138"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0138",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p16",
+      "section": "第一次齐奏",
+      "phase": "climax",
+      "gesture": "arc",
+      "start": 93.7522,
+      "end": 99.529,
+      "noteIds": [
+        "ch-0139",
+        "ch-0140",
+        "ch-0141",
+        "ch-0142",
+        "ch-0143",
+        "ch-0144",
+        "ch-0145",
+        "ch-0146",
+        "ch-0147",
+        "ch-0148",
+        "ch-0149",
+        "ch-0150",
+        "ch-0151",
+        "ch-0152",
+        "ch-0153"
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "FireZone": 1,
+        "RuneBeam": 14
+      }
+    },
+    {
+      "id": "christmas-p17",
+      "section": "第一次齐奏",
+      "phase": "climax",
+      "gesture": "circle",
+      "start": 100.0179,
+      "end": 106.2637,
+      "noteIds": [
+        "ch-0154",
+        "ch-0155",
+        "ch-0156",
+        "ch-0157",
+        "ch-0158",
+        "ch-0159",
+        "ch-0160",
+        "ch-0161",
+        "ch-0162",
+        "ch-0163",
+        "ch-0164",
+        "ch-0165",
+        "ch-0166",
+        "ch-0167"
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 13,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "christmas-p18",
+      "section": "短暂收势",
+      "phase": "calm",
+      "gesture": "spiral",
+      "start": 107.5907,
+      "end": 112.8986,
+      "noteIds": [
+        "ch-0168",
+        "ch-0169",
+        "ch-0170",
+        "ch-0171",
+        "ch-0172",
+        "ch-0173",
+        "ch-0174",
+        "ch-0175",
+        "ch-0176"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0176",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p19",
+      "section": "节庆强音",
+      "phase": "climax",
+      "gesture": "arc",
+      "start": 113.198,
+      "end": 119.364,
+      "noteIds": [
+        "ch-0177",
+        "ch-0178",
+        "ch-0179",
+        "ch-0180",
+        "ch-0181",
+        "ch-0182",
+        "ch-0183",
+        "ch-0184",
+        "ch-0185",
+        "ch-0186",
+        "ch-0187",
+        "ch-0188",
+        "ch-0189",
+        "ch-0190",
+        "ch-0191",
+        "ch-0192",
+        "ch-0193"
+      ],
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 16,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "christmas-p20",
+      "section": "余韵回落",
+      "phase": "calm",
+      "gesture": "circle",
+      "start": 120.0624,
+      "end": 125.939,
+      "noteIds": [
+        "ch-0194",
+        "ch-0195",
+        "ch-0196",
+        "ch-0197",
+        "ch-0198",
+        "ch-0199",
+        "ch-0200",
+        "ch-0201",
+        "ch-0202",
+        "ch-0203",
+        "ch-0204",
+        "ch-0205",
+        "ch-0206"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0206",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p21",
+      "section": "余韵回落",
+      "phase": "calm",
+      "gesture": "ribbon",
+      "start": 126.4678,
+      "end": 132.085,
+      "noteIds": [
+        "ch-0207",
+        "ch-0208",
+        "ch-0209",
+        "ch-0210",
+        "ch-0211",
+        "ch-0212",
+        "ch-0213",
+        "ch-0214",
+        "ch-0215",
+        "ch-0216",
+        "ch-0217",
+        "ch-0218",
+        "ch-0219"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0219",
+      "spell": "FireZone"
+    },
+    {
+      "id": "christmas-p22",
+      "section": "余韵回落",
+      "phase": "calm",
+      "gesture": "circle",
+      "start": 132.8333,
+      "end": 138.8197,
+      "noteIds": [
+        "ch-0220",
+        "ch-0221",
+        "ch-0222",
+        "ch-0223",
+        "ch-0224",
+        "ch-0225",
+        "ch-0226",
+        "ch-0227",
+        "ch-0228",
+        "ch-0229"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0229",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p23",
+      "section": "冬夜飘带",
+      "phase": "calm",
+      "gesture": "arc",
+      "start": 140.1467,
+      "end": 145.6941,
+      "noteIds": [
+        "ch-0230",
+        "ch-0231",
+        "ch-0232",
+        "ch-0233",
+        "ch-0234",
+        "ch-0235",
+        "ch-0236",
+        "ch-0237",
+        "ch-0238"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0238",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p24",
+      "section": "冬夜飘带",
+      "phase": "calm",
+      "gesture": "ribbon",
+      "start": 146.3825,
+      "end": 152.1893,
+      "noteIds": [
+        "ch-0239",
+        "ch-0240",
+        "ch-0241",
+        "ch-0242",
+        "ch-0243",
+        "ch-0244",
+        "ch-0245",
+        "ch-0246",
+        "ch-0247",
+        "ch-0248",
+        "ch-0249"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0249",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p25",
+      "section": "冬夜飘带",
+      "phase": "calm",
+      "gesture": "eight",
+      "start": 152.9576,
+      "end": 158.6447,
+      "noteIds": [
+        "ch-0250",
+        "ch-0251",
+        "ch-0252",
+        "ch-0253",
+        "ch-0254",
+        "ch-0255",
+        "ch-0256",
+        "ch-0257",
+        "ch-0258",
+        "ch-0259",
+        "ch-0260"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0260",
+      "spell": "FireZone"
+    },
+    {
+      "id": "christmas-p26",
+      "section": "烛光收束",
+      "phase": "calm",
+      "gesture": "arc",
+      "start": 160.5005,
+      "end": 165.6388,
+      "noteIds": [
+        "ch-0261",
+        "ch-0262",
+        "ch-0263",
+        "ch-0264",
+        "ch-0265",
+        "ch-0266"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0266",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "christmas-p27",
+      "section": "烛光收束",
+      "phase": "calm",
+      "gesture": "circle",
+      "start": 166.2175,
+      "end": 172.2238,
+      "noteIds": [
+        "ch-0267",
+        "ch-0268",
+        "ch-0269",
+        "ch-0270",
+        "ch-0271",
+        "ch-0272",
+        "ch-0273",
+        "ch-0274",
+        "ch-0275",
+        "ch-0276",
+        "ch-0277"
+      ],
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "ch-0277",
+      "spell": "RuneBeam"
+    }
+  ]
+}
