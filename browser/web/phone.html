@@ -89,7 +89,7 @@
     <div id="game-warning" role="status" hidden><p id="game-warning-text"></p><button class="mini" id="game-reconnect">重新连接</button></div>
     <div class="game-area"><div class="ring">
       <svg class="ring-art" viewBox="0 0 300 300" aria-hidden="true">
-        <circle cx="150" cy="150" r="143" stroke-width="1" stroke-dasharray="2 7"/>
+        <circle id="cast-rim" cx="150" cy="150" r="143" stroke-width="1" stroke-dasharray="2 7"/>
         <circle cx="150" cy="150" r="130" stroke-width="1"/>
         <path d="M150 14 286 150 150 286 14 150Z M54 54H246V246H54Z" stroke-width=".8" opacity=".55"/>
         <path d="M31 99 Q42 69 72 56 Q91 50 86 66 Q81 76 72 69 Q68 63 76 62 M269 99 Q258 69 228 56 Q209 50 214 66 Q219 76 228 69 Q232 63 224 62 M31 201 Q42 231 72 244 Q91 250 86 234 Q81 224 72 231 Q68 237 76 238 M269 201 Q258 231 228 244 Q209 250 214 234 Q219 224 228 231 Q232 237 224 238" stroke-width="1.5"/>
@@ -144,14 +144,24 @@
   </section>
 </main>
 <script>
+  const castButton = document.getElementById('cast');
+  const castRim = document.getElementById('cast-rim');
+  castRim.closest('.game-area').addEventListener('click', event => {
+    if (castButton.disabled || castButton.contains(event.target)) return;
+    const {left, top, width, height} = castRim.getBoundingClientRect();
+    const x = (event.clientX - left) / width - 0.5;
+    const y = (event.clientY - top) / height - 0.5;
+    if (x * x + y * y <= 0.25) castButton.click();
+  });
   const retryLoad = document.getElementById('retry-load');
+  retryLoad.href = location.href;
   const statusHint = document.getElementById('status-hint');
   retryLoad.hidden = true;
   const slowLoad = setTimeout(() => {
     statusHint.textContent = '控制器脚本加载较慢，可以继续等待或重新加载。';
     retryLoad.hidden = false;
   }, 8000);
-  import('/orientation.mjs?v=phone-20261204').then(() => {
+  import('/orientation.mjs?v=room-pairing-1').then(() => {
     clearTimeout(slowLoad);
     retryLoad.hidden = true;
   }).catch(() => {

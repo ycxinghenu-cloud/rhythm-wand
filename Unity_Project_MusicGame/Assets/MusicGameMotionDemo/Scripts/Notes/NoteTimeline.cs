@@ -14,8 +14,6 @@ namespace MusicGame.MotionDemo.Notes
             public NoteGrade Grade { get; internal set; } = NoteGrade.Pending;
             internal bool InClimax;
             internal NoteJudgement Result;
-            internal double ContactAt = double.PositiveInfinity;
-            internal float ContactError;
             public double JudgedAt { get; internal set; }
             public float ApproachSeconds { get; internal set; }
             public float LateWindowSeconds { get; internal set; }
@@ -34,6 +32,7 @@ namespace MusicGame.MotionDemo.Notes
         private readonly List<Entry> entries = new List<Entry>();
         private readonly HashSet<string> ids = new HashSet<string>();
         private NoteRules rules;
+        private NoteLayout layout;
         private string player;
         private double lastTime = -1;
         private Vector2 previousPosition;
@@ -49,16 +48,18 @@ namespace MusicGame.MotionDemo.Notes
         public int JudgedCount { get; private set; }
         public bool Completed => entries.Count > 0 && JudgedCount == entries.Count;
 
-        public void LoadChart(NoteChart chart, string playerId, float? approachSeconds = null)
+        public void LoadChart(NoteChart chart, string playerId, float? approachSeconds = null, float noteSizeScale = 1f)
         {
             chart.Validate();
             if (approachSeconds.HasValue) ValidateApproach(approachSeconds.Value);
+            var playLayout = chart.style.Layout.WithSizeScale(noteSizeScale);
             entries.Clear(); ids.Clear(); player = playerId;
             // Snapshot phase/rule values just like the individual notes: editor
             // changes after loading must not alter an in-progress round.
             spellSections = Array.ConvertAll(chart.spellSections ?? Array.Empty<SpellSection>(),
                 section => new SpellSection { startTime = section.startTime, phase = section.phase });
             rules = chart.rules.Copy();
+            layout = playLayout;
             approachOverride = approachSeconds;
             lastTime = -1; JudgedCount = 0; hasPrevious = false;
             foreach (var note in chart.notes) QueueNote(note);
@@ -70,7 +71,7 @@ namespace MusicGame.MotionDemo.Notes
             NoteChart.ValidateNote(note);
             if (rules == null) throw new InvalidOperationException("LoadChart before QueueNote.");
             if (note.appearTime < lastTime || !ids.Add(note.id)) throw new ArgumentException("Note id 已存在或出现时间已经过去。");
-            var entry = new Entry { Note = note.Copy(), ApproachSeconds = note.ApproachSeconds,
+            var entry = new Entry { Note = layout.CopyForPlay(note), ApproachSeconds = note.ApproachSeconds,
                 LateWindowSeconds = rules.WindowSeconds(note.kind) };
             int section = spellSections.Length - 1;
             while (section >= 0 && spellSections[section].startTime > note.hitTime) section--;
@@ -102,10 +103,13 @@ namespace MusicGame.MotionDemo.Notes
             if (!NoteChart.Finite(seconds) || seconds < .1f || seconds > 30)
                 throw new ArgumentException("缩圈时长应在 0.1～30 秒之间。");
         }
-        // A faster shrink must not remove the early Good window: show the target first,
-        // then start its outer ring at hitTime - seconds. After the beat it remains hittable.
-        private float PreviewStart(NoteDefinition note, float seconds) =>
-            Mathf.Max(0, note.hitTime - Mathf.Max(seconds, rules.WindowSeconds(note.kind)));
+        private float PreviewStart(NoteDefinition note, float seconds)
+        {
+            // A longer late window does not reveal the target sooner on first-contact charts.
+            float lead = rules.normalHitFromAppearance
+                ? seconds : Mathf.Max(seconds, rules.WindowSeconds(note.kind));
+            return Mathf.Max(0, note.hitTime - lead);
+        }
         private void ApplyApproach(Entry entry, float seconds)
         {
             entry.ApproachSeconds = Mathf.Min(seconds, entry.Note.hitTime);
@@ -121,66 +125,44 @@ namespace MusicGame.MotionDemo.Notes
             // No input is not a Miss. The session owner must freeze its clock on disconnect.
             if (!input.Available || !NoteChart.Finite(input.Position.x) || !NoteChart.Finite(input.Position.y))
             { hasPrevious = false; return; }
-            bool castUsed = false;
-            bool orderedBlocked = false;
-            double previousHitAt = double.NegativeInfinity;
             // Do not turn a pause, resize, or a stale pose jump into a swept hit.
             bool continuous = hasPrevious && songTime > lastTime && songTime - lastTime <= .25 && previousViewport == viewportSize;
+            Entry castTarget = input.CastPressed ? PickCast(songTime, input.Position, viewportSize) : null;
+            double lastContactInFrame = double.NegativeInfinity;
             var results = new List<Entry>();
-            for(int index=0;index<entries.Count;index++)
+            foreach (var entry in entries)
             {
-                var entry=entries[index];
-                if (entry.Grade != NoteGrade.Pending)
-                {
-                    if (rules.orderedHits && entry.Grade != NoteGrade.Miss)
-                        previousHitAt = Math.Max(previousHitAt, entry.JudgedAt);
-                    continue;
-                }
+                if (entry.Grade != NoteGrade.Pending) continue;
                 var n = entry.Note;
                 var point = input.Position;
-                double deadline=n.hitTime+rules.WindowSeconds(n.kind);
-                // One missed linked target must not block the remaining stream.
-                if(rules.orderedHits && index+1<entries.Count)
-                    deadline=Math.Min(deadline,Math.Max(n.hitTime,entries[index+1].Note.hitTime-.001));
+                double deadline=(double)n.hitTime+entry.LateWindowSeconds;
                 if (n.kind == NoteKind.Normal)
                 {
-                    double opensAt = Math.Max(n.appearTime, n.hitTime - rules.normalWindowSeconds);
-                    if(rules.earlyHitLimitSeconds>0)
-                        opensAt=Math.Max(opensAt,n.hitTime-rules.earlyHitLimitSeconds);
-                    // Record eligible contact even while an earlier target is pending. If that
-                    // target is hit later, only contact at or after its actual hit can be used.
-                    opensAt = Math.Max(opensAt, previousHitAt);
-                    if (entry.ContactAt + TimeTolerance < opensAt)
-                        entry.ContactAt = double.PositiveInfinity;
-                    if (continuous && double.IsPositiveInfinity(entry.ContactAt) &&
-                        TryContact(n, previousPosition, point, viewportSize, lastTime, songTime,
-                            opensAt, deadline, out var contactAt, out var contactError))
+                    double opensAt = WindowOpensAt(n);
+                    if (songTime + TimeTolerance < opensAt) continue;
+                    double contactAt = songTime;
+                    float error = 0;
+                    bool contact = continuous
+                        ? TryContact(n, previousPosition, point, viewportSize, lastTime, songTime,
+                            opensAt, deadline, out contactAt, out error)
+                        : songTime > lastTime && songTime <= deadline + TimeTolerance &&
+                            (error = ErrorRatio(n, point, viewportSize)) <= 1;
+                    // First-contact charts judge each visible circle at its own entry time,
+                    // including a stroke that enters two overlapping targets together.
+                    if (contact && (rules.normalHitFromAppearance || !rules.orderedHits ||
+                        Math.Abs(contactAt - lastContactInFrame) > TimeTolerance))
                     {
-                        entry.ContactAt = contactAt;
-                        entry.ContactError = contactError;
+                        Finish(entry, GradeAtOffset(contactAt - n.hitTime), contactAt, error, results);
+                        lastContactInFrame = contactAt;
                     }
-                    if (!orderedBlocked && !double.IsPositiveInfinity(entry.ContactAt))
-                        Finish(entry, TimeGrade(Math.Abs(entry.ContactAt - n.hitTime),
-                            rules.normalPerfectSeconds, rules.normalGreatSeconds), entry.ContactAt, entry.ContactError, results);
-                    else if (songTime > deadline + TimeTolerance)
-                        Finish(entry, NoteGrade.Miss, songTime, ErrorRatio(n, point, viewportSize), results);
                 }
-                else
+                else if (entry == castTarget)
                 {
-                    double offset = songTime - n.hitTime;
-                    float error = ErrorRatio(n, point, viewportSize);
-                    if (!castUsed && input.CastPressed && songTime >= n.appearTime && songTime<=deadline+TimeTolerance && Math.Abs(offset) <= rules.castWindowSeconds + TimeTolerance && error <= 1)
-                    {
-                        Finish(entry, TimeGrade(Math.Abs(offset), rules.castPerfectSeconds, rules.castGreatSeconds), songTime, error, results);
-                        castUsed = true; // One press cannot consume overlapping special notes.
-                    }
-                    else if (songTime > deadline + TimeTolerance) Finish(entry, NoteGrade.Miss, songTime, error, results);
+                    Finish(entry, GradeAtOffset(songTime - n.hitTime), songTime,
+                        ErrorRatio(n, point, viewportSize), results);
                 }
-                if (rules.orderedHits)
-                {
-                    if (entry.Grade == NoteGrade.Pending) orderedBlocked = true;
-                    else if (entry.Grade != NoteGrade.Miss) previousHitAt = Math.Max(previousHitAt, entry.JudgedAt);
-                }
+                if (entry.Grade == NoteGrade.Pending && songTime > deadline + TimeTolerance)
+                    Finish(entry, NoteGrade.Miss, songTime, ErrorRatio(n, point, viewportSize), results);
             }
             previousPosition = input.Position; previousViewport = viewportSize; hasPrevious = true; lastTime = songTime;
             // Commit state before invoking observers (score/Boss/VFX); no double judgement.
@@ -195,12 +177,50 @@ namespace MusicGame.MotionDemo.Notes
             }
         }
 
+        private double WindowOpensAt(NoteDefinition note)
+        {
+            if (rules.normalHitFromAppearance) return note.appearTime;
+            double lead = rules.earlyHitLimitSeconds > 0
+                ? Math.Min(rules.normalWindowSeconds, rules.earlyHitLimitSeconds) : rules.normalWindowSeconds;
+            return Math.Max(note.appearTime, note.hitTime - lead);
+        }
+
+        private Entry PickCast(double songTime, Vector2 point, Vector2 size)
+        {
+            Entry best = null;
+            double bestOffset = double.PositiveInfinity;
+            foreach (var entry in entries)
+            {
+                var n = entry.Note;
+                if (entry.Grade != NoteGrade.Pending || n.kind != NoteKind.Cast) continue;
+                if (songTime + TimeTolerance < WindowOpensAt(n) ||
+                    songTime > (double)n.hitTime + entry.LateWindowSeconds + TimeTolerance) continue;
+                double offset = Math.Abs(songTime - n.hitTime);
+                if (offset >= bestOffset - TimeTolerance) continue;
+                if (ErrorRatio(n, point, size) > 1) continue;
+                best = entry;
+                bestOffset = offset;
+            }
+            return best;
+        }
+
         private void Finish(Entry entry, NoteGrade grade, double at, float error, List<Entry> results)
         {
             entry.Grade = grade; entry.JudgedAt = at; JudgedCount++;
             entry.Result = new NoteJudgement(player, entry.Note, grade, at, error);
             results.Add(entry);
         }
+        private NoteGrade GradeAtOffset(double offset)
+        {
+            if (offset < 0)
+            {
+                if (rules.normalAllEarlyPerfect) return NoteGrade.Perfect;
+                if (rules.normalUseEarlyWindows)
+                    return TimeGrade(-offset, rules.normalEarlyPerfectSeconds, rules.normalEarlyGreatSeconds);
+            }
+            return TimeGrade(Math.Abs(offset), rules.normalPerfectSeconds, rules.normalGreatSeconds);
+        }
+
         private static NoteGrade TimeGrade(double error, float perfect, float great) =>
             error <= perfect + TimeTolerance ? NoteGrade.Perfect : error <= great + TimeTolerance ? NoteGrade.Great : NoteGrade.Good;
 

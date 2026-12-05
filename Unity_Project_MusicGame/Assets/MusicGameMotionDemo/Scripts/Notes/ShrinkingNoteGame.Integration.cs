@@ -8,7 +8,7 @@ namespace MusicGame.MotionDemo.Notes
         private bool integratedPresentation;
         public event Action<int> SceneSelected;
         public event Action ReturnRequested;
-        public event Action MainMenuRequested;
+        public event Action<string> ResultsReady;
         public int GetCombo(int player) => scores[player].Combo;
         public NoteKind KindOf(string id)
         {
@@ -37,7 +37,7 @@ namespace MusicGame.MotionDemo.Notes
         }
         private void DrawIntegratedGui()
         {
-            if(state==Session.Finished) {DrawIntegratedResultGui();return;}
+            if (state == Session.Finished && !Application.isEditor) return;
             // Use the same UI event path as the settings buttons. This also works
             // with native injected keys where the raw Input System has no event.
             if(Event.current.type==EventType.KeyDown &&
@@ -57,8 +57,8 @@ namespace MusicGame.MotionDemo.Notes
             Fill(new Rect(0,774,1600,126),new Color(.025f,.018f,.055f,.9f));
             GUI.Label(new Rect(20,777,1560,28),StateHint(),TextStyle(21,gold,true));
             GUI.enabled=enabled&&!timingSettingsOpen&&!aimSettingsOpen&&chart!=null&&state!=Session.Countdown&&
-                (state==Session.Playing||(state==Session.Reconnecting?ReadyToResume():AllInputsAvailable()));
-            if(GUI.Button(new Rect(20,813,164,36),state==Session.Playing?"暂停":state==Session.Paused||state==Session.Reconnecting?"确认继续":"开始本轮",button)) PrimaryAction();
+                (state==Session.Playing||AllInputsAvailable());
+            if(GUI.Button(new Rect(20,813,164,36),state==Session.Playing?"暂停":state==Session.Paused||state==Session.Reconnecting?ContinueLabel:"开始本轮",button)) PrimaryAction();
             GUI.enabled=enabled&&!timingSettingsOpen&&!aimSettingsOpen;
             if(GUI.Button(new Rect(194,813,128,36),"校准 P1",button)) Calibrate(0);
             if(playerCount==2 && GUI.Button(new Rect(332,813,128,36),"校准 P2",button)) Calibrate(1);
@@ -67,7 +67,7 @@ namespace MusicGame.MotionDemo.Notes
             if(GUI.Button(new Rect(790,813,140,36),"重载谱面",button)) ReloadChart();
             GUI.enabled=enabled&&!timingSettingsOpen&&!aimSettingsOpen&&state!=Session.Countdown&&state!=Session.Reconnecting;
             if(GUI.Button(new Rect(940,813,140,36),"判定设置",button)) {
-                SetPaused(true);draftWindows=JudgementWindows;timingSettingsError="";timingSettingsOpen=true;
+                OpenTimingSettings();
             }
             GUI.enabled=enabled&&!timingSettingsOpen&&!aimSettingsOpen;
             if(GUI.Button(new Rect(1090,813,140,36),"结束本轮",button)&&chart!=null) Finish("已结束本轮");

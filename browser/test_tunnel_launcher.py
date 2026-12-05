@@ -22,7 +22,7 @@ key = 'fixture-' + str(os.getpid())
 (runtime / 'relay-stop.key').write_text(key)
 info = {'relayPid': os.getpid(), 'lanAddress': os.environ['WAND_LAN_IP'],
         'tunnel': {'mode': os.environ['WAND_TUNNEL_MODE'],
-                   'protocol': os.environ['WAND_TUNNEL_PROTOCOL'], 'state': 'retrying'}}
+                   'protocol': os.environ['WAND_TUNNEL_PROTOCOL'], 'baseUrl': os.getenv('WAND_PAIRING_URL', ''), 'state': 'retrying'}}
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.send_response(200)
@@ -106,7 +106,8 @@ class LauncherTests(unittest.TestCase):
                     for launch in launches:
                         launch.result()
                 first = info()
-                self.assertEqual(first['tunnel']['mode'], 'quick')
+                self.assertEqual(first['tunnel']['mode'], 'hosted')
+                self.assertEqual(first['tunnel']['baseUrl'], 'https://play.rhythmwand.dev')
                 self.assertEqual(first['tunnel']['state'], 'retrying')
                 self.assertFalse(list(runtime.glob('graceful-*')))
                 start()
@@ -120,8 +121,9 @@ class LauncherTests(unittest.TestCase):
                 run(other / 'stop.ps1')
                 self.assertEqual(info()['relayPid'], first['relayPid'])
 
-                start('-TunnelProtocol', 'quic')
+                start('-QuickTunnel', '-TunnelProtocol', 'quic')
                 second = info()
+                self.assertEqual(second['tunnel']['mode'], 'quick')
                 self.assertTrue((runtime / ('graceful-' + str(first['relayPid']))).exists())
                 self.assertEqual(second['tunnel']['protocol'], 'quic')
                 start('-NoTunnel')

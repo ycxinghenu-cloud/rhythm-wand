@@ -115,8 +115,11 @@ namespace MusicGame.MotionDemo.Notes
         {
             if (maximum <= 0 || score < 0 || score > maximum) throw new ArgumentOutOfRangeException(nameof(score));
             if (score == maximum) return "φ";
-            return score * 100 >= maximum * 95 ? "S" : score * 100 >= maximum * 85 ? "A" :
-                score * 100 >= maximum * 70 ? "B" : score * 100 >= maximum * 55 ? "C" : "D";
+            if (score >= maximum * .85m) return "S";
+            if (score >= maximum * .65m) return "A";
+            if (score >= maximum * .45m) return "B";
+            if (score >= maximum * .30m) return "C";
+            return "D";
         }
 
         public void BeginRound(string roundId, string playerId, NoteChart chartSnapshot) =>

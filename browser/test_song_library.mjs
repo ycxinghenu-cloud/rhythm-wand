@@ -33,5 +33,7 @@ assert.equal(library.getSelectedSongId(),'Christmas at Hogwarts');
 elements.get('select-song').click();assert.equal(selections,3); // hidden library cannot select again
 library.open();elements.get('song-next').click();
 assert.equal(elements.get('song-title').textContent,"Hedwig's Theme");
+assert.equal(elements.get('song-audio').src,"/music/Hedwig's%20Theme.mp3");
+elements.get('select-song').click();assert.equal(library.getSelectedSongId(),"Hedwig's Theme");
 library.stop();
-console.log('PASS: all three charts selectable, correct IDs passed, hidden selection blocked and navigation wraps');
+console.log('PASS: three full songs selectable, correct preview/IDs, hidden selection blocked and navigation wraps');

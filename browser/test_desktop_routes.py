@@ -27,7 +27,7 @@ async def run():
         relay.HTTP_PORT = server.port
         async with TestClient(server) as client:
             desktop = (ROOT / 'web/desktop/host.html').read_bytes()
-            for url in ('/', '/host.html', '/pair'):
+            for url in ('/', '/host.html', '/pair', '/results'):
                 response = await client.get(url)
                 assert response.status == 200, (url, response.status)
                 assert await response.read() == desktop
@@ -91,7 +91,7 @@ async def run():
                 response = await client.get(url)
                 assert response.status == 200, (url, response.status)
                 assert await response.read() == path.read_bytes(), url
-                if path.suffix in ('.webm', '.mp3'):
+                if path.suffix in ('.webm', '.mp3', '.ogg'):
                     partial = await client.get(url, headers={'Range': 'bytes=0-31'})
                     assert partial.status == 206 and len(await partial.read()) == 32
                 if path.suffix in ('.js', '.mjs'):
@@ -99,7 +99,9 @@ async def run():
             print('PASS: all desktop assets, JavaScript MIME types and audio/video range requests')
 
             for url in ('/', '/host.html', '/pair', '/pair/basic', '/info', '/host.js',
-                        '/styles.css', '/pics/Logo.png', '/qr.png?player=P1'):
+                        '/styles.css', '/pics/Logo.png', '/map-library.js', '/map.css',
+                        '/maps/Chamber.jpg', '/qr.png?player=P1', '/results',
+                        '/results.css', '/images/results-parchment.png'):
                 response = await client.get(url, headers={'Host': 'public-tunnel.example'})
                 assert response.status == 403, (url, response.status)
             response = await client.get('/phone?token=' + relay.TOKEN + '&player=P2',
@@ -139,6 +141,10 @@ async def run():
                 if os.name=='nt': assert launch.call_args.kwargs['startupinfo'].wShowWindow==1
                 response=await client.post('/battle/start',json=body)
                 assert response.status==200 and launch.call_count==1
+                response=await client.post('/battle/start',json={**body,'scene':'BattleBridge'})
+                assert response.status==409 and launch.call_count==1
+                response=await client.post('/battle/start',json={k:v for k,v in body.items() if k!='scene'})
+                assert response.status==200 and (await response.json())['scene']=='Chamber' and launch.call_count==1
                 response=await client.post('/battle/start',json={**body,'mode':'single'})
                 assert response.status==409 and launch.call_count==1
                 for count,song in enumerate(battle_launcher.SONGS[1:],start=2):
@@ -149,7 +155,7 @@ async def run():
                     assert response.status==200 and (await response.json())['song']==song
                     args=launch.call_args.args[0]
                     assert args[args.index('--rw-song')+1]==song and launch.call_count==count
-            print('PASS: local-only game launch, all songs, validation, one process and mode/song conflict')
+            print('PASS: local-only game launch, all songs, validation, one process and mode/song/scene conflicts')
 
 
 if __name__ == '__main__':

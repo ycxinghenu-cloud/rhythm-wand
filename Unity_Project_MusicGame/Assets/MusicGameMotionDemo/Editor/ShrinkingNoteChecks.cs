@@ -100,12 +100,17 @@ namespace MusicGame.MotionDemo.Editor
                 if(interruption==0) timeline.BreakInputHistory(); // pause, resume or calibration
                 if(interruption==1) timeline.Advance(3.95,Input(available:false),Size);
                 if(interruption==2) timeline.Advance(3.95,Input(float.NaN),Size); // no projected tip
-                timeline.Advance(interruption==3?4.2:4,Input(),interruption==4?new Vector2(400,450):Size);
+                timeline.Advance(interruption==3?4.2:4,Input(.8f),interruption==4?new Vector2(400,450):Size);
                 Require(results.Count==0,"no phantom arrival across input discontinuity "+interruption);
                 double next=interruption==3?4.22:4.02;
                 timeline.Advance(next,Input(),interruption==4?new Vector2(400,450):Size);
-                Require(results.Count==1&&results[0].Grade==NoteGrade.Perfect,"confirmed held tip recovers after discontinuity "+interruption);
+                Require(results.Count==1&&results[0].Grade==NoteGrade.Perfect,"real contact recovers after discontinuity "+interruption);
             }
+            Reset(n);timeline.Advance(4.60,Input(.2f),Size);
+            timeline.BreakInputHistory();
+            timeline.Advance(4.99,Input(),Size);
+            Require(results.Count==1 && results[0].Grade==NoteGrade.Good && Math.Abs(results[0].JudgedAt-4.99)<.000001,
+                "a fresh observed tip inside the circle is valid on the last eligible frame even after a long sample gap");
             var hidden=Note();hidden.appearTime=3.75f;Reset(hidden);Arrive(timeline,hidden,3.65);
             Require(results.Count==0,"contact before note appearance is ignored even within time window");
             timeline.Advance(3.77,Input(.42f),Size);
@@ -138,12 +143,12 @@ namespace MusicGame.MotionDemo.Editor
             var other=new NoteTimeline();other.LoadChart(Chart(Note()),"P2");
             Reset(Note());Arrive(timeline,Note(),4);other.Advance(5.001,Input(.9f),Size);
             Require(timeline.Entries[0].Grade==NoteGrade.Perfect&&other.Entries[0].Grade==NoteGrade.Miss,"players share chart/time but not judgement");
-            Reset(Note(kind:NoteKind.Cast));timeline.Advance(3,Input(cast:true),Size);Require(results.Count==0,"cast at appearance does not hit");
+            Reset(Note(kind:NoteKind.Cast));timeline.Advance(2.99,Input(cast:true),Size);Require(results.Count==0,"a click before the shared early window cannot be banked");
             timeline.Advance(4,Input(.9f,cast:true),Size);Require(results.Count==0,"cast outside target does not hit");
-            timeline.Advance(4.1,Input(cast:true),Size);Require(results.Count==1&&results[0].Grade==NoteGrade.Great,"special retains button timing window");
+            timeline.Advance(4.1,Input(cast:true),Size);Require(results.Count==1&&results[0].Grade==NoteGrade.Perfect,"special uses the ordinary timing grade at the valid in-circle click");
             Reset(Note(kind:NoteKind.Cast));timeline.Advance(4,Input(.58f,cast:true),Size);
             Require(results.Count==1&&results[0].Grade==NoteGrade.Perfect,"inside special target does not downgrade time grade by distance");
-            Reset(Note(kind:NoteKind.Cast));timeline.Advance(4.3,Input(),Size);Require(results.Count==1&&results[0].Grade==NoteGrade.Miss,"unreleased special expires once");
+            Reset(Note(kind:NoteKind.Cast));timeline.Advance(5.001,Input(),Size);Require(results.Count==1&&results[0].Grade==NoteGrade.Miss,"unreleased special expires at the shared deadline");
             Reset(Note("a",4,NoteKind.Cast),Note("b",4,NoteKind.Cast));timeline.Advance(4,Input(cast:true),Size);
             Require(results.Count==1,"one button event cannot consume two overlapping cast notes");
             // Two visible normal targets must remain separately timed and separately judged.
@@ -165,7 +170,7 @@ namespace MusicGame.MotionDemo.Editor
                 float spacing=Vector2.Scale(chart.notes[i].Position-chart.notes[i-1].Position,Size).magnitude;
                 maxSpacing=Mathf.Max(maxSpacing,spacing);minSpacing=Mathf.Min(minSpacing,spacing);
             }
-            if(validateLegacySpacing && !chart.rules.orderedHits)
+            if(validateLegacySpacing && !chart.rules.normalHitFromAppearance && !chart.rules.orderedHits)
                 Require(maxSpacing<=180 && minSpacing>2*.026f*800,"legacy consecutive targets remain separate");
             Require(Array.TrueForAll(chart.notes,n=>Mathf.Abs(n.radius-chart.notes[0].radius)<.00001f),
                 "all authored targets share the same radius");
@@ -342,6 +347,19 @@ namespace MusicGame.MotionDemo.Editor
                 Require(Math.Abs(clock.SongTime-2)<.0001,"resume continues original song position without counting the pause");
                 now+=10;Require(clock.SongTime==4,"song end clamps at final audio sample time");
                 clock.Reset();Require(clock.SongTime==0 && source.timeSamples==0,"restart resets both music and chart time");
+                clock.SetRoundEnd(3);
+                Require(clock.Duration==4 && clock.RoundEnd==4,"a short judgement window preserves the complete track");
+                clock.SetRoundEnd(6);
+                clock.SetPaused(false);now+=4.56;
+                Require(clock.Duration==4 && Math.Abs(clock.SongTime-4.5)<.0001,"late judgements run past the final audio sample");
+                clock.SetPaused(true);now+=3;
+                int pausedSample=source.timeSamples;
+                Require(Math.Abs(clock.SongTime-4.5)<.0001,"pausing freezes the silent tail");
+                clock.SetPaused(false);now+=.02;
+                Require(Math.Abs(clock.SongTime-4.52)<.0001 && source.timeSamples==pausedSample && !source.isPlaying,
+                    "resuming the silent tail neither seeks nor schedules a replay of the final sample");
+                now+=4;Require(clock.SongTime==6,"silent clock stops at the configured round end");
+                clock.Reset();Require(clock.SongTime==0 && clock.RoundEnd==6,"restarting the same chart preserves its late window");
             }
             finally {source.Stop();UnityEngine.Object.DestroyImmediate(obj);UnityEngine.Object.DestroyImmediate(clip);}
         }

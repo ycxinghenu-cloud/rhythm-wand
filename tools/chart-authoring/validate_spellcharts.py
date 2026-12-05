@@ -34,14 +34,15 @@ def validate(song, filename):
     analysis = json.loads((Path(__file__).parent / 'analysis' / f'{song}-attacks.json').read_text(encoding='utf-8'))
     notes = chart['notes']
     sections = chart['spellSections']
-    require(chart.get('boss', {}).get('damagedScoreRatio') == .70, song + ': expected a 70% full-score Boss milestone')
+    require(chart.get('boss', {}).get('damagedScoreRatio') == .40, song + ': expected a 40% full-score Boss milestone')
     require(bool(notes) and bool(sections), f'{song}: empty notes/sections')
     require(sections[0]['startTime'] == 0, f'{song}: explicit opening phase required')
     require(all(s['phase'] in ('calm', 'climax') for s in sections), f'{song}: unknown phase')
     require(all(a['startTime'] < b['startTime'] for a, b in zip(sections, sections[1:])), f'{song}: phase order')
     require(all(a['hitTime'] < b['hitTime'] for a, b in zip(notes, notes[1:])), f'{song}: strict beat order')
     require(len({n['id'] for n in notes}) == len(notes), f'{song}: duplicate note IDs')
-    require(chart['rules']['orderedHits'], f'{song}: overlapping targets need ordered judgement')
+    require(chart['rules'].get('normalHitFromAppearance') is True,
+            f'{song}: ordinary notes must accept first contact from appearance')
 
     measured_times = {event['time'] for event in analysis['events']}
     groups = {}

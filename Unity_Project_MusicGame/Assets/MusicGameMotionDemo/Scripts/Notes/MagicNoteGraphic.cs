@@ -8,6 +8,10 @@ namespace MusicGame.MotionDemo.Notes
     {
         private const int Sectors = 80;
         private static readonly Vector2[] Circle = MakeCircle();
+        public static float ApproachRadius(float targetRadius, float scale, float progress) =>
+            targetRadius * Mathf.Max(.05f, Mathf.LerpUnclamped(scale, 1, progress));
+        public static float GraphicDiameter(float targetRadius, float scale) =>
+            2 * targetRadius * Mathf.Max(3, scale) + 30;
         private float radius, progress, feedback, opacity, approachOpacity, lateProgress;
         private NoteStyle style;
         private NoteGrade grade;
@@ -86,17 +90,15 @@ namespace MusicGame.MotionDemo.Notes
             if (approachOpacity <= 0) return;
 
             // The luminous core lands exactly on the fixed target ring at progress == 1.
-            float outer = radius * Mathf.Max(.05f, Mathf.LerpUnclamped(style.approachScale, 1, progress));
+            float outer = ApproachRadius(radius, style.approachScale, progress);
             float movingAlpha = opacity * approachOpacity;
-            Color? outerLight = light;
-            if (!isCast && outerLight.HasValue) outerLight = Color.Lerp(approach, outerLight.Value, .34f);
-            float outerStroke = stroke * (sceneLight.HasValue ? .49f : .66f);
-            if (isCast)
-            {
-                float outside = outer + (outerStroke * coreScale + outline) * .5f;
-                SmoothStroke(mesh, outside, outline, Tint(CastInk, .96f * movingAlpha), pixel);
-            }
-            LightRing(mesh, outer, outerStroke, approach, movingAlpha, pixel, coreScale, haloWidth: 1.60f, haloOpacity: .38f, light: outerLight);
+            // Keep a solid coloured approach circle legible against both candlelight and shadows.
+            float outerStroke = Mathf.Max(2.1f * pixel, stroke * 1.05f);
+            float keyline = Mathf.Max(pixel, outerStroke * .32f);
+            Color outerHue = isCast ? Color.Lerp(target, new Color(1f, .18f, .67f), .48f) : approach;
+            SmoothStroke(mesh, outer, outerStroke + 2f * keyline, Tint(Ink, .93f * movingAlpha), pixel);
+            SmoothStroke(mesh, outer, outerStroke, Tint(outerHue, movingAlpha), pixel);
+            SmoothStroke(mesh, outer, outerStroke * .32f, Tint(Color.Lerp(outerHue, Color.white, .48f), movingAlpha), pixel);
             if (!style.showRunes) return;
             float angle = Mathf.LerpUnclamped(0, Mathf.PI * .5f, progress);
             for (int i = 0; i < 4; i++)

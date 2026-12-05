@@ -10,6 +10,7 @@ using UnityEngine;
 namespace MusicGame.MotionDemo
 {
     /// <summary>Receives local browser relay packets on a background thread.</summary>
+    [DefaultExecutionOrder(-100)]
     public sealed class UdpReceiver : MonoBehaviour
     {
         [SerializeField] private int port = 5005;
@@ -61,7 +62,7 @@ namespace MusicGame.MotionDemo
         }
 
         public bool IsFresh(PlayerMotionSample sample, float timeoutSeconds = 0.5f) =>
-            sample != null && sample.Connected && Time.realtimeSinceStartup - sample.LastReceivedRealtime <= timeoutSeconds;
+            sample != null && sample.Connected && Time.unscaledTime - sample.LastReceivedRealtime <= timeoutSeconds;
 
         public void SendCastHit(MotionPacket press)
         {
@@ -119,7 +120,8 @@ namespace MusicGame.MotionDemo
             }
             sample.Packet = packet;
             sample.Connected = true;
-            sample.LastReceivedRealtime = Time.realtimeSinceStartup;
+            // All consumers in Update, LateUpdate and OnGUI agree on freshness even during a slow frame.
+            sample.LastReceivedRealtime = Time.unscaledTime;
             sample.ReceivedInWindow++;
             if (packet.ackPort > 1024 && packet.ackPort < 65536 &&
                 (!ackTimes.TryGetValue(packet.playerId, out var lastAck) || Time.realtimeSinceStartup-lastAck > .25f))

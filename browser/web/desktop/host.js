@@ -1,15 +1,80 @@
 import {initSongLibrary} from './song-library.js';
+import {initMapLibrary} from './map-library.js';
 import {pairingNotice, qrDisplay, watchPairing} from './pair-state.mjs';
 const $=id=>document.getElementById(id);
-let mode='dual',song="Hedwig's Theme",player='P1',lastInfo=null,busy=false,launchError='';
+const resultStorageKey='RhythmWand.latestResult';
+let mode='dual',song="Hedwig's Theme",scene='GreatHall',player='P1',lastInfo=null,busy=false,launchError='';
 let stopPairing, userNavigated=false;
 const updateQr=qrDisplay($('qr'),$('qr-frame'));
 const library=initSongLibrary({onCancel:()=>show('menu'),onSelect:()=>{
-  song=library.getSelectedSongId();enterRoom();
+  song=library.getSelectedSongId();show('map');mapLibrary.open();
 }});
+const mapLibrary=initMapLibrary({
+  onCancel:()=>{show('library');library.open();},
+  onSelect:()=>{scene=mapLibrary.getSelectedScene();enterRoom();}
+});
 function show(id){
   if(stopPairing){stopPairing();stopPairing=null;}
-  for(const name of ['menu','library','room'])$(name).hidden=name!==id;
+  for(const name of ['menu','library','map','room','results'])$(name).hidden=name!==id;
+}
+function readResult(json){
+  try{
+    const data=JSON.parse(json);
+    if(typeof (data?.songId||data?.title)!=='string' || !Array.isArray(data.players) ||
+       data.players.length<1 || data.players.length>2)return null;
+    const valid=data.players.every(item=>item && ['number','string'].includes(typeof item.score) &&
+      String(item.score).trim()!=='' && Number.isFinite(Number(String(item.score).replace(/,/g,''))));
+    return valid?data:null;
+  }catch{return null;}
+}
+function escapeHtml(value){
+  return String(value??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function resultCompletion(item){
+  if(item.completion!=null && item.completion!==''){
+    const text=String(item.completion);
+    return text.endsWith('%')?text:text+'%';
+  }
+  const score=Number(String(item.score).replace(/,/g,''));
+  const total=Number(String(item.totalScore??'').replace(/,/g,''));
+  return Number.isFinite(total)&&total>0?(100*score/total).toFixed(2)+'%':'—';
+}
+function resultStat(label,value){
+  return `<div class="result-stat"><div class="result-stat-label">${label}</div><div class="result-stat-value">${escapeHtml(value)}</div></div>`;
+}
+function renderResults(payload,notice=''){
+  mode=payload.mode==='dual'||payload.players.length===2?'dual':'single';
+  song=payload.songId||payload.title;
+  $('results-song').textContent=song;
+  const cover=$('results-cover');
+  cover.alt=song+' 专辑封面';
+  cover.onerror=()=>{cover.onerror=null;cover.src='/pics/Logo.png';};
+  cover.src='/music/'+encodeURIComponent(song)+'.jpg';
+  const container=$('results-players');
+  container.replaceChildren();
+  for(const item of payload.players){
+    const card=document.createElement('article');
+    card.className='result-card';
+    const playerLabel=payload.players.length===1?'Solo Spell':item.id==='P2'?'Player 2':'Player 1';
+    // Earlier game builds sent the previous best even on record-breaking rounds.
+    const bestAfterRound=item.isNewBest?item.score:item.historicalBest;
+    card.innerHTML=`<p class="result-player">${playerLabel}</p>
+      <div class="result-main"><div><div class="result-score-label">本局分数</div><div class="result-score"><span>${escapeHtml(item.score)}</span>${item.isNewBest?'<span class="result-new-best">✦ New Record</span>':''}</div>
+      <div class="result-best"><div class="result-best-label">历史最高分</div><div class="result-best-value">${escapeHtml(bestAfterRound)}</div></div></div>
+      <div class="result-rank"><div class="result-rank-value">${escapeHtml(item.rank||'D')}</div><div class="result-completion"><span>得分率</span><strong>${escapeHtml(resultCompletion(item))}</strong></div></div></div>
+      <div class="result-divider"></div><div class="result-stats">
+      ${resultStat('Combo',item.maxCombo)}${resultStat('Perfect',item.perfect)}${resultStat('Great',item.great)}${resultStat('Good',item.good)}${resultStat('Miss',item.miss)}</div>
+      <p class="result-status">${item.completed?'完整演奏 · 结算完成':'本局提前结束'}</p>`;
+    container.append(card);
+  }
+  $('results-note').textContent=notice;
+  $('results-note').hidden=!notice;
+  show('results');
+}
+function leaveResults(destination){
+  history.replaceState(null,'','/');
+  show(destination);
+  if(destination==='library')library.open();
 }
 function choosePlayer(id){
   player=id;
@@ -20,7 +85,7 @@ function paint(info, loading=false){
   lastInfo=info;
   for(const p of ['P1','P2']) {
     const state=info?.players?.[p];const live=state?.unityLive;
-    const direct=state?.rtc?.dataChannel==='open';
+    const direct=state?.rtc?.connection==='connected' && state.rtc.dataChannel==='open';
     $(p).textContent=p+'：'+(live?'动作已连接':direct?'手机已直连 · 等待游戏接收':'等待手机连接');
     $(p).classList.toggle('connected',!!live);
   }
@@ -48,7 +113,7 @@ async function enterRoom(){
 async function launch(){
   if(busy)return;busy=true;launchError='';$('launch-battle').disabled=true;
   try{
-    const response=await fetch('/battle/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,song})});
+    const response=await fetch('/battle/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,song,scene})});
     if(!response.ok)throw Error(await response.text());
     $('launch-battle').textContent='游戏窗口已打开';
   }catch(error){launchError=error.message;$('status').textContent=launchError;$('launch-battle').textContent='重试打开游戏';}
@@ -60,13 +125,35 @@ for(const button of document.querySelectorAll('[data-action]'))button.onclick=()
 $('back').onclick=()=>{show('menu');};
 $('launch-battle').onclick=launch;
 $('qr-P1').onclick=()=>choosePlayer('P1');$('qr-P2').onclick=()=>choosePlayer('P2');
+$('results-select').onclick=()=>leaveResults('library');
+$('results-menu').onclick=()=>leaveResults('menu');
 (async()=>{
   const params=new URLSearchParams(location.search);
+  if(params.has('result')){
+    const result=readResult(params.get('result'));
+    if(result){
+      try{localStorage.setItem(resultStorageKey,JSON.stringify(result));}catch{}
+      renderResults(result);return;
+    }
+  }
+  if(params.get('demo')==='1'){
+    renderResults({songId:"Hedwig's Theme",mode:'single',players:[{
+      id:'P1',score:'1000000.00',historicalBest:'1000000.00',isNewBest:true,rank:'φ',
+      completion:'100.00%',maxCombo:913,perfect:913,great:0,good:0,miss:0,completed:true
+    }]},'演示成绩');return;
+  }
+  if(location.pathname==='/results'||params.has('result')){
+    let recent;
+    try{recent=readResult(localStorage.getItem(resultStorageKey));}catch{}
+    if(recent)renderResults(recent,'最近一局成绩');
+    else leaveResults('library');
+    return;
+  }
   if(params.has('select')){
     mode=params.get('mode')==='single'?'single':'dual';
     show('library');library.open();return;
   }
   if(params.has('menu')){show('menu');return;}
-  try{const data=await (await fetch('/battle/status')).json();if(data.running&&!userNavigated){mode=data.mode;song=data.song;await enterRoom();}}
+  try{const data=await (await fetch('/battle/status')).json();if(data.running&&!userNavigated){mode=data.mode;song=data.song;scene=data.scene||'GreatHall';await enterRoom();}}
   catch{}
 })();

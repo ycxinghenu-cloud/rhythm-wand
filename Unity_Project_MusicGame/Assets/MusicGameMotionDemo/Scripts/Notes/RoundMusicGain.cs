@@ -6,8 +6,8 @@ namespace MusicGame.MotionDemo.Notes
     [RequireComponent(typeof(AudioSource))]
     public sealed class RoundMusicGain : MonoBehaviour
     {
-        // The source plays at unity gain. This gives twice its former 0.55 level.
-        private const float Gain = 1.10f;
+        // Apply the round-music boost before peak limiting, independently of hit sounds.
+        private const float Gain = 2.75f;
         private const float PeakThreshold = .97f;
 
         private void OnAudioFilterRead(float[] samples, int channels)
