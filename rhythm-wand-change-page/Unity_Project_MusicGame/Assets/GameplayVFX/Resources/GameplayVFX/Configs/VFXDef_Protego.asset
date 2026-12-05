@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93a8f036098651e4f902f47498c06f6c, type: 3}
+  m_Name: VFXDef_Protego
+  m_EditorClassIdentifier: RhythmWand.GameplayVFX.Runtime::RhythmWand.GameplayVFX.ProtegoVfxDefinition
+  spellId: 2
+  prefab: {fileID: 0}
+  defaultColor: {r: 0.68, g: 0.86, b: 1, a: 1}
+  defaultIntensity: 1
+  defaultSize: 1
+  defaultDuration: 1
+  defaultPlaybackSpeed: 1
+  growDuration: 0.28
+  shieldDuration: 2.2
+  fadeDuration: 0.55
+  sourceGlowSize: 0.62
+  screenEdgeOpacity: 0.18
+  ellipseRadius: {x: 0.5, y: 0.43}
+  clearViewThreshold: 0.72
+  fullEdgeThreshold: 1.3
+  pulseSpeed: 2.2
+  hitPointMinCount: 3
+  hitPointMaxCount: 5
+  hitRippleDuration: 1.5
+  hitRippleMaxSize: 300
+  hitPointSize: 15
+  hitRippleOpacity: 1.2
+  hitScreenMargin: 0.12
+  hitRippleRingCount: 3
+  hitRippleRingDelay: 0.14
+  hitCrackBranches: 8
+  hitCrackSegmentsPerBranch: 3
+  hitCrackWebRings: 2
+  hitCrackRadius: 112
+  hitCrackWidth: 2.2
+  hitCrackOpacity: 0.78
