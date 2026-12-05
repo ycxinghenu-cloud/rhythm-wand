@@ -24,11 +24,16 @@ info = {'relayPid': os.getpid(), 'lanAddress': os.environ['WAND_LAN_IP'],
         'tunnel': {'mode': os.environ['WAND_TUNNEL_MODE'],
                    'protocol': os.environ['WAND_TUNNEL_PROTOCOL'], 'baseUrl': os.getenv('WAND_PAIRING_URL', ''), 'state': 'retrying'}}
 class Handler(BaseHTTPRequestHandler):
+    def do_HEAD(self):
+        missing = (runtime / ('old-' + str(os.getpid()))).exists()
+        self.send_response(404 if self.path == '/history' and missing else 200)
+        self.end_headers()
     def do_GET(self):
         self.send_response(200)
         self.send_header('Content-Type', 'application/json')
         self.end_headers()
-        self.wfile.write(json.dumps(info).encode())
+        body = {'running': (runtime / 'in-game').exists()} if self.path == '/battle/status' else info
+        self.wfile.write(json.dumps(body).encode())
     def do_POST(self):
         if self.path != '/runtime/stop' or self.headers.get('X-Wand-Stop-Key') != key:
             self.send_error(403)
@@ -110,6 +115,20 @@ class LauncherTests(unittest.TestCase):
                 self.assertEqual(first['tunnel']['baseUrl'], 'https://play.rhythmwand.dev')
                 self.assertEqual(first['tunnel']['state'], 'retrying')
                 self.assertFalse(list(runtime.glob('graceful-*')))
+                start()
+                self.assertEqual(info()['relayPid'], first['relayPid'])
+
+                # A live round keeps its relay. At the next idle launch an obsolete relay is replaced.
+                (runtime / ('old-' + str(first['relayPid']))).touch()
+                (runtime / 'in-game').touch()
+                start()
+                self.assertEqual(info()['relayPid'], first['relayPid'])
+                (runtime / 'in-game').unlink()
+                start()
+                upgraded = info()
+                self.assertNotEqual(upgraded['relayPid'], first['relayPid'])
+                self.assertTrue((runtime / ('graceful-' + str(first['relayPid']))).exists())
+                first = upgraded
                 start()
                 self.assertEqual(info()['relayPid'], first['relayPid'])
 

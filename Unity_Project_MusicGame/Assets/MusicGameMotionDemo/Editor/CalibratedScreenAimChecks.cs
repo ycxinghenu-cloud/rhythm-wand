@@ -19,6 +19,7 @@ namespace MusicGame.MotionDemo.Editor
         public static void Run()
         {
             checks=0;var p=new ScreenAimProfile();
+            Require(p.horizontalSensitivity==.6f && p.verticalSensitivity==.6f,"both axes default to 0.6");
             var anchor=new Vector2(.72f,.66f);
             Require(Vector2.Distance(CalibratedScreenAim.MapAroundAnchor(Vector2.zero,anchor),anchor)<.00001f,
                 "neutral pose stays at the configured default anchor");
@@ -57,6 +58,8 @@ namespace MusicGame.MotionDemo.Editor
             var hAxis=new Vector3(0,.6f,-.8f);var uAxis=new Vector3(-.95f,.2f,-.1f).normalized;
             Require(CalibratedScreenAim.TryCalibrate(RotationVector(-hAxis*40),RotationVector(hAxis*55),
                 RotationVector(uAxis*35),RotationVector(-uAxis*45),out var learned,out _),"learn actual user axes and asymmetric ranges");
+            // Test the fitted axes at unit gain, independent of the chosen default sensitivity.
+            learned.horizontalSensitivity=learned.verticalSensitivity=1;
             Require(Vector2.Distance(Evaluate(RotationVector(uAxis*35),learned,out _),new Vector2(.5f,.78f))<.0001f,"calibrated upward gesture has no horizontal coupling");
             Require(Vector2.Distance(Evaluate(RotationVector(-hAxis*40),learned,out _),new Vector2(.14f,.5f))<.0001f,"left gesture reaches left boundary without vertical coupling");
             var loaded=JsonUtility.FromJson<ScreenAimProfile>(JsonUtility.ToJson(learned));

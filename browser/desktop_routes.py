@@ -3,6 +3,7 @@ from pathlib import Path
 from aiohttp import web
 from update_service import register_update_routes
 from battle_launcher import register_battle_routes
+from result_history import register_history_routes
 
 DESKTOP = Path(__file__).resolve().parent / 'web' / 'desktop'
 ASSETS = ('host.js', 'pair-state.mjs', 'song-library.js', 'map-library.js', 'map.css', 'results.css', 'styles.css', 'menu.css',
@@ -12,6 +13,7 @@ ASSETS = ('host.js', 'pair-state.mjs', 'song-library.js', 'map-library.js', 'map
 def register_desktop_routes(app, local_only):
     register_update_routes(app, local_only)
     register_battle_routes(app, local_only)
+    register_history_routes(app, local_only)
     async def home(request):
         local_only(request)
         return web.FileResponse(DESKTOP / 'host.html', headers={'Cache-Control': 'no-store'})

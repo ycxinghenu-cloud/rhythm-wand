@@ -104,7 +104,21 @@ try {
         }
     }
     $helper = Get-WandRecordedHelpers $PSScriptRoot | Where-Object Role -eq 'relay' | Select-Object -First 1
-    if (Test-WandRelayReady $helper $selectedLan.Address $tunnelMode $TunnelProtocol $tunnelPath $pairingOrigin) {
+    $reuseRelay = Test-WandRelayReady $helper $selectedLan.Address $tunnelMode $TunnelProtocol $tunnelPath $pairingOrigin
+    if ($reuseRelay) {
+        # Static pages update on disk; Python registers its routes only at startup.
+        try {
+            $null = Invoke-WebRequest 'http://127.0.0.1:8766/history' -Method Head -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 2 -ErrorAction Stop
+        } catch {
+            if ([int]$_.Exception.Response.StatusCode -eq 404) {
+                $battle = Invoke-RestMethod 'http://127.0.0.1:8766/battle/status' -MaximumRedirection 0 -TimeoutSec 2 -ErrorAction Stop
+                $reuseRelay = $battle.running
+                if ($reuseRelay) { Write-Output '当前游戏仍在运行，结束游戏后再次启动即可更新战绩服务。' }
+                else { Write-Output '正在更新本项目的本机战绩服务。' }
+            }
+        }
+    }
+    if ($reuseRelay) {
         Write-Output '已复用本项目正在运行的连接服务。'
     } else {
         Stop-WandRecordedHelpers $PSScriptRoot

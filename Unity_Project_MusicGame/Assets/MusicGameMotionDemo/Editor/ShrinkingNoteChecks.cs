@@ -217,7 +217,7 @@ namespace MusicGame.MotionDemo.Editor
                 Require(game.JudgementWindows==new Vector3(.1f,.2f,.4f),"rejected edits leave the prior settings intact");
                 game.SetJudgementWindows(.3f,.6f,2f);
                 typeof(ShrinkingNoteGame).GetMethod("BeginRound",flags).Invoke(game,null);
-                Require(timelines[0].Entries[0].Note.appearTime==2 && timelines[0].Entries[0].ApproachSeconds==.8f,
+                Require(timelines[0].Entries[0].Note.appearTime==2 && timelines[0].Entries[0].ApproachSeconds==.6f,
                     "longer early window shows its target early without slowing the approach ring");
                 Arrive(timelines[0],Note(),2.2);
                 Require(timelines[0].Entries[0].Grade==NoteGrade.Good,"custom Good window is used by real judgement logic");

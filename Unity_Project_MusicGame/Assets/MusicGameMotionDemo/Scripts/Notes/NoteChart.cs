@@ -124,6 +124,7 @@ namespace MusicGame.MotionDemo.Notes
     [Serializable]
     public sealed class NoteRules
     {
+        public const float DefaultApproachSeconds = .6f;
         // Both note kinds use these cutoffs after the beat. Older charts also use them before it.
         public float normalPerfectSeconds = .30f;
         public float normalGreatSeconds = .60f;
