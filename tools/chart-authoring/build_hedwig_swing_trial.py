@@ -65,6 +65,11 @@ def main():
     assert hashlib.sha256(source.read_bytes()).hexdigest()==measured['sourceSha256']
     attacks={e['time'] for e in measured['events']}
     chart=deepcopy(baseline)
+    # Keep the comparison chart's original positions, timing and milestone.
+    chart['style']['positionSpread']=1.
+    chart['rules'].pop('normalHitFromAppearance',None)
+    chart['rules'].update(orderedHits=True,earlyHitLimitSeconds=.065)
+    chart['boss']['damagedScoreRatio']=.7
     chart.update(title='海德薇 · 大幅挥动测试（28秒）',musicResource='NoteMusic/'+RESOURCE,
                  spellSections=[dict(startTime=0,phase='calm'),dict(startTime=8.6,phase='climax'),
                                 dict(startTime=25.67,phase='calm')],notes=[])
@@ -79,7 +84,7 @@ def main():
             hit=round(time-START,4)
             note=dict(id='hw-'+str(len(chart['notes'])+1).zfill(3),phraseId=identity,
                       appearTime=round(max(0,hit-1.2),4),hitTime=hit,x=x,y=y,
-                      radius=.065 if cast else .055,kind=int(cast))
+                      radius=.034,kind=int(cast))
             if cast:note['spell']=spell
             elif phase=='climax':note['spell']='FireZone' if time in fire_accents else 'RuneBeam'
             chart['notes'].append(note);ids.append(note['id'])
@@ -129,7 +134,7 @@ def make_preview(chart,design):
         draw.line(points,fill='#53677d',width=2)
         for k,(n,(px,py)) in enumerate(zip(ns,points)):
             color='#ffb5e6' if n['kind'] else '#ff914f' if n.get('spell')=='FireZone' else '#b5e6ff'
-            r=n['radius']*195
+            r=n['radius']*chart['style'].get('radiusScale',1)*195
             draw.ellipse((px-r,py-r,px+r,py+r),outline=color,width=2)
             draw.text((px-4,py-9),str(k+1),font=small,fill=color)
     work=ROOT/'local-backups/hedwig-wide-swing';work.mkdir(parents=True,exist_ok=True)

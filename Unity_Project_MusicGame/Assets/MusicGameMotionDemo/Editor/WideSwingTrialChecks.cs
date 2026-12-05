@@ -29,8 +29,9 @@ namespace MusicGame.MotionDemo.Editor
             var groups=new Dictionary<string,List<NoteDefinition>>();
             foreach(var note in notes) {
                 positions.Add(note.Position);minimum=Vector2.Min(minimum,note.Position);maximum=Vector2.Max(maximum,note.Position);
-                Require(note.radius>=(note.kind==NoteKind.Cast?.065f:.055f),"wide spatial tolerance is part of trial only");
-                Require(note.y-note.radius>.14f && note.y+note.radius<.78f,"target clears bottom controls and top HUD");
+                var target=chart.style.Layout.CopyForPlay(note);
+                Require(Mathf.Approximately(target.radius,.068f),"trial uses the main chart's radius at 100%");
+                Require(target.y-target.radius>.155f && target.y+target.radius<.80f,"target clears bottom controls and top HUD");
                 Require(note.hitTime+2+chart.style.feedbackSeconds<audio.length,"long player timing windows fit within the clip");
                 if(!groups.ContainsKey(note.phraseId))groups.Add(note.phraseId,new List<NoteDefinition>());
                 groups[note.phraseId].Add(note);
@@ -50,7 +51,7 @@ namespace MusicGame.MotionDemo.Editor
             speeds.Sort();Require(speeds[speeds.Count/2]>.55f && speeds[speeds.Count-1]<2,"fast major strokes with bounded peak speed");
 
             foreach(var size in new[]{new Vector2(1600,900),new Vector2(800,900)})
-            foreach(float lead in new[]{.4f,1.2f})
+            foreach(float lead in new[]{.4f,NoteRules.DefaultApproachSeconds,1.2f})
             foreach(int fps in new[]{30,60,120}) {
                 var timeline=new NoteTimeline();timeline.LoadChart(chart,"P1",lead);
                 var scoring=new PlayerScoringSession();scoring.BeginRound("trial","P1",chart);
@@ -71,13 +72,12 @@ namespace MusicGame.MotionDemo.Editor
                 Require(timeline.Completed && result.Hits==notes.Count && result.Miss==0,"all key poses reachable at "+size+" / "+fps+" FPS / "+lead+" lead");
                 Require(spells==casts+high,"exactly one spell for successful Cast or climax pose");
             }
-            // A fast sweep is tested at an off-centre point outside the old
-            // 3.4% target but inside the new 5.5% circle, for either aspect.
+            // A fast sweep still counts near the edge of the larger circle.
             foreach(var size in new[]{new Vector2(1600,900),new Vector2(800,900)}) {
-                var n=new NoteDefinition{id="forgiving",appearTime=1,hitTime=2,x=.5f,y=.5f,radius=.055f};
-                var loose=new NoteChart{rules=chart.rules.Copy(),notes=new[]{n}};
+                var n=new NoteDefinition{id="forgiving",appearTime=1,hitTime=2,x=.5f,y=.5f,radius=.034f};
+                var loose=new NoteChart{rules=chart.rules.Copy(),style=chart.style,notes=new[]{n}};
                 var timeline=new NoteTimeline();timeline.LoadChart(loose,"P1");
-                float y=.5f+.045f*Mathf.Min(size.x,size.y)/size.y;
+                float y=.5f+.062f*Mathf.Min(size.x,size.y)/size.y;
                 timeline.Advance(1.95,new NoteInput(new Vector2(.35f,y),true),size);
                 timeline.Advance(2.05,new NoteInput(new Vector2(.65f,y),true),size);
                 Require(timeline.Completed && timeline.Entries[0].Grade==NoteGrade.Perfect,"fast off-centre pass is judged without precise tracing");

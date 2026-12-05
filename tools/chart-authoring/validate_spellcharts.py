@@ -43,6 +43,9 @@ def validate(song, filename):
     require(len({n['id'] for n in notes}) == len(notes), f'{song}: duplicate note IDs')
     require(chart['rules'].get('normalHitFromAppearance') is True,
             f'{song}: ordinary notes must accept first contact from appearance')
+    require(chart['style']['radiusScale']==2 and all(n['radius']==.034 for n in notes),
+            song+': use the main branch size at 100%')
+    spread=chart['style']['positionSpread']
 
     measured_times = {event['time'] for event in analysis['events']}
     groups = {}
@@ -96,6 +99,11 @@ def validate(song, filename):
         require(info['start'] == members[0]['hitTime'] and info['end'] == members[-1]['hitTime'],
                 group + ': design timing mismatch')
         require('beamTier' not in info and 'difficulty' not in info, group + ': outdated difficulty reward metadata')
+        distribution=info['distribution']
+        require(distribution in ('continuous','key-poses'),group+': unknown note distribution')
+        if distribution=='continuous':
+            require(phase=='calm',group+': climax must use separate landing points')
+            totals['continuousCalm']+=len(members)-1
         width=max(n['x'] for n in members)-min(n['x'] for n in members)
         height=max(n['y'] for n in members)-min(n['y'] for n in members)
         require(max(width,height)>=.30,group+': gesture confined to centre')
@@ -108,7 +116,8 @@ def validate(song, filename):
             require(link['fromNoteId']==a['id'] and link['toNoteId']==b['id'],group+': movement link IDs')
             require(abs(link['distance']-distance)<.000011 and abs(link['seconds']-dt)<.00011
                     and abs(link['speed']-distance/dt)<.000011,group+': stale movement measurements')
-            require(link['mode']==('jump' if distance>=.20 else 'trace'),group+': movement type')
+            require(link['mode']==('trace' if distribution=='continuous' else 'key-poses'),
+                    group+': movement type')
         if phase == 'calm':
             require(len(members) > 1 and all(n['kind'] == 0 for n in members[:-1]) and members[-1]['kind'] == 1,
                     group + ': calm group must end with exactly one Cast')
@@ -119,32 +128,32 @@ def validate(song, filename):
             require(info['releaseMode'] == 'per-note' and info['spellCounts'] == dict(Counter(n['spell'] for n in members)),
                     group + ': design independent spell counts mismatch')
 
-    links=[link for p in design['phrases'] for link in p['links']]
-    require(median(link['distance'] for link in links)>=.075,song+': continuous spacing too small')
-    require(median(max(p['coverage'].values()) for p in design['phrases'])>=.40,song+': overall coverage too small')
-    require(len({p['gesture'] for p in design['phrases']})>=6,song+': insufficient gesture variety')
-    require(sum(p['gesture'] in ('circle','spiral') for p in design['phrases'])<=len(groups)*.15,
-            song+': too many closed circles')
-    for phase in ('calm','climax'):
-        require(any(link['mode']=='jump' and link['seconds']<=.6 for p in design['phrases'] if p['phase']==phase
-                    for link in p['links']),song+': no fast jumps in '+phase)
+    require(abs(totals['continuousCalm']/totals['calmTrace']-.20)<=.005,
+            song+': approximately 20% of ordinary calm notes should be continuous')
+    wide=[p for p in design['phrases'] if p['distribution']=='key-poses']
+    require(median(max(p['coverage'].values()) for p in wide)*spread>=.55,
+            song+': typical swing should cover more than half the view')
+    require(len({p['gesture'] for p in wide})>=6,song+': insufficient gesture variety')
+
+    def position(note):
+        radius=note['radius']*chart['style']['radiusScale']
+        x=.5+(note['x']-.5)*spread
+        y=.5+(note['y']-.5)*spread
+        return min(1-radius,max(radius,x)),min(1-radius,max(.155+radius,y))
+
     for a,b in zip(notes,notes[1:]):
         dt=b['hitTime']-a['hitTime']
-        require(max(math.hypot((b['x']-a['x'])*sx,(b['y']-a['y'])*sy)/dt
-                    for sx,sy in ((16/9,1),(1,9/8)))<=1.9,song+': excessive speed at '+b['id'])
-    for a,b,c in zip(notes,notes[1:],notes[2:]):
-        if a['phraseId']!=c['phraseId']:continue
-        u=((b['x']-a['x'])*16/9,b['y']-a['y'])
-        v=((c['x']-b['x'])*16/9,c['y']-b['y'])
-        du=math.hypot(*u);dv=math.hypot(*v)
-        cosine=sum(x*y for x,y in zip(u,v))/max(du*dv,1e-9)
-        require(not(max(du,dv)>=.20 and cosine<-.5 and min(b['hitTime']-a['hitTime'],c['hitTime']-b['hitTime'])<.30),
-                song+': quick jump immediately reverses at '+b['id'])
+        ax,ay=position(a);bx,by=position(b)
+        distances=[math.hypot((bx-ax)*sx,(by-ay)*sy) for sx,sy in ((16/9,1),(1,9/8))]
+        require(max(distances)/dt<=1.9,song+': excessive speed at '+b['id'])
+        if all(design_groups[n['phraseId']]['distribution']=='key-poses' for n in (a,b)):
+            require(min(distances)>=(a['radius']+b['radius'])*chart['style']['radiusScale'],
+                    song+': overlapping landing points at '+b['id'])
 
     audio = ROOT / 'Unity_Project_MusicGame/Assets/Resources' / (chart['musicResource'] + '.mp3')
     require(hashlib.sha256(audio.read_bytes()).hexdigest() == analysis['sourceSha256'] == design['audioSha256'],
             song + ': audio does not match analysis/design')
-    return dict(song=song, notes=len(notes), phrases=len(groups), jumps=sum(l['mode']=='jump' for l in links), **totals)
+    return dict(song=song, notes=len(notes), phrases=len(groups), **totals)
 
 
 def main():

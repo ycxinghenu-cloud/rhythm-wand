@@ -45,7 +45,7 @@ namespace MusicGame.MotionDemo.Notes
         private const string ApproachPreference = "RhythmWand.NotePractice.ApproachSeconds";
         private const string SizePreference = "RhythmWand.NotePractice.SizeScale";
         private const string TimingPreference = "RhythmWand.NotePractice.Timing.";
-        private float approachSeconds = .8f;
+        private float approachSeconds = NoteRules.DefaultApproachSeconds;
         private float noteSizeScale = 1f, draftSizeScale = 1f;
         private Vector3 draftWindows;
         private Vector2 draftEarlyWindows;
@@ -101,8 +101,8 @@ namespace MusicGame.MotionDemo.Notes
         public void Configure(IMotionGestureSource p1, Camera c1, IMotionGestureSource p2, Camera c2)
         {
             inputs[0]=p1; inputs[1]=p2; cameras[0]=c1; cameras[1]=c2;
-            float saved=PlayerPrefs.GetFloat(ApproachPreference,.8f);
-            approachSeconds=NoteChart.Finite(saved)?Mathf.Clamp(saved,.4f,2f):.8f;
+            float saved=PlayerPrefs.GetFloat(ApproachPreference,NoteRules.DefaultApproachSeconds);
+            approachSeconds=NoteChart.Finite(saved)?Mathf.Clamp(saved,.4f,2f):NoteRules.DefaultApproachSeconds;
             LoadJudgementPreferences();
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             // A larger starting window; users can subsequently resize or maximize it.

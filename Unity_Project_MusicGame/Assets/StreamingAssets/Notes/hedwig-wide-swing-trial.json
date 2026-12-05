@@ -32,10 +32,12 @@
       "b": 0.91,
       "a": 1.0
     },
-    "approachScale": 1.55,
+    "approachScale": 1.825,
     "lineWidth": 1.1,
     "feedbackSeconds": 0.35,
-    "showRunes": true
+    "showRunes": true,
+    "radiusScale": 2.0,
+    "positionSpread": 1.0
   },
   "rules": {
     "normalPerfectSeconds": 0.15,
@@ -72,7 +74,7 @@
       "hitTime": 2.629,
       "x": 0.18,
       "y": 0.35,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0
     },
     {
@@ -82,7 +84,7 @@
       "hitTime": 3.088,
       "x": 0.39,
       "y": 0.49,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0
     },
     {
@@ -92,7 +94,7 @@
       "hitTime": 3.6766,
       "x": 0.62,
       "y": 0.67,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0
     },
     {
@@ -102,7 +104,7 @@
       "hitTime": 3.956,
       "x": 0.82,
       "y": 0.58,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0
     },
     {
@@ -112,7 +114,7 @@
       "hitTime": 4.3352,
       "x": 0.5,
       "y": 0.5,
-      "radius": 0.065,
+      "radius": 0.034,
       "kind": 1,
       "spell": "RuneBeam"
     },
@@ -123,7 +125,7 @@
       "hitTime": 4.9537,
       "x": 0.76,
       "y": 0.31,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0
     },
     {
@@ -133,7 +135,7 @@
       "hitTime": 5.5624,
       "x": 0.6,
       "y": 0.45,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0
     },
     {
@@ -143,7 +145,7 @@
       "hitTime": 5.8816,
       "x": 0.37,
       "y": 0.65,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0
     },
     {
@@ -153,7 +155,7 @@
       "hitTime": 6.5302,
       "x": 0.19,
       "y": 0.71,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0
     },
     {
@@ -163,7 +165,7 @@
       "hitTime": 6.9293,
       "x": 0.34,
       "y": 0.58,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0
     },
     {
@@ -173,7 +175,7 @@
       "hitTime": 7.7274,
       "x": 0.5,
       "y": 0.5,
-      "radius": 0.065,
+      "radius": 0.034,
       "kind": 1,
       "spell": "FireZone"
     },
@@ -184,7 +186,7 @@
       "hitTime": 8.6054,
       "x": 0.16,
       "y": 0.3,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -195,7 +197,7 @@
       "hitTime": 9.0844,
       "x": 0.27,
       "y": 0.34,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -206,7 +208,7 @@
       "hitTime": 9.4735,
       "x": 0.39,
       "y": 0.44,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -217,7 +219,7 @@
       "hitTime": 9.8526,
       "x": 0.52,
       "y": 0.55,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -228,7 +230,7 @@
       "hitTime": 10.1918,
       "x": 0.63,
       "y": 0.65,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -239,7 +241,7 @@
       "hitTime": 10.6508,
       "x": 0.74,
       "y": 0.69,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -250,7 +252,7 @@
       "hitTime": 10.9401,
       "x": 0.84,
       "y": 0.61,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -261,7 +263,7 @@
       "hitTime": 12.1973,
       "x": 0.79,
       "y": 0.34,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "FireZone"
     },
@@ -272,7 +274,7 @@
       "hitTime": 12.756,
       "x": 0.66,
       "y": 0.27,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -283,7 +285,7 @@
       "hitTime": 13.2948,
       "x": 0.51,
       "y": 0.3,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -294,7 +296,7 @@
       "hitTime": 13.6739,
       "x": 0.36,
       "y": 0.44,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -305,7 +307,7 @@
       "hitTime": 14.093,
       "x": 0.25,
       "y": 0.6,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -316,7 +318,7 @@
       "hitTime": 14.3125,
       "x": 0.18,
       "y": 0.7,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -327,7 +329,7 @@
       "hitTime": 14.7515,
       "x": 0.39,
       "y": 0.67,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -338,7 +340,7 @@
       "hitTime": 15.38,
       "x": 0.7,
       "y": 0.39,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -349,7 +351,7 @@
       "hitTime": 15.9986,
       "x": 0.81,
       "y": 0.27,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -360,7 +362,7 @@
       "hitTime": 16.3977,
       "x": 0.61,
       "y": 0.34,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -371,7 +373,7 @@
       "hitTime": 16.9166,
       "x": 0.4,
       "y": 0.51,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -382,7 +384,7 @@
       "hitTime": 17.4254,
       "x": 0.17,
       "y": 0.7,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -393,7 +395,7 @@
       "hitTime": 18.064,
       "x": 0.42,
       "y": 0.66,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -404,7 +406,7 @@
       "hitTime": 18.3732,
       "x": 0.67,
       "y": 0.43,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -415,7 +417,7 @@
       "hitTime": 19.0218,
       "x": 0.83,
       "y": 0.29,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -426,7 +428,7 @@
       "hitTime": 19.3909,
       "x": 0.69,
       "y": 0.34,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -437,7 +439,7 @@
       "hitTime": 19.8599,
       "x": 0.55,
       "y": 0.47,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "FireZone"
     },
@@ -448,7 +450,7 @@
       "hitTime": 20.4386,
       "x": 0.39,
       "y": 0.65,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -459,7 +461,7 @@
       "hitTime": 20.7678,
       "x": 0.28,
       "y": 0.71,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -470,7 +472,7 @@
       "hitTime": 21.2467,
       "x": 0.16,
       "y": 0.61,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -481,7 +483,7 @@
       "hitTime": 21.6558,
       "x": 0.36,
       "y": 0.34,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -492,7 +494,7 @@
       "hitTime": 22.5537,
       "x": 0.16,
       "y": 0.27,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -503,7 +505,7 @@
       "hitTime": 22.9728,
       "x": 0.34,
       "y": 0.46,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -514,7 +516,7 @@
       "hitTime": 23.5515,
       "x": 0.56,
       "y": 0.67,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -525,7 +527,7 @@
       "hitTime": 25.088,
       "x": 0.78,
       "y": 0.57,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     },
@@ -536,7 +538,7 @@
       "hitTime": 25.4671,
       "x": 0.64,
       "y": 0.3,
-      "radius": 0.055,
+      "radius": 0.034,
       "kind": 0,
       "spell": "RuneBeam"
     }

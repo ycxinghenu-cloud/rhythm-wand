@@ -242,13 +242,13 @@ namespace MusicGame.MotionDemo.Editor
                 var tracks = Get<NoteTimeline[]>(game, "timelines");
                 var viewport = new Vector2(1600, 900);
                 var button = tracks[0].Entries[1];
-                tracks[0].Advance(3.30, new NoteInput(button.Note.Position, true), viewport);
+                tracks[0].Advance(button.Note.appearTime+.01, new NoteInput(button.Note.Position, true), viewport);
                 Require(button.Grade == NoteGrade.Pending, "being inside a pink note alone does not judge it");
                 tracks[0].Advance(5.25, new NoteInput(button.Note.Position, true, true), viewport);
                 Require(button.LateWindowSeconds == late.z && button.Grade == NoteGrade.Good && button.JudgedAt == 5.25,
                     "Cast uses the saved late window and the actual press time, even with legacy settings present");
                 var otherButton = tracks[1].Entries[1];
-                tracks[1].Advance(3.30, new NoteInput(otherButton.Note.Position, true, true), viewport);
+                tracks[1].Advance(otherButton.Note.appearTime+.01, new NoteInput(otherButton.Note.Position, true, true), viewport);
                 Require(otherButton.Grade == NoteGrade.Perfect,
                     "a visible Cast hit early on P2 uses the same all-early-Perfect profile");
                 var restarted = StartHost(definition);
