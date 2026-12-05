@@ -15,7 +15,7 @@ namespace MusicGame.MotionDemo.Editor
         private Vector2 scroll;
         private string message="";
         private int songIndex;
-        private static readonly string[] Songs={NoteSongCatalog.Hedwig,NoteSongCatalog.Harry,NoteSongCatalog.Christmas};
+        private static readonly string[] Songs={NoteSongCatalog.Hedwig,NoteSongCatalog.Harry,NoteSongCatalog.Christmas,NoteSongCatalog.HedwigSwingTrial};
         private string PathName=>Path.Combine(Application.streamingAssetsPath,"Notes",NoteSongCatalog.ChartFile(Songs[songIndex]));
         [MenuItem("Tools/Rhythm Wand/Note Layout Editor")]
         public static void Open() {var window=GetWindow<NoteLayoutEditor>("Note 时间与位置");window.minSize=new Vector2(580,660);window.Load();}

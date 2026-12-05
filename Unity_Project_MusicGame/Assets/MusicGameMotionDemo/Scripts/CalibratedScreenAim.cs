@@ -9,7 +9,7 @@ namespace MusicGame.MotionDemo
         public Vector3 rightAxis = Vector3.back;
         public Vector3 upAxis = Vector3.left;
         public float leftDegrees = 50, rightDegrees = 50, upDegrees = 40, downDegrees = 40;
-        public float horizontalSensitivity = 1, verticalSensitivity = 1;
+        public float horizontalSensitivity = .6f, verticalSensitivity = .6f;
         public bool calibrated;
 
         public bool IsValid => CalibratedScreenAim.Finite(rightAxis) && CalibratedScreenAim.Finite(upAxis) &&

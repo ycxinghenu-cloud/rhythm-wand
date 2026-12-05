@@ -3,19 +3,36 @@ import {initMapLibrary} from './map-library.js';
 import {pairingNotice, qrDisplay, watchPairing} from './pair-state.mjs';
 const $=id=>document.getElementById(id);
 const resultStorageKey='RhythmWand.latestResult';
+const pendingPrefix='RhythmWand.pendingResult.';
+const hedwigTrialId="Hedwig's Theme - Wide Swing Trial";
+function chartTitle(id){ return id===hedwigTrialId?'海德薇 · 大幅挥动测试（28秒）':id; }
 let mode='dual',song="Hedwig's Theme",scene='GreatHall',player='P1',lastInfo=null,busy=false,launchError='';
 let stopPairing, userNavigated=false;
+let historyRows=[],historySort='date',historyDescending=true,savePending=Promise.resolve(true),lastResult=null;
+let resultRetained=false, historyNotice='';
+let libraryPurpose='play',historySong='',historyExtras=[],navigationVersion=0;
 const updateQr=qrDisplay($('qr'),$('qr-frame'));
 const library=initSongLibrary({onCancel:()=>show('menu'),onSelect:()=>{
-  song=library.getSelectedSongId();show('map');mapLibrary.open();
+  if(libraryPurpose==='history'){
+    historySong=library.getSelectedSongId();
+    $('history-song-title').textContent=chartTitle(historySong);
+    historySort='date';historyDescending=true;renderHistory();show('history');
+  }else{
+    song=library.getSelectedSongId();show('map');mapLibrary.open();
+  }
 }});
 const mapLibrary=initMapLibrary({
-  onCancel:()=>{show('library');library.open();},
+  onCancel:()=>openLibrary('play'),
   onSelect:()=>{scene=mapLibrary.getSelectedScene();enterRoom();}
 });
 function show(id){
+  navigationVersion++;
   if(stopPairing){stopPairing();stopPairing=null;}
-  for(const name of ['menu','library','map','room','results'])$(name).hidden=name!==id;
+  for(const name of ['menu','library','map','room','results','history'])$(name).hidden=name!==id;
+}
+function openLibrary(purpose){
+  libraryPurpose=purpose;show('library');
+  library.open({history:purpose==='history',extraSongs:purpose==='history'?historyExtras:[]});
 }
 function readResult(json){
   try{
@@ -39,17 +56,169 @@ function resultCompletion(item){
   const total=Number(String(item.totalScore??'').replace(/,/g,''));
   return Number.isFinite(total)&&total>0?(100*score/total).toFixed(2)+'%':'—';
 }
+function resultKey(result){
+  if(result.resultId) return 'id:'+result.resultId;
+  // Older builds lack a round ID. Give equivalent legacy payloads one cache entry.
+  return 'legacy:'+JSON.stringify(result,(_,value)=>
+    value && typeof value==='object' && !Array.isArray(value)
+      ? Object.fromEntries(Object.keys(value).sort().map(key=>[key,value[key]])) : value);
+}
+function browserResults(pendingOnly=false){
+  const results=new Map();
+  function include(result){ if(result) results.set(resultKey(result),result); }
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const key=localStorage.key(i);
+      if(key?.startsWith(pendingPrefix)) include(readResult(localStorage.getItem(key)));
+    }
+    if(!pendingOnly) include(readResult(localStorage.getItem(resultStorageKey)));
+  }catch{ /* Storage may be disabled. The open settlement still has its URL payload. */ }
+  if(!pendingOnly) include(lastResult);
+  return results;
+}
+async function historyRequest(options={}){
+  const response=await fetch('/history',{...options,signal:AbortSignal.timeout(4000)});
+  if(!response.ok){
+    if(response.status===404) throw Error('当前本机服务尚未加载战绩接口');
+    throw Error(await response.text());
+  }
+  return response;
+}
+async function archiveResults(results,archived=new Set()){
+  for(const [id,result] of results){
+    if(!archived.has(id)){
+      await historyRequest({method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(result),keepalive:true});
+    }
+    if(result===lastResult) resultRetained=true;
+    // Each round owns one key, so another tab can queue a new round during this request.
+    try{localStorage.removeItem(pendingPrefix+id);}catch{}
+  }
+}
+async function rememberResult(result){
+  try{
+    const previous=readResult(localStorage.getItem(resultStorageKey));
+    const id=resultKey(result);
+    if(previous && resultKey(previous)!==id){
+      localStorage.setItem(pendingPrefix+resultKey(previous),JSON.stringify(previous));
+    }
+    const json=JSON.stringify(result);
+    localStorage.setItem(pendingPrefix+id,json);
+    resultRetained=true;
+    localStorage.setItem(resultStorageKey,json);
+  }catch{ /* Keep the result URL until either local storage or the service confirms a copy. */ }
+  try{
+    await archiveResults(browserResults());
+    $('results-note').hidden=true;
+    $('results-retry-save').hidden=true;
+  }catch(error){
+    $('results-note').textContent=resultRetained
+      ? '本局已在浏览器留存，可以返回。'+error.message+'；服务恢复后会补存。'
+      : '战绩尚未保存，请保留这张结算页或复制当前网址。'+error.message;
+    $('results-note').hidden=false;
+    $('results-retry-save').hidden=false;
+  }
+}
+const historyColumns=[
+  ['date','日期'],['mode','模式'],['player','玩家'],['rank','评级'],['score','分数'],
+  ['completion','得分率'],['maxCombo','Combo'],['perfect','Perfect'],['great','Great'],
+  ['good','Good'],['miss','Miss'],['status','状态']
+];
+function historyValue(row,key){
+  if(key==='date')return row.finishedAt ? Date.parse(row.finishedAt) : null;
+  if(key==='rank')return ({'D':0,'C':1,'B':2,'A':3,'S':4,'φ':5})[row.rank] ?? null;
+  if(['score','completion','maxCombo','perfect','great','good','miss'].includes(key)){
+    const raw=key==='completion'?resultCompletion(row):row[key];
+    if(raw==null||raw===''||raw==='—')return null;
+    const number=Number(String(raw).replace(/[,％%]/g,''));
+    return Number.isFinite(number)?number:null;
+  }
+  return row[key] ?? null;
+}
+function historyDisplay(row,key){
+  if(key==='date'){
+    const date=historyValue(row,key);
+    return date!=null && Number.isFinite(date)?new Date(date).toLocaleString():'未知';
+  }
+  if(key==='completion')return resultCompletion(row);
+  return row[key] ?? '—';
+}
+function renderHistory(){
+  const rows=historyRows.filter(row=>row.song===historySong);
+  rows.sort((a,b)=>{
+    const x=historyValue(a,historySort),y=historyValue(b,historySort);
+    const missingX=x==null||(typeof x==='number'&&!Number.isFinite(x));
+    const missingY=y==null||(typeof y==='number'&&!Number.isFinite(y));
+    if(missingX||missingY)return missingX===missingY?0:missingX?1:-1;
+    const cmp=typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'zh-CN');
+    return historyDescending?-cmp:cmp;
+  });
+  const head=$('history-head');head.replaceChildren();
+  const header=document.createElement('tr');
+  for(const [key,label] of historyColumns){
+    const th=document.createElement('th'),button=document.createElement('button');
+    button.type='button';button.textContent=label+(historySort===key?(historyDescending?' ↓':' ↑'):'');
+    th.setAttribute('scope','col');
+    if(historySort===key)th.setAttribute('aria-sort',historyDescending?'descending':'ascending');
+    button.onclick=()=>{if(historySort===key)historyDescending=!historyDescending;else {historySort=key;historyDescending=true;}renderHistory();};
+    th.append(button);header.append(th);
+  }
+  head.append(header);
+  const body=$('history-body');body.replaceChildren();
+  for(const row of rows){
+    const tr=document.createElement('tr');
+    for(const [key] of historyColumns){const td=document.createElement('td');td.textContent=String(historyDisplay(row,key));tr.append(td);}
+    body.append(tr);
+  }
+  $('history-table-wrap').hidden=!rows.length;
+  const empty=rows.length?'':historyNotice?'此曲目暂无可显示的记录。':'此曲目暂无战绩';
+  $('history-message').textContent=[historyNotice,empty].filter(Boolean).join(' ');
+  $('history-message').hidden=!historyNotice && !!rows.length;
+  $('history-message').classList.toggle('history-empty',!rows.length);
+}
+async function openHistory(){
+  userNavigated=true;
+  const version=navigationVersion;
+  $('history-open').disabled=true;$('menu-status').textContent='正在读取战绩…';
+  const local=browserResults(), combined=new Map(local);
+  const archived=new Set();
+  let notice='';
+  try{
+    const records=await (await historyRequest()).json();
+    for(const {result} of records){
+      const id=resultKey(result);
+      combined.set(id,result);
+      archived.add(id);
+    }
+    await archiveResults(local,archived);
+  }catch(error){
+    notice=archived.size?'部分战绩待补存。'+error.message+'。'
+      :'当前显示本浏览器留存的战绩。'+error.message+'。';
+  }
+  $('history-open').disabled=false;
+  if(version!==navigationVersion) return;
+  historyNotice=notice;
+  historyRows=[...combined.values()].flatMap(result=>result.players.map((item,index)=>({
+    ...item,song:result.songId||result.title,finishedAt:result.finishedAt,
+    mode:result.mode==='dual'||result.players.length===2?'双人':'单人',
+    player:item.id||('P'+(index+1)),status:item.completed?'完整演奏':'提前结束'
+  })));
+  historyExtras=[...new Set(historyRows.map(row=>row.song))];
+  $('menu-status').textContent='';
+  openLibrary('history');
+}
 function resultStat(label,value){
   return `<div class="result-stat"><div class="result-stat-label">${label}</div><div class="result-stat-value">${escapeHtml(value)}</div></div>`;
 }
 function renderResults(payload,notice=''){
   mode=payload.mode==='dual'||payload.players.length===2?'dual':'single';
   song=payload.songId||payload.title;
-  $('results-song').textContent=song;
+  const coverSong=song===hedwigTrialId?"Hedwig's Theme":song;
+  $('results-song').textContent=chartTitle(song);
   const cover=$('results-cover');
-  cover.alt=song+' 专辑封面';
+  cover.alt=coverSong+' 专辑封面';
   cover.onerror=()=>{cover.onerror=null;cover.src='/pics/Logo.png';};
-  cover.src='/music/'+encodeURIComponent(song)+'.jpg';
+  cover.src='/music/'+encodeURIComponent(coverSong)+'.jpg';
   const container=$('results-players');
   container.replaceChildren();
   for(const item of payload.players){
@@ -72,9 +241,10 @@ function renderResults(payload,notice=''){
   show('results');
 }
 function leaveResults(destination){
-  history.replaceState(null,'','/');
-  show(destination);
-  if(destination==='library')library.open();
+  userNavigated=true;
+  if(!lastResult || resultRetained) history.replaceState(null,'','/');
+  if(destination==='library')openLibrary('play');
+  else show(destination);
 }
 function choosePlayer(id){
   player=id;
@@ -120,20 +290,33 @@ async function launch(){
   finally{busy=false;$('launch-battle').disabled=false;}
 }
 for(const button of document.querySelectorAll('[data-action]'))button.onclick=()=>{
-  userNavigated=true;mode=button.dataset.action==='solo'?'single':'dual';show('library');library.open();
+  userNavigated=true;mode=button.dataset.action==='solo'?'single':'dual';openLibrary('play');
 };
 $('back').onclick=()=>{show('menu');};
 $('launch-battle').onclick=launch;
 $('qr-P1').onclick=()=>choosePlayer('P1');$('qr-P2').onclick=()=>choosePlayer('P2');
 $('results-select').onclick=()=>leaveResults('library');
 $('results-menu').onclick=()=>leaveResults('menu');
+$('results-retry-save').onclick=()=>{savePending=rememberResult(lastResult);};
+$('history-open').onclick=openHistory;
+$('history-back').onclick=()=>openLibrary('history');
+$('quit-game').onclick=async()=>{
+  userNavigated=true;$('quit-game').disabled=true;
+  try{
+    await savePending;
+    const response=await fetch('/battle/quit',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+    if(!response.ok)throw Error(await response.text());
+    $('menu-status').textContent='游戏和连接服务已退出。请关闭此浏览器页面。';
+    for(const button of document.querySelectorAll('.menu button'))button.disabled=true;
+    window.close();
+  }catch(error){$('menu-status').textContent='退出失败：'+error.message;$('quit-game').disabled=false;}
+};
 (async()=>{
   const params=new URLSearchParams(location.search);
   if(params.has('result')){
     const result=readResult(params.get('result'));
     if(result){
-      try{localStorage.setItem(resultStorageKey,JSON.stringify(result));}catch{}
-      renderResults(result);return;
+      lastResult=result;renderResults(result);savePending=rememberResult(result);return;
     }
   }
   if(params.get('demo')==='1'){
@@ -142,6 +325,8 @@ $('results-menu').onclick=()=>leaveResults('menu');
       completion:'100.00%',maxCombo:913,perfect:913,great:0,good:0,miss:0,completed:true
     }]},'演示成绩');return;
   }
+  const pending=browserResults(true);
+  if(pending.size) savePending=archiveResults(pending).catch(()=>{});
   if(location.pathname==='/results'||params.has('result')){
     let recent;
     try{recent=readResult(localStorage.getItem(resultStorageKey));}catch{}
@@ -151,7 +336,7 @@ $('results-menu').onclick=()=>leaveResults('menu');
   }
   if(params.has('select')){
     mode=params.get('mode')==='single'?'single':'dual';
-    show('library');library.open();return;
+    openLibrary('play');return;
   }
   if(params.has('menu')){show('menu');return;}
   try{const data=await (await fetch('/battle/status')).json();if(data.running&&!userNavigated){mode=data.mode;song=data.song;scene=data.scene||'GreatHall';await enterRoom();}}

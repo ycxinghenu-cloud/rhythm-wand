@@ -4,12 +4,25 @@ import os
 from pathlib import Path
 import socket
 import subprocess
-from aiohttp import web
+from aiohttp import ClientError, ClientSession, ClientTimeout, web
 
 ROOT=Path(__file__).resolve().parent.parent
 SCENES=('GreatHall','ForbiddenForest','Chamber','BattleBridge')
 SONG="Hedwig's Theme"
-SONGS=(SONG,"Harry's Wondrous World","Christmas at Hogwarts")
+SONGS=(SONG,"Harry's Wondrous World","Christmas at Hogwarts","Hedwig's Theme - Wide Swing Trial")
+
+async def stop_local_relay(port):
+    runtime = Path(os.environ.get('WAND_RUNTIME_DIR') or ROOT / 'browser' / 'runtime')
+    try:
+        key = (runtime / 'relay-stop.key').read_text(encoding='ascii')
+        async with ClientSession(timeout=ClientTimeout(total=5)) as client:
+            async with client.post(f'http://127.0.0.1:{port}/runtime/stop',
+                                   headers={'X-Wand-Stop-Key': key}, allow_redirects=False) as response:
+                if response.status != 200:
+                    raise web.HTTPServiceUnavailable(text='本机连接服务未确认退出，请重试。')
+    except (OSError, ClientError, asyncio.TimeoutError) as error:
+        raise web.HTTPServiceUnavailable(text='无法关闭本机连接服务，请重试。') from error
+
 
 def register_battle_routes(app,local_only):
     child=None
@@ -58,5 +71,22 @@ def register_battle_routes(app,local_only):
                 cwd=ROOT,startupinfo=startup,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
             selected={'mode':mode,'song':song,'scene':scene}
             return web.json_response(current())
+    async def quit_game(request):
+        check(request)
+        if (request.headers.get('Origin') != 'http://' + request.host or
+                'CF-Ray' in request.headers or 'X-Forwarded-For' in request.headers):
+            raise web.HTTPForbidden(text='请在本机游戏页面操作。')
+        async with lock:
+            if current()['running']:
+                child.terminate()
+                try:
+                    await asyncio.to_thread(child.wait, timeout=5)
+                except subprocess.TimeoutExpired:
+                    raise web.HTTPServiceUnavailable(text='游戏窗口未能退出，请手动关闭后重试。')
+            # Ask the relay listening on this socket to clean up its own room and connections.
+            port = request.transport.get_extra_info('sockname')[1]
+            await stop_local_relay(port)
+            return web.json_response({'stopping': True})
     app.router.add_get('/battle/status',status)
     app.router.add_post('/battle/start',start)
+    app.router.add_post('/battle/quit',quit_game)

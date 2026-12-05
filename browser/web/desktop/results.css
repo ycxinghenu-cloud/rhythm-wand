@@ -69,3 +69,27 @@
 @media (min-width: 821px) and (max-height: 680px) {
   .results-screen { zoom: .8; }
 }
+.history-screen { width: min(1480px, 100%, calc((100vh - 130px) * 1.8)); zoom: 1; --history-script: "Segoe Print", "Lucida Handwriting", "STKaiti", "华文楷体", "KaiTi", "楷体", "Songti SC", cursive, serif; }
+.history-paper {
+  aspect-ratio: 1.8; min-height: min(350px, 60vh); padding: 5% 6%;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: url('/images/history-parchment.png') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 14px 22px #0006); color: #452712;
+}
+.history-paper h1 { margin: 0 0 .4em; text-align: center; font: clamp(24px, 3vw, 40px)/1.2 var(--result-art); }
+.history-song-title { margin: 0; text-align: center; overflow-wrap: anywhere; font: clamp(16px, 2vw, 24px)/1.3 var(--history-script); }
+.history-paper #history-message { margin: 10px 0; color: #654224; font-size: clamp(11px, 1.3vw, 15px); }
+.history-paper #history-message.history-empty { flex: 1; display: grid; place-items: center; text-align: center; font: clamp(20px, 2vw, 28px) var(--result-art); }
+.history-table-wrap { min-height: 0; flex: 1; margin-top: 18px; overflow: auto; color-scheme: light; scrollbar-color: #9c744b #ead2aa; }
+.history-table { width: 100%; border-collapse: collapse; background: #f5e4bd99; font-family: var(--history-script); font-size: clamp(15px, 1.3vw, 19px); }
+.history-table th, .history-table td { padding: 10px 6px; border-bottom: 1px solid #70401955; text-align: left; white-space: nowrap; }
+.history-table th { position: sticky; top: 0; background: #ead2aa; }
+.history-table th button { background: transparent; border: 0; color: #452712; font: inherit; font-weight: bold; cursor: pointer; }
+.history-table th button:focus-visible { outline: 2px solid #713615; }
+.history-screen .results-footer { align-items: center; }
+.history-screen .results-action { min-width: 190px; font-size: clamp(20px, 2.2vw, 28px); }
+@media (max-width: 680px) {
+  .history-screen { width: 100%; }
+  .history-paper { aspect-ratio: auto; height: min(500px, 65vh); padding: 8% 7%; }
+  .history-table th, .history-table td { padding: 6px; }
+}

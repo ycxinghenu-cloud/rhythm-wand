@@ -1,0 +1,545 @@
+{
+  "title": "海德薇 · 大幅挥动测试（28秒）",
+  "musicResource": "NoteMusic/hedwig-wide-swing-trial",
+  "style": {
+    "targetColor": {
+      "r": 0.95,
+      "g": 0.77,
+      "b": 0.38,
+      "a": 1.0
+    },
+    "approachColor": {
+      "r": 0.67,
+      "g": 0.49,
+      "b": 1.0,
+      "a": 1.0
+    },
+    "hitColor": {
+      "r": 0.29,
+      "g": 0.91,
+      "b": 1.0,
+      "a": 1.0
+    },
+    "missColor": {
+      "r": 0.78,
+      "g": 0.32,
+      "b": 0.43,
+      "a": 1.0
+    },
+    "castColor": {
+      "r": 0.95,
+      "g": 0.55,
+      "b": 0.91,
+      "a": 1.0
+    },
+    "approachScale": 1.825,
+    "lineWidth": 1.1,
+    "feedbackSeconds": 0.35,
+    "showRunes": true,
+    "radiusScale": 2.0,
+    "positionSpread": 1.0
+  },
+  "rules": {
+    "normalPerfectSeconds": 0.15,
+    "normalGreatSeconds": 0.25,
+    "normalWindowSeconds": 0.45,
+    "castPerfectSeconds": 0.15,
+    "castGreatSeconds": 0.25,
+    "castWindowSeconds": 0.45,
+    "normalHitFromAppearance": true
+  },
+  "spellSections": [
+    {
+      "startTime": 0,
+      "phase": "calm"
+    },
+    {
+      "startTime": 8.6,
+      "phase": "climax"
+    },
+    {
+      "startTime": 25.67,
+      "phase": "calm"
+    }
+  ],
+  "boss": {
+    "damagedScoreRatio": 0.3
+  },
+  "notes": [
+    {
+      "id": "hw-001",
+      "phraseId": "hw-calm-01",
+      "appearTime": 1.429,
+      "hitTime": 2.629,
+      "x": 0.18,
+      "y": 0.35,
+      "radius": 0.034,
+      "kind": 0
+    },
+    {
+      "id": "hw-002",
+      "phraseId": "hw-calm-01",
+      "appearTime": 1.888,
+      "hitTime": 3.088,
+      "x": 0.39,
+      "y": 0.49,
+      "radius": 0.034,
+      "kind": 0
+    },
+    {
+      "id": "hw-003",
+      "phraseId": "hw-calm-01",
+      "appearTime": 2.4766,
+      "hitTime": 3.6766,
+      "x": 0.62,
+      "y": 0.67,
+      "radius": 0.034,
+      "kind": 0
+    },
+    {
+      "id": "hw-004",
+      "phraseId": "hw-calm-01",
+      "appearTime": 2.756,
+      "hitTime": 3.956,
+      "x": 0.82,
+      "y": 0.58,
+      "radius": 0.034,
+      "kind": 0
+    },
+    {
+      "id": "hw-005",
+      "phraseId": "hw-calm-01",
+      "appearTime": 3.1352,
+      "hitTime": 4.3352,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-006",
+      "phraseId": "hw-calm-02",
+      "appearTime": 3.7537,
+      "hitTime": 4.9537,
+      "x": 0.76,
+      "y": 0.31,
+      "radius": 0.034,
+      "kind": 0
+    },
+    {
+      "id": "hw-007",
+      "phraseId": "hw-calm-02",
+      "appearTime": 4.3624,
+      "hitTime": 5.5624,
+      "x": 0.6,
+      "y": 0.45,
+      "radius": 0.034,
+      "kind": 0
+    },
+    {
+      "id": "hw-008",
+      "phraseId": "hw-calm-02",
+      "appearTime": 4.6816,
+      "hitTime": 5.8816,
+      "x": 0.37,
+      "y": 0.65,
+      "radius": 0.034,
+      "kind": 0
+    },
+    {
+      "id": "hw-009",
+      "phraseId": "hw-calm-02",
+      "appearTime": 5.3302,
+      "hitTime": 6.5302,
+      "x": 0.19,
+      "y": 0.71,
+      "radius": 0.034,
+      "kind": 0
+    },
+    {
+      "id": "hw-010",
+      "phraseId": "hw-calm-02",
+      "appearTime": 5.7293,
+      "hitTime": 6.9293,
+      "x": 0.34,
+      "y": 0.58,
+      "radius": 0.034,
+      "kind": 0
+    },
+    {
+      "id": "hw-011",
+      "phraseId": "hw-calm-02",
+      "appearTime": 6.5274,
+      "hitTime": 7.7274,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "spell": "FireZone"
+    },
+    {
+      "id": "hw-012",
+      "phraseId": "hw-high-01",
+      "appearTime": 7.4054,
+      "hitTime": 8.6054,
+      "x": 0.16,
+      "y": 0.3,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-013",
+      "phraseId": "hw-high-01",
+      "appearTime": 7.8844,
+      "hitTime": 9.0844,
+      "x": 0.27,
+      "y": 0.34,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-014",
+      "phraseId": "hw-high-01",
+      "appearTime": 8.2735,
+      "hitTime": 9.4735,
+      "x": 0.39,
+      "y": 0.44,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-015",
+      "phraseId": "hw-high-01",
+      "appearTime": 8.6526,
+      "hitTime": 9.8526,
+      "x": 0.52,
+      "y": 0.55,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-016",
+      "phraseId": "hw-high-01",
+      "appearTime": 8.9918,
+      "hitTime": 10.1918,
+      "x": 0.63,
+      "y": 0.65,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-017",
+      "phraseId": "hw-high-01",
+      "appearTime": 9.4508,
+      "hitTime": 10.6508,
+      "x": 0.74,
+      "y": 0.69,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-018",
+      "phraseId": "hw-high-01",
+      "appearTime": 9.7401,
+      "hitTime": 10.9401,
+      "x": 0.84,
+      "y": 0.61,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-019",
+      "phraseId": "hw-high-02",
+      "appearTime": 10.9973,
+      "hitTime": 12.1973,
+      "x": 0.79,
+      "y": 0.34,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "FireZone"
+    },
+    {
+      "id": "hw-020",
+      "phraseId": "hw-high-02",
+      "appearTime": 11.556,
+      "hitTime": 12.756,
+      "x": 0.66,
+      "y": 0.27,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-021",
+      "phraseId": "hw-high-02",
+      "appearTime": 12.0948,
+      "hitTime": 13.2948,
+      "x": 0.51,
+      "y": 0.3,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-022",
+      "phraseId": "hw-high-02",
+      "appearTime": 12.4739,
+      "hitTime": 13.6739,
+      "x": 0.36,
+      "y": 0.44,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-023",
+      "phraseId": "hw-high-02",
+      "appearTime": 12.893,
+      "hitTime": 14.093,
+      "x": 0.25,
+      "y": 0.6,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-024",
+      "phraseId": "hw-high-02",
+      "appearTime": 13.1125,
+      "hitTime": 14.3125,
+      "x": 0.18,
+      "y": 0.7,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-025",
+      "phraseId": "hw-high-02",
+      "appearTime": 13.5515,
+      "hitTime": 14.7515,
+      "x": 0.39,
+      "y": 0.67,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-026",
+      "phraseId": "hw-high-02",
+      "appearTime": 14.18,
+      "hitTime": 15.38,
+      "x": 0.7,
+      "y": 0.39,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-027",
+      "phraseId": "hw-high-03",
+      "appearTime": 14.7986,
+      "hitTime": 15.9986,
+      "x": 0.81,
+      "y": 0.27,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-028",
+      "phraseId": "hw-high-03",
+      "appearTime": 15.1977,
+      "hitTime": 16.3977,
+      "x": 0.61,
+      "y": 0.34,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-029",
+      "phraseId": "hw-high-03",
+      "appearTime": 15.7166,
+      "hitTime": 16.9166,
+      "x": 0.4,
+      "y": 0.51,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-030",
+      "phraseId": "hw-high-03",
+      "appearTime": 16.2254,
+      "hitTime": 17.4254,
+      "x": 0.17,
+      "y": 0.7,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-031",
+      "phraseId": "hw-high-03",
+      "appearTime": 16.864,
+      "hitTime": 18.064,
+      "x": 0.42,
+      "y": 0.66,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-032",
+      "phraseId": "hw-high-03",
+      "appearTime": 17.1732,
+      "hitTime": 18.3732,
+      "x": 0.67,
+      "y": 0.43,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-033",
+      "phraseId": "hw-high-04",
+      "appearTime": 17.8218,
+      "hitTime": 19.0218,
+      "x": 0.83,
+      "y": 0.29,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-034",
+      "phraseId": "hw-high-04",
+      "appearTime": 18.1909,
+      "hitTime": 19.3909,
+      "x": 0.69,
+      "y": 0.34,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-035",
+      "phraseId": "hw-high-04",
+      "appearTime": 18.6599,
+      "hitTime": 19.8599,
+      "x": 0.55,
+      "y": 0.47,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "FireZone"
+    },
+    {
+      "id": "hw-036",
+      "phraseId": "hw-high-04",
+      "appearTime": 19.2386,
+      "hitTime": 20.4386,
+      "x": 0.39,
+      "y": 0.65,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-037",
+      "phraseId": "hw-high-04",
+      "appearTime": 19.5678,
+      "hitTime": 20.7678,
+      "x": 0.28,
+      "y": 0.71,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-038",
+      "phraseId": "hw-high-04",
+      "appearTime": 20.0467,
+      "hitTime": 21.2467,
+      "x": 0.16,
+      "y": 0.61,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-039",
+      "phraseId": "hw-high-04",
+      "appearTime": 20.4558,
+      "hitTime": 21.6558,
+      "x": 0.36,
+      "y": 0.34,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-040",
+      "phraseId": "hw-high-05",
+      "appearTime": 21.3537,
+      "hitTime": 22.5537,
+      "x": 0.16,
+      "y": 0.27,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-041",
+      "phraseId": "hw-high-05",
+      "appearTime": 21.7728,
+      "hitTime": 22.9728,
+      "x": 0.34,
+      "y": 0.46,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-042",
+      "phraseId": "hw-high-05",
+      "appearTime": 22.3515,
+      "hitTime": 23.5515,
+      "x": 0.56,
+      "y": 0.67,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-043",
+      "phraseId": "hw-high-05",
+      "appearTime": 23.888,
+      "hitTime": 25.088,
+      "x": 0.78,
+      "y": 0.57,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hw-044",
+      "phraseId": "hw-high-05",
+      "appearTime": 24.2671,
+      "hitTime": 25.4671,
+      "x": 0.64,
+      "y": 0.3,
+      "radius": 0.034,
+      "kind": 0,
+      "spell": "RuneBeam"
+    }
+  ]
+}

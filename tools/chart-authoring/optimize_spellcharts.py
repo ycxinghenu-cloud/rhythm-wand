@@ -8,6 +8,7 @@ from pathlib import Path
 from collections import Counter
 import argparse, hashlib, json, math, uuid
 import numpy as np
+from build_hedwig_swing_trial import PHRASES as TRIAL_STROKES
 
 ROOT=Path(__file__).resolve().parents[2]
 NOTES=ROOT/'Unity_Project_MusicGame/Assets/StreamingAssets/Notes'
@@ -192,6 +193,187 @@ def gesture(shape,chosen,index,song,climax,previous):
                           speed=round(distance/float(gaps[i]),5)))
     return points,links
 
+
+def sparse_notes(notes, strengths, spacing):
+    """Keep phrase endpoints and spell accents. Fit remaining notes to the music."""
+    required = [note for i, note in enumerate(notes)
+                if i in (0, len(notes)-1) or note.get('spell') == 'FireZone']
+    selected = list(required)
+    # Once settling on the endpoints, fill each large gap near its middle.
+    # This avoids a greedy pass accidentally leaving most notes at one end.
+    for left, right in zip(required, required[1:]):
+        start, end = left['hitTime'], right['hitTime']
+        candidates = [note for note in notes if start < note['hitTime'] < end]
+        slots = int((end-start)/spacing)
+        for target in np.linspace(start, end, slots+1)[1:-1]:
+            available = [note for note in candidates if all(
+                abs(note['hitTime']-other['hitTime']) >= spacing*.82 for other in selected)]
+            if available:
+                best = min(available, key=lambda n: abs(n['hitTime']-target)
+                           - .045*min(strengths[n['hitTime']], 3))
+                selected.append(best)
+    # Every calm spell still has at least one ordinary note before the Cast.
+    return sorted(selected, key=lambda note: note['hitTime'])
+
+
+def continuous_phrases(calm, quota=.20):
+    """Choose whole phrases with a note-count quota across the calm material."""
+    # Keyed by retained dense ordinary notes / added ordinary notes. Break ties
+    # using evenly spaced phrase preferences so chains are spread through a song.
+    picks = {(0, 0): (0., ())}
+    sparse_total = sum(len(sparse)-1 for _, _, sparse in calm)
+    for index, (phrase, full, sparse) in enumerate(calm):
+        count = len(full)-1
+        extra = len(full)-len(sparse)
+        preference = math.cos(2*math.pi*((index+.5)/4.5))
+        for (dense, added), (value, ids) in list(picks.items()):
+            key = dense+count, added+extra
+            new_value = value+preference
+            if key not in picks or new_value > picks[key][0]:
+                picks[key] = new_value, (*ids, phrase['id'])
+    best = min(picks, key=lambda key: (abs(key[0]/(sparse_total+key[1])-quota), -picks[key][0]))
+    return set(picks[best][1])
+
+
+def wide_positions(notes, preferred, continuous, spread, radius, seed, pace):
+    """Select separated landing points near trial poses, with time for each swing."""
+    rng = np.random.default_rng(seed)
+    field = np.stack(np.meshgrid(np.linspace(.16,.84,23), np.linspace(.25,.73,17)), axis=-1).reshape(-1,2)
+    aspect = np.array([16/9,1])
+    split = np.array([1,9/8])
+    costs = np.zeros(1)
+    previous = np.array([preferred[0]])
+    incoming = np.zeros((1,2))
+    layers = []
+    for i, (note, goal) in enumerate(zip(notes, preferred)):
+        is_trace = continuous[i]
+        if note['kind'] == 1:
+            points = np.array([[.5,.5]])
+        elif is_trace:
+            points = np.array([goal])
+        else:
+            points = np.vstack([field+rng.uniform(-.011,.011,field.shape), goal])
+        point_cost = 5*np.linalg.norm((points-goal)*aspect, axis=1)**2
+        if i == 0:
+            next_cost = point_cost
+            parent = np.zeros(len(points),dtype=int)
+        else:
+            dt = note['hitTime']-notes[i-1]['hitTime']
+            displacement = (points[None,:,:]-previous[:,None,:])*spread
+            velocity = displacement*aspect/dt
+            speed = np.linalg.norm(velocity,axis=2)
+            split_distance = np.linalg.norm(displacement*split,axis=2)
+            allowed = speed <= 1.86
+            if not (is_trace or continuous[i-1]):
+                # Non-overlap at main's 100% size in both standard views.
+                allowed &= np.minimum(split_distance,speed*dt) >= 2*radius+.008
+            if is_trace or continuous[i-1]:
+                motion_cost = .15*speed**2
+            else:
+                desired = min(pace, .89/dt)
+                motion_cost = .48*(speed-desired)**2
+            # A large jump rarely feels good when immediately followed by a
+            # sharp reverse. Let the positions open up again after a rest.
+            if i >= 2 and dt < .52 and notes[i-1]['hitTime']-notes[i-2]['hitTime'] < .44:
+                cosine = np.einsum('pk,pqk->pq',incoming,velocity)/np.maximum(
+                    np.linalg.norm(incoming,axis=1)[:,None]*speed,1e-8)
+                motion_cost += .8*np.maximum(-cosine-.25,0)*np.minimum(speed,1)
+            values = np.where(allowed,costs[:,None]+point_cost+motion_cost,np.inf)
+            parent = np.argmin(values,axis=0)
+            next_cost = values[parent,np.arange(len(points))]
+        if not np.isfinite(next_cost).any():
+            raise ValueError(f"No reachable separated landing point for {note['id']} at {note['hitTime']}")
+        kept = np.argsort(next_cost,kind='stable')[:64]
+        kept = kept[np.isfinite(next_cost[kept])]
+        layers.append((points[kept],parent[kept]))
+        if i:
+            incoming = velocity[parent[kept],kept]
+        else:
+            incoming = np.zeros((len(kept),2))
+        previous,costs = points[kept],next_cost[kept]
+
+    index = 0
+    result = []
+    for points, parents in reversed(layers):
+        result.append(points[index])
+        index = parents[index]
+    return np.round(result[::-1],5)
+
+
+def arrange_wide_swings(song, chart, phrases, sections, events):
+    strengths = {event['time']:event['strength'] for event in events}
+    spacing, pace, seed = {
+        'hedwig':(.40,.84,51), 'harry':(.36,.98,52), 'christmas':(.44,.76,53)
+    }[song]
+    by_id = {note['id']:note for note in chart['notes']}
+    arrangements = []
+    for phrase in phrases:
+        full = [by_id[identity] for identity in phrase['noteIds']]
+        sparse = sparse_notes(full,strengths,spacing)
+        arrangements.append((phrase,full,sparse))
+    calm = [item for item in arrangements if item[0]['phase']=='calm']
+    chains = continuous_phrases(calm)
+
+    notes, preferred, trace_flags = [], [], []
+    rng = np.random.default_rng(seed)
+    for index, (phrase, full, sparse) in enumerate(arrangements):
+        trace = phrase['id'] in chains
+        selected = full if trace else sparse
+        pattern, label, _, _, poses = TRIAL_STROKES[index % len(TRIAL_STROKES)]
+        if trace:
+            goals = [(note['x'],note['y']) for note in selected]
+        else:
+            ordinary = len(selected)-(phrase['phase']=='calm')
+            controls = np.array([(x,y) for _,x,y in poses])
+            if pattern.startswith('hw-calm'):
+                controls = controls[:-1]  # The Cast is added at the real phrase end.
+            # Sample the trial's broad motions at the sparser musical accents.
+            # Repeat as a mirrored return stroke for longer phrases.
+            strokes = [controls, controls[::-1]*[1,-1]+[0,1]]
+            blocks = max(1,round(ordinary/6))
+            cells = np.array_split(np.arange(ordinary),blocks)
+            goals = []
+            for j, cell in enumerate(cells):
+                path = strokes[j % 2].copy()
+                if index%2: path[:,0] = 1-path[:,0]
+                if index%4 in (1,2): path[:,1] = 1-path[:,1]
+                path += rng.uniform(-.045,.045,(1,2))
+                times = [selected[k]['hitTime'] for k in cell]
+                progress = np.linspace(0,1,len(cell)) if len(cell)==1 else (
+                    (np.asarray(times)-times[0])/(times[-1]-times[0]))
+                goal = np.column_stack([np.interp(progress,np.linspace(0,1,len(path)),col)
+                                        for col in path.T])
+                goals.extend(np.clip(goal,[.15,.235],[.85,.755]))
+            if ordinary < len(selected):
+                goals.append([.5,.5])
+            phrase.update(gesture=pattern,gestureLabel=label)
+        phrase.update(distribution='continuous' if trace else 'key-poses',
+                      noteIds=[note['id'] for note in selected],
+                      start=selected[0]['hitTime'],end=selected[-1]['hitTime'])
+        notes.extend(selected)
+        preferred.extend(goals)
+        trace_flags.extend([trace]*len(selected))
+
+    spread=chart['style']['positionSpread']
+    positions=wide_positions(notes,preferred,trace_flags,spread,.034*chart['style']['radiusScale'],seed,pace)
+    for note, (x,y) in zip(notes,positions):
+        note.update(x=float(x),y=float(y),appearTime=round(max(0,note['hitTime']-.6),4))
+    chart['notes']=notes
+    for phrase in phrases:
+        members=[by_id[identity] for identity in phrase['noteIds']]
+        points=np.array([(n['x'],n['y']) for n in members])
+        phrase['coverage']=dict(width=round(float(np.ptp(points[:,0])),4),
+                                height=round(float(np.ptp(points[:,1])),4))
+        phrase['links']=[]
+        for a,b in zip(members,members[1:]):
+            distance=math.hypot((b['x']-a['x'])*16/9,b['y']-a['y'])
+            gap=b['hitTime']-a['hitTime']
+            phrase['links'].append(dict(fromNoteId=a['id'],toNoteId=b['id'],
+                mode='trace' if phrase['distribution']=='continuous' else 'key-poses',
+                distance=round(distance,5),seconds=round(gap,4),speed=round(distance/gap,5)))
+    for section in sections:
+        section['count']=sum(len(p['noteIds']) for p in phrases if p['section']==section['title'])
+
 def build(song,config):
     data=json.loads((Path(__file__).parent/'analysis'/f'{song}-attacks.json').read_text(encoding='utf-8'))
     audio=ROOT/f'Unity_Project_MusicGame/Assets/Resources/NoteMusic/{config["resource"]}.mp3'
@@ -253,6 +435,7 @@ def build(song,config):
         strength=next(e['strength'] for e in data['events'] if e['time']==note['hitTime'])
         if nearby and strength>=1.12 and strength>=max(e['strength'] for e in nearby)*.92:
             note['spell']='FireZone';last_fire=note['hitTime']
+    arrange_wide_swings(song,chart,phrases,sections,data['events'])
     by_id={note['id']:note for note in chart['notes']}
     for phrase in phrases:
         members=[by_id[note_id] for note_id in phrase['noteIds']]
@@ -278,19 +461,18 @@ def statistics(chart,design):
         assert 'beamTier' not in n
         if phase=='calm' and n['kind']==0:assert 'spell' not in n
         assert n['hitTime']+2+.28<design['duration']
-    links=[]
-    for a,b in zip(notes,notes[1:]):
-        if a['phraseId']==b['phraseId']:
-            links.append(math.hypot((a['x']-b['x'])*16/9,a['y']-b['y']))
+    links=[link['distance'] for phrase in design['phrases'] for link in phrase['links']]
+    calm_ordinary=len(notes)-climax-sum(n['kind']==1 for n in notes)
+    calm_continuous=sum(len(p['noteIds'])-1 for p in design['phrases'] if p['distribution']=='continuous')
     return dict(notes=len(notes),cast=sum(n['kind']==1 for n in notes),climax=climax,
         minInterval=float(diff.min()),medianInterval=float(np.median(diff)),
-        averagePerSecond=len(notes)/design['duration'],overlappingLinks=sum(d<.068 for d in links),
+        averagePerSecond=len(notes)/design['duration'],calmContinuous=calm_continuous,calmOrdinary=calm_ordinary,
         totalLinks=len(links),medianStep=float(np.median(links)),maxStep=max(links),
         gestureCounts=dict(Counter(p['gesture'] for p in design['phrases'])),
         medianCoverage=float(np.median([max(p['coverage'].values()) for p in design['phrases']])),
         movementByPhase={phase:dict(
-            jumps=sum(link['mode']=='jump' for p in design['phrases'] if p['phase']==phase for link in p['links']),
-            medianSpeed=float(np.median([link['speed'] for p in design['phrases'] if p['phase']==phase for link in p['links']])))
+            landingPointMedianSpeed=round(1.10*float(np.median([link['speed'] for p in design['phrases']
+                if p['phase']==phase and p['distribution']=='key-poses' for link in p['links']])),4))
             for phase in ('calm','climax')},
         castsBySpell=dict(Counter(n['spell'] for n in notes if n['kind']==1)),
         climaxBySpell=dict(Counter(n['spell'] for n in notes if next(s['phase'] for s in reversed(chart['spellSections']) if s['startTime']<=n['hitTime'])=='climax')))
@@ -304,19 +486,23 @@ def preview(all_charts):
         im=Image.new('RGB',(1500,height),'#0e1323');d=ImageDraw.Draw(im)
         d.text((26,20),chart['title'],font=title,fill='#f6db99')
         stats=statistics(chart,design)
-        d.text((26,64),f'{stats["notes"]} Note | {stats["cast"]} 中央点按 | {stats["climax"]} 高潮逐拍施法 | 重叠连接 {stats["overlappingLinks"]}/{stats["totalLinks"]}',font=small,fill='#bacadb')
-        d.text((26,90),'浅蓝：轨迹 / 光束目标；橙点：火区；粉菱形：中央按键。光束质量由实际表现结算，谱面不指定。',font=small,fill='#bacadb')
+        d.text((26,64),f'{stats["notes"]} 个音符 | {stats["cast"]} 中央点按 | {stats["climax"]} 高潮独立落点 | 平静段连续 {stats["calmContinuous"]}/{stats["calmOrdinary"]}',font=small,fill='#bacadb')
+        d.text((26,90),'浅蓝：挥动落点；橙色：火区；粉菱形：中央按键。线条标记顺序，半径对应游戏 100% 大小。',font=small,fill='#bacadb')
         for index,p in enumerate(design['phrases']):
             x=26+(index%5)*295;y=143+(index//5)*190
             d.rectangle((x,y,x+280,y+176),outline='#4d455b')
             phase='逐拍' if p['phase']=='climax' else '蓄势→点按'
             d.text((x+7,y+5),f'{p["start"]:.1f}–{p["end"]:.1f}s  {phase}',font=small,fill='#f4d6a2')
-            label=LABELS[p['gesture']]+(' · 火区收尾' if p.get('spell')=='FireZone' else '')
+            label=p.get('gestureLabel',LABELS.get(p['gesture'],p['gesture']))
+            label+=' · 连续' if p['distribution']=='continuous' else ' · 独立落点'
             d.text((x+7,y+25),label,font=small,fill='#bacadb')
             ns=[n for n in chart['notes'] if n['id'] in p['noteIds']]
-            pts=[(x+12+n['x']*250,y+51+(1-n['y'])*154) for n in ns]
+            radius=.034*chart['style']['radiusScale']
+            spread=chart['style']['positionSpread']
+            pts=[(x+12+(.5+(n['x']-.5)*spread)*250,
+                  y+49+(1-max(.155+radius,.5+(n['y']-.5)*spread))*135) for n in ns]
             d.line(pts,fill='#58708b',width=1)
-            radius=.034*154
+            radius*=135
             for n,(px,py) in zip(ns,pts):
                 c='#ff8d3d' if n.get('spell')=='FireZone' else '#b4e8ff'
                 if n['kind']==1:d.polygon([(px,py-radius),(px+radius,py),(px,py+radius),(px-radius,py)],outline='#f28ce8',width=2)

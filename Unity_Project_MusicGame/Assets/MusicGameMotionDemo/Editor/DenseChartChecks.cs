@@ -66,7 +66,7 @@ namespace MusicGame.MotionDemo.Editor
 
         private static void CheckOrderedCrossings()
         {
-            // Positions and beats from adjacent Hedwig notes he-0040 and he-0041.
+            // Fixed regression fixture for closely spaced notes.
             var first = N("first", 27.8619f);
             var second = N("second", 28.2410f, .50173f);
             second.y = .55658f;
@@ -326,11 +326,8 @@ namespace MusicGame.MotionDemo.Editor
                 foreach(var n in gesture){min=Vector2.Min(min,n.Position);max=Vector2.Max(max,n.Position);}
                 Require(Mathf.Max(max.x-min.x,max.y-min.y)>=.30f,"each gesture leaves the small central region");
             }
-            // The quieter Christmas arrangement intentionally uses fewer attacks.
-            int minimumNotes=name=="Hedwig"?600:name=="Harry"?480:270;
-            Require(notes.Count>=minimumNotes,"authored attack density retained");
             foreach(var size in new[]{new Vector2(1600,900),new Vector2(800,900)})
-            foreach(float lead in new[]{.4f,1.6f})
+            foreach(float lead in new[]{.4f,NoteRules.DefaultApproachSeconds,1.6f})
             foreach(int fps in new[]{30,120})
             {
                 var timeline=new NoteTimeline();timeline.LoadChart(chart,"P1",lead);

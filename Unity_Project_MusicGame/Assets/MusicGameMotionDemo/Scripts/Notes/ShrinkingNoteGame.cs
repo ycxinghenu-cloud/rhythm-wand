@@ -45,7 +45,7 @@ namespace MusicGame.MotionDemo.Notes
         private const string ApproachPreference = "RhythmWand.NotePractice.ApproachSeconds";
         private const string SizePreference = "RhythmWand.NotePractice.SizeScale";
         private const string TimingPreference = "RhythmWand.NotePractice.Timing.";
-        private float approachSeconds = .8f;
+        private float approachSeconds = NoteRules.DefaultApproachSeconds;
         private float noteSizeScale = 1f, draftSizeScale = 1f;
         private Vector3 draftWindows;
         private Vector2 draftEarlyWindows;
@@ -74,11 +74,7 @@ namespace MusicGame.MotionDemo.Notes
                 string song = PveEnvironment.PveBattleSession.Instance?.SongId;
 #if UNITY_EDITOR
                 if (string.IsNullOrEmpty(song))
-                {
                     song = PlayerPrefs.GetString(NoteSongCatalog.EditorSongKey, NoteSongCatalog.Hedwig);
-                    // Earlier editor sessions may still have the retired preview selected.
-                    if (song == "Hedwig's Theme - Wide Swing Trial") song = NoteSongCatalog.Hedwig;
-                }
 #endif
                 return Path.Combine(Application.streamingAssetsPath, "Notes", NoteSongCatalog.ChartFile(song));
             }
@@ -101,8 +97,8 @@ namespace MusicGame.MotionDemo.Notes
         public void Configure(IMotionGestureSource p1, Camera c1, IMotionGestureSource p2, Camera c2)
         {
             inputs[0]=p1; inputs[1]=p2; cameras[0]=c1; cameras[1]=c2;
-            float saved=PlayerPrefs.GetFloat(ApproachPreference,.8f);
-            approachSeconds=NoteChart.Finite(saved)?Mathf.Clamp(saved,.4f,2f):.8f;
+            float saved=PlayerPrefs.GetFloat(ApproachPreference,NoteRules.DefaultApproachSeconds);
+            approachSeconds=NoteChart.Finite(saved)?Mathf.Clamp(saved,.4f,2f):NoteRules.DefaultApproachSeconds;
             LoadJudgementPreferences();
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             // A larger starting window; users can subsequently resize or maximize it.
