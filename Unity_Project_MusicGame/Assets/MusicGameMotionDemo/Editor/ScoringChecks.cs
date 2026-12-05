@@ -85,7 +85,7 @@ namespace MusicGame.MotionDemo.Editor
                 Require(PlayerScoringSession.ComboMultiplier(c)==1+Math.Min(c/10,5)*.1m,"combo threshold "+c);
             const decimal maximum = 195m;
             Require(PlayerScoringSession.RankFor(0, maximum) == "D", "zero score earns D");
-            foreach(var row in new[]{(30m,"C","D"),(45m,"B","C"),(65m,"A","B"),(85m,"S","A"),(100m,"φ","S")})
+            foreach(var row in new[]{(20m,"C","D"),(40m,"B","C"),(60m,"A","B"),(80m,"S","A"),(100m,"φ","S")})
             {
                 decimal threshold = maximum * row.Item1 / 100m;
                 Require(PlayerScoringSession.RankFor(threshold, maximum) == row.Item2, "rank at "+row.Item1+"%");

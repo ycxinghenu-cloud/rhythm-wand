@@ -115,10 +115,10 @@ namespace MusicGame.MotionDemo.Notes
         {
             if (maximum <= 0 || score < 0 || score > maximum) throw new ArgumentOutOfRangeException(nameof(score));
             if (score == maximum) return "φ";
-            if (score >= maximum * .85m) return "S";
-            if (score >= maximum * .65m) return "A";
-            if (score >= maximum * .45m) return "B";
-            if (score >= maximum * .30m) return "C";
+            if (score >= maximum * .80m) return "S";
+            if (score >= maximum * .60m) return "A";
+            if (score >= maximum * .40m) return "B";
+            if (score >= maximum * .20m) return "C";
             return "D";
         }
 
