@@ -151,6 +151,7 @@ namespace MusicGame.MotionDemo
             while (TryAdvanceCast()) { }
         }
 
+        // AI辅助：队友将命中回执与当前席位的按键事件、输入流和校准编号匹配，避免旧按键得到确认。
         public void ConfirmCastHit(long eventId)
         {
             if (latestCastPacket == null || latestCastPacket.eventId != eventId || receiver == null) return;
@@ -312,6 +313,7 @@ namespace MusicGame.MotionDemo
 
         private void PositionTipAtScreenPoint(Vector2 point,Quaternion worldRotation)
         {
+            // 按模型实际杖尖相对根节点的偏移反算握柄，使可见杖尖落在目标位置。
             var localTipOffset=transform.InverseTransformPoint(WandTipWorldPosition);
             transform.SetPositionAndRotation(CalibratedScreenAim.GripForTip(
                 viewCamera,point,1.55f,worldRotation,localTipOffset),worldRotation);

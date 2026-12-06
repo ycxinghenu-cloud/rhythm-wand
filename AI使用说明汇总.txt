@@ -1,0 +1,102 @@
+律动魔杖｜题目一第6组源码AI使用说明
+
+本说明对应main分支游戏源码基线568aa4e。小组提供玩法规则、来源分支、参考画面、音效和设备反馈，并决定采用哪些修改。工程内可搜索“AI辅助：”，定位到相关代码。本文中的Unity音符脚本均位于Unity_Project_MusicGame/Assets/MusicGameMotionDemo/Scripts/Notes/，browser/下的路径相对于工程根目录。
+
+一、谱面、地图与音符判定
+
+1. 正式谱面的移植与测试谱退场（NoteSongCatalog.cs，ChartFile）
+   谱面由组员编排。AI协助比较编谱分支和整合工程，发现该次对比除坐标变化外还有137个新增拍点、23个旧拍点被移除。小组决定采用完整新版谱面。最终曲库保留三首正式曲目；28秒测试谱退出游玩入口，历史查询仍可读取旧测试成绩。谱面数据见Unity_Project_MusicGame/Assets/StreamingAssets/Notes/，相关提交为07e10a4、446b792。
+
+2. 地图选择（browser/web/desktop/map-library.js，initMapLibrary）
+   组员提供地图选择页，AI协助将选图结果传给电脑启动服务，核对礼堂、禁林、密室和石桥的场景标识。玩家选定的地图由Unity加载。
+
+3. 普通音符首次入圈与跨帧接触（NoteTimeline.cs，Advance、TryContact）
+   玩家反馈连续挥动时杖尖已经过圈却出现Miss。AI协助核对音符出现、入圈和合拢三个时刻，在输入连续时检测两帧之间的轨迹是否穿过目标。小组确定普通音符出现后首次入圈即判定，跨帧接触按接触时刻分级。
+
+4. 按键音符与提前、迟到分级（NoteTimeline.cs，PickCast、GradeAtOffset）
+   小组要求保留手机点击动作，并让两类音符共用时间档位。AI协助让按键圈在杖尖位于圈内时按点击时刻判定。多个圈重叠时，一次释放只选其中最接近拍点的一枚。提前和迟到分别取对应的分级上限。
+
+5. 计分整合与结算评级（PlayerScoringSession.cs，RankFor）
+   基础计分来自队友分支。AI协助衔接整合工程的结算结果，并按小组最后确定的边界调整评级：满分为φ；其余按得分率从高到低依次取S、A、B、C、D，前四档下限分别为80%、60%、40%、20%。
+
+二、画面、施法与声音
+
+6. 场景配色、按键圈和缩圈动画（NoteVisualTheme.cs，ForScene；MagicNoteGraphic.cs，DrawCastSeal、ApproachRadius）
+   小组以参考图及八种光圈对照图比较场景中的辨识度，指出蓝色和橙色偏浅、外圈白线干扰读圈、按键圈和普通圈过于相似。AI协助调整双色配色、描边和光晕，为按键圈采用粉色与镂空图案，并在原合拢时刻下调整外圈起始距离。
+
+7. 判定文字（ShrinkingNoteGame.cs，GradeColor）
+   AI协助把组员选定的颜色接入判定反馈，Perfect用亮金，Great用浅紫，Good用绿色，Miss用红色。
+
+8. 分段施法与特效绑定（NoteSongCatalog.cs，EmitsSpell；NoteChart.cs，SpellEffect）
+   AI协助将小组的分段规则和已有的光束、火区、护盾、治疗特效连接到谱面。按键音符自身命中即可施法，前面漏掉普通音符不阻断收尾。普通音符按谱面动作及所属阶段决定是否施法；采用阶段默认动作时，平和段不施法，高潮段施法。
+   队友记录了AI对重叠判定窗口和跨组件反馈的协助。NoteTimeline先提交本次判定，再对成功命中分发施法或非施法事件。PveNotesIntegration.OnSpellCast按玩家选择对应视口，以可见杖尖的位置为施法起点，并将谱面指定的特效和本次命中对应的档位传给战斗场景。音效沿用第10项的事件分流。
+
+9. Boss第二形态（NoteBossProgress.cs，Observe）
+   队友提供得分切换形态的功能。AI协助改用当前计分系统提供的个人分数和全曲理论满分。三首正式谱面均配置为30%，每位玩家达到阈值后，对应Boss在本轮只切换一次。
+
+10. 音效试听、命中声与背景音乐（ShrinkingNoteGame.Audio.cs，LoadHitSounds；ShrinkingNoteGame.cs的音效事件订阅；RoundMusicGain.cs，OnAudioFilterRead）
+    小组提供候选音效，AI协助截取Magic Missiles后段，按同一段《海德薇主题曲》的拍点制作10～15秒对比试听。小组选定808闭镲和魔咒声，AI协助按实际施法结果接入：命中未施法播闭镲，命中并施法播魔咒声，Miss静音。针对歌曲偏轻的反馈，单独提高背景音乐增益，并对瞬时峰值做平滑限制。
+
+11. 场景与Boss美术
+    需求规格说明书第5章记录，组员负责筛选背景及已有Boss立绘，AI参与部分素材的艺术加工和指定场景的动态呈现。本项按工作环节登记；现有记录未逐张列出素材作者或逐段对应渲染脚本。
+
+    手持模型接入（CalibratedScreenAim.cs、BrowserWandController.cs、PveNotesIntegration.cs，位于Assets/MusicGameMotionDemo/Scripts/）
+    队友在模型接入记录中标注了AI协助的MapAroundAnchor映射：校准偏移为零时，杖尖位于预设锚点；向各方向移动时，分别使用该侧可用的视口范围。整合场景将中立杖尖设在每位玩家视口的右上方（0.72，0.66）。PositionTipAtScreenPoint用模型实际杖尖相对根节点的偏移反算握柄位置。
+
+三、手机输入、电脑配对与局域网连接
+
+12. 手机控制页接入与加载提示（browser/web/phone.html，retry-load）
+    手机控制页来自队友工程。AI协助排查页面资源未加载、点击“启用传感器并连接”没有响应的问题，在脚本加载缓慢或失败时提供可见提示和重试入口。
+
+13. 释放按钮热区和命中反馈（browser/web/phone.html，cast-rim；browser/web/orientation.mjs，confirmCast）
+    小组决定沿用原按钮外观，把可点击范围扩大到最外圈。AI协助按触点距圆心的位置判断点击，并让游戏返回的有效命中确认触发手机反馈。已消费或过期的确认会被过滤；振动取决于浏览器支持。
+    队友使用AI协助衔接手机、Unity和中继三端。UdpReceiver按玩家、输入流、校准编号及事件序号接收有效按键；BrowserWandController.ConfirmCastHit在游戏判为命中后核对当前事件并回传。browser/relay.py将事件编号匹配到手机原始按键序号，优先通过judgements反馈通道发回。手机控制页在前台且连接有效时才接受近期回执，同次按键只反馈一次。
+
+14. 电脑菜单与固定域名配对（browser/web/desktop/host.js、browser/hosted/server.py的PairingService、browser/room_bridge.py的RoomBridge）
+    菜单和曲库使用组员已有界面，AI协助接入本机服务及席位二维码。临时HTTPS隧道多次出现429后，小组采用固定域名，AI协助将房间服务与本机连接桥接通。云端按房间和P1/P2席位转发协商消息，实时动作经局域网WebRTC发送。
+
+15. 热点连接与重试（browser/lan_rtc.py，LanIceConnection；browser/web/orientation.mjs，retryConnection）
+    同学使用手机自开热点时出现首次连接失败、重试有时成功。AI协助分析连接日志，调整电脑端候选地址处理，使首个地址失败后仍能等待后续可用地址；手机端清理旧连接后限次重试。小组比较过补丁和U盘完整副本，同学反馈完整副本在其电脑上可连接。
+
+16. 断线恢复后继续游戏（ShrinkingNoteGame.cs，NeedsRecoveryCalibration及确认继续分支）
+    针对手机已恢复连接、电脑仍无法点击继续的现象，AI协助核对动作通道、校准以及重连期限。需重新校准的席位完成校准后，回合进入继续倒计时。
+
+四、结算、战绩与退出
+
+17. 将结算移到电脑浏览器（ShrinkingNoteGame.Results.cs，WebResultPayload；browser/web/desktop/host.js，renderResults）
+    结算界面来自队友分支。AI协助将Unity本局的分数、评级、连击及命中统计传给浏览器，使单人和双人结算沿用游戏内的计分结果。
+
+18. 个人最高分与New Record（ShrinkingNoteGame.Results.cs，RecordResultHistory；browser/web/desktop/host.js，renderResults）
+    小组发现旧界面把新纪录提示放在历史分数旁。AI协助修正比较和展示：按曲目、模式和席位读取旧最高分，本局严格超过旧纪录才更新，并在本局分数旁显示提示。平分时保留原纪录。
+
+19. 战绩暂存与去重补存（browser/web/desktop/host.js，rememberResult、archiveResults、leaveResults；browser/result_history.py，save_history）
+    战绩查询来自队友分支。针对本地接口返回404、结算页无法返回的问题，AI协助将页面导航和战绩保存分开。写入失败时浏览器保留该局，恢复后重新提交；本机服务按记录标识去重，避免重复归档。
+    队友使用AI协助实现兼容存储、按曲目查询与排序。网页以resultId区分每局；本机服务处理缺少标识的成绩时，对规范化JSON计算SHA-256摘要，内容完全相同的无标识成绩会合并。写档时先将临时文件写完并同步到磁盘，再替换目标文件。
+    openHistory合并本机档案和浏览器暂存，将每名玩家的成绩展开为一行。renderHistory按所选曲目展示，默认日期从新到旧；点击表头可按评级、得分或连击等字段排序，缺失值放在最后。档案读取失败时页面说明当前能显示哪些记录。
+
+20. 返回原页面与退出状态同步（browser/web/desktop/host.js，listenForReturn、receiveExit）
+    玩家报告Unity返回后新开网页，从新页面退出后原扫码页仍能点“退出游戏”，随后显示“Failed to fetch”。AI协助复用启动本局的电脑页面，并同步同一服务实例的退出状态，避免旧标签页重复请求退出。
+    队友使用AI协助实现退出过程中的实例校验和服务清理。电脑页等待已安排的战绩保存尝试结束，再请求退出。browser/battle_launcher.py校验本机来源及传入的实例标识，用异步锁处理重复请求；确认游戏进程已退出后，通知该端口上的中继停止。browser/relay.py核对停止密钥并清理连接；浏览器未收到明确回复时重新检查服务状态，保留重试或手动关闭提示。
+
+五、构建、回归检查与依据
+
+21. 源码构建和交付核对（browser/start-integrated.ps1、browser/build.ps1、browser/start.ps1）
+    AI协助整合Windows游戏程序、网页和运行依赖，并对照U盘完整副本排查不同电脑出现旧界面的原因。启动脚本默认复用已有游戏程序；源码或资源修改后使用“重新构建整合试玩.cmd”生成新程序。接手人员可按readme.txt区分这两个入口。
+
+22. 回归用例与验证范围
+    AI协助将具体故障整理为可复查的用例。browser/test_pairing.mjs检查席位二维码和旧图片延迟加载；browser/test_orientation.mjs检查连接重试与按键反馈；browser/test_results.mjs检查最高分、返回原页面、战绩补存和退出；browser/test_song_library.mjs核对正式曲库和历史入口。上述四组脚本在此次添加注释后重新运行，Node报告23项通过。扫码手感及不同手机热点下整曲的表现仍需结合具体设备实测。
+
+    本机另运行browser/test_result_history.py，4项通过，覆盖战绩损坏时保留原文件、重复提交去重、双人记录保留及退出本机服务。该组测试使用临时战绩文件和独立端口。
+
+六、Unity界面与开局显示更新
+
+23. 分院帽暂停菜单（ShrinkingNoteGame.Integration.cs、ShrinkingNoteGame.AimControls.cs）
+    菜单来自队友分支。AI协助移植分院帽入口、羊皮纸菜单和瞄准设置面板样式，并将菜单按钮接回本工程的校准、重载谱面、结算和返回操作。游玩中打开菜单会暂停，点×或按Esc收起菜单，点击“确认继续”才进入恢复倒计时。
+
+24. 三首正式曲目的显示文字（StreamingAssets/Notes/下的三份正式谱面，ShrinkingNoteGame.cs中的StateHint）
+    小组要求删去“（中阶优化）”“（进阶优化）”“（中阶草稿）”。AI协助逐份修改title，并比较修改前后的JSON，核对音符数量、拍点、坐标及其他字段一致。文件名沿用原名，便于已有曲目目录继续加载。
+
+25. 开局前隐藏音符光圈（ShrinkingNoteGame.cs、ShrinkingNoteGame.Combat.cs，Editor/ShrinkingNoteChecks.cs中的CheckFirstNoteVisibility）
+    等待手机连接时已经能看到第一个音符的位置。AI协助定位待机时强制显示首圈的逻辑，按本轮是否已经开始播放控制显示。初次倒计时结束后按谱面时刻出圈，中途暂停和恢复倒计时则保留已有音符。回归用例分别检查两个玩家视口，并检查重新开局时上轮的光圈已隐藏。
+
+

@@ -60,6 +60,7 @@ function resultCompletion(item){
   const total=Number(String(item.totalScore??'').replace(/,/g,''));
   return Number.isFinite(total)&&total>0?(100*score/total).toFixed(2)+'%':'—';
 }
+// AI辅助：浏览器按局标识合并暂存结果；缺少标识时，用字段顺序固定的内容作键。
 function resultKey(result){
   if(result.resultId) return 'id:'+result.resultId;
   // Older builds lack a round ID. Give equivalent legacy payloads one cache entry.
@@ -88,6 +89,7 @@ async function historyRequest(options={}){
   }
   return response;
 }
+// AI辅助：协助修复战绩服务暂时不可用时的补存，成功归档后再清除该局的暂存项。
 async function archiveResults(results,archived=new Set()){
   for(const [id,result] of results){
     if(!archived.has(id)){
@@ -147,6 +149,7 @@ function historyDisplay(row,key){
   if(key==='completion')return resultCompletion(row);
   return row[key] ?? '—';
 }
+// AI辅助：按列类型转换日期、评级和数值后排序；切换升降序时，缺失值始终排在末尾。
 function renderHistory(){
   const rows=historyRows.filter(row=>row.song===historySong);
   rows.sort((a,b)=>{
@@ -202,6 +205,7 @@ async function openHistory(){
   $('history-open').disabled=exited;
   if(version!==navigationVersion) return;
   historyNotice=notice;
+  // AI辅助：合并档案和暂存结果后按席位展开，双人同局在选中曲目的记录中各占一行。
   historyRows=[...combined.values()].flatMap(result=>result.players.map((item,index)=>({
     ...item,song:result.songId||result.title,finishedAt:result.finishedAt,
     mode:result.mode==='dual'||result.players.length===2?'双人':'单人',
@@ -214,6 +218,7 @@ async function openHistory(){
 function resultStat(label,value){
   return `<div class="result-stat"><div class="result-stat-label">${label}</div><div class="result-stat-value">${escapeHtml(value)}</div></div>`;
 }
+// AI辅助：协助移植队友的浏览器结算页，用Unity传回的成绩绘制本局分数、判定统计和纪录提示。
 function renderResults(payload,notice=''){
   mode=payload.mode==='dual'||payload.players.length===2?'dual':'single';
   song=payload.songId||payload.title;
@@ -262,6 +267,7 @@ function disconnectReturnPage(){
   returnSocket=null;
   if(socket)socket.close();
 }
+// AI辅助：协助修复从Unity返回时重复打开页面，沿用本局启动页面的返回通道。
 function listenForReturn(key,occupiedRetries=0){
   if(!key || exited || typeof WebSocket==='undefined')return;
   if(returnSocket && key===returnKey)return;
@@ -394,6 +400,7 @@ function showExited(){
   $('quit-label').textContent='关闭此页';$('quit-english').textContent='CLOSE TAB';$('quit-link').textContent='关闭 ↗';
   $('menu-status').textContent='游戏已退出。可以关闭这个标签页。';
 }
+// AI辅助：协助同步同一实例的退出状态，避免旧配对页再次向已停止的服务发送退出请求。
 function receiveExit(id){
   if(typeof id!=='string' || !id)return;
   exitNotice=id;
@@ -424,6 +431,7 @@ const startupStatus=readBattleStatus().then(status=>{
   return status;
 });
 
+// AI辅助：先等本局保存尝试结束，再携服务实例标识请求退出；收不到回包时重新检查状态。
 $('quit-game').onclick=async()=>{
   if(exited){closeTab();return;}
   userNavigated=true;$('quit-game').disabled=true;

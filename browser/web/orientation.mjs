@@ -82,6 +82,7 @@ function clearCastFeedback(){
   pendingCasts.clear();
   hitVisibleUntil=-Infinity;
 }
+// AI辅助：协助将振动与游戏的命中确认关联；只反馈仍有效的按键序号，并消费该确认。
 function confirmCast(message){
   if(message?.type!=='cast-hit'||!active||document.hidden||!directReady())return;
   const pressedAt=pendingCasts.get(message.castSequence);
@@ -104,6 +105,7 @@ function stop(message,stage='paused'){
   wanted=false;closeTransport();uiStage=stage;uiProblem=message;hadDirect=false;
   uiNotice='';noticeUntil=0;refreshConnection();
 }
+// AI辅助：协助处理手机首次连接失败的情况，清理旧通道并限次重试；手动暂停时停止尝试。
 function retryConnection(reason,finalHint='多次尝试仍未连通。请检查热点、防火墙或 VPN；修复后点击重新连接。'){
   if(!wanted||document.hidden||retryTimer!==null)return;
   closeTransport();
@@ -123,6 +125,7 @@ async function negotiate(socket){
   if(typeof RTCPeerConnection==='undefined'){uiProblem='浏览器不支持动作连接，请换用支持 WebRTC 的浏览器。';refreshConnection();return;}
   const pc=new RTCPeerConnection({iceServers:[]});peer=pc;
   const dc=pc.createDataChannel('pose',{ordered:false,maxRetransmits:0});channel=dc;
+  // AI辅助：命中回执使用独立反馈通道，姿态采样继续通过低延迟动作通道传输。
   const feedback=pc.createDataChannel('judgements',{ordered:false});
   feedback.onmessage=e=>{
     if(peer!==pc)return;

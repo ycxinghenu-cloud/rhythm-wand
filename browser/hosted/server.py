@@ -111,6 +111,7 @@ def signaling(data, from_phone):
     return None
 
 
+# AI辅助：协助接入固定HTTPS入口，由房间服务区分各电脑及其P1、P2席位并转发协商消息。
 class PairingService:
     def __init__(self, origin):
         self.origin = origin

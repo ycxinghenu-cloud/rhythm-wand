@@ -10,6 +10,7 @@ namespace MusicGame.MotionDemo.Notes
         private const float Gain = 2.75f;
         private const float PeakThreshold = .97f;
 
+        // AI辅助：协助单独放大歌曲音轨，并平滑限制瞬时峰值，避免同时放大命中音效。
         private void OnAudioFilterRead(float[] samples, int channels)
         {
             for (int i = 0; i < samples.Length; ++i)

@@ -233,6 +233,7 @@ test('history migrates the old latest result, shows both players, and sorts each
   assert.equal(records.length,3);
 });
 
+// AI辅助：按战绩接口返回404的现场操作顺序，复查返回按钮及刷新后的逐局补存。
 test('404 leaves both return buttons usable and keeps each unsaved round across page reloads',async()=>{
   const old={songId:songs[0],mode:'single',players:[player]};
   const storage=new Map([[latest,JSON.stringify(old)]]);
@@ -348,6 +349,7 @@ test('failed writes do not hide readable archived results or the cached round',a
   assert.match(get('history-message').textContent,/待补存/);
 });
 
+// AI辅助：测试谱退出曲库后，复查旧测试成绩仍与正式曲目分开归档。
 test('Archived trial scores remain separate from full-song scores',async()=>{
   const trial="Hedwig's Theme - Wide Swing Trial";
   const payload={resultId:'trial-round',songId:trial,mode:'single',players:[player]};

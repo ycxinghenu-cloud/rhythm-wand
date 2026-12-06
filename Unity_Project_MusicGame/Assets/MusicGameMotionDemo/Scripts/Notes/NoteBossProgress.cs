@@ -26,6 +26,7 @@ namespace MusicGame.MotionDemo.Notes
             IsReached = false;
         }
 
+        // AI辅助：协助将队友的Boss切换逻辑接入个人计分；首次达到谱面设定的满分比例时锁定第二形态。
         public void Observe(NoteScoreTotals totals)
         {
             if (!IsReached && threshold > 0 && totals.TotalScore >= 0 && totals.TheoreticalMaxScore > 0 &&

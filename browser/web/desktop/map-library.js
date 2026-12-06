@@ -7,6 +7,7 @@ const maps = [
   { id: "BattleBridge",    name: "石桥", subtitle: "破败石桥 · 摄魂怪盘旋" },
 ].map((map) => ({ ...map, cover: `/maps/${map.id}.jpg` }));
 
+// AI辅助：协助接入队友的选图界面，使网页选出的场景标识能传给启动服务和Unity。
 export function initMapLibrary({ onCancel, onSelect }) {
   const get = (id) => document.getElementById(id);
   const screen = get("map");

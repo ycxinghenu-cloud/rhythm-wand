@@ -1,0 +1,34 @@
+{
+  "game": {
+    "sha256": "7a77d54f8de6c3d0c80535217aeefd6ef1bf03678facde24cee21ae550f4d438",
+    "parts": [
+      "game.001",
+      "game.002",
+      "game.003",
+      "game.004",
+      "game.005",
+      "game.006",
+      "game.007",
+      "game.008",
+      "game.009",
+      "game.010",
+      "game.011",
+      "game.012",
+      "game.013",
+      "game.014",
+      "game.015"
+    ]
+  },
+  "python": {
+    "sha256": "74d48f01b9f71e097b809b414ab4a688ad446fca6a30db8ffab15d96111e46e8",
+    "parts": [
+      "python.001"
+    ]
+  },
+  "vendor": {
+    "sha256": "483d2e746cc464ee4b10dc1cf144f3383ee3d52d33ec17dcd5d52ad5ab013f15",
+    "parts": [
+      "vendor.001"
+    ]
+  }
+}

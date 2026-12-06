@@ -114,6 +114,7 @@ async def pair(request):
     local_only(request)
     return web.FileResponse(ROOT/'web'/'desktop'/'host.html',headers={'Cache-Control':'no-store'})
 
+# AI辅助：本机停止入口校验请求和停止密钥，由当前中继清理自己管理的连接。
 async def stop_runtime(request):
     local_only(request)
     key = request.headers.get('X-Wand-Stop-Key', '')
@@ -441,6 +442,7 @@ async def ack_loop():
             player=ack.get('playerId')
             current=active_connections.get(player)
             if current is None or current['revoked'] or ack.get('streamId')!=current.get('stream'):continue
+            # AI辅助：将Unity回执还原为手机按键序号，取出即消费，超时回执丢弃。
             if ack.get('type') == 'cast-hit':
                 press = current['pending_casts'].pop(ack.get('eventId'), None)
                 if press is None or time.monotonic() - press[1] > .65:continue

@@ -176,11 +176,59 @@ namespace MusicGame.MotionDemo.Editor
                 "all authored targets share the same radius");
             CheckApproachControls();
             CheckJudgementControls();
+            CheckFirstNoteVisibility();
             CheckApproachFinish();
             CheckLateTargetVisual();
             ScoringChecks.Run();
             CheckMusicClock();
             Debug.Log("SHRINKING_NOTE_CHECKS_PASS: "+checks+" assertions; timing, held contact, frame crossing, input loss, two players, scheduling, cast, invalid charts, live shrink controls, next-round judgement settings, smooth approach finish, late target unwind and fade, scoring");
+        }
+
+        // AI辅助：分别检查两席在待机、首次倒计时、演奏、暂停续局和重新开局时的首圈可见性。
+        private static void CheckFirstNoteVisibility()
+        {
+            var root=new GameObject("First note visibility check");
+            root.SetActive(false);
+            var game=root.AddComponent<ShrinkingNoteGame>();
+            const System.Reflection.BindingFlags flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+            var type=typeof(ShrinkingNoteGame);
+            var panels=(RectTransform[])type.GetField("panels",flags).GetValue(game);
+            var cameras=(Camera[])type.GetField("cameras",flags).GetValue(game);
+            var cursors=(MagicNoteGraphic[])type.GetField("cursors",flags).GetValue(game);
+            void Tick() => type.GetMethod("LateUpdate",flags).Invoke(game,null);
+            void Begin() => type.GetMethod("BeginRound",flags).Invoke(game,null);
+            void CheckTargets(bool visible,string stage)
+            {
+                foreach(var panel in panels)
+                {
+                    var target=panel.Find("Note first");
+                    Require((target!=null && target.gameObject.activeSelf)==visible,stage);
+                }
+            }
+            try
+            {
+                for(int p=0;p<2;p++)
+                {
+                    var panel=new GameObject("Viewport",typeof(RectTransform));
+                    panel.transform.SetParent(root.transform,false);
+                    panels[p]=(RectTransform)panel.transform;
+                    cameras[p]=panel.AddComponent<Camera>();
+                    cursors[p]=(MagicNoteGraphic)type.GetMethod("CreateGraphic",flags).Invoke(game,new object[]{p,"Cursor"});
+                }
+                var first=Note("first",.4f);
+                first.appearTime=0;
+                game.LoadChart(Chart(first),new PracticeNoteClock());
+                type.GetField("configured",flags).SetValue(game,true);
+                type.GetField("mousePreview",flags).SetValue(game,true);
+                Tick();CheckTargets(false,"no first target while waiting to start");
+                Begin();Tick();CheckTargets(false,"no first target in opening countdown");
+                type.GetField("countdownEnd",flags).SetValue(game,0d);
+                Tick();CheckTargets(true,"a time-zero target appears at playback start");
+                game.SetPaused(true);Tick();CheckTargets(true,"mid-song pause preserves the target");
+                game.SetPaused(false);Tick();CheckTargets(true,"resume countdown preserves the target");
+                Begin();Tick();CheckTargets(false,"restarting hides targets from the previous round");
+            }
+            finally {UnityEngine.Object.DestroyImmediate(root);}
         }
 
         private static void CheckJudgementControls()

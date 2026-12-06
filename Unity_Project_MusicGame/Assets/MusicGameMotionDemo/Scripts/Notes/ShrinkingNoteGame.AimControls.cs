@@ -93,9 +93,16 @@ namespace MusicGame.MotionDemo.Notes
 
         private void DrawAimControls(Color gold,Color soft,GUIStyle button)
         {
-            Fill(new Rect(280,215,1040,550),new Color(.035f,.025f,.075f,.99f));
+            Fill(new Rect(280,215,1040,550),new Color(.035f,.025f,.075f,.60f));
             var wand=AimWand;
             if(wand==null) {aimSettingsOpen=false;return;}
+            button=new GUIStyle(button);
+            button.normal.textColor=gold;
+            button.hover.textColor=new Color(1f,.88f,.58f);
+            button.active.textColor=new Color(.86f,.68f,.35f);
+            button.focused.textColor=button.hover.textColor;
+            var backgroundColor=GUI.backgroundColor;
+            GUI.backgroundColor=new Color(.72f,.63f,.86f,backgroundColor.a);
             GUI.Label(new Rect(310,232,690,40),"魔杖瞄准 · P"+(aimPlayer+1)+
                 (wand.AimProfile.calibrated?" · 已保存动作方向":" · 默认方向（尚未完成校准）"),TextStyle(24,gold));
             GUI.enabled=aimCalibrationStage<0;
@@ -142,6 +149,7 @@ namespace MusicGame.MotionDemo.Notes
                 aimCalibrationStage=-1;aimMessage="已取消，保留之前的范围。";
             }
             if(GUI.Button(new Rect(1100,705,180,37),"关闭设置 F1",button)) CloseAimControls();
+            GUI.backgroundColor=backgroundColor;
             DrawAimPreview(wand,gold,soft);
         }
         private float AimSlider(string label,float value,float y,Color gold,GUIStyle button)

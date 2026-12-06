@@ -45,6 +45,7 @@ namespace MusicGame.MotionDemo.Notes
                 throw new ArgumentException($"Note {id} 的 beamTier 无效：{beamTier}");
             }
         }
+        // AI辅助：协助把谱面指定的魔咒名称映射到已有特效，未指定时沿用光束。
         public SpellVfxId SpellEffect
         {
             get

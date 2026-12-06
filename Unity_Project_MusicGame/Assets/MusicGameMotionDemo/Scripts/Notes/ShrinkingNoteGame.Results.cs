@@ -21,6 +21,7 @@ namespace MusicGame.MotionDemo.Notes
             }
         }
 
+        // AI辅助：协助修正最高分更新条件，同曲目、模式和席位下只有严格超过旧纪录才写入新分数。
         private void RecordResultHistory(int player, decimal score)
         {
             if (player < 0 || player >= resultHistoryPrepared.Length || resultHistoryPrepared[player]) return;
