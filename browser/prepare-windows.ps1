@@ -31,7 +31,11 @@ function Install-Component($spec, [string]$relative, [string]$entry) {
                 try { $inputFile.CopyTo($output) } finally { $inputFile.Dispose() }
             }
         } finally { $output.Dispose() }
-        if ((Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash -ne $spec.sha256) {
+        $hasher = [Security.Cryptography.SHA256]::Create()
+        $stream = [IO.File]::OpenRead($archive)
+        try { $digest = [BitConverter]::ToString($hasher.ComputeHash($stream)).Replace('-', '') }
+        finally { $stream.Dispose(); $hasher.Dispose() }
+        if ($digest -ne $spec.sha256) {
             throw "Checksum failed for $relative. Download the complete ZIP again."
         }
         $payload = Join-Path $stage 'payload'
