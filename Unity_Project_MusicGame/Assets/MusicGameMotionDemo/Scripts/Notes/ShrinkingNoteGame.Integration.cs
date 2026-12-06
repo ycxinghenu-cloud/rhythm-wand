@@ -58,7 +58,7 @@ namespace MusicGame.MotionDemo.Notes
             var matrix=GUI.matrix;var color=GUI.color;var enabled=GUI.enabled;
             GUI.matrix=Matrix4x4.Scale(new Vector3(Screen.width/1600f,Screen.height/900f,1));
             var gold=new Color(.94f,.79f,.48f);var soft=new Color(.83f,.81f,.88f);
-            var button=new GUIStyle(GUI.skin.button){font=chineseFont,fontSize=21};
+            var button=new GUIStyle(GUI.skin.button){font=pauseMenuFont,fontSize=21};
             var primaryButton=new GUIStyle(button);
             primaryButton.normal.textColor=gold;
             primaryButton.hover.textColor=new Color(1f,.88f,.58f);
@@ -66,10 +66,10 @@ namespace MusicGame.MotionDemo.Notes
             primaryButton.focused.textColor=primaryButton.hover.textColor;
             for(int p=0;p<playerCount;p++) {
                 float x=cameras[p].rect.x*1600;
-                GUI.Label(new Rect(x+24,175,710,32),"P"+(p+1)+"  "+(mousePreview?"鼠标测试":inputs[p]?.IsConnected==true?"动作已连接":"等待手机连接")+"  ·  "+lastResults[p],TextStyle(24,gold,richText:true));
+                GUI.Label(new Rect(x+24,175,710,32),"P"+(p+1)+"  "+(mousePreview?"鼠标测试":inputs[p]?.IsConnected==true?"动作已连接":"等待手机连接")+"  ·  "+lastResults[p],IntegratedTextStyle(24,gold,richText:true));
                 if(chart!=null) DrawNoteLabels(p);
             }
-            GUI.Label(new Rect(210,805,1180,30),StateHint(),TextStyle(18,gold,true));
+            GUI.Label(new Rect(210,805,1180,30),StateHint(),IntegratedTextStyle(18,gold,true));
             GUI.enabled=enabled&&!aimSettingsOpen&&!pauseMenuOpen&&chart!=null&&
                 state!=Session.Countdown&&state!=Session.Playing&&AllInputsAvailable();
             var backgroundColor=GUI.backgroundColor;
@@ -77,15 +77,24 @@ namespace MusicGame.MotionDemo.Notes
             if(GUI.Button(new Rect(694,850,212,38),state==Session.Paused||state==Session.Reconnecting?ContinueLabel:"开始本轮",primaryButton)) PrimaryAction();
             GUI.backgroundColor=backgroundColor;
             GUI.enabled=enabled&&!aimSettingsOpen&&!pauseMenuOpen&&state!=Session.Countdown;
-            var hatRect=new Rect(24,714,164,164);
-            if(GUI.Button(hatRect,new GUIContent("", "暂停 / 菜单"),GUIStyle.none)) OpenPauseMenu();
+            var hatRect=new Rect(54,766,104,104);
+            if(GUI.Button(hatRect,new GUIContent("", "菜单"),GUIStyle.none)) OpenPauseMenu();
             if(sortingHat) GUI.DrawTexture(hatRect,sortingHat,ScaleMode.ScaleToFit,true);
-            GUI.Label(new Rect(24,870,164,24),"暂停 / 菜单",TextStyle(18,gold,true));
+            GUI.Label(new Rect(24,870,164,24),"菜单",IntegratedTextStyle(18,gold,true));
             GUI.enabled=enabled;
             if(pauseMenuOpen && !aimSettingsOpen) DrawPauseMenu();
             GUI.enabled=enabled;
             if(aimSettingsOpen) DrawAimControls(gold,soft,button);
             GUI.color=color;GUI.matrix=matrix;GUI.enabled=enabled;
+        }
+
+        private GUIStyle IntegratedTextStyle(int size,Color color,bool center=false,bool richText=false)
+        {
+            return new GUIStyle(GUI.skin.label) {
+                font=pauseMenuFont,fontSize=size,richText=richText,
+                alignment=center?TextAnchor.MiddleCenter:TextAnchor.MiddleLeft,
+                normal={textColor=color}
+            };
         }
 
         // AI辅助：从队友分支移植分院帽菜单，沿用本局的暂停和继续操作，关闭菜单后仍须手动继续。
