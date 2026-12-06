@@ -96,6 +96,7 @@ namespace MusicGame.MotionDemo
                 baseCameras[p]=baseCamera;
                 baseCamera.cullingMask&=~((1<<30)|(1<<31));
                 wands[p].SetModelMirrored(true);
+                // 视口原点在左下；这里设置手持模型中立握姿下的可见杖尖位置。
                 wands[p].SetScreenAimAnchor(new Vector2(.72f,.66f));
                 var stack=baseCamera.GetUniversalAdditionalCameraData().cameraStack;
                 if(stack==null) {Debug.LogError("PVE base renderer does not support camera stacking.");yield break;}
@@ -149,6 +150,7 @@ namespace MusicGame.MotionDemo
                 if (form && !form.IsDamaged) form.SetDamagedForm();
             }
         }
+        // AI辅助：按队友的联动设计，将谱面特效、对应玩家的杖尖视口位置和命中档位传给特效控制器。
         private void OnSpellCast(NoteJudgement result, SpellVfxId spell)
         {
             if(!bound||!battle||!battle.CombatVfx) return;

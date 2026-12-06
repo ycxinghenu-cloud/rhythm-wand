@@ -33,6 +33,7 @@ namespace MusicGame.MotionDemo.Notes
         private static readonly NoteVisualTheme BridgeStorm = new NoteVisualTheme(0xD4D9FF, 0x819FFF, 0xFF93D5);
         private static readonly NoteVisualTheme BridgeEmber = new NoteVisualTheme(0xFFCCA0, 0xFF794B, 0xFF8CB1);
 
+        // AI辅助：协助按四个场景和玩家席位调整配色，使用八种组合对照背景检查光圈辨识度。
         public static NoteVisualTheme ForScene(string sceneId, int playerIndex)
         {
             bool secondPlayer = playerIndex == 1;

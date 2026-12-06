@@ -146,6 +146,7 @@
 <script>
   const castButton = document.getElementById('cast');
   const castRim = document.getElementById('cast-rim');
+  // AI辅助：协助将释放热区扩展到可见外圈，沿用原按钮的点击处理，避免一次触摸触发两次。
   castRim.closest('.game-area').addEventListener('click', event => {
     if (castButton.disabled || castButton.contains(event.target)) return;
     const {left, top, width, height} = castRim.getBoundingClientRect();
@@ -153,6 +154,7 @@
     const y = (event.clientY - top) / height - 0.5;
     if (x * x + y * y <= 0.25) castButton.click();
   });
+  // AI辅助：协助排查移植手机页后按钮无响应的问题，为控制脚本加载缓慢或失败提供重试入口。
   const retryLoad = document.getElementById('retry-load');
   retryLoad.href = location.href;
   const statusHint = document.getElementById('status-hint');

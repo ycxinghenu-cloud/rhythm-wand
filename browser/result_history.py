@@ -33,6 +33,7 @@ def register_history_routes(app, local_only):
         except (OSError, ValueError) as error:
             raise web.HTTPInternalServerError(text='读取战绩失败：' + str(error))
 
+    # AI辅助：协助核对重试写入的去重处理，以单局标识识别已保存成绩。
     async def save_history(request):
         check_origin(request)
         try:
@@ -52,6 +53,7 @@ def register_history_routes(app, local_only):
             if not any(record.get('historyId') == identity for record in records):
                 records.append({'historyId': identity, 'result': result})
                 HISTORY_PATH.parent.mkdir(parents=True, exist_ok=True)
+                # AI辅助：先写临时文件并同步到磁盘，完整写入后再替换原战绩文件。
                 temp = HISTORY_PATH.with_suffix('.tmp')
                 with temp.open('w', encoding='utf-8') as file:
                     json.dump(records, file, ensure_ascii=False)

@@ -30,6 +30,8 @@ namespace MusicGame.MotionDemo.Notes
             targetColor = new Color(.65f,1,1), approachColor = new Color(.65f,1,1),
             showRunes = false, lineWidth = 1, approachScale = 1.1f };
         private Session state;
+        // AI辅助：区分首次开局和中途续局，首轮倒计时隐藏音符，恢复倒计时保留场上已有的光圈。
+        private bool playbackStarted;
         private INoteClock clock;
         private NoteChart chart;
         private Font chineseFont, latinFont;
@@ -132,6 +134,7 @@ namespace MusicGame.MotionDemo.Notes
                 panels[p].offsetMin=panels[p].offsetMax=Vector2.zero;
                 cursors[p]=CreateGraphic(p,"Wand Tip Cursor");
                 int player=p; timelines[p].Judged+=r=>OnJudged(player,r);
+                // AI辅助：协助按实际施法事件选择音效：不施法的命中播闭镲，施法命中播魔咒声，漏击静音。
                 timelines[p].HitWithoutSpell += _ => hitSoundSource.PlayOneShot(hatSound, HatGain);
                 timelines[p].SpellCast += (result, spell) =>
                 {
@@ -180,6 +183,7 @@ namespace MusicGame.MotionDemo.Notes
             else clock=musicClock??new PracticeNoteClock();
             UpdateRoundEnd();
             clock.Reset();
+            playbackStarted=false;
             for(int p=0;p<2;p++)
             {
                 timelines[p].LoadChart(chart,"P"+(p+1),approachSeconds,noteSizeScale);
@@ -375,7 +379,7 @@ namespace MusicGame.MotionDemo.Notes
             UpdateConnectionRecovery(Time.realtimeSinceStartupAsDouble);
             if(state==Session.Countdown && Time.realtimeSinceStartupAsDouble >= countdownEnd)
             {
-                state=Session.Playing;clock.SetPaused(false);BreakHistory();DrainCast();
+                state=Session.Playing;clock.SetPaused(false);playbackStarted=true;BreakHistory();DrainCast();
                 for(int p=0;p<2;p++)
                 {recoveryRequired[p]=false;frameInputs[p]=new NoteInput(frameInputs[p].Position,frameInputs[p].Available,false);}
             }
@@ -399,7 +403,7 @@ namespace MusicGame.MotionDemo.Notes
         private void HandleKeys()
         {
             var k=Keyboard.current;if(k==null) return;
-            if(aimSettingsOpen) return;
+            if(aimSettingsOpen || pauseMenuOpen) return;
             if (timingSettingsOpen)
             {
                 if (k.escapeKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame)
@@ -450,6 +454,7 @@ namespace MusicGame.MotionDemo.Notes
             UpdateRoundEnd();
             BeginScoring(chart);
             clock.Reset();finishAt=0;
+            playbackStarted=false;
             for(int p=0;p<2;p++) {timelines[p].LoadChart(chart,"P"+(p+1),approachSeconds,noteSizeScale);lastResults[p]="准备施法";recoveryRequired[p]=false;}
             DrainCast();StartCountdown();
             RoundReset?.Invoke();
@@ -475,6 +480,7 @@ namespace MusicGame.MotionDemo.Notes
             for(int p=0;p<playerCount;p++) if(!mousePreview && inputs[p]?.IsConnected!=true) return false;
             return true;
         }
+        // AI辅助：协助排查重连后无法继续，分别检查通道恢复与玩家校准状态。
         private bool NeedsRecoveryCalibration()
         {
             for(int p=0;p<playerCount;p++) if(recoveryRequired[p]&&!recalibrated[p]) return true;
@@ -608,10 +614,9 @@ namespace MusicGame.MotionDemo.Notes
                 foreach(var entry in timelines[p].Entries)
                 {
                     var note=entry.Note;
-                    bool visible=now>=note.appearTime && now<=note.hitTime+chart.rules.WindowSeconds(note.kind)+chart.style.feedbackSeconds;
-                    if(entry.Grade!=NoteGrade.Pending) visible=now-entry.JudgedAt<=chart.style.feedbackSeconds;
-                    // Show just the first target as a static preview before a round.
-                    if(state==Session.Ready) visible=entry==timelines[p].Entries[0];
+                    bool visible=playbackStarted && (entry.Grade==NoteGrade.Pending
+                        ? now>=note.appearTime && now<=note.hitTime+chart.rules.WindowSeconds(note.kind)+chart.style.feedbackSeconds
+                        : now-entry.JudgedAt<=chart.style.feedbackSeconds);
                     if(!visible) {if(views[p].TryGetValue(note.id,out var hidden))hidden.gameObject.SetActive(false);continue;}
                     if(!views[p].TryGetValue(note.id,out var view)) {view=CreateGraphic(p,"Note "+note.id);views[p].Add(note.id,view);}
                     view.gameObject.SetActive(true);
@@ -811,6 +816,7 @@ namespace MusicGame.MotionDemo.Notes
             }
         }
 
+        // AI辅助：协助按小组选定的亮金、浅紫、绿色和红色区分四种命中结果。
         private static Color32 GradeColor(NoteGrade grade)
         {
             switch (grade)
@@ -852,6 +858,7 @@ namespace MusicGame.MotionDemo.Notes
         private string StateHint()
         {
             if(!string.IsNullOrEmpty(loadError)) return loadError;
+            // AI辅助：三首正式谱面已在JSON的title中去掉版本后缀，这里直接显示谱面曲名。
             if(state==Session.Ready) return chart.title+"  ·  "+(mousePreview?"鼠标测试：移动光标到目标圈，点击开始练习":"连接手机并校准后，点击开始练习");
             if(state==Session.Countdown) return "准备  "+Math.Max(1,Math.Ceiling(countdownEnd-Time.realtimeSinceStartupAsDouble));
             if(state==Session.Reconnecting)
@@ -873,6 +880,6 @@ namespace MusicGame.MotionDemo.Notes
         private static void Fill(Rect rect,Color color)
         {var old=GUI.color;GUI.color=color;GUI.DrawTexture(rect,Texture2D.whiteTexture);GUI.color=old;}
         private void OnDestroy()
-        {clock?.SetPaused(true);if(chineseFont)Destroy(chineseFont);if(latinFont)Destroy(latinFont);}
+        {clock?.SetPaused(true);if(chineseFont)Destroy(chineseFont);if(latinFont)Destroy(latinFont);if(pauseMenuFont)Destroy(pauseMenuFont);}
     }
 }

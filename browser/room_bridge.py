@@ -25,6 +25,7 @@ def pairing_origin(value):
     return 'https://' + parsed.netloc
 
 
+# AI辅助：协助把本机连接服务接入云端房间；实时动作继续通过局域网WebRTC传送。
 class RoomBridge:
     def __init__(self, base_url, local_port, local_token):
         self.base_url = pairing_origin(base_url)

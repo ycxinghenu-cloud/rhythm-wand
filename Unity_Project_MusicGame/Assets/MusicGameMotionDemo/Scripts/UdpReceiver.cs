@@ -110,6 +110,7 @@ namespace MusicGame.MotionDemo
                 CalibrationRequested?.Invoke(packet.playerId);
             }
             sample.LastSequence = packet.seq;
+            // AI辅助：队友按席位维护事件序号，只将当前校准下足够新鲜的首次按键放入判定队列。
             if(packet.eventId>sample.LastCastId) {
                 sample.LastCastId=packet.eventId;
                 long age=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()-packet.serverTimestamp;

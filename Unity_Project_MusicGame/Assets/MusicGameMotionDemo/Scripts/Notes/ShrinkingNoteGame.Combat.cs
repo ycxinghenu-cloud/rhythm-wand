@@ -12,7 +12,7 @@ namespace MusicGame.MotionDemo.Notes
         {
             var battle=PveBattleSession.Instance;
             visibleBolts.Clear();
-            if(player<playerCount && state!=Session.Ready && state!=Session.Finished && battle && battle.CombatVfx && !battle.Loading)
+            if(player<playerCount && playbackStarted && state!=Session.Finished && battle && battle.CombatVfx && !battle.Loading)
             {
                 var origin=battle.CombatVfx.BossAttackViewport("P"+(player+1));
                 foreach(var entry in timelines[player].Entries)

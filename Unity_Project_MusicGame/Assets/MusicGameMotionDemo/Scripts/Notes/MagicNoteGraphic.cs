@@ -8,6 +8,7 @@ namespace MusicGame.MotionDemo.Notes
     {
         private const int Sectors = 80;
         private static readonly Vector2[] Circle = MakeCircle();
+        // AI辅助：协助调整外圈起始距离，沿用歌曲进度控制合拢时刻。
         public static float ApproachRadius(float targetRadius, float scale, float progress) =>
             targetRadius * Mathf.Max(.05f, Mathf.LerpUnclamped(scale, 1, progress));
         public static float GraphicDiameter(float targetRadius, float scale) =>
@@ -113,6 +114,7 @@ namespace MusicGame.MotionDemo.Notes
         private static readonly Color Ink = new Color(.018f, .022f, .080f);
         private static readonly Color CastInk = new Color(.15f, .025f, .12f);
 
+        // AI辅助：协助根据实机截图调整按键圈的镂空图案与描边，使它在相同场景中区别于普通圈。
         private void DrawCastSeal(VertexHelper mesh, Color pink, float stroke, float pixel, float alpha)
         {
             float r = radius * .71f;

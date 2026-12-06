@@ -32,6 +32,7 @@ namespace MusicGame.MotionDemo
         public static readonly Vector2 Reach = new Vector2(.36f, .28f);
         public static bool Finite(Vector3 v) => float.IsFinite(v.x) && float.IsFinite(v.y) && float.IsFinite(v.z);
 
+        // AI辅助：队友以模型的中立锚点为起点，按锚点两侧各自剩余的视口范围映射校准偏移。
         public static Vector2 MapAroundAnchor(Vector2 normalizedOffset, Vector2 anchor)
         {
             return new Vector2(

@@ -111,6 +111,7 @@ namespace MusicGame.MotionDemo.Notes
         public static decimal BeamMultiplier(BurstDamageTier? tier) =>
             tier == BurstDamageTier.DarkPurple ? 2m : tier == BurstDamageTier.Magenta ? 1.5m :
             tier == BurstDamageTier.BrightYellow ? 1.25m : tier == BurstDamageTier.White ? 1m : 0m;
+        // AI辅助：在队友的计分逻辑上协助调整结算评级，按个人得分占该曲理论满分的比例分档。
         public static string RankFor(decimal score, decimal maximum)
         {
             if (maximum <= 0 || score < 0 || score > maximum) throw new ArgumentOutOfRangeException(nameof(score));

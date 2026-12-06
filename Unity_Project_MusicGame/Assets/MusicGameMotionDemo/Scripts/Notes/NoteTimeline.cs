@@ -185,6 +185,7 @@ namespace MusicGame.MotionDemo.Notes
             return Math.Max(note.appearTime, note.hitTime - lead);
         }
 
+        // AI辅助：协助处理按键圈重叠：在杖尖覆盖的有效音符中择取最接近拍点的一枚。
         private Entry PickCast(double songTime, Vector2 point, Vector2 size)
         {
             Entry best = null;
@@ -210,6 +211,7 @@ namespace MusicGame.MotionDemo.Notes
             entry.Result = new NoteJudgement(player, entry.Note, grade, at, error);
             results.Add(entry);
         }
+        // AI辅助：协助拆分提前和迟到的时间窗口；普通圈按首次入圈时刻、按键圈按点击时刻调用同一分级逻辑。
         private NoteGrade GradeAtOffset(double offset)
         {
             if (offset < 0)
@@ -225,6 +227,7 @@ namespace MusicGame.MotionDemo.Notes
             error <= perfect + TimeTolerance ? NoteGrade.Perfect : error <= great + TimeTolerance ? NoteGrade.Great : NoteGrade.Good;
 
         // Intersect the interval physically inside the fixed circle with the valid part of this frame.
+        // AI辅助：协助排查快速挥过时的漏判，用连续两帧间的轨迹求首次碰到目标圈的时刻。
         private static bool TryContact(NoteDefinition note, Vector2 from, Vector2 to, Vector2 size,
             double start, double end, double opensAt, double deadline, out double at, out float error)
         {

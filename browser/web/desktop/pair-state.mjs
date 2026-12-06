@@ -23,6 +23,7 @@ export function pairingNotice(info) {
 }
 
 // Only expose an image after the request for the currently selected seat has loaded.
+// AI辅助：配对页切换席位或入口失效后，丢弃旧二维码迟到的加载结果。
 export function qrDisplay(image, container = image) {
   let url = '';
   return function update(info, player) {

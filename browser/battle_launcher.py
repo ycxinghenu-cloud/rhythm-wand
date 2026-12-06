@@ -179,6 +179,7 @@ def register_battle_routes(app,local_only):
             if route:
                 reply['returnKey'] = route.key  # Only the initiating POST receives this key.
             return web.json_response(reply, headers={'Cache-Control':'no-store'})
+    # AI辅助：校验来源与实例标识，用锁处理重复退出；游戏进程结束后再通知本机中继停止。
     async def quit_game(request):
         nonlocal quit_accepted
         check(request)

@@ -12,6 +12,7 @@ from aiortc import rtcicetransport
 
 
 class LanIceConnection(ice.Connection):
+    # AI辅助：结合手机自开热点的失败日志协助调整候选地址处理，首个失败后给后续可用地址保留连接机会。
     def check_complete(self, pair):
         # aioice 0.10.2 can fail the entire checklist even while the answerer
         # is still accepting candidates. Keep the failed pair failed; a later
