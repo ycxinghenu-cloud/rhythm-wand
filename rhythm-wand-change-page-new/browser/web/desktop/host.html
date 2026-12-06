@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>律动魔杖 · Rhythm Wand</title>
+  <link rel="preload" as="image" href="/images/mode-buttons.png">
+  <link rel="preload" as="image" href="/images/mode-buttons-hover.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/menu.css">
+  <link rel="stylesheet" href="/arcane.css">
+  <link rel="stylesheet" href="/map.css">
+  <link rel="stylesheet" href="/results.css">
+</head>
+<body class="host-body">
+  <video class="host-video-background" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+    <source src="/rhythm-wand-ui-background.webm" type="video/webm">
+  </video>
+
+  <!-- 界面原型 · 主菜单 -->
+  <main class="menu-screen" id="menu" aria-label="律动魔杖主菜单">
+    <div class="menu-enchantment" aria-hidden="true">
+      <svg class="menu-sigil" viewBox="0 0 600 600" fill="none">
+        <circle cx="300" cy="300" r="277"/>
+        <circle cx="300" cy="300" r="264" stroke-dasharray="2 16"/>
+        <circle cx="300" cy="300" r="231"/>
+        <path d="M300 23 577 300 300 577 23 300Z M104 104H496V496H104Z"/>
+        <path d="M300 12V40 M588 300H560 M300 588V560 M12 300H40" class="sigil-points"/>
+      </svg>
+      <span class="magic-mote"></span><span class="magic-mote"></span><span class="magic-mote"></span>
+      <span class="magic-mote"></span><span class="magic-mote"></span><span class="magic-mote"></span>
+    </div>
+    <header class="brand-block">
+      <p class="brand-kicker">LET THE MAGIC FIND ITS RHYTHM</p>
+      <h1 class="game-title"><img class="game-logo" src="/pics/Logo.png" alt="律动魔杖 · Rhythm Wand" fetchpriority="high" width="2172" height="724"></h1>
+      <p class="game-sub">以旋律为咒，以魔杖为声</p>
+    </header>
+    <div class="menu-divider" aria-hidden="true"><span></span>✧<span></span></div>
+    <nav class="menu" aria-label="选择游戏模式">
+      <button class="menu-btn" data-action="solo" aria-label="单人模式，进入选曲"></button>
+      <button class="menu-btn" data-action="coop" aria-label="双人模式，进入选曲"></button>
+      <button class="menu-extra" id="history-open" aria-label="战绩查询">
+        <span class="menu-extra-heading" aria-hidden="true"><span>战绩查询</span><small>RECORDS</small></span>
+        <span class="menu-extra-link" aria-hidden="true">查看 ↗</span>
+      </button>
+      <button class="menu-extra" id="quit-game" aria-label="退出游戏">
+        <span class="menu-extra-heading" aria-hidden="true"><span id="quit-label">退出游戏</span><small id="quit-english">EXIT GAME</small></span>
+        <span class="menu-extra-link" id="quit-link" aria-hidden="true">退出 ↗</span>
+      </button>
+    </nav>
+    <p id="menu-status" class="room-status" role="status"></p>
+  </main>
+
+  <main class="library-screen arcane-screen" id="library" aria-labelledby="library-title" hidden>
+    <div class="arcane-aura" aria-hidden="true"><span class="magic-mote"></span><span class="magic-mote"></span><span class="magic-mote"></span><span class="magic-mote"></span></div>
+    <header class="library-header arcane-topbar">
+      <button id="library-back" class="library-back arcane-back">← <span>返回主菜单</span></button>
+      <img class="arcane-logo" src="/pics/Logo.png" alt="律动魔杖" width="2172" height="724">
+      <span class="library-count arcane-badge" id="library-count" aria-label="当前曲目序号"></span>
+    </header>
+    <div class="library-heading">
+      <p class="eyebrow">THE ENCHANTED COLLECTION</p>
+      <h1 id="library-title">曲库与谱面</h1>
+      <p id="library-mode">转动唱片，唤醒属于你的旋律</p>
+    </div>
+    <div class="menu-divider arcane-divider" aria-hidden="true"><span></span>✧<span></span></div>
+    <section class="record-carousel" aria-label="唱片选曲" aria-roledescription="轮播">
+      <div class="record-orbit" aria-hidden="true"></div>
+      <div class="record-seal" aria-hidden="true"><span>✦</span><span>✧</span></div>
+      <div class="record-deck" id="record-deck"></div>
+      <button class="record-arrow record-arrow-prev" id="song-prev" aria-label="上一首">❮</button>
+      <button class="record-arrow record-arrow-next" id="song-next" aria-label="下一首">❯</button>
+    </section>
+    <section class="song-details" aria-live="polite" aria-atomic="true">
+      <p class="song-kicker">ORIGINAL SOUNDTRACK <span>·</span> <span id="song-number"></span></p>
+      <h2 id="song-title"></h2>
+      <p class="song-subtitle" id="song-subtitle"></p>
+    </section>
+    <div class="preview-player">
+      <button class="audio-toggle" id="preview-toggle" aria-label="暂停试听">Ⅱ</button>
+      <span id="song-elapsed">0:00</span>
+      <progress id="song-progress" max="1" value="0" aria-label="歌曲播放进度"></progress>
+      <span id="song-duration">--:--</span>
+    </div>
+    <p class="preview-status" id="preview-status" role="status">正在准备试听…</p>
+    <footer class="library-footer">
+      <div class="song-dots" id="song-dots" aria-label="曲目快捷选择"></div>
+      <button class="select-song arcane-action" id="select-song">选择此曲 <span aria-hidden="true">↗</span></button>
+    </footer>
+  </main>
+  <audio id="song-audio" preload="metadata" loop></audio>
+
+  <main class="library-screen arcane-screen map-screen" id="map" aria-labelledby="map-title" hidden>
+    <div class="arcane-aura" aria-hidden="true"><span class="magic-mote"></span><span class="magic-mote"></span><span class="magic-mote"></span><span class="magic-mote"></span></div>
+    <header class="library-header arcane-topbar">
+      <button id="map-back" class="library-back arcane-back">← <span>返回选曲</span></button>
+      <img class="arcane-logo" src="/pics/Logo.png" alt="律动魔杖" width="2172" height="724">
+      <span class="library-count arcane-badge" id="map-count" aria-label="当前场景序号"></span>
+    </header>
+    <div class="library-heading">
+      <p class="eyebrow">CHOOSE YOUR BATTLEGROUND</p>
+      <h1 id="map-title">选择战场</h1>
+      <p id="map-mode">转动场景，选定你的施法之地</p>
+    </div>
+    <div class="menu-divider arcane-divider" aria-hidden="true"><span></span>✧<span></span></div>
+    <section class="record-carousel map-carousel" aria-label="场景选择" aria-roledescription="轮播">
+      <div class="record-orbit" aria-hidden="true"></div>
+      <div class="map-seal" aria-hidden="true"><span>✦</span><span>✧</span></div>
+      <div class="record-deck" id="map-deck"></div>
+      <button class="record-arrow record-arrow-prev" id="map-prev" aria-label="上一个场景">❮</button>
+      <button class="record-arrow record-arrow-next" id="map-next" aria-label="下一个场景">❯</button>
+    </section>
+    <section class="song-details" aria-live="polite" aria-atomic="true">
+      <p class="song-kicker">BATTLEGROUND <span>·</span> <span id="map-number"></span></p>
+      <h2 id="map-name"></h2>
+      <p class="song-subtitle" id="map-subtitle"></p>
+    </section>
+    <footer class="library-footer">
+      <div class="song-dots" id="map-dots" aria-label="场景快捷选择"></div>
+      <button class="select-song arcane-action" id="select-map">进入此场景 <span aria-hidden="true">↗</span></button>
+    </footer>
+  </main>
+
+  <!-- 选曲确认后 · 手机连接与战斗窗口 -->
+  <main class="room-screen arcane-screen" id="room" aria-labelledby="room-title" hidden>
+    <div class="arcane-aura" aria-hidden="true"><span class="magic-mote"></span><span class="magic-mote"></span><span class="magic-mote"></span><span class="magic-mote"></span></div>
+    <header class="arcane-topbar">
+      <button id="back" class="arcane-back">← <span>返回主菜单</span></button>
+      <img class="arcane-logo" src="/pics/Logo.png" alt="律动魔杖" width="2172" height="724">
+    </header>
+    <div class="room-heading">
+      <p class="eyebrow">THE WIZARDS' ASSEMBLY</p>
+      <h1 id="room-title">双人模式</h1>
+    </div>
+    <div class="menu-divider arcane-divider" aria-hidden="true"><span></span>✧<span></span></div>
+    <p id="status" class="room-status" role="status">正在创建房间…</p>
+    <button id="launch-battle" class="arcane-action" style="display:block;margin:0 auto 24px" disabled>打开战斗窗口</button>
+    <section id="room-panel" class="room-layout" aria-label="房间连接准备" hidden>
+      <div class="summoning-panel">
+        <p class="label">玩家通道 <span>· PLAYER</span></p>
+        <strong id="room-code" class="room-code"></strong>
+        <div class="player-qr-tabs">
+          <button id="qr-P1" class="arcane-action" aria-pressed="true">P1 二维码</button>
+          <button id="qr-P2" class="arcane-action" aria-pressed="false">P2 二维码</button>
+        </div>
+        <div class="qr-frame" id="qr-frame" hidden><img id="qr" alt="手机手柄二维码"></div>
+        <p class="scan-caption" id="qr-caption">正在获取扫码入口…</p>
+        <p class="url" id="controller-url" hidden></p>
+      </div>
+      <div class="assembly-panel">
+        <p class="eyebrow">YOUR FELLOWSHIP</p>
+        <h2 id="assembly-title">结伴施法</h2>
+        <p class="assembly-intro" id="assembly-intro">连接手机，或先预览战斗场景</p>
+        <div class="players" aria-live="polite" aria-atomic="true">
+          <div id="P1" class="player" data-rune="Ⅰ">P1：等待连接</div>
+          <div id="P2" class="player" data-rune="Ⅱ">P2：等待连接</div>
+        </div>
+        <ol class="connection-steps">
+          <li><span>01</span><div><strong>进入同一网络</strong><p>电脑与手机连接同一 Wi-Fi。</p></div></li>
+          <li><span>02</span><div><strong>唤醒你的魔杖</strong><p id="controller-instructions">使用两台手机浏览器分别扫描二维码，依次加入 P1、P2。</p></div></li>
+          <li><span>03</span><div><strong>校准后开始</strong><p>舒适握住手机，点击「校准」。在游戏窗口开始；粉色 CAST 圈需要点手机「释放」。</p></div></li>
+        </ol>
+      </div>
+    </section>
+    <footer class="room-footer" id="room-footer">双人合作 · 以旋律为咒，以魔杖为声</footer>
+  </main>
+
+  <main class="results-screen history-screen" id="history" aria-labelledby="history-title" hidden>
+    <div class="history-paper">
+      <h1 id="history-title">战绩查询</h1>
+      <p class="history-song-title" id="history-song-title"></p>
+      <p id="history-message" role="status"></p>
+      <div class="history-table-wrap" id="history-table-wrap">
+        <table class="history-table">
+          <thead id="history-head"></thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <footer class="results-footer">
+      <button class="arcane-action results-action" id="history-back">返回选曲</button>
+    </footer>
+  </main>
+
+  <main class="results-screen arcane-screen" id="results" aria-labelledby="results-song" hidden>
+    <div class="results-layout">
+      <aside class="results-song-panel" aria-label="本局曲目">
+        <div class="results-cover-frame">
+          <img id="results-cover" class="results-cover" alt="本局曲目封面">
+        </div>
+      </aside>
+      <div class="results-parchment">
+        <header class="results-header">
+          <h1 class="results-song" id="results-song"></h1>
+        </header>
+        <section class="results-players" id="results-players" aria-live="polite" aria-atomic="true"></section>
+        <p class="results-note" id="results-note" hidden></p>
+        <button class="arcane-action" id="results-retry-save" hidden>重试保存战绩</button>
+      </div>
+    </div>
+    <footer class="results-footer">
+      <button class="arcane-action results-action" id="results-select">返回选曲 <span aria-hidden="true">↗</span></button>
+      <button class="arcane-action results-action results-action-secondary" id="results-menu">返回主菜单</button>
+    </footer>
+  </main>
+
+  <script type="module" src="/host.js"></script>
+</body>
+</html>

@@ -1,0 +1,5519 @@
+{
+  "song": "hedwig",
+  "audioSha256": "1979c081bab739c72fc7ca4e536825744d40aac5dcc8c76703812356b9b69d14",
+  "duration": 309.15,
+  "sections": [
+    {
+      "title": "主题启咒",
+      "start": 1.78,
+      "end": 35.8,
+      "phase": "calm",
+      "count": 50
+    },
+    {
+      "title": "飞行练习",
+      "start": 36.85,
+      "end": 79.1,
+      "phase": "calm",
+      "count": 89
+    },
+    {
+      "title": "第一高潮",
+      "start": 79.1,
+      "end": 95.97,
+      "phase": "climax",
+      "count": 32
+    },
+    {
+      "title": "主题回应",
+      "start": 96.17,
+      "end": 118.9,
+      "phase": "calm",
+      "count": 46
+    },
+    {
+      "title": "低回蓄势",
+      "start": 121.27,
+      "end": 149.56,
+      "phase": "calm",
+      "count": 49
+    },
+    {
+      "title": "管弦齐奏",
+      "start": 150.31,
+      "end": 192.5,
+      "phase": "climax",
+      "count": 81
+    },
+    {
+      "title": "旋律交锋",
+      "start": 192.5,
+      "end": 217.5,
+      "phase": "climax",
+      "count": 46
+    },
+    {
+      "title": "环向连击",
+      "start": 217.5,
+      "end": 242.83,
+      "phase": "climax",
+      "count": 42
+    },
+    {
+      "title": "加速交锋",
+      "start": 243.24,
+      "end": 264.0,
+      "phase": "climax",
+      "count": 38
+    },
+    {
+      "title": "最终齐奏",
+      "start": 264.0,
+      "end": 287.08,
+      "phase": "climax",
+      "count": 40
+    },
+    {
+      "title": "终章封印",
+      "start": 288.1,
+      "end": 298.6,
+      "phase": "calm",
+      "count": 21
+    }
+  ],
+  "phrases": [
+    {
+      "id": "hedwig-p01",
+      "section": "主题启咒",
+      "phase": "calm",
+      "gesture": "hw-calm-01",
+      "start": 1.7812,
+      "end": 9.4338,
+      "noteIds": [
+        "he-0001",
+        "he-0002",
+        "he-0003",
+        "he-0004",
+        "he-0005",
+        "he-0006",
+        "he-0007",
+        "he-0008",
+        "he-0009",
+        "he-0010",
+        "he-0011",
+        "he-0012"
+      ],
+      "coverage": {
+        "width": 0.6532,
+        "height": 0.4716
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0001",
+          "toNoteId": "he-0002",
+          "mode": "key-poses",
+          "distance": 0.29487,
+          "seconds": 0.7084,
+          "speed": 0.41625
+        },
+        {
+          "fromNoteId": "he-0002",
+          "toNoteId": "he-0003",
+          "mode": "key-poses",
+          "distance": 0.20676,
+          "seconds": 0.3891,
+          "speed": 0.53139
+        },
+        {
+          "fromNoteId": "he-0003",
+          "toNoteId": "he-0004",
+          "mode": "key-poses",
+          "distance": 0.27325,
+          "seconds": 0.7084,
+          "speed": 0.38573
+        },
+        {
+          "fromNoteId": "he-0004",
+          "toNoteId": "he-0005",
+          "mode": "key-poses",
+          "distance": 0.21016,
+          "seconds": 0.3592,
+          "speed": 0.58508
+        },
+        {
+          "fromNoteId": "he-0005",
+          "toNoteId": "he-0006",
+          "mode": "key-poses",
+          "distance": 0.37703,
+          "seconds": 1.1274,
+          "speed": 0.33443
+        },
+        {
+          "fromNoteId": "he-0006",
+          "toNoteId": "he-0007",
+          "mode": "key-poses",
+          "distance": 0.28665,
+          "seconds": 0.6884,
+          "speed": 0.4164
+        },
+        {
+          "fromNoteId": "he-0007",
+          "toNoteId": "he-0008",
+          "mode": "key-poses",
+          "distance": 0.2088,
+          "seconds": 0.4091,
+          "speed": 0.51039
+        },
+        {
+          "fromNoteId": "he-0008",
+          "toNoteId": "he-0009",
+          "mode": "key-poses",
+          "distance": 0.26655,
+          "seconds": 0.6685,
+          "speed": 0.39873
+        },
+        {
+          "fromNoteId": "he-0009",
+          "toNoteId": "he-0010",
+          "mode": "key-poses",
+          "distance": 0.21589,
+          "seconds": 0.4091,
+          "speed": 0.52771
+        },
+        {
+          "fromNoteId": "he-0010",
+          "toNoteId": "he-0011",
+          "mode": "key-poses",
+          "distance": 0.5579,
+          "seconds": 1.746,
+          "speed": 0.31953
+        },
+        {
+          "fromNoteId": "he-0011",
+          "toNoteId": "he-0012",
+          "mode": "key-poses",
+          "distance": 0.51679,
+          "seconds": 0.439,
+          "speed": 1.1772
+        }
+      ],
+      "gestureLabel": "横扫接斜挑",
+      "distribution": "key-poses",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0012",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hedwig-p02",
+      "section": "主题启咒",
+      "phase": "calm",
+      "gesture": "hw-calm-02",
+      "start": 10.5413,
+      "end": 18.154,
+      "noteIds": [
+        "he-0013",
+        "he-0014",
+        "he-0015",
+        "he-0016",
+        "he-0017",
+        "he-0018",
+        "he-0019",
+        "he-0020",
+        "he-0021",
+        "he-0022",
+        "he-0023",
+        "he-0024",
+        "he-0025"
+      ],
+      "coverage": {
+        "width": 0.6064,
+        "height": 0.4967
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0013",
+          "toNoteId": "he-0014",
+          "mode": "key-poses",
+          "distance": 0.37625,
+          "seconds": 0.7084,
+          "speed": 0.53112
+        },
+        {
+          "fromNoteId": "he-0014",
+          "toNoteId": "he-0015",
+          "mode": "key-poses",
+          "distance": 0.23961,
+          "seconds": 0.3791,
+          "speed": 0.63205
+        },
+        {
+          "fromNoteId": "he-0015",
+          "toNoteId": "he-0016",
+          "mode": "key-poses",
+          "distance": 0.34069,
+          "seconds": 0.7084,
+          "speed": 0.48092
+        },
+        {
+          "fromNoteId": "he-0016",
+          "toNoteId": "he-0017",
+          "mode": "key-poses",
+          "distance": 0.21716,
+          "seconds": 0.3991,
+          "speed": 0.54413
+        },
+        {
+          "fromNoteId": "he-0017",
+          "toNoteId": "he-0018",
+          "mode": "key-poses",
+          "distance": 0.36726,
+          "seconds": 0.6685,
+          "speed": 0.54938
+        },
+        {
+          "fromNoteId": "he-0018",
+          "toNoteId": "he-0019",
+          "mode": "key-poses",
+          "distance": 0.24151,
+          "seconds": 0.3492,
+          "speed": 0.6916
+        },
+        {
+          "fromNoteId": "he-0019",
+          "toNoteId": "he-0020",
+          "mode": "key-poses",
+          "distance": 0.26027,
+          "seconds": 0.5787,
+          "speed": 0.44975
+        },
+        {
+          "fromNoteId": "he-0020",
+          "toNoteId": "he-0021",
+          "mode": "key-poses",
+          "distance": 0.18749,
+          "seconds": 0.5188,
+          "speed": 0.36139
+        },
+        {
+          "fromNoteId": "he-0021",
+          "toNoteId": "he-0022",
+          "mode": "key-poses",
+          "distance": 0.2846,
+          "seconds": 0.7084,
+          "speed": 0.40175
+        },
+        {
+          "fromNoteId": "he-0022",
+          "toNoteId": "he-0023",
+          "mode": "key-poses",
+          "distance": 0.20823,
+          "seconds": 0.409,
+          "speed": 0.50913
+        },
+        {
+          "fromNoteId": "he-0023",
+          "toNoteId": "he-0024",
+          "mode": "key-poses",
+          "distance": 0.57136,
+          "seconds": 1.786,
+          "speed": 0.31991
+        },
+        {
+          "fromNoteId": "he-0024",
+          "toNoteId": "he-0025",
+          "mode": "key-poses",
+          "distance": 0.38142,
+          "seconds": 0.3991,
+          "speed": 0.9557
+        }
+      ],
+      "gestureLabel": "右下起势、左上掠挥",
+      "distribution": "key-poses",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0025",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hedwig-p03",
+      "section": "主题启咒",
+      "phase": "calm",
+      "gesture": "hw-high-01",
+      "start": 18.8923,
+      "end": 26.7345,
+      "noteIds": [
+        "he-0026",
+        "he-0027",
+        "he-0028",
+        "he-0029",
+        "he-0030",
+        "he-0031",
+        "he-0032",
+        "he-0033",
+        "he-0034",
+        "he-0035",
+        "he-0036",
+        "he-0037",
+        "he-0038",
+        "he-0039"
+      ],
+      "coverage": {
+        "width": 0.6951,
+        "height": 0.4889
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0026",
+          "toNoteId": "he-0027",
+          "mode": "key-poses",
+          "distance": 0.18484,
+          "seconds": 0.419,
+          "speed": 0.44115
+        },
+        {
+          "fromNoteId": "he-0027",
+          "toNoteId": "he-0028",
+          "mode": "key-poses",
+          "distance": 0.29615,
+          "seconds": 0.7384,
+          "speed": 0.40107
+        },
+        {
+          "fromNoteId": "he-0028",
+          "toNoteId": "he-0029",
+          "mode": "key-poses",
+          "distance": 0.2002,
+          "seconds": 0.409,
+          "speed": 0.48948
+        },
+        {
+          "fromNoteId": "he-0029",
+          "toNoteId": "he-0030",
+          "mode": "key-poses",
+          "distance": 0.2692,
+          "seconds": 0.7084,
+          "speed": 0.38001
+        },
+        {
+          "fromNoteId": "he-0030",
+          "toNoteId": "he-0031",
+          "mode": "key-poses",
+          "distance": 0.21998,
+          "seconds": 0.449,
+          "speed": 0.48993
+        },
+        {
+          "fromNoteId": "he-0031",
+          "toNoteId": "he-0032",
+          "mode": "key-poses",
+          "distance": 0.25427,
+          "seconds": 0.7084,
+          "speed": 0.35893
+        },
+        {
+          "fromNoteId": "he-0032",
+          "toNoteId": "he-0033",
+          "mode": "key-poses",
+          "distance": 0.24046,
+          "seconds": 0.419,
+          "speed": 0.5739
+        },
+        {
+          "fromNoteId": "he-0033",
+          "toNoteId": "he-0034",
+          "mode": "key-poses",
+          "distance": 0.24231,
+          "seconds": 0.6985,
+          "speed": 0.34691
+        },
+        {
+          "fromNoteId": "he-0034",
+          "toNoteId": "he-0035",
+          "mode": "key-poses",
+          "distance": 0.20636,
+          "seconds": 0.439,
+          "speed": 0.47008
+        },
+        {
+          "fromNoteId": "he-0035",
+          "toNoteId": "he-0036",
+          "mode": "key-poses",
+          "distance": 0.30423,
+          "seconds": 0.6385,
+          "speed": 0.47647
+        },
+        {
+          "fromNoteId": "he-0036",
+          "toNoteId": "he-0037",
+          "mode": "key-poses",
+          "distance": 0.25139,
+          "seconds": 0.429,
+          "speed": 0.58599
+        },
+        {
+          "fromNoteId": "he-0037",
+          "toNoteId": "he-0038",
+          "mode": "key-poses",
+          "distance": 0.3301,
+          "seconds": 0.6885,
+          "speed": 0.47944
+        },
+        {
+          "fromNoteId": "he-0038",
+          "toNoteId": "he-0039",
+          "mode": "key-poses",
+          "distance": 0.62043,
+          "seconds": 1.0975,
+          "speed": 0.56531
+        }
+      ],
+      "gestureLabel": "跨屏斜挑、长扫",
+      "distribution": "key-poses",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0039",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hedwig-p04",
+      "section": "主题启咒",
+      "phase": "calm",
+      "gesture": "hw-high-02",
+      "start": 27.8619,
+      "end": 33.5989,
+      "noteIds": [
+        "he-0040",
+        "he-0041",
+        "he-0042",
+        "he-0043",
+        "he-0044",
+        "he-0045",
+        "he-0046",
+        "he-0048",
+        "he-0049",
+        "he-0050",
+        "he-0051"
+      ],
+      "coverage": {
+        "width": 0.5705,
+        "height": 0.4518
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0040",
+          "toNoteId": "he-0041",
+          "mode": "key-poses",
+          "distance": 0.30045,
+          "seconds": 0.3791,
+          "speed": 0.79253
+        },
+        {
+          "fromNoteId": "he-0041",
+          "toNoteId": "he-0042",
+          "mode": "key-poses",
+          "distance": 0.57519,
+          "seconds": 0.6785,
+          "speed": 0.84774
+        },
+        {
+          "fromNoteId": "he-0042",
+          "toNoteId": "he-0043",
+          "mode": "key-poses",
+          "distance": 0.26932,
+          "seconds": 0.3991,
+          "speed": 0.67483
+        },
+        {
+          "fromNoteId": "he-0043",
+          "toNoteId": "he-0044",
+          "mode": "key-poses",
+          "distance": 0.82105,
+          "seconds": 0.6785,
+          "speed": 1.21009
+        },
+        {
+          "fromNoteId": "he-0044",
+          "toNoteId": "he-0045",
+          "mode": "key-poses",
+          "distance": 0.26482,
+          "seconds": 0.3791,
+          "speed": 0.69856
+        },
+        {
+          "fromNoteId": "he-0045",
+          "toNoteId": "he-0046",
+          "mode": "key-poses",
+          "distance": 0.83255,
+          "seconds": 0.7084,
+          "speed": 1.17525
+        },
+        {
+          "fromNoteId": "he-0046",
+          "toNoteId": "he-0048",
+          "mode": "key-poses",
+          "distance": 0.37488,
+          "seconds": 0.9079,
+          "speed": 0.41291
+        },
+        {
+          "fromNoteId": "he-0048",
+          "toNoteId": "he-0049",
+          "mode": "key-poses",
+          "distance": 0.35371,
+          "seconds": 0.5188,
+          "speed": 0.68179
+        },
+        {
+          "fromNoteId": "he-0049",
+          "toNoteId": "he-0050",
+          "mode": "key-poses",
+          "distance": 0.35247,
+          "seconds": 0.6785,
+          "speed": 0.51949
+        },
+        {
+          "fromNoteId": "he-0050",
+          "toNoteId": "he-0051",
+          "mode": "key-poses",
+          "distance": 0.48619,
+          "seconds": 0.4091,
+          "speed": 1.18844
+        }
+      ],
+      "gestureLabel": "长扫转快速横斩",
+      "distribution": "key-poses",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0051",
+      "spell": "FireZone"
+    },
+    {
+      "id": "hedwig-p05",
+      "section": "飞行练习",
+      "phase": "calm",
+      "gesture": "zigzag",
+      "start": 36.8515,
+      "end": 43.4664,
+      "noteIds": [
+        "he-0052",
+        "he-0053",
+        "he-0054",
+        "he-0055",
+        "he-0056",
+        "he-0057",
+        "he-0058",
+        "he-0059",
+        "he-0060",
+        "he-0061",
+        "he-0062",
+        "he-0063",
+        "he-0064",
+        "he-0065",
+        "he-0066",
+        "he-0067",
+        "he-0068",
+        "he-0069",
+        "he-0070"
+      ],
+      "coverage": {
+        "width": 0.2747,
+        "height": 0.4256
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0052",
+          "toNoteId": "he-0053",
+          "mode": "trace",
+          "distance": 0.11696,
+          "seconds": 0.6685,
+          "speed": 0.17497
+        },
+        {
+          "fromNoteId": "he-0053",
+          "toNoteId": "he-0054",
+          "mode": "trace",
+          "distance": 0.0996,
+          "seconds": 0.3891,
+          "speed": 0.25597
+        },
+        {
+          "fromNoteId": "he-0054",
+          "toNoteId": "he-0055",
+          "mode": "trace",
+          "distance": 0.08959,
+          "seconds": 0.2793,
+          "speed": 0.32076
+        },
+        {
+          "fromNoteId": "he-0055",
+          "toNoteId": "he-0056",
+          "mode": "trace",
+          "distance": 0.0853,
+          "seconds": 0.2395,
+          "speed": 0.35616
+        },
+        {
+          "fromNoteId": "he-0056",
+          "toNoteId": "he-0057",
+          "mode": "trace",
+          "distance": 0.10197,
+          "seconds": 0.419,
+          "speed": 0.24336
+        },
+        {
+          "fromNoteId": "he-0057",
+          "toNoteId": "he-0058",
+          "mode": "trace",
+          "distance": 0.04609,
+          "seconds": 0.3193,
+          "speed": 0.14434
+        },
+        {
+          "fromNoteId": "he-0058",
+          "toNoteId": "he-0059",
+          "mode": "trace",
+          "distance": 0.08409,
+          "seconds": 0.2295,
+          "speed": 0.36642
+        },
+        {
+          "fromNoteId": "he-0059",
+          "toNoteId": "he-0060",
+          "mode": "trace",
+          "distance": 0.10353,
+          "seconds": 0.439,
+          "speed": 0.23584
+        },
+        {
+          "fromNoteId": "he-0060",
+          "toNoteId": "he-0061",
+          "mode": "trace",
+          "distance": 0.25339,
+          "seconds": 0.4989,
+          "speed": 0.50791
+        },
+        {
+          "fromNoteId": "he-0061",
+          "toNoteId": "he-0062",
+          "mode": "trace",
+          "distance": 0.10917,
+          "seconds": 0.5188,
+          "speed": 0.21042
+        },
+        {
+          "fromNoteId": "he-0062",
+          "toNoteId": "he-0063",
+          "mode": "trace",
+          "distance": 0.0864,
+          "seconds": 0.2494,
+          "speed": 0.34642
+        },
+        {
+          "fromNoteId": "he-0063",
+          "toNoteId": "he-0064",
+          "mode": "trace",
+          "distance": 0.08046,
+          "seconds": 0.1996,
+          "speed": 0.4031
+        },
+        {
+          "fromNoteId": "he-0064",
+          "toNoteId": "he-0065",
+          "mode": "trace",
+          "distance": 0.08293,
+          "seconds": 0.2195,
+          "speed": 0.37781
+        },
+        {
+          "fromNoteId": "he-0065",
+          "toNoteId": "he-0066",
+          "mode": "trace",
+          "distance": 0.09159,
+          "seconds": 0.2993,
+          "speed": 0.30602
+        },
+        {
+          "fromNoteId": "he-0066",
+          "toNoteId": "he-0067",
+          "mode": "trace",
+          "distance": 0.04114,
+          "seconds": 0.3891,
+          "speed": 0.10574
+        },
+        {
+          "fromNoteId": "he-0067",
+          "toNoteId": "he-0068",
+          "mode": "trace",
+          "distance": 0.1143,
+          "seconds": 0.5986,
+          "speed": 0.19094
+        },
+        {
+          "fromNoteId": "he-0068",
+          "toNoteId": "he-0069",
+          "mode": "trace",
+          "distance": 0.08642,
+          "seconds": 0.2495,
+          "speed": 0.34639
+        },
+        {
+          "fromNoteId": "he-0069",
+          "toNoteId": "he-0070",
+          "mode": "trace",
+          "distance": 0.1012,
+          "seconds": 0.409,
+          "speed": 0.24744
+        }
+      ],
+      "distribution": "continuous",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0070",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hedwig-p06",
+      "section": "飞行练习",
+      "phase": "calm",
+      "gesture": "hw-high-04",
+      "start": 43.9753,
+      "end": 50.261,
+      "noteIds": [
+        "he-0071",
+        "he-0072",
+        "he-0073",
+        "he-0074",
+        "he-0076",
+        "he-0077",
+        "he-0079",
+        "he-0081",
+        "he-0083",
+        "he-0084",
+        "he-0086",
+        "he-0087",
+        "he-0089"
+      ],
+      "coverage": {
+        "width": 0.6593,
+        "height": 0.442
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0071",
+          "toNoteId": "he-0072",
+          "mode": "key-poses",
+          "distance": 0.21649,
+          "seconds": 0.3392,
+          "speed": 0.63824
+        },
+        {
+          "fromNoteId": "he-0072",
+          "toNoteId": "he-0073",
+          "mode": "key-poses",
+          "distance": 0.31506,
+          "seconds": 0.4789,
+          "speed": 0.65788
+        },
+        {
+          "fromNoteId": "he-0073",
+          "toNoteId": "he-0074",
+          "mode": "key-poses",
+          "distance": 0.30924,
+          "seconds": 0.4291,
+          "speed": 0.72067
+        },
+        {
+          "fromNoteId": "he-0074",
+          "toNoteId": "he-0076",
+          "mode": "key-poses",
+          "distance": 0.39259,
+          "seconds": 0.6086,
+          "speed": 0.64508
+        },
+        {
+          "fromNoteId": "he-0076",
+          "toNoteId": "he-0077",
+          "mode": "key-poses",
+          "distance": 0.32359,
+          "seconds": 0.3791,
+          "speed": 0.85358
+        },
+        {
+          "fromNoteId": "he-0077",
+          "toNoteId": "he-0079",
+          "mode": "key-poses",
+          "distance": 0.22301,
+          "seconds": 0.5188,
+          "speed": 0.42985
+        },
+        {
+          "fromNoteId": "he-0079",
+          "toNoteId": "he-0081",
+          "mode": "key-poses",
+          "distance": 0.48941,
+          "seconds": 0.5388,
+          "speed": 0.90834
+        },
+        {
+          "fromNoteId": "he-0081",
+          "toNoteId": "he-0083",
+          "mode": "key-poses",
+          "distance": 0.33768,
+          "seconds": 0.6585,
+          "speed": 0.5128
+        },
+        {
+          "fromNoteId": "he-0083",
+          "toNoteId": "he-0084",
+          "mode": "key-poses",
+          "distance": 0.31151,
+          "seconds": 0.439,
+          "speed": 0.70958
+        },
+        {
+          "fromNoteId": "he-0084",
+          "toNoteId": "he-0086",
+          "mode": "key-poses",
+          "distance": 0.39999,
+          "seconds": 0.6086,
+          "speed": 0.65723
+        },
+        {
+          "fromNoteId": "he-0086",
+          "toNoteId": "he-0087",
+          "mode": "key-poses",
+          "distance": 0.22695,
+          "seconds": 0.3492,
+          "speed": 0.64991
+        },
+        {
+          "fromNoteId": "he-0087",
+          "toNoteId": "he-0089",
+          "mode": "key-poses",
+          "distance": 0.57769,
+          "seconds": 0.9379,
+          "speed": 0.61594
+        }
+      ],
+      "gestureLabel": "低位横扫、向上折返",
+      "distribution": "key-poses",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0089",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hedwig-p07",
+      "section": "飞行练习",
+      "phase": "calm",
+      "gesture": "hw-high-05",
+      "start": 51.0392,
+      "end": 57.4547,
+      "noteIds": [
+        "he-0090",
+        "he-0091",
+        "he-0092",
+        "he-0093",
+        "he-0095",
+        "he-0097",
+        "he-0098",
+        "he-0099",
+        "he-0101",
+        "he-0103",
+        "he-0104",
+        "he-0105",
+        "he-0107"
+      ],
+      "coverage": {
+        "width": 0.6557,
+        "height": 0.5044
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0090",
+          "toNoteId": "he-0091",
+          "mode": "key-poses",
+          "distance": 0.37897,
+          "seconds": 0.6585,
+          "speed": 0.57551
+        },
+        {
+          "fromNoteId": "he-0091",
+          "toNoteId": "he-0092",
+          "mode": "key-poses",
+          "distance": 0.24588,
+          "seconds": 0.3592,
+          "speed": 0.68451
+        },
+        {
+          "fromNoteId": "he-0092",
+          "toNoteId": "he-0093",
+          "mode": "key-poses",
+          "distance": 0.22544,
+          "seconds": 0.3293,
+          "speed": 0.68461
+        },
+        {
+          "fromNoteId": "he-0093",
+          "toNoteId": "he-0095",
+          "mode": "key-poses",
+          "distance": 0.42459,
+          "seconds": 0.7383,
+          "speed": 0.5751
+        },
+        {
+          "fromNoteId": "he-0095",
+          "toNoteId": "he-0097",
+          "mode": "key-poses",
+          "distance": 0.33498,
+          "seconds": 0.5088,
+          "speed": 0.65838
+        },
+        {
+          "fromNoteId": "he-0097",
+          "toNoteId": "he-0098",
+          "mode": "key-poses",
+          "distance": 0.48586,
+          "seconds": 0.6585,
+          "speed": 0.73782
+        },
+        {
+          "fromNoteId": "he-0098",
+          "toNoteId": "he-0099",
+          "mode": "key-poses",
+          "distance": 0.23588,
+          "seconds": 0.3592,
+          "speed": 0.65669
+        },
+        {
+          "fromNoteId": "he-0099",
+          "toNoteId": "he-0101",
+          "mode": "key-poses",
+          "distance": 0.29112,
+          "seconds": 0.5288,
+          "speed": 0.55054
+        },
+        {
+          "fromNoteId": "he-0101",
+          "toNoteId": "he-0103",
+          "mode": "key-poses",
+          "distance": 0.46259,
+          "seconds": 0.6585,
+          "speed": 0.70249
+        },
+        {
+          "fromNoteId": "he-0103",
+          "toNoteId": "he-0104",
+          "mode": "key-poses",
+          "distance": 0.26088,
+          "seconds": 0.3692,
+          "speed": 0.70661
+        },
+        {
+          "fromNoteId": "he-0104",
+          "toNoteId": "he-0105",
+          "mode": "key-poses",
+          "distance": 0.23254,
+          "seconds": 0.3991,
+          "speed": 0.58266
+        },
+        {
+          "fromNoteId": "he-0105",
+          "toNoteId": "he-0107",
+          "mode": "key-poses",
+          "distance": 0.6763,
+          "seconds": 0.8481,
+          "speed": 0.79743
+        }
+      ],
+      "gestureLabel": "斜挑收势",
+      "distribution": "key-poses",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0107",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hedwig-p08",
+      "section": "飞行练习",
+      "phase": "calm",
+      "gesture": "hw-calm-01",
+      "start": 58.0433,
+      "end": 64.3889,
+      "noteIds": [
+        "he-0108",
+        "he-0110",
+        "he-0112",
+        "he-0114",
+        "he-0115",
+        "he-0117",
+        "he-0118",
+        "he-0119",
+        "he-0120",
+        "he-0121",
+        "he-0123"
+      ],
+      "coverage": {
+        "width": 0.659,
+        "height": 0.3736
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0108",
+          "toNoteId": "he-0110",
+          "mode": "key-poses",
+          "distance": 0.49738,
+          "seconds": 1.0975,
+          "speed": 0.4532
+        },
+        {
+          "fromNoteId": "he-0110",
+          "toNoteId": "he-0112",
+          "mode": "key-poses",
+          "distance": 0.31508,
+          "seconds": 0.6286,
+          "speed": 0.50124
+        },
+        {
+          "fromNoteId": "he-0112",
+          "toNoteId": "he-0114",
+          "mode": "key-poses",
+          "distance": 0.33296,
+          "seconds": 0.6286,
+          "speed": 0.52968
+        },
+        {
+          "fromNoteId": "he-0114",
+          "toNoteId": "he-0115",
+          "mode": "key-poses",
+          "distance": 0.18781,
+          "seconds": 0.3392,
+          "speed": 0.55369
+        },
+        {
+          "fromNoteId": "he-0115",
+          "toNoteId": "he-0117",
+          "mode": "key-poses",
+          "distance": 0.28882,
+          "seconds": 0.6984,
+          "speed": 0.41354
+        },
+        {
+          "fromNoteId": "he-0117",
+          "toNoteId": "he-0118",
+          "mode": "key-poses",
+          "distance": 0.23784,
+          "seconds": 0.5088,
+          "speed": 0.46745
+        },
+        {
+          "fromNoteId": "he-0118",
+          "toNoteId": "he-0119",
+          "mode": "key-poses",
+          "distance": 0.24065,
+          "seconds": 0.3892,
+          "speed": 0.61832
+        },
+        {
+          "fromNoteId": "he-0119",
+          "toNoteId": "he-0120",
+          "mode": "key-poses",
+          "distance": 0.53527,
+          "seconds": 1.0177,
+          "speed": 0.52596
+        },
+        {
+          "fromNoteId": "he-0120",
+          "toNoteId": "he-0121",
+          "mode": "key-poses",
+          "distance": 0.22315,
+          "seconds": 0.3292,
+          "speed": 0.67785
+        },
+        {
+          "fromNoteId": "he-0121",
+          "toNoteId": "he-0123",
+          "mode": "key-poses",
+          "distance": 0.5614,
+          "seconds": 0.7084,
+          "speed": 0.7925
+        }
+      ],
+      "gestureLabel": "横扫接斜挑",
+      "distribution": "key-poses",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0123",
+      "spell": "FireZone"
+    },
+    {
+      "id": "hedwig-p09",
+      "section": "飞行练习",
+      "phase": "calm",
+      "gesture": "hw-calm-02",
+      "start": 65.3367,
+      "end": 71.6324,
+      "noteIds": [
+        "he-0124",
+        "he-0125",
+        "he-0127",
+        "he-0128",
+        "he-0129",
+        "he-0131",
+        "he-0132",
+        "he-0134",
+        "he-0135",
+        "he-0137",
+        "he-0138",
+        "he-0139",
+        "he-0140"
+      ],
+      "coverage": {
+        "width": 0.6247,
+        "height": 0.4491
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0124",
+          "toNoteId": "he-0125",
+          "mode": "key-poses",
+          "distance": 0.25586,
+          "seconds": 0.4091,
+          "speed": 0.62543
+        },
+        {
+          "fromNoteId": "he-0125",
+          "toNoteId": "he-0127",
+          "mode": "key-poses",
+          "distance": 0.33929,
+          "seconds": 0.5587,
+          "speed": 0.60729
+        },
+        {
+          "fromNoteId": "he-0127",
+          "toNoteId": "he-0128",
+          "mode": "key-poses",
+          "distance": 0.37759,
+          "seconds": 0.7084,
+          "speed": 0.53301
+        },
+        {
+          "fromNoteId": "he-0128",
+          "toNoteId": "he-0129",
+          "mode": "key-poses",
+          "distance": 0.2337,
+          "seconds": 0.3592,
+          "speed": 0.65061
+        },
+        {
+          "fromNoteId": "he-0129",
+          "toNoteId": "he-0131",
+          "mode": "key-poses",
+          "distance": 0.35807,
+          "seconds": 0.5687,
+          "speed": 0.62962
+        },
+        {
+          "fromNoteId": "he-0131",
+          "toNoteId": "he-0132",
+          "mode": "key-poses",
+          "distance": 0.20634,
+          "seconds": 0.3392,
+          "speed": 0.60832
+        },
+        {
+          "fromNoteId": "he-0132",
+          "toNoteId": "he-0134",
+          "mode": "key-poses",
+          "distance": 0.24078,
+          "seconds": 0.479,
+          "speed": 0.50268
+        },
+        {
+          "fromNoteId": "he-0134",
+          "toNoteId": "he-0135",
+          "mode": "key-poses",
+          "distance": 0.16272,
+          "seconds": 0.3492,
+          "speed": 0.46598
+        },
+        {
+          "fromNoteId": "he-0135",
+          "toNoteId": "he-0137",
+          "mode": "key-poses",
+          "distance": 0.46653,
+          "seconds": 0.7682,
+          "speed": 0.60731
+        },
+        {
+          "fromNoteId": "he-0137",
+          "toNoteId": "he-0138",
+          "mode": "key-poses",
+          "distance": 0.37061,
+          "seconds": 0.5987,
+          "speed": 0.61902
+        },
+        {
+          "fromNoteId": "he-0138",
+          "toNoteId": "he-0139",
+          "mode": "key-poses",
+          "distance": 0.28608,
+          "seconds": 0.6086,
+          "speed": 0.47006
+        },
+        {
+          "fromNoteId": "he-0139",
+          "toNoteId": "he-0140",
+          "mode": "key-poses",
+          "distance": 0.51357,
+          "seconds": 0.5487,
+          "speed": 0.93598
+        }
+      ],
+      "gestureLabel": "右下起势、左上掠挥",
+      "distribution": "key-poses",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0140",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hedwig-p10",
+      "section": "飞行练习",
+      "phase": "calm",
+      "gesture": "ribbon",
+      "start": 72.0814,
+      "end": 78.9658,
+      "noteIds": [
+        "he-0141",
+        "he-0142",
+        "he-0143",
+        "he-0144",
+        "he-0145",
+        "he-0146",
+        "he-0147",
+        "he-0148",
+        "he-0149",
+        "he-0150",
+        "he-0151",
+        "he-0152",
+        "he-0153",
+        "he-0154",
+        "he-0155",
+        "he-0156",
+        "he-0157",
+        "he-0158",
+        "he-0159",
+        "he-0160"
+      ],
+      "coverage": {
+        "width": 0.3722,
+        "height": 0.3555
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0141",
+          "toNoteId": "he-0142",
+          "mode": "trace",
+          "distance": 0.09924,
+          "seconds": 0.3891,
+          "speed": 0.25505
+        },
+        {
+          "fromNoteId": "he-0142",
+          "toNoteId": "he-0143",
+          "mode": "trace",
+          "distance": 0.08282,
+          "seconds": 0.2395,
+          "speed": 0.3458
+        },
+        {
+          "fromNoteId": "he-0143",
+          "toNoteId": "he-0144",
+          "mode": "trace",
+          "distance": 0.10155,
+          "seconds": 0.419,
+          "speed": 0.24236
+        },
+        {
+          "fromNoteId": "he-0144",
+          "toNoteId": "he-0145",
+          "mode": "trace",
+          "distance": 0.0942,
+          "seconds": 0.3393,
+          "speed": 0.27763
+        },
+        {
+          "fromNoteId": "he-0145",
+          "toNoteId": "he-0146",
+          "mode": "trace",
+          "distance": 0.09279,
+          "seconds": 0.3192,
+          "speed": 0.29071
+        },
+        {
+          "fromNoteId": "he-0146",
+          "toNoteId": "he-0147",
+          "mode": "trace",
+          "distance": 0.09902,
+          "seconds": 0.3891,
+          "speed": 0.2545
+        },
+        {
+          "fromNoteId": "he-0147",
+          "toNoteId": "he-0148",
+          "mode": "trace",
+          "distance": 0.08852,
+          "seconds": 0.2794,
+          "speed": 0.31684
+        },
+        {
+          "fromNoteId": "he-0148",
+          "toNoteId": "he-0149",
+          "mode": "trace",
+          "distance": 0.09265,
+          "seconds": 0.3792,
+          "speed": 0.24434
+        },
+        {
+          "fromNoteId": "he-0149",
+          "toNoteId": "he-0150",
+          "mode": "trace",
+          "distance": 0.08359,
+          "seconds": 0.2294,
+          "speed": 0.3644
+        },
+        {
+          "fromNoteId": "he-0150",
+          "toNoteId": "he-0151",
+          "mode": "trace",
+          "distance": 0.2455,
+          "seconds": 0.3891,
+          "speed": 0.63095
+        },
+        {
+          "fromNoteId": "he-0151",
+          "toNoteId": "he-0152",
+          "mode": "trace",
+          "distance": 0.09502,
+          "seconds": 0.3393,
+          "speed": 0.28004
+        },
+        {
+          "fromNoteId": "he-0152",
+          "toNoteId": "he-0153",
+          "mode": "trace",
+          "distance": 0.08763,
+          "seconds": 0.2694,
+          "speed": 0.32529
+        },
+        {
+          "fromNoteId": "he-0153",
+          "toNoteId": "he-0154",
+          "mode": "trace",
+          "distance": 0.09308,
+          "seconds": 0.3192,
+          "speed": 0.29162
+        },
+        {
+          "fromNoteId": "he-0154",
+          "toNoteId": "he-0155",
+          "mode": "trace",
+          "distance": 0.09636,
+          "seconds": 0.3592,
+          "speed": 0.26827
+        },
+        {
+          "fromNoteId": "he-0155",
+          "toNoteId": "he-0156",
+          "mode": "trace",
+          "distance": 0.08968,
+          "seconds": 0.2894,
+          "speed": 0.30988
+        },
+        {
+          "fromNoteId": "he-0156",
+          "toNoteId": "he-0157",
+          "mode": "trace",
+          "distance": 0.05932,
+          "seconds": 0.3991,
+          "speed": 0.14865
+        },
+        {
+          "fromNoteId": "he-0157",
+          "toNoteId": "he-0158",
+          "mode": "trace",
+          "distance": 0.1166,
+          "seconds": 0.7981,
+          "speed": 0.1461
+        },
+        {
+          "fromNoteId": "he-0158",
+          "toNoteId": "he-0159",
+          "mode": "trace",
+          "distance": 0.10401,
+          "seconds": 0.449,
+          "speed": 0.23164
+        },
+        {
+          "fromNoteId": "he-0159",
+          "toNoteId": "he-0160",
+          "mode": "trace",
+          "distance": 0.09036,
+          "seconds": 0.2894,
+          "speed": 0.31224
+        }
+      ],
+      "distribution": "continuous",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0160",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hedwig-p11",
+      "section": "第一高潮",
+      "phase": "climax",
+      "gesture": "hw-high-02",
+      "start": 79.2352,
+      "end": 84.1739,
+      "noteIds": [
+        "he-0161",
+        "he-0163",
+        "he-0164",
+        "he-0165",
+        "he-0167",
+        "he-0169",
+        "he-0170",
+        "he-0172",
+        "he-0174",
+        "he-0176"
+      ],
+      "coverage": {
+        "width": 0.5456,
+        "height": 0.4016
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0161",
+          "toNoteId": "he-0163",
+          "mode": "key-poses",
+          "distance": 0.49954,
+          "seconds": 0.7383,
+          "speed": 0.67662
+        },
+        {
+          "fromNoteId": "he-0163",
+          "toNoteId": "he-0164",
+          "mode": "key-poses",
+          "distance": 0.31146,
+          "seconds": 0.3791,
+          "speed": 0.82159
+        },
+        {
+          "fromNoteId": "he-0164",
+          "toNoteId": "he-0165",
+          "mode": "key-poses",
+          "distance": 0.16453,
+          "seconds": 0.3392,
+          "speed": 0.48506
+        },
+        {
+          "fromNoteId": "he-0165",
+          "toNoteId": "he-0167",
+          "mode": "key-poses",
+          "distance": 0.61498,
+          "seconds": 0.459,
+          "speed": 1.33982
+        },
+        {
+          "fromNoteId": "he-0167",
+          "toNoteId": "he-0169",
+          "mode": "key-poses",
+          "distance": 0.30857,
+          "seconds": 0.6485,
+          "speed": 0.47581
+        },
+        {
+          "fromNoteId": "he-0169",
+          "toNoteId": "he-0170",
+          "mode": "key-poses",
+          "distance": 0.89557,
+          "seconds": 0.6885,
+          "speed": 1.30076
+        },
+        {
+          "fromNoteId": "he-0170",
+          "toNoteId": "he-0172",
+          "mode": "key-poses",
+          "distance": 0.26017,
+          "seconds": 0.4589,
+          "speed": 0.56693
+        },
+        {
+          "fromNoteId": "he-0172",
+          "toNoteId": "he-0174",
+          "mode": "key-poses",
+          "distance": 0.43657,
+          "seconds": 0.5587,
+          "speed": 0.7814
+        },
+        {
+          "fromNoteId": "he-0174",
+          "toNoteId": "he-0176",
+          "mode": "key-poses",
+          "distance": 0.4186,
+          "seconds": 0.6685,
+          "speed": 0.62618
+        }
+      ],
+      "gestureLabel": "长扫转快速横斩",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 9,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "hedwig-p12",
+      "section": "第一高潮",
+      "phase": "climax",
+      "gesture": "hw-high-03",
+      "start": 84.8125,
+      "end": 89.8909,
+      "noteIds": [
+        "he-0177",
+        "he-0179",
+        "he-0180",
+        "he-0181",
+        "he-0182",
+        "he-0185",
+        "he-0187",
+        "he-0189",
+        "he-0191",
+        "he-0192"
+      ],
+      "coverage": {
+        "width": 0.509,
+        "height": 0.4637
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0177",
+          "toNoteId": "he-0179",
+          "mode": "key-poses",
+          "distance": 0.31079,
+          "seconds": 0.439,
+          "speed": 0.70795
+        },
+        {
+          "fromNoteId": "he-0179",
+          "toNoteId": "he-0180",
+          "mode": "key-poses",
+          "distance": 0.59887,
+          "seconds": 0.6285,
+          "speed": 0.95285
+        },
+        {
+          "fromNoteId": "he-0180",
+          "toNoteId": "he-0181",
+          "mode": "key-poses",
+          "distance": 0.37339,
+          "seconds": 0.6186,
+          "speed": 0.6036
+        },
+        {
+          "fromNoteId": "he-0181",
+          "toNoteId": "he-0182",
+          "mode": "key-poses",
+          "distance": 0.37118,
+          "seconds": 0.3991,
+          "speed": 0.93005
+        },
+        {
+          "fromNoteId": "he-0182",
+          "toNoteId": "he-0185",
+          "mode": "key-poses",
+          "distance": 0.25754,
+          "seconds": 0.7583,
+          "speed": 0.33963
+        },
+        {
+          "fromNoteId": "he-0185",
+          "toNoteId": "he-0187",
+          "mode": "key-poses",
+          "distance": 0.93417,
+          "seconds": 0.908,
+          "speed": 1.02882
+        },
+        {
+          "fromNoteId": "he-0187",
+          "toNoteId": "he-0189",
+          "mode": "key-poses",
+          "distance": 0.47387,
+          "seconds": 0.5188,
+          "speed": 0.91339
+        },
+        {
+          "fromNoteId": "he-0189",
+          "toNoteId": "he-0191",
+          "mode": "key-poses",
+          "distance": 0.39322,
+          "seconds": 0.439,
+          "speed": 0.89572
+        },
+        {
+          "fromNoteId": "he-0191",
+          "toNoteId": "he-0192",
+          "mode": "key-poses",
+          "distance": 0.16021,
+          "seconds": 0.3691,
+          "speed": 0.43407
+        }
+      ],
+      "gestureLabel": "上挑接跨区甩击",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 9,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "hedwig-p13",
+      "section": "第一高潮",
+      "phase": "climax",
+      "gesture": "hw-high-04",
+      "start": 90.3599,
+      "end": 95.9671,
+      "noteIds": [
+        "he-0193",
+        "he-0194",
+        "he-0195",
+        "he-0197",
+        "he-0198",
+        "he-0200",
+        "he-0201",
+        "he-0202",
+        "he-0204",
+        "he-0205",
+        "he-0206",
+        "he-0207"
+      ],
+      "coverage": {
+        "width": 0.6133,
+        "height": 0.4821
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0193",
+          "toNoteId": "he-0194",
+          "mode": "key-poses",
+          "distance": 0.23506,
+          "seconds": 0.5787,
+          "speed": 0.40619
+        },
+        {
+          "fromNoteId": "he-0194",
+          "toNoteId": "he-0195",
+          "mode": "key-poses",
+          "distance": 0.22753,
+          "seconds": 0.3292,
+          "speed": 0.69116
+        },
+        {
+          "fromNoteId": "he-0195",
+          "toNoteId": "he-0197",
+          "mode": "key-poses",
+          "distance": 0.33185,
+          "seconds": 0.4789,
+          "speed": 0.69295
+        },
+        {
+          "fromNoteId": "he-0197",
+          "toNoteId": "he-0198",
+          "mode": "key-poses",
+          "distance": 0.26681,
+          "seconds": 0.4091,
+          "speed": 0.6522
+        },
+        {
+          "fromNoteId": "he-0198",
+          "toNoteId": "he-0200",
+          "mode": "key-poses",
+          "distance": 0.39603,
+          "seconds": 0.4689,
+          "speed": 0.84459
+        },
+        {
+          "fromNoteId": "he-0200",
+          "toNoteId": "he-0201",
+          "mode": "key-poses",
+          "distance": 0.25236,
+          "seconds": 0.429,
+          "speed": 0.58826
+        },
+        {
+          "fromNoteId": "he-0201",
+          "toNoteId": "he-0202",
+          "mode": "key-poses",
+          "distance": 0.26743,
+          "seconds": 0.4191,
+          "speed": 0.6381
+        },
+        {
+          "fromNoteId": "he-0202",
+          "toNoteId": "he-0204",
+          "mode": "key-poses",
+          "distance": 0.35204,
+          "seconds": 0.5787,
+          "speed": 0.60834
+        },
+        {
+          "fromNoteId": "he-0204",
+          "toNoteId": "he-0205",
+          "mode": "key-poses",
+          "distance": 0.53455,
+          "seconds": 0.9778,
+          "speed": 0.54669
+        },
+        {
+          "fromNoteId": "he-0205",
+          "toNoteId": "he-0206",
+          "mode": "key-poses",
+          "distance": 0.32678,
+          "seconds": 0.5587,
+          "speed": 0.58489
+        },
+        {
+          "fromNoteId": "he-0206",
+          "toNoteId": "he-0207",
+          "mode": "key-poses",
+          "distance": 0.15547,
+          "seconds": 0.3791,
+          "speed": 0.41011
+        }
+      ],
+      "gestureLabel": "低位横扫、向上折返",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 12
+      }
+    },
+    {
+      "id": "hedwig-p14",
+      "section": "主题回应",
+      "phase": "calm",
+      "gesture": "hw-high-05",
+      "start": 96.3562,
+      "end": 101.4147,
+      "noteIds": [
+        "he-0208",
+        "he-0210",
+        "he-0211",
+        "he-0212",
+        "he-0213",
+        "he-0214",
+        "he-0215",
+        "he-0216",
+        "he-0217",
+        "he-0218",
+        "he-0219"
+      ],
+      "coverage": {
+        "width": 0.5732,
+        "height": 0.4914
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0208",
+          "toNoteId": "he-0210",
+          "mode": "key-poses",
+          "distance": 0.66628,
+          "seconds": 0.9579,
+          "speed": 0.69556
+        },
+        {
+          "fromNoteId": "he-0210",
+          "toNoteId": "he-0211",
+          "mode": "key-poses",
+          "distance": 0.28788,
+          "seconds": 0.3991,
+          "speed": 0.72133
+        },
+        {
+          "fromNoteId": "he-0211",
+          "toNoteId": "he-0212",
+          "mode": "key-poses",
+          "distance": 0.24056,
+          "seconds": 0.3891,
+          "speed": 0.61825
+        },
+        {
+          "fromNoteId": "he-0212",
+          "toNoteId": "he-0213",
+          "mode": "key-poses",
+          "distance": 0.25275,
+          "seconds": 0.409,
+          "speed": 0.61796
+        },
+        {
+          "fromNoteId": "he-0213",
+          "toNoteId": "he-0214",
+          "mode": "key-poses",
+          "distance": 0.26752,
+          "seconds": 0.3592,
+          "speed": 0.74477
+        },
+        {
+          "fromNoteId": "he-0214",
+          "toNoteId": "he-0215",
+          "mode": "key-poses",
+          "distance": 0.19624,
+          "seconds": 0.3891,
+          "speed": 0.50435
+        },
+        {
+          "fromNoteId": "he-0215",
+          "toNoteId": "he-0216",
+          "mode": "key-poses",
+          "distance": 0.27872,
+          "seconds": 0.3892,
+          "speed": 0.71613
+        },
+        {
+          "fromNoteId": "he-0216",
+          "toNoteId": "he-0217",
+          "mode": "key-poses",
+          "distance": 0.42835,
+          "seconds": 0.3991,
+          "speed": 1.07329
+        },
+        {
+          "fromNoteId": "he-0217",
+          "toNoteId": "he-0218",
+          "mode": "key-poses",
+          "distance": 0.34964,
+          "seconds": 0.3691,
+          "speed": 0.94728
+        },
+        {
+          "fromNoteId": "he-0218",
+          "toNoteId": "he-0219",
+          "mode": "key-poses",
+          "distance": 0.65793,
+          "seconds": 0.9977,
+          "speed": 0.65944
+        }
+      ],
+      "gestureLabel": "斜挑收势",
+      "distribution": "key-poses",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0219",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hedwig-p15",
+      "section": "主题回应",
+      "phase": "calm",
+      "gesture": "hw-calm-01",
+      "start": 101.9735,
+      "end": 106.563,
+      "noteIds": [
+        "he-0220",
+        "he-0221",
+        "he-0222",
+        "he-0223",
+        "he-0224",
+        "he-0225",
+        "he-0226",
+        "he-0227",
+        "he-0228",
+        "he-0229",
+        "he-0230"
+      ],
+      "coverage": {
+        "width": 0.6348,
+        "height": 0.3267
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0220",
+          "toNoteId": "he-0221",
+          "mode": "key-poses",
+          "distance": 0.26408,
+          "seconds": 0.3592,
+          "speed": 0.73518
+        },
+        {
+          "fromNoteId": "he-0221",
+          "toNoteId": "he-0222",
+          "mode": "key-poses",
+          "distance": 0.27178,
+          "seconds": 0.3591,
+          "speed": 0.75685
+        },
+        {
+          "fromNoteId": "he-0222",
+          "toNoteId": "he-0223",
+          "mode": "key-poses",
+          "distance": 0.32687,
+          "seconds": 0.4191,
+          "speed": 0.77994
+        },
+        {
+          "fromNoteId": "he-0223",
+          "toNoteId": "he-0224",
+          "mode": "key-poses",
+          "distance": 0.2718,
+          "seconds": 0.3492,
+          "speed": 0.77834
+        },
+        {
+          "fromNoteId": "he-0224",
+          "toNoteId": "he-0225",
+          "mode": "key-poses",
+          "distance": 0.24961,
+          "seconds": 0.3791,
+          "speed": 0.65843
+        },
+        {
+          "fromNoteId": "he-0225",
+          "toNoteId": "he-0226",
+          "mode": "key-poses",
+          "distance": 0.28394,
+          "seconds": 0.3891,
+          "speed": 0.72973
+        },
+        {
+          "fromNoteId": "he-0226",
+          "toNoteId": "he-0227",
+          "mode": "key-poses",
+          "distance": 0.32641,
+          "seconds": 0.4091,
+          "speed": 0.79788
+        },
+        {
+          "fromNoteId": "he-0227",
+          "toNoteId": "he-0228",
+          "mode": "key-poses",
+          "distance": 0.26909,
+          "seconds": 0.3492,
+          "speed": 0.77059
+        },
+        {
+          "fromNoteId": "he-0228",
+          "toNoteId": "he-0229",
+          "mode": "key-poses",
+          "distance": 0.30079,
+          "seconds": 0.3792,
+          "speed": 0.79323
+        },
+        {
+          "fromNoteId": "he-0229",
+          "toNoteId": "he-0230",
+          "mode": "key-poses",
+          "distance": 0.64434,
+          "seconds": 1.1972,
+          "speed": 0.5382
+        }
+      ],
+      "gestureLabel": "横扫接斜挑",
+      "distribution": "key-poses",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0230",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hedwig-p16",
+      "section": "主题回应",
+      "phase": "calm",
+      "gesture": "hw-calm-02",
+      "start": 107.5807,
+      "end": 112.6791,
+      "noteIds": [
+        "he-0231",
+        "he-0232",
+        "he-0233",
+        "he-0234",
+        "he-0235",
+        "he-0237",
+        "he-0238",
+        "he-0239",
+        "he-0240",
+        "he-0241",
+        "he-0242",
+        "he-0243"
+      ],
+      "coverage": {
+        "width": 0.6038,
+        "height": 0.4631
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0231",
+          "toNoteId": "he-0232",
+          "mode": "key-poses",
+          "distance": 0.35044,
+          "seconds": 0.5588,
+          "speed": 0.62712
+        },
+        {
+          "fromNoteId": "he-0232",
+          "toNoteId": "he-0233",
+          "mode": "key-poses",
+          "distance": 0.27391,
+          "seconds": 0.3791,
+          "speed": 0.72253
+        },
+        {
+          "fromNoteId": "he-0233",
+          "toNoteId": "he-0234",
+          "mode": "key-poses",
+          "distance": 0.25025,
+          "seconds": 0.3592,
+          "speed": 0.69668
+        },
+        {
+          "fromNoteId": "he-0234",
+          "toNoteId": "he-0235",
+          "mode": "key-poses",
+          "distance": 0.28486,
+          "seconds": 0.3791,
+          "speed": 0.75142
+        },
+        {
+          "fromNoteId": "he-0235",
+          "toNoteId": "he-0237",
+          "mode": "key-poses",
+          "distance": 0.3251,
+          "seconds": 0.7483,
+          "speed": 0.43446
+        },
+        {
+          "fromNoteId": "he-0237",
+          "toNoteId": "he-0238",
+          "mode": "key-poses",
+          "distance": 0.24804,
+          "seconds": 0.3891,
+          "speed": 0.63748
+        },
+        {
+          "fromNoteId": "he-0238",
+          "toNoteId": "he-0239",
+          "mode": "key-poses",
+          "distance": 0.31924,
+          "seconds": 0.5687,
+          "speed": 0.56135
+        },
+        {
+          "fromNoteId": "he-0239",
+          "toNoteId": "he-0240",
+          "mode": "key-poses",
+          "distance": 0.4684,
+          "seconds": 0.5588,
+          "speed": 0.83822
+        },
+        {
+          "fromNoteId": "he-0240",
+          "toNoteId": "he-0241",
+          "mode": "key-poses",
+          "distance": 0.3144,
+          "seconds": 0.3991,
+          "speed": 0.78777
+        },
+        {
+          "fromNoteId": "he-0241",
+          "toNoteId": "he-0242",
+          "mode": "key-poses",
+          "distance": 0.16626,
+          "seconds": 0.3791,
+          "speed": 0.43857
+        },
+        {
+          "fromNoteId": "he-0242",
+          "toNoteId": "he-0243",
+          "mode": "key-poses",
+          "distance": 0.32381,
+          "seconds": 0.3791,
+          "speed": 0.85416
+        }
+      ],
+      "gestureLabel": "右下起势、左上掠挥",
+      "distribution": "key-poses",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0243",
+      "spell": "FireZone"
+    },
+    {
+      "id": "hedwig-p17",
+      "section": "主题回应",
+      "phase": "calm",
+      "gesture": "hw-high-01",
+      "start": 113.4773,
+      "end": 118.895,
+      "noteIds": [
+        "he-0244",
+        "he-0245",
+        "he-0247",
+        "he-0248",
+        "he-0250",
+        "he-0251",
+        "he-0252",
+        "he-0253",
+        "he-0254",
+        "he-0255",
+        "he-0257",
+        "he-0258"
+      ],
+      "coverage": {
+        "width": 0.6693,
+        "height": 0.452
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0244",
+          "toNoteId": "he-0245",
+          "mode": "key-poses",
+          "distance": 0.24958,
+          "seconds": 0.3792,
+          "speed": 0.65817
+        },
+        {
+          "fromNoteId": "he-0245",
+          "toNoteId": "he-0247",
+          "mode": "key-poses",
+          "distance": 0.34499,
+          "seconds": 0.5687,
+          "speed": 0.60663
+        },
+        {
+          "fromNoteId": "he-0247",
+          "toNoteId": "he-0248",
+          "mode": "key-poses",
+          "distance": 0.23525,
+          "seconds": 0.3691,
+          "speed": 0.63735
+        },
+        {
+          "fromNoteId": "he-0248",
+          "toNoteId": "he-0250",
+          "mode": "key-poses",
+          "distance": 0.31102,
+          "seconds": 0.5887,
+          "speed": 0.52832
+        },
+        {
+          "fromNoteId": "he-0250",
+          "toNoteId": "he-0251",
+          "mode": "key-poses",
+          "distance": 0.18607,
+          "seconds": 0.3991,
+          "speed": 0.46623
+        },
+        {
+          "fromNoteId": "he-0251",
+          "toNoteId": "he-0252",
+          "mode": "key-poses",
+          "distance": 0.24584,
+          "seconds": 0.7583,
+          "speed": 0.3242
+        },
+        {
+          "fromNoteId": "he-0252",
+          "toNoteId": "he-0253",
+          "mode": "key-poses",
+          "distance": 0.23673,
+          "seconds": 0.3891,
+          "speed": 0.60841
+        },
+        {
+          "fromNoteId": "he-0253",
+          "toNoteId": "he-0254",
+          "mode": "key-poses",
+          "distance": 0.21633,
+          "seconds": 0.3292,
+          "speed": 0.65713
+        },
+        {
+          "fromNoteId": "he-0254",
+          "toNoteId": "he-0255",
+          "mode": "key-poses",
+          "distance": 0.34282,
+          "seconds": 0.4789,
+          "speed": 0.71585
+        },
+        {
+          "fromNoteId": "he-0255",
+          "toNoteId": "he-0257",
+          "mode": "key-poses",
+          "distance": 0.39021,
+          "seconds": 0.7384,
+          "speed": 0.52846
+        },
+        {
+          "fromNoteId": "he-0257",
+          "toNoteId": "he-0258",
+          "mode": "key-poses",
+          "distance": 0.5599,
+          "seconds": 0.419,
+          "speed": 1.33628
+        }
+      ],
+      "gestureLabel": "跨屏斜挑、长扫",
+      "distribution": "key-poses",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0258",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hedwig-p18",
+      "section": "低回蓄势",
+      "phase": "calm",
+      "gesture": "hw-high-02",
+      "start": 121.549,
+      "end": 127.8347,
+      "noteIds": [
+        "he-0259",
+        "he-0260",
+        "he-0261",
+        "he-0262",
+        "he-0263",
+        "he-0265",
+        "he-0266",
+        "he-0268",
+        "he-0269",
+        "he-0270",
+        "he-0271",
+        "he-0272",
+        "he-0274"
+      ],
+      "coverage": {
+        "width": 0.5819,
+        "height": 0.4535
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0259",
+          "toNoteId": "he-0260",
+          "mode": "key-poses",
+          "distance": 0.27533,
+          "seconds": 0.3691,
+          "speed": 0.74596
+        },
+        {
+          "fromNoteId": "he-0260",
+          "toNoteId": "he-0261",
+          "mode": "key-poses",
+          "distance": 0.34537,
+          "seconds": 0.4091,
+          "speed": 0.84423
+        },
+        {
+          "fromNoteId": "he-0261",
+          "toNoteId": "he-0262",
+          "mode": "key-poses",
+          "distance": 0.46447,
+          "seconds": 0.5587,
+          "speed": 0.83133
+        },
+        {
+          "fromNoteId": "he-0262",
+          "toNoteId": "he-0263",
+          "mode": "key-poses",
+          "distance": 0.30685,
+          "seconds": 0.5388,
+          "speed": 0.56951
+        },
+        {
+          "fromNoteId": "he-0263",
+          "toNoteId": "he-0265",
+          "mode": "key-poses",
+          "distance": 0.43716,
+          "seconds": 0.3991,
+          "speed": 1.09536
+        },
+        {
+          "fromNoteId": "he-0265",
+          "toNoteId": "he-0266",
+          "mode": "key-poses",
+          "distance": 0.29185,
+          "seconds": 0.6086,
+          "speed": 0.47954
+        },
+        {
+          "fromNoteId": "he-0266",
+          "toNoteId": "he-0268",
+          "mode": "key-poses",
+          "distance": 0.80005,
+          "seconds": 0.6984,
+          "speed": 1.14555
+        },
+        {
+          "fromNoteId": "he-0268",
+          "toNoteId": "he-0269",
+          "mode": "key-poses",
+          "distance": 0.17459,
+          "seconds": 0.3991,
+          "speed": 0.43747
+        },
+        {
+          "fromNoteId": "he-0269",
+          "toNoteId": "he-0270",
+          "mode": "key-poses",
+          "distance": 0.28956,
+          "seconds": 0.4091,
+          "speed": 0.70781
+        },
+        {
+          "fromNoteId": "he-0270",
+          "toNoteId": "he-0271",
+          "mode": "key-poses",
+          "distance": 0.51585,
+          "seconds": 0.7882,
+          "speed": 0.65447
+        },
+        {
+          "fromNoteId": "he-0271",
+          "toNoteId": "he-0272",
+          "mode": "key-poses",
+          "distance": 0.30786,
+          "seconds": 0.4789,
+          "speed": 0.64284
+        },
+        {
+          "fromNoteId": "he-0272",
+          "toNoteId": "he-0274",
+          "mode": "key-poses",
+          "distance": 0.55424,
+          "seconds": 0.6286,
+          "speed": 0.8817
+        }
+      ],
+      "gestureLabel": "长扫转快速横斩",
+      "distribution": "key-poses",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0274",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hedwig-p19",
+      "section": "低回蓄势",
+      "phase": "calm",
+      "gesture": "hw-high-03",
+      "start": 128.5531,
+      "end": 134.749,
+      "noteIds": [
+        "he-0275",
+        "he-0277",
+        "he-0278",
+        "he-0280",
+        "he-0281",
+        "he-0282",
+        "he-0283",
+        "he-0284",
+        "he-0285",
+        "he-0287",
+        "he-0288"
+      ],
+      "coverage": {
+        "width": 0.5873,
+        "height": 0.4495
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0275",
+          "toNoteId": "he-0277",
+          "mode": "key-poses",
+          "distance": 0.31801,
+          "seconds": 0.4889,
+          "speed": 0.65046
+        },
+        {
+          "fromNoteId": "he-0277",
+          "toNoteId": "he-0278",
+          "mode": "key-poses",
+          "distance": 0.509,
+          "seconds": 0.7483,
+          "speed": 0.6802
+        },
+        {
+          "fromNoteId": "he-0278",
+          "toNoteId": "he-0280",
+          "mode": "key-poses",
+          "distance": 0.32049,
+          "seconds": 0.5986,
+          "speed": 0.5354
+        },
+        {
+          "fromNoteId": "he-0280",
+          "toNoteId": "he-0281",
+          "mode": "key-poses",
+          "distance": 0.87992,
+          "seconds": 1.0177,
+          "speed": 0.86462
+        },
+        {
+          "fromNoteId": "he-0281",
+          "toNoteId": "he-0282",
+          "mode": "key-poses",
+          "distance": 0.25045,
+          "seconds": 0.7982,
+          "speed": 0.31377
+        },
+        {
+          "fromNoteId": "he-0282",
+          "toNoteId": "he-0283",
+          "mode": "key-poses",
+          "distance": 0.39821,
+          "seconds": 0.3991,
+          "speed": 0.99776
+        },
+        {
+          "fromNoteId": "he-0283",
+          "toNoteId": "he-0284",
+          "mode": "key-poses",
+          "distance": 0.31569,
+          "seconds": 0.3691,
+          "speed": 0.85528
+        },
+        {
+          "fromNoteId": "he-0284",
+          "toNoteId": "he-0285",
+          "mode": "key-poses",
+          "distance": 0.3549,
+          "seconds": 0.5188,
+          "speed": 0.68408
+        },
+        {
+          "fromNoteId": "he-0285",
+          "toNoteId": "he-0287",
+          "mode": "key-poses",
+          "distance": 0.66549,
+          "seconds": 0.6386,
+          "speed": 1.04211
+        },
+        {
+          "fromNoteId": "he-0287",
+          "toNoteId": "he-0288",
+          "mode": "key-poses",
+          "distance": 0.54773,
+          "seconds": 0.6186,
+          "speed": 0.88544
+        }
+      ],
+      "gestureLabel": "上挑接跨区甩击",
+      "distribution": "key-poses",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0288",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hedwig-p20",
+      "section": "低回蓄势",
+      "phase": "calm",
+      "gesture": "hw-high-04",
+      "start": 135.5571,
+      "end": 142.0324,
+      "noteIds": [
+        "he-0289",
+        "he-0290",
+        "he-0291",
+        "he-0293",
+        "he-0295",
+        "he-0296",
+        "he-0297",
+        "he-0299",
+        "he-0300",
+        "he-0301",
+        "he-0302",
+        "he-0303"
+      ],
+      "coverage": {
+        "width": 0.6706,
+        "height": 0.3906
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0289",
+          "toNoteId": "he-0290",
+          "mode": "key-poses",
+          "distance": 0.35131,
+          "seconds": 0.5488,
+          "speed": 0.64015
+        },
+        {
+          "fromNoteId": "he-0290",
+          "toNoteId": "he-0291",
+          "mode": "key-poses",
+          "distance": 0.24263,
+          "seconds": 0.3991,
+          "speed": 0.60795
+        },
+        {
+          "fromNoteId": "he-0291",
+          "toNoteId": "he-0293",
+          "mode": "key-poses",
+          "distance": 0.33715,
+          "seconds": 0.4989,
+          "speed": 0.67579
+        },
+        {
+          "fromNoteId": "he-0293",
+          "toNoteId": "he-0295",
+          "mode": "key-poses",
+          "distance": 0.36886,
+          "seconds": 0.6684,
+          "speed": 0.55186
+        },
+        {
+          "fromNoteId": "he-0295",
+          "toNoteId": "he-0296",
+          "mode": "key-poses",
+          "distance": 0.44499,
+          "seconds": 0.6785,
+          "speed": 0.65585
+        },
+        {
+          "fromNoteId": "he-0296",
+          "toNoteId": "he-0297",
+          "mode": "key-poses",
+          "distance": 0.28689,
+          "seconds": 0.3991,
+          "speed": 0.71885
+        },
+        {
+          "fromNoteId": "he-0297",
+          "toNoteId": "he-0299",
+          "mode": "key-poses",
+          "distance": 0.44904,
+          "seconds": 0.5986,
+          "speed": 0.75015
+        },
+        {
+          "fromNoteId": "he-0299",
+          "toNoteId": "he-0300",
+          "mode": "key-poses",
+          "distance": 0.3691,
+          "seconds": 0.6685,
+          "speed": 0.55214
+        },
+        {
+          "fromNoteId": "he-0300",
+          "toNoteId": "he-0301",
+          "mode": "key-poses",
+          "distance": 0.48929,
+          "seconds": 0.7383,
+          "speed": 0.66272
+        },
+        {
+          "fromNoteId": "he-0301",
+          "toNoteId": "he-0302",
+          "mode": "key-poses",
+          "distance": 0.38134,
+          "seconds": 0.6486,
+          "speed": 0.58795
+        },
+        {
+          "fromNoteId": "he-0302",
+          "toNoteId": "he-0303",
+          "mode": "key-poses",
+          "distance": 0.60032,
+          "seconds": 0.6285,
+          "speed": 0.95516
+        }
+      ],
+      "gestureLabel": "低位横扫、向上折返",
+      "distribution": "key-poses",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0303",
+      "spell": "FireZone"
+    },
+    {
+      "id": "hedwig-p21",
+      "section": "低回蓄势",
+      "phase": "calm",
+      "gesture": "hw-high-05",
+      "start": 142.5612,
+      "end": 149.5553,
+      "noteIds": [
+        "he-0304",
+        "he-0305",
+        "he-0306",
+        "he-0307",
+        "he-0308",
+        "he-0310",
+        "he-0311",
+        "he-0313",
+        "he-0314",
+        "he-0315",
+        "he-0316",
+        "he-0317",
+        "he-0319"
+      ],
+      "coverage": {
+        "width": 0.6412,
+        "height": 0.4137
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0304",
+          "toNoteId": "he-0305",
+          "mode": "key-poses",
+          "distance": 0.19983,
+          "seconds": 0.3293,
+          "speed": 0.60684
+        },
+        {
+          "fromNoteId": "he-0305",
+          "toNoteId": "he-0306",
+          "mode": "key-poses",
+          "distance": 0.22284,
+          "seconds": 0.3592,
+          "speed": 0.62039
+        },
+        {
+          "fromNoteId": "he-0306",
+          "toNoteId": "he-0307",
+          "mode": "key-poses",
+          "distance": 0.34493,
+          "seconds": 0.5288,
+          "speed": 0.65229
+        },
+        {
+          "fromNoteId": "he-0307",
+          "toNoteId": "he-0308",
+          "mode": "key-poses",
+          "distance": 0.31431,
+          "seconds": 0.4789,
+          "speed": 0.65632
+        },
+        {
+          "fromNoteId": "he-0308",
+          "toNoteId": "he-0310",
+          "mode": "key-poses",
+          "distance": 0.36648,
+          "seconds": 0.9279,
+          "speed": 0.39496
+        },
+        {
+          "fromNoteId": "he-0310",
+          "toNoteId": "he-0311",
+          "mode": "key-poses",
+          "distance": 0.29461,
+          "seconds": 0.3292,
+          "speed": 0.89493
+        },
+        {
+          "fromNoteId": "he-0311",
+          "toNoteId": "he-0313",
+          "mode": "key-poses",
+          "distance": 0.26124,
+          "seconds": 0.5388,
+          "speed": 0.48486
+        },
+        {
+          "fromNoteId": "he-0313",
+          "toNoteId": "he-0314",
+          "mode": "key-poses",
+          "distance": 0.20137,
+          "seconds": 0.3692,
+          "speed": 0.54543
+        },
+        {
+          "fromNoteId": "he-0314",
+          "toNoteId": "he-0315",
+          "mode": "key-poses",
+          "distance": 0.28831,
+          "seconds": 0.4988,
+          "speed": 0.578
+        },
+        {
+          "fromNoteId": "he-0315",
+          "toNoteId": "he-0316",
+          "mode": "key-poses",
+          "distance": 0.55047,
+          "seconds": 1.1175,
+          "speed": 0.49259
+        },
+        {
+          "fromNoteId": "he-0316",
+          "toNoteId": "he-0317",
+          "mode": "key-poses",
+          "distance": 0.39152,
+          "seconds": 0.7682,
+          "speed": 0.50965
+        },
+        {
+          "fromNoteId": "he-0317",
+          "toNoteId": "he-0319",
+          "mode": "key-poses",
+          "distance": 0.6197,
+          "seconds": 0.7483,
+          "speed": 0.82814
+        }
+      ],
+      "gestureLabel": "斜挑收势",
+      "distribution": "key-poses",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0319",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "hedwig-p22",
+      "section": "管弦齐奏",
+      "phase": "climax",
+      "gesture": "hw-calm-01",
+      "start": 150.3136,
+      "end": 156.8388,
+      "noteIds": [
+        "he-0320",
+        "he-0322",
+        "he-0323",
+        "he-0324",
+        "he-0325",
+        "he-0326",
+        "he-0327",
+        "he-0329",
+        "he-0330",
+        "he-0331",
+        "he-0332",
+        "he-0333",
+        "he-0334",
+        "he-0335",
+        "he-0336",
+        "he-0337"
+      ],
+      "coverage": {
+        "width": 0.6535,
+        "height": 0.3822
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0320",
+          "toNoteId": "he-0322",
+          "mode": "key-poses",
+          "distance": 0.57289,
+          "seconds": 1.2272,
+          "speed": 0.46683
+        },
+        {
+          "fromNoteId": "he-0322",
+          "toNoteId": "he-0323",
+          "mode": "key-poses",
+          "distance": 0.23181,
+          "seconds": 0.3891,
+          "speed": 0.59575
+        },
+        {
+          "fromNoteId": "he-0323",
+          "toNoteId": "he-0324",
+          "mode": "key-poses",
+          "distance": 0.20762,
+          "seconds": 0.3492,
+          "speed": 0.59457
+        },
+        {
+          "fromNoteId": "he-0324",
+          "toNoteId": "he-0325",
+          "mode": "key-poses",
+          "distance": 0.18761,
+          "seconds": 0.3492,
+          "speed": 0.53727
+        },
+        {
+          "fromNoteId": "he-0325",
+          "toNoteId": "he-0326",
+          "mode": "key-poses",
+          "distance": 0.21227,
+          "seconds": 0.3792,
+          "speed": 0.55977
+        },
+        {
+          "fromNoteId": "he-0326",
+          "toNoteId": "he-0327",
+          "mode": "key-poses",
+          "distance": 0.21251,
+          "seconds": 0.3791,
+          "speed": 0.56056
+        },
+        {
+          "fromNoteId": "he-0327",
+          "toNoteId": "he-0329",
+          "mode": "key-poses",
+          "distance": 0.30855,
+          "seconds": 0.4091,
+          "speed": 0.75422
+        },
+        {
+          "fromNoteId": "he-0329",
+          "toNoteId": "he-0330",
+          "mode": "key-poses",
+          "distance": 0.29386,
+          "seconds": 0.3692,
+          "speed": 0.79594
+        },
+        {
+          "fromNoteId": "he-0330",
+          "toNoteId": "he-0331",
+          "mode": "key-poses",
+          "distance": 0.28536,
+          "seconds": 0.3691,
+          "speed": 0.77312
+        },
+        {
+          "fromNoteId": "he-0331",
+          "toNoteId": "he-0332",
+          "mode": "key-poses",
+          "distance": 0.28604,
+          "seconds": 0.3891,
+          "speed": 0.73514
+        },
+        {
+          "fromNoteId": "he-0332",
+          "toNoteId": "he-0333",
+          "mode": "key-poses",
+          "distance": 0.25598,
+          "seconds": 0.3891,
+          "speed": 0.65788
+        },
+        {
+          "fromNoteId": "he-0333",
+          "toNoteId": "he-0334",
+          "mode": "key-poses",
+          "distance": 0.26831,
+          "seconds": 0.3592,
+          "speed": 0.74697
+        },
+        {
+          "fromNoteId": "he-0334",
+          "toNoteId": "he-0335",
+          "mode": "key-poses",
+          "distance": 0.35892,
+          "seconds": 0.4191,
+          "speed": 0.8564
+        },
+        {
+          "fromNoteId": "he-0335",
+          "toNoteId": "he-0336",
+          "mode": "key-poses",
+          "distance": 0.26148,
+          "seconds": 0.3492,
+          "speed": 0.74878
+        },
+        {
+          "fromNoteId": "he-0336",
+          "toNoteId": "he-0337",
+          "mode": "key-poses",
+          "distance": 0.2603,
+          "seconds": 0.3991,
+          "speed": 0.65221
+        }
+      ],
+      "gestureLabel": "横扫接斜挑",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "FireZone": 1,
+        "RuneBeam": 15
+      }
+    },
+    {
+      "id": "hedwig-p23",
+      "section": "管弦齐奏",
+      "phase": "climax",
+      "gesture": "hw-calm-02",
+      "start": 157.3776,
+      "end": 163.803,
+      "noteIds": [
+        "he-0338",
+        "he-0339",
+        "he-0340",
+        "he-0341",
+        "he-0343",
+        "he-0345",
+        "he-0346",
+        "he-0347",
+        "he-0348",
+        "he-0349",
+        "he-0350",
+        "he-0351",
+        "he-0352",
+        "he-0353",
+        "he-0354",
+        "he-0356",
+        "he-0357"
+      ],
+      "coverage": {
+        "width": 0.5685,
+        "height": 0.4761
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0338",
+          "toNoteId": "he-0339",
+          "mode": "key-poses",
+          "distance": 0.15824,
+          "seconds": 0.2294,
+          "speed": 0.68979
+        },
+        {
+          "fromNoteId": "he-0339",
+          "toNoteId": "he-0340",
+          "mode": "key-poses",
+          "distance": 0.23447,
+          "seconds": 0.3393,
+          "speed": 0.69103
+        },
+        {
+          "fromNoteId": "he-0340",
+          "toNoteId": "he-0341",
+          "mode": "key-poses",
+          "distance": 0.37356,
+          "seconds": 0.4489,
+          "speed": 0.83217
+        },
+        {
+          "fromNoteId": "he-0341",
+          "toNoteId": "he-0343",
+          "mode": "key-poses",
+          "distance": 0.39515,
+          "seconds": 0.5388,
+          "speed": 0.7334
+        },
+        {
+          "fromNoteId": "he-0343",
+          "toNoteId": "he-0345",
+          "mode": "key-poses",
+          "distance": 0.32503,
+          "seconds": 0.5587,
+          "speed": 0.58176
+        },
+        {
+          "fromNoteId": "he-0345",
+          "toNoteId": "he-0346",
+          "mode": "key-poses",
+          "distance": 0.26406,
+          "seconds": 0.3991,
+          "speed": 0.66165
+        },
+        {
+          "fromNoteId": "he-0346",
+          "toNoteId": "he-0347",
+          "mode": "key-poses",
+          "distance": 0.24967,
+          "seconds": 0.3892,
+          "speed": 0.6415
+        },
+        {
+          "fromNoteId": "he-0347",
+          "toNoteId": "he-0348",
+          "mode": "key-poses",
+          "distance": 0.14326,
+          "seconds": 0.3691,
+          "speed": 0.38815
+        },
+        {
+          "fromNoteId": "he-0348",
+          "toNoteId": "he-0349",
+          "mode": "key-poses",
+          "distance": 0.31703,
+          "seconds": 0.3692,
+          "speed": 0.8587
+        },
+        {
+          "fromNoteId": "he-0349",
+          "toNoteId": "he-0350",
+          "mode": "key-poses",
+          "distance": 0.31958,
+          "seconds": 0.409,
+          "speed": 0.78138
+        },
+        {
+          "fromNoteId": "he-0350",
+          "toNoteId": "he-0351",
+          "mode": "key-poses",
+          "distance": 0.27835,
+          "seconds": 0.3991,
+          "speed": 0.69744
+        },
+        {
+          "fromNoteId": "he-0351",
+          "toNoteId": "he-0352",
+          "mode": "key-poses",
+          "distance": 0.24102,
+          "seconds": 0.3393,
+          "speed": 0.71034
+        },
+        {
+          "fromNoteId": "he-0352",
+          "toNoteId": "he-0353",
+          "mode": "key-poses",
+          "distance": 0.28015,
+          "seconds": 0.3791,
+          "speed": 0.73898
+        },
+        {
+          "fromNoteId": "he-0353",
+          "toNoteId": "he-0354",
+          "mode": "key-poses",
+          "distance": 0.38862,
+          "seconds": 0.3991,
+          "speed": 0.97375
+        },
+        {
+          "fromNoteId": "he-0354",
+          "toNoteId": "he-0356",
+          "mode": "key-poses",
+          "distance": 0.37308,
+          "seconds": 0.5288,
+          "speed": 0.70552
+        },
+        {
+          "fromNoteId": "he-0356",
+          "toNoteId": "he-0357",
+          "mode": "key-poses",
+          "distance": 0.27568,
+          "seconds": 0.3293,
+          "speed": 0.83717
+        }
+      ],
+      "gestureLabel": "右下起势、左上掠挥",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 16,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "hedwig-p24",
+      "section": "管弦齐奏",
+      "phase": "climax",
+      "gesture": "hw-high-01",
+      "start": 164.6011,
+      "end": 170.9268,
+      "noteIds": [
+        "he-0358",
+        "he-0360",
+        "he-0361",
+        "he-0362",
+        "he-0363",
+        "he-0365",
+        "he-0366",
+        "he-0368",
+        "he-0370",
+        "he-0372"
+      ],
+      "coverage": {
+        "width": 0.6941,
+        "height": 0.424
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0358",
+          "toNoteId": "he-0360",
+          "mode": "key-poses",
+          "distance": 0.26119,
+          "seconds": 0.7184,
+          "speed": 0.36358
+        },
+        {
+          "fromNoteId": "he-0360",
+          "toNoteId": "he-0361",
+          "mode": "key-poses",
+          "distance": 0.1932,
+          "seconds": 0.3592,
+          "speed": 0.53787
+        },
+        {
+          "fromNoteId": "he-0361",
+          "toNoteId": "he-0362",
+          "mode": "key-poses",
+          "distance": 0.23281,
+          "seconds": 0.429,
+          "speed": 0.54269
+        },
+        {
+          "fromNoteId": "he-0362",
+          "toNoteId": "he-0363",
+          "mode": "key-poses",
+          "distance": 0.55575,
+          "seconds": 1.5864,
+          "speed": 0.35032
+        },
+        {
+          "fromNoteId": "he-0363",
+          "toNoteId": "he-0365",
+          "mode": "key-poses",
+          "distance": 0.35199,
+          "seconds": 0.5488,
+          "speed": 0.64139
+        },
+        {
+          "fromNoteId": "he-0365",
+          "toNoteId": "he-0366",
+          "mode": "key-poses",
+          "distance": 0.34019,
+          "seconds": 0.7582,
+          "speed": 0.44868
+        },
+        {
+          "fromNoteId": "he-0366",
+          "toNoteId": "he-0368",
+          "mode": "key-poses",
+          "distance": 0.39693,
+          "seconds": 0.7982,
+          "speed": 0.49729
+        },
+        {
+          "fromNoteId": "he-0368",
+          "toNoteId": "he-0370",
+          "mode": "key-poses",
+          "distance": 0.26577,
+          "seconds": 0.459,
+          "speed": 0.57901
+        },
+        {
+          "fromNoteId": "he-0370",
+          "toNoteId": "he-0372",
+          "mode": "key-poses",
+          "distance": 0.32959,
+          "seconds": 0.6685,
+          "speed": 0.49302
+        }
+      ],
+      "gestureLabel": "跨屏斜挑、长扫",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 9,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "hedwig-p25",
+      "section": "管弦齐奏",
+      "phase": "climax",
+      "gesture": "hw-high-02",
+      "start": 171.5653,
+      "end": 177.7113,
+      "noteIds": [
+        "he-0373",
+        "he-0374",
+        "he-0376",
+        "he-0378",
+        "he-0379",
+        "he-0380",
+        "he-0381",
+        "he-0383",
+        "he-0385",
+        "he-0387",
+        "he-0389",
+        "he-0392"
+      ],
+      "coverage": {
+        "width": 0.6105,
+        "height": 0.4939
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0373",
+          "toNoteId": "he-0374",
+          "mode": "key-poses",
+          "distance": 0.26927,
+          "seconds": 0.3692,
+          "speed": 0.72933
+        },
+        {
+          "fromNoteId": "he-0374",
+          "toNoteId": "he-0376",
+          "mode": "key-poses",
+          "distance": 0.35437,
+          "seconds": 0.429,
+          "speed": 0.82603
+        },
+        {
+          "fromNoteId": "he-0376",
+          "toNoteId": "he-0378",
+          "mode": "key-poses",
+          "distance": 0.50252,
+          "seconds": 0.7383,
+          "speed": 0.68065
+        },
+        {
+          "fromNoteId": "he-0378",
+          "toNoteId": "he-0379",
+          "mode": "key-poses",
+          "distance": 0.31967,
+          "seconds": 0.3891,
+          "speed": 0.82155
+        },
+        {
+          "fromNoteId": "he-0379",
+          "toNoteId": "he-0380",
+          "mode": "key-poses",
+          "distance": 0.47566,
+          "seconds": 0.3991,
+          "speed": 1.19184
+        },
+        {
+          "fromNoteId": "he-0380",
+          "toNoteId": "he-0381",
+          "mode": "key-poses",
+          "distance": 0.28832,
+          "seconds": 0.4889,
+          "speed": 0.58972
+        },
+        {
+          "fromNoteId": "he-0381",
+          "toNoteId": "he-0383",
+          "mode": "key-poses",
+          "distance": 0.69507,
+          "seconds": 0.6685,
+          "speed": 1.03975
+        },
+        {
+          "fromNoteId": "he-0383",
+          "toNoteId": "he-0385",
+          "mode": "key-poses",
+          "distance": 0.30143,
+          "seconds": 0.4989,
+          "speed": 0.60419
+        },
+        {
+          "fromNoteId": "he-0385",
+          "toNoteId": "he-0387",
+          "mode": "key-poses",
+          "distance": 0.31791,
+          "seconds": 0.5986,
+          "speed": 0.53109
+        },
+        {
+          "fromNoteId": "he-0387",
+          "toNoteId": "he-0389",
+          "mode": "key-poses",
+          "distance": 0.4702,
+          "seconds": 0.7982,
+          "speed": 0.58907
+        },
+        {
+          "fromNoteId": "he-0389",
+          "toNoteId": "he-0392",
+          "mode": "key-poses",
+          "distance": 0.38112,
+          "seconds": 0.7682,
+          "speed": 0.49613
+        }
+      ],
+      "gestureLabel": "长扫转快速横斩",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 11,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "hedwig-p26",
+      "section": "管弦齐奏",
+      "phase": "climax",
+      "gesture": "hw-high-03",
+      "start": 178.6193,
+      "end": 184.7753,
+      "noteIds": [
+        "he-0393",
+        "he-0394",
+        "he-0396",
+        "he-0398",
+        "he-0400",
+        "he-0403",
+        "he-0404",
+        "he-0406",
+        "he-0407",
+        "he-0408",
+        "he-0409"
+      ],
+      "coverage": {
+        "width": 0.6861,
+        "height": 0.4706
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0393",
+          "toNoteId": "he-0394",
+          "mode": "key-poses",
+          "distance": 0.22024,
+          "seconds": 0.3592,
+          "speed": 0.61314
+        },
+        {
+          "fromNoteId": "he-0394",
+          "toNoteId": "he-0396",
+          "mode": "key-poses",
+          "distance": 0.34544,
+          "seconds": 0.5487,
+          "speed": 0.62957
+        },
+        {
+          "fromNoteId": "he-0396",
+          "toNoteId": "he-0398",
+          "mode": "key-poses",
+          "distance": 0.24055,
+          "seconds": 0.3792,
+          "speed": 0.63436
+        },
+        {
+          "fromNoteId": "he-0398",
+          "toNoteId": "he-0400",
+          "mode": "key-poses",
+          "distance": 0.31295,
+          "seconds": 0.7383,
+          "speed": 0.42388
+        },
+        {
+          "fromNoteId": "he-0400",
+          "toNoteId": "he-0403",
+          "mode": "key-poses",
+          "distance": 0.83455,
+          "seconds": 0.9977,
+          "speed": 0.83647
+        },
+        {
+          "fromNoteId": "he-0403",
+          "toNoteId": "he-0404",
+          "mode": "key-poses",
+          "distance": 0.32523,
+          "seconds": 0.5587,
+          "speed": 0.58213
+        },
+        {
+          "fromNoteId": "he-0404",
+          "toNoteId": "he-0406",
+          "mode": "key-poses",
+          "distance": 0.56669,
+          "seconds": 0.6087,
+          "speed": 0.93098
+        },
+        {
+          "fromNoteId": "he-0406",
+          "toNoteId": "he-0407",
+          "mode": "key-poses",
+          "distance": 0.32858,
+          "seconds": 0.3791,
+          "speed": 0.86673
+        },
+        {
+          "fromNoteId": "he-0407",
+          "toNoteId": "he-0408",
+          "mode": "key-poses",
+          "distance": 0.72386,
+          "seconds": 0.9578,
+          "speed": 0.75575
+        },
+        {
+          "fromNoteId": "he-0408",
+          "toNoteId": "he-0409",
+          "mode": "key-poses",
+          "distance": 0.40503,
+          "seconds": 0.6286,
+          "speed": 0.64434
+        }
+      ],
+      "gestureLabel": "上挑接跨区甩击",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 10,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "hedwig-p27",
+      "section": "管弦齐奏",
+      "phase": "climax",
+      "gesture": "hw-high-04",
+      "start": 185.5036,
+      "end": 192.4179,
+      "noteIds": [
+        "he-0410",
+        "he-0411",
+        "he-0412",
+        "he-0413",
+        "he-0414",
+        "he-0415",
+        "he-0416",
+        "he-0417",
+        "he-0418",
+        "he-0419",
+        "he-0421",
+        "he-0423",
+        "he-0424",
+        "he-0425",
+        "he-0426"
+      ],
+      "coverage": {
+        "width": 0.6315,
+        "height": 0.4839
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0410",
+          "toNoteId": "he-0411",
+          "mode": "key-poses",
+          "distance": 0.21178,
+          "seconds": 0.439,
+          "speed": 0.48241
+        },
+        {
+          "fromNoteId": "he-0411",
+          "toNoteId": "he-0412",
+          "mode": "key-poses",
+          "distance": 0.20765,
+          "seconds": 0.3293,
+          "speed": 0.63057
+        },
+        {
+          "fromNoteId": "he-0412",
+          "toNoteId": "he-0413",
+          "mode": "key-poses",
+          "distance": 0.26742,
+          "seconds": 0.449,
+          "speed": 0.5956
+        },
+        {
+          "fromNoteId": "he-0413",
+          "toNoteId": "he-0414",
+          "mode": "key-poses",
+          "distance": 0.35432,
+          "seconds": 0.7383,
+          "speed": 0.47991
+        },
+        {
+          "fromNoteId": "he-0414",
+          "toNoteId": "he-0415",
+          "mode": "key-poses",
+          "distance": 0.23102,
+          "seconds": 0.3392,
+          "speed": 0.68107
+        },
+        {
+          "fromNoteId": "he-0415",
+          "toNoteId": "he-0416",
+          "mode": "key-poses",
+          "distance": 0.22132,
+          "seconds": 0.4091,
+          "speed": 0.54099
+        },
+        {
+          "fromNoteId": "he-0416",
+          "toNoteId": "he-0417",
+          "mode": "key-poses",
+          "distance": 0.25826,
+          "seconds": 0.3592,
+          "speed": 0.71898
+        },
+        {
+          "fromNoteId": "he-0417",
+          "toNoteId": "he-0418",
+          "mode": "key-poses",
+          "distance": 0.22626,
+          "seconds": 0.3492,
+          "speed": 0.64793
+        },
+        {
+          "fromNoteId": "he-0418",
+          "toNoteId": "he-0419",
+          "mode": "key-poses",
+          "distance": 0.28698,
+          "seconds": 0.3991,
+          "speed": 0.71906
+        },
+        {
+          "fromNoteId": "he-0419",
+          "toNoteId": "he-0421",
+          "mode": "key-poses",
+          "distance": 0.36925,
+          "seconds": 1.0077,
+          "speed": 0.36643
+        },
+        {
+          "fromNoteId": "he-0421",
+          "toNoteId": "he-0423",
+          "mode": "key-poses",
+          "distance": 0.29804,
+          "seconds": 0.5787,
+          "speed": 0.51501
+        },
+        {
+          "fromNoteId": "he-0423",
+          "toNoteId": "he-0424",
+          "mode": "key-poses",
+          "distance": 0.3451,
+          "seconds": 0.6485,
+          "speed": 0.53214
+        },
+        {
+          "fromNoteId": "he-0424",
+          "toNoteId": "he-0425",
+          "mode": "key-poses",
+          "distance": 0.22588,
+          "seconds": 0.419,
+          "speed": 0.5391
+        },
+        {
+          "fromNoteId": "he-0425",
+          "toNoteId": "he-0426",
+          "mode": "key-poses",
+          "distance": 0.22846,
+          "seconds": 0.449,
+          "speed": 0.50882
+        }
+      ],
+      "gestureLabel": "低位横扫、向上折返",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 14,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "hedwig-p28",
+      "section": "旋律交锋",
+      "phase": "climax",
+      "gesture": "hw-high-05",
+      "start": 192.807,
+      "end": 197.7757,
+      "noteIds": [
+        "he-0427",
+        "he-0428",
+        "he-0430",
+        "he-0432",
+        "he-0434",
+        "he-0435",
+        "he-0436",
+        "he-0438",
+        "he-0439",
+        "he-0440",
+        "he-0442"
+      ],
+      "coverage": {
+        "width": 0.5958,
+        "height": 0.4215
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0427",
+          "toNoteId": "he-0428",
+          "mode": "key-poses",
+          "distance": 0.21421,
+          "seconds": 0.3692,
+          "speed": 0.58019
+        },
+        {
+          "fromNoteId": "he-0428",
+          "toNoteId": "he-0430",
+          "mode": "key-poses",
+          "distance": 0.31704,
+          "seconds": 0.5487,
+          "speed": 0.57781
+        },
+        {
+          "fromNoteId": "he-0430",
+          "toNoteId": "he-0432",
+          "mode": "key-poses",
+          "distance": 0.45677,
+          "seconds": 0.7583,
+          "speed": 0.60237
+        },
+        {
+          "fromNoteId": "he-0432",
+          "toNoteId": "he-0434",
+          "mode": "key-poses",
+          "distance": 0.28236,
+          "seconds": 0.5987,
+          "speed": 0.47162
+        },
+        {
+          "fromNoteId": "he-0434",
+          "toNoteId": "he-0435",
+          "mode": "key-poses",
+          "distance": 0.22867,
+          "seconds": 0.3591,
+          "speed": 0.63679
+        },
+        {
+          "fromNoteId": "he-0435",
+          "toNoteId": "he-0436",
+          "mode": "key-poses",
+          "distance": 0.33097,
+          "seconds": 0.3991,
+          "speed": 0.82928
+        },
+        {
+          "fromNoteId": "he-0436",
+          "toNoteId": "he-0438",
+          "mode": "key-poses",
+          "distance": 0.39828,
+          "seconds": 0.8381,
+          "speed": 0.47521
+        },
+        {
+          "fromNoteId": "he-0438",
+          "toNoteId": "he-0439",
+          "mode": "key-poses",
+          "distance": 0.29386,
+          "seconds": 0.3592,
+          "speed": 0.81809
+        },
+        {
+          "fromNoteId": "he-0439",
+          "toNoteId": "he-0440",
+          "mode": "key-poses",
+          "distance": 0.28283,
+          "seconds": 0.3492,
+          "speed": 0.80993
+        },
+        {
+          "fromNoteId": "he-0440",
+          "toNoteId": "he-0442",
+          "mode": "key-poses",
+          "distance": 0.29468,
+          "seconds": 0.3891,
+          "speed": 0.75734
+        }
+      ],
+      "gestureLabel": "斜挑收势",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 10,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "hedwig-p29",
+      "section": "旋律交锋",
+      "phase": "climax",
+      "gesture": "hw-calm-01",
+      "start": 198.983,
+      "end": 204.0415,
+      "noteIds": [
+        "he-0443",
+        "he-0444",
+        "he-0446",
+        "he-0448",
+        "he-0449",
+        "he-0450",
+        "he-0451",
+        "he-0452",
+        "he-0453",
+        "he-0454",
+        "he-0455"
+      ],
+      "coverage": {
+        "width": 0.6869,
+        "height": 0.3754
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0443",
+          "toNoteId": "he-0444",
+          "mode": "key-poses",
+          "distance": 0.21588,
+          "seconds": 0.3392,
+          "speed": 0.63645
+        },
+        {
+          "fromNoteId": "he-0444",
+          "toNoteId": "he-0446",
+          "mode": "key-poses",
+          "distance": 0.30601,
+          "seconds": 0.5488,
+          "speed": 0.5576
+        },
+        {
+          "fromNoteId": "he-0446",
+          "toNoteId": "he-0448",
+          "mode": "key-poses",
+          "distance": 0.31586,
+          "seconds": 0.5587,
+          "speed": 0.56535
+        },
+        {
+          "fromNoteId": "he-0448",
+          "toNoteId": "he-0449",
+          "mode": "key-poses",
+          "distance": 0.23112,
+          "seconds": 0.3891,
+          "speed": 0.59399
+        },
+        {
+          "fromNoteId": "he-0449",
+          "toNoteId": "he-0450",
+          "mode": "key-poses",
+          "distance": 0.25849,
+          "seconds": 0.3792,
+          "speed": 0.68168
+        },
+        {
+          "fromNoteId": "he-0450",
+          "toNoteId": "he-0451",
+          "mode": "key-poses",
+          "distance": 0.24724,
+          "seconds": 0.3891,
+          "speed": 0.63542
+        },
+        {
+          "fromNoteId": "he-0451",
+          "toNoteId": "he-0452",
+          "mode": "key-poses",
+          "distance": 0.36748,
+          "seconds": 0.7383,
+          "speed": 0.49774
+        },
+        {
+          "fromNoteId": "he-0452",
+          "toNoteId": "he-0453",
+          "mode": "key-poses",
+          "distance": 0.21719,
+          "seconds": 0.3991,
+          "speed": 0.54421
+        },
+        {
+          "fromNoteId": "he-0453",
+          "toNoteId": "he-0454",
+          "mode": "key-poses",
+          "distance": 0.2278,
+          "seconds": 0.3791,
+          "speed": 0.6009
+        },
+        {
+          "fromNoteId": "he-0454",
+          "toNoteId": "he-0455",
+          "mode": "key-poses",
+          "distance": 0.44331,
+          "seconds": 0.9379,
+          "speed": 0.47266
+        }
+      ],
+      "gestureLabel": "横扫接斜挑",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 11
+      }
+    },
+    {
+      "id": "hedwig-p30",
+      "section": "旋律交锋",
+      "phase": "climax",
+      "gesture": "hw-calm-02",
+      "start": 205.0692,
+      "end": 210.8161,
+      "noteIds": [
+        "he-0456",
+        "he-0457",
+        "he-0458",
+        "he-0460",
+        "he-0461",
+        "he-0463",
+        "he-0465",
+        "he-0467",
+        "he-0469",
+        "he-0471",
+        "he-0472",
+        "he-0473"
+      ],
+      "coverage": {
+        "width": 0.6492,
+        "height": 0.476
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0456",
+          "toNoteId": "he-0457",
+          "mode": "key-poses",
+          "distance": 0.2418,
+          "seconds": 0.409,
+          "speed": 0.5912
+        },
+        {
+          "fromNoteId": "he-0457",
+          "toNoteId": "he-0458",
+          "mode": "key-poses",
+          "distance": 0.28431,
+          "seconds": 0.469,
+          "speed": 0.60621
+        },
+        {
+          "fromNoteId": "he-0458",
+          "toNoteId": "he-0460",
+          "mode": "key-poses",
+          "distance": 0.361,
+          "seconds": 0.6086,
+          "speed": 0.59317
+        },
+        {
+          "fromNoteId": "he-0460",
+          "toNoteId": "he-0461",
+          "mode": "key-poses",
+          "distance": 0.26403,
+          "seconds": 0.4091,
+          "speed": 0.64538
+        },
+        {
+          "fromNoteId": "he-0461",
+          "toNoteId": "he-0463",
+          "mode": "key-poses",
+          "distance": 0.32826,
+          "seconds": 0.7483,
+          "speed": 0.43868
+        },
+        {
+          "fromNoteId": "he-0463",
+          "toNoteId": "he-0465",
+          "mode": "key-poses",
+          "distance": 0.23904,
+          "seconds": 0.4888,
+          "speed": 0.48903
+        },
+        {
+          "fromNoteId": "he-0465",
+          "toNoteId": "he-0467",
+          "mode": "key-poses",
+          "distance": 0.38741,
+          "seconds": 0.6386,
+          "speed": 0.60665
+        },
+        {
+          "fromNoteId": "he-0467",
+          "toNoteId": "he-0469",
+          "mode": "key-poses",
+          "distance": 0.33862,
+          "seconds": 0.5687,
+          "speed": 0.59543
+        },
+        {
+          "fromNoteId": "he-0469",
+          "toNoteId": "he-0471",
+          "mode": "key-poses",
+          "distance": 0.40746,
+          "seconds": 0.6186,
+          "speed": 0.65868
+        },
+        {
+          "fromNoteId": "he-0471",
+          "toNoteId": "he-0472",
+          "mode": "key-poses",
+          "distance": 0.23373,
+          "seconds": 0.419,
+          "speed": 0.55783
+        },
+        {
+          "fromNoteId": "he-0472",
+          "toNoteId": "he-0473",
+          "mode": "key-poses",
+          "distance": 0.21421,
+          "seconds": 0.3692,
+          "speed": 0.58021
+        }
+      ],
+      "gestureLabel": "右下起势、左上掠挥",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "FireZone": 1,
+        "RuneBeam": 11
+      }
+    },
+    {
+      "id": "hedwig-p31",
+      "section": "旋律交锋",
+      "phase": "climax",
+      "gesture": "hw-high-01",
+      "start": 211.4247,
+      "end": 217.3612,
+      "noteIds": [
+        "he-0474",
+        "he-0476",
+        "he-0477",
+        "he-0479",
+        "he-0481",
+        "he-0482",
+        "he-0484",
+        "he-0486",
+        "he-0487",
+        "he-0488",
+        "he-0489",
+        "he-0491"
+      ],
+      "coverage": {
+        "width": 0.6885,
+        "height": 0.4747
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0474",
+          "toNoteId": "he-0476",
+          "mode": "key-poses",
+          "distance": 0.40125,
+          "seconds": 0.868,
+          "speed": 0.46227
+        },
+        {
+          "fromNoteId": "he-0476",
+          "toNoteId": "he-0477",
+          "mode": "key-poses",
+          "distance": 0.28769,
+          "seconds": 0.5488,
+          "speed": 0.52422
+        },
+        {
+          "fromNoteId": "he-0477",
+          "toNoteId": "he-0479",
+          "mode": "key-poses",
+          "distance": 0.21992,
+          "seconds": 0.4889,
+          "speed": 0.44983
+        },
+        {
+          "fromNoteId": "he-0479",
+          "toNoteId": "he-0481",
+          "mode": "key-poses",
+          "distance": 0.28474,
+          "seconds": 0.7283,
+          "speed": 0.39096
+        },
+        {
+          "fromNoteId": "he-0481",
+          "toNoteId": "he-0482",
+          "mode": "key-poses",
+          "distance": 0.16587,
+          "seconds": 0.3892,
+          "speed": 0.42618
+        },
+        {
+          "fromNoteId": "he-0482",
+          "toNoteId": "he-0484",
+          "mode": "key-poses",
+          "distance": 0.27134,
+          "seconds": 0.409,
+          "speed": 0.66342
+        },
+        {
+          "fromNoteId": "he-0484",
+          "toNoteId": "he-0486",
+          "mode": "key-poses",
+          "distance": 0.25521,
+          "seconds": 0.6186,
+          "speed": 0.41257
+        },
+        {
+          "fromNoteId": "he-0486",
+          "toNoteId": "he-0487",
+          "mode": "key-poses",
+          "distance": 0.19129,
+          "seconds": 0.3792,
+          "speed": 0.50446
+        },
+        {
+          "fromNoteId": "he-0487",
+          "toNoteId": "he-0488",
+          "mode": "key-poses",
+          "distance": 0.24092,
+          "seconds": 0.429,
+          "speed": 0.56159
+        },
+        {
+          "fromNoteId": "he-0488",
+          "toNoteId": "he-0489",
+          "mode": "key-poses",
+          "distance": 0.21258,
+          "seconds": 0.3392,
+          "speed": 0.62672
+        },
+        {
+          "fromNoteId": "he-0489",
+          "toNoteId": "he-0491",
+          "mode": "key-poses",
+          "distance": 0.41681,
+          "seconds": 0.7383,
+          "speed": 0.56456
+        }
+      ],
+      "gestureLabel": "跨屏斜挑、长扫",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 11,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "hedwig-p32",
+      "section": "环向连击",
+      "phase": "climax",
+      "gesture": "hw-high-02",
+      "start": 217.7803,
+      "end": 223.2678,
+      "noteIds": [
+        "he-0492",
+        "he-0494",
+        "he-0496",
+        "he-0498",
+        "he-0500",
+        "he-0502",
+        "he-0503",
+        "he-0506"
+      ],
+      "coverage": {
+        "width": 0.6337,
+        "height": 0.4679
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0492",
+          "toNoteId": "he-0494",
+          "mode": "key-poses",
+          "distance": 0.23834,
+          "seconds": 0.5587,
+          "speed": 0.42661
+        },
+        {
+          "fromNoteId": "he-0494",
+          "toNoteId": "he-0496",
+          "mode": "key-poses",
+          "distance": 0.25467,
+          "seconds": 0.6086,
+          "speed": 0.41846
+        },
+        {
+          "fromNoteId": "he-0496",
+          "toNoteId": "he-0498",
+          "mode": "key-poses",
+          "distance": 0.34082,
+          "seconds": 0.8681,
+          "speed": 0.39261
+        },
+        {
+          "fromNoteId": "he-0498",
+          "toNoteId": "he-0500",
+          "mode": "key-poses",
+          "distance": 0.47191,
+          "seconds": 1.5165,
+          "speed": 0.31118
+        },
+        {
+          "fromNoteId": "he-0500",
+          "toNoteId": "he-0502",
+          "mode": "key-poses",
+          "distance": 0.22531,
+          "seconds": 0.6186,
+          "speed": 0.36423
+        },
+        {
+          "fromNoteId": "he-0502",
+          "toNoteId": "he-0503",
+          "mode": "key-poses",
+          "distance": 0.38589,
+          "seconds": 0.7084,
+          "speed": 0.54473
+        },
+        {
+          "fromNoteId": "he-0503",
+          "toNoteId": "he-0506",
+          "mode": "key-poses",
+          "distance": 0.42887,
+          "seconds": 0.6086,
+          "speed": 0.70469
+        }
+      ],
+      "gestureLabel": "长扫转快速横斩",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 7,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "hedwig-p33",
+      "section": "环向连击",
+      "phase": "climax",
+      "gesture": "hw-high-03",
+      "start": 224.1957,
+      "end": 229.7231,
+      "noteIds": [
+        "he-0507",
+        "he-0508",
+        "he-0509",
+        "he-0510",
+        "he-0512",
+        "he-0514",
+        "he-0515",
+        "he-0517",
+        "he-0519",
+        "he-0520"
+      ],
+      "coverage": {
+        "width": 0.5757,
+        "height": 0.4616
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0507",
+          "toNoteId": "he-0508",
+          "mode": "key-poses",
+          "distance": 0.27991,
+          "seconds": 0.3991,
+          "speed": 0.70135
+        },
+        {
+          "fromNoteId": "he-0508",
+          "toNoteId": "he-0509",
+          "mode": "key-poses",
+          "distance": 0.78118,
+          "seconds": 1.5365,
+          "speed": 0.50842
+        },
+        {
+          "fromNoteId": "he-0509",
+          "toNoteId": "he-0510",
+          "mode": "key-poses",
+          "distance": 0.28125,
+          "seconds": 0.3592,
+          "speed": 0.78299
+        },
+        {
+          "fromNoteId": "he-0510",
+          "toNoteId": "he-0512",
+          "mode": "key-poses",
+          "distance": 0.51208,
+          "seconds": 0.5587,
+          "speed": 0.91655
+        },
+        {
+          "fromNoteId": "he-0512",
+          "toNoteId": "he-0514",
+          "mode": "key-poses",
+          "distance": 0.23461,
+          "seconds": 0.5687,
+          "speed": 0.41253
+        },
+        {
+          "fromNoteId": "he-0514",
+          "toNoteId": "he-0515",
+          "mode": "key-poses",
+          "distance": 0.37225,
+          "seconds": 0.3792,
+          "speed": 0.98168
+        },
+        {
+          "fromNoteId": "he-0515",
+          "toNoteId": "he-0517",
+          "mode": "key-poses",
+          "distance": 0.4377,
+          "seconds": 0.4888,
+          "speed": 0.89545
+        },
+        {
+          "fromNoteId": "he-0517",
+          "toNoteId": "he-0519",
+          "mode": "key-poses",
+          "distance": 0.59754,
+          "seconds": 0.6585,
+          "speed": 0.90742
+        },
+        {
+          "fromNoteId": "he-0519",
+          "toNoteId": "he-0520",
+          "mode": "key-poses",
+          "distance": 0.42111,
+          "seconds": 0.5787,
+          "speed": 0.72768
+        }
+      ],
+      "gestureLabel": "上挑接跨区甩击",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 9,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "hedwig-p34",
+      "section": "环向连击",
+      "phase": "climax",
+      "gesture": "hw-high-04",
+      "start": 230.3417,
+      "end": 236.0388,
+      "noteIds": [
+        "he-0521",
+        "he-0522",
+        "he-0524",
+        "he-0526",
+        "he-0527",
+        "he-0528",
+        "he-0529",
+        "he-0530",
+        "he-0531",
+        "he-0532",
+        "he-0533",
+        "he-0534",
+        "he-0535"
+      ],
+      "coverage": {
+        "width": 0.6757,
+        "height": 0.4365
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0521",
+          "toNoteId": "he-0522",
+          "mode": "key-poses",
+          "distance": 0.21068,
+          "seconds": 0.3393,
+          "speed": 0.62093
+        },
+        {
+          "fromNoteId": "he-0522",
+          "toNoteId": "he-0524",
+          "mode": "key-poses",
+          "distance": 0.35999,
+          "seconds": 0.5387,
+          "speed": 0.66826
+        },
+        {
+          "fromNoteId": "he-0524",
+          "toNoteId": "he-0526",
+          "mode": "key-poses",
+          "distance": 0.55408,
+          "seconds": 1.1973,
+          "speed": 0.46278
+        },
+        {
+          "fromNoteId": "he-0526",
+          "toNoteId": "he-0527",
+          "mode": "key-poses",
+          "distance": 0.33093,
+          "seconds": 0.5687,
+          "speed": 0.58191
+        },
+        {
+          "fromNoteId": "he-0527",
+          "toNoteId": "he-0528",
+          "mode": "key-poses",
+          "distance": 0.22716,
+          "seconds": 0.3692,
+          "speed": 0.61527
+        },
+        {
+          "fromNoteId": "he-0528",
+          "toNoteId": "he-0529",
+          "mode": "key-poses",
+          "distance": 0.23244,
+          "seconds": 0.3791,
+          "speed": 0.61314
+        },
+        {
+          "fromNoteId": "he-0529",
+          "toNoteId": "he-0530",
+          "mode": "key-poses",
+          "distance": 0.23653,
+          "seconds": 0.4091,
+          "speed": 0.57817
+        },
+        {
+          "fromNoteId": "he-0530",
+          "toNoteId": "he-0531",
+          "mode": "key-poses",
+          "distance": 0.34364,
+          "seconds": 0.3592,
+          "speed": 0.95667
+        },
+        {
+          "fromNoteId": "he-0531",
+          "toNoteId": "he-0532",
+          "mode": "key-poses",
+          "distance": 0.28433,
+          "seconds": 0.409,
+          "speed": 0.69519
+        },
+        {
+          "fromNoteId": "he-0532",
+          "toNoteId": "he-0533",
+          "mode": "key-poses",
+          "distance": 0.31563,
+          "seconds": 0.3692,
+          "speed": 0.85491
+        },
+        {
+          "fromNoteId": "he-0533",
+          "toNoteId": "he-0534",
+          "mode": "key-poses",
+          "distance": 0.34198,
+          "seconds": 0.3791,
+          "speed": 0.90208
+        },
+        {
+          "fromNoteId": "he-0534",
+          "toNoteId": "he-0535",
+          "mode": "key-poses",
+          "distance": 0.30418,
+          "seconds": 0.3792,
+          "speed": 0.80217
+        }
+      ],
+      "gestureLabel": "低位横扫、向上折返",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 12,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "hedwig-p35",
+      "section": "环向连击",
+      "phase": "climax",
+      "gesture": "hw-high-05",
+      "start": 236.837,
+      "end": 242.0751,
+      "noteIds": [
+        "he-0536",
+        "he-0537",
+        "he-0539",
+        "he-0540",
+        "he-0542",
+        "he-0543",
+        "he-0544",
+        "he-0546",
+        "he-0547",
+        "he-0549",
+        "he-0550"
+      ],
+      "coverage": {
+        "width": 0.6276,
+        "height": 0.4851
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0536",
+          "toNoteId": "he-0537",
+          "mode": "key-poses",
+          "distance": 0.22003,
+          "seconds": 0.3691,
+          "speed": 0.59612
+        },
+        {
+          "fromNoteId": "he-0537",
+          "toNoteId": "he-0539",
+          "mode": "key-poses",
+          "distance": 0.51989,
+          "seconds": 0.8281,
+          "speed": 0.62781
+        },
+        {
+          "fromNoteId": "he-0539",
+          "toNoteId": "he-0540",
+          "mode": "key-poses",
+          "distance": 0.3162,
+          "seconds": 0.5089,
+          "speed": 0.62134
+        },
+        {
+          "fromNoteId": "he-0540",
+          "toNoteId": "he-0542",
+          "mode": "key-poses",
+          "distance": 0.26793,
+          "seconds": 0.5887,
+          "speed": 0.45513
+        },
+        {
+          "fromNoteId": "he-0542",
+          "toNoteId": "he-0543",
+          "mode": "key-poses",
+          "distance": 0.256,
+          "seconds": 0.3691,
+          "speed": 0.69357
+        },
+        {
+          "fromNoteId": "he-0543",
+          "toNoteId": "he-0544",
+          "mode": "key-poses",
+          "distance": 0.49813,
+          "seconds": 0.8581,
+          "speed": 0.5805
+        },
+        {
+          "fromNoteId": "he-0544",
+          "toNoteId": "he-0546",
+          "mode": "key-poses",
+          "distance": 0.33968,
+          "seconds": 0.4789,
+          "speed": 0.7093
+        },
+        {
+          "fromNoteId": "he-0546",
+          "toNoteId": "he-0547",
+          "mode": "key-poses",
+          "distance": 0.37905,
+          "seconds": 0.439,
+          "speed": 0.86343
+        },
+        {
+          "fromNoteId": "he-0547",
+          "toNoteId": "he-0549",
+          "mode": "key-poses",
+          "distance": 0.41951,
+          "seconds": 0.4689,
+          "speed": 0.89468
+        },
+        {
+          "fromNoteId": "he-0549",
+          "toNoteId": "he-0550",
+          "mode": "key-poses",
+          "distance": 0.27145,
+          "seconds": 0.3293,
+          "speed": 0.82434
+        }
+      ],
+      "gestureLabel": "斜挑收势",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 11
+      }
+    },
+    {
+      "id": "hedwig-p36",
+      "section": "加速交锋",
+      "phase": "climax",
+      "gesture": "hw-calm-01",
+      "start": 243.2424,
+      "end": 247.9218,
+      "noteIds": [
+        "he-0551",
+        "he-0553",
+        "he-0555",
+        "he-0556",
+        "he-0557",
+        "he-0559",
+        "he-0560",
+        "he-0561",
+        "he-0562",
+        "he-0563",
+        "he-0565"
+      ],
+      "coverage": {
+        "width": 0.6699,
+        "height": 0.3984
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0551",
+          "toNoteId": "he-0553",
+          "mode": "key-poses",
+          "distance": 0.32425,
+          "seconds": 0.5986,
+          "speed": 0.54168
+        },
+        {
+          "fromNoteId": "he-0553",
+          "toNoteId": "he-0555",
+          "mode": "key-poses",
+          "distance": 0.26547,
+          "seconds": 0.439,
+          "speed": 0.60472
+        },
+        {
+          "fromNoteId": "he-0555",
+          "toNoteId": "he-0556",
+          "mode": "key-poses",
+          "distance": 0.26499,
+          "seconds": 0.459,
+          "speed": 0.57732
+        },
+        {
+          "fromNoteId": "he-0556",
+          "toNoteId": "he-0557",
+          "mode": "key-poses",
+          "distance": 0.21147,
+          "seconds": 0.3592,
+          "speed": 0.58873
+        },
+        {
+          "fromNoteId": "he-0557",
+          "toNoteId": "he-0559",
+          "mode": "key-poses",
+          "distance": 0.27568,
+          "seconds": 0.5388,
+          "speed": 0.51166
+        },
+        {
+          "fromNoteId": "he-0559",
+          "toNoteId": "he-0560",
+          "mode": "key-poses",
+          "distance": 0.21138,
+          "seconds": 0.3392,
+          "speed": 0.62319
+        },
+        {
+          "fromNoteId": "he-0560",
+          "toNoteId": "he-0561",
+          "mode": "key-poses",
+          "distance": 0.34432,
+          "seconds": 0.5887,
+          "speed": 0.58489
+        },
+        {
+          "fromNoteId": "he-0561",
+          "toNoteId": "he-0562",
+          "mode": "key-poses",
+          "distance": 0.23375,
+          "seconds": 0.3591,
+          "speed": 0.65094
+        },
+        {
+          "fromNoteId": "he-0562",
+          "toNoteId": "he-0563",
+          "mode": "key-poses",
+          "distance": 0.25283,
+          "seconds": 0.3692,
+          "speed": 0.68482
+        },
+        {
+          "fromNoteId": "he-0563",
+          "toNoteId": "he-0565",
+          "mode": "key-poses",
+          "distance": 0.41459,
+          "seconds": 0.6286,
+          "speed": 0.65955
+        }
+      ],
+      "gestureLabel": "横扫接斜挑",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 10,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "hedwig-p37",
+      "section": "加速交锋",
+      "phase": "climax",
+      "gesture": "hw-calm-02",
+      "start": 248.5603,
+      "end": 253.1698,
+      "noteIds": [
+        "he-0566",
+        "he-0568",
+        "he-0570",
+        "he-0572",
+        "he-0573",
+        "he-0574",
+        "he-0576",
+        "he-0578",
+        "he-0580"
+      ],
+      "coverage": {
+        "width": 0.5915,
+        "height": 0.4229
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0566",
+          "toNoteId": "he-0568",
+          "mode": "key-poses",
+          "distance": 0.37306,
+          "seconds": 0.6186,
+          "speed": 0.60307
+        },
+        {
+          "fromNoteId": "he-0568",
+          "toNoteId": "he-0570",
+          "mode": "key-poses",
+          "distance": 0.44834,
+          "seconds": 0.6585,
+          "speed": 0.68085
+        },
+        {
+          "fromNoteId": "he-0570",
+          "toNoteId": "he-0572",
+          "mode": "key-poses",
+          "distance": 0.28929,
+          "seconds": 0.6186,
+          "speed": 0.46765
+        },
+        {
+          "fromNoteId": "he-0572",
+          "toNoteId": "he-0573",
+          "mode": "key-poses",
+          "distance": 0.26708,
+          "seconds": 0.3991,
+          "speed": 0.66921
+        },
+        {
+          "fromNoteId": "he-0573",
+          "toNoteId": "he-0574",
+          "mode": "key-poses",
+          "distance": 0.26323,
+          "seconds": 0.3991,
+          "speed": 0.65957
+        },
+        {
+          "fromNoteId": "he-0574",
+          "toNoteId": "he-0576",
+          "mode": "key-poses",
+          "distance": 0.31102,
+          "seconds": 0.5986,
+          "speed": 0.51957
+        },
+        {
+          "fromNoteId": "he-0576",
+          "toNoteId": "he-0578",
+          "mode": "key-poses",
+          "distance": 0.52249,
+          "seconds": 0.6386,
+          "speed": 0.81819
+        },
+        {
+          "fromNoteId": "he-0578",
+          "toNoteId": "he-0580",
+          "mode": "key-poses",
+          "distance": 0.47143,
+          "seconds": 0.6784,
+          "speed": 0.69492
+        }
+      ],
+      "gestureLabel": "右下起势、左上掠挥",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 8,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "hedwig-p38",
+      "section": "加速交锋",
+      "phase": "climax",
+      "gesture": "hw-high-01",
+      "start": 253.8483,
+      "end": 258.3082,
+      "noteIds": [
+        "he-0581",
+        "he-0582",
+        "he-0583",
+        "he-0585",
+        "he-0586",
+        "he-0587",
+        "he-0588",
+        "he-0590"
+      ],
+      "coverage": {
+        "width": 0.586,
+        "height": 0.4918
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0581",
+          "toNoteId": "he-0582",
+          "mode": "key-poses",
+          "distance": 0.27144,
+          "seconds": 0.5488,
+          "speed": 0.4946
+        },
+        {
+          "fromNoteId": "he-0582",
+          "toNoteId": "he-0583",
+          "mode": "key-poses",
+          "distance": 0.18045,
+          "seconds": 0.3591,
+          "speed": 0.50251
+        },
+        {
+          "fromNoteId": "he-0583",
+          "toNoteId": "he-0585",
+          "mode": "key-poses",
+          "distance": 0.29664,
+          "seconds": 0.5787,
+          "speed": 0.5126
+        },
+        {
+          "fromNoteId": "he-0585",
+          "toNoteId": "he-0586",
+          "mode": "key-poses",
+          "distance": 0.38154,
+          "seconds": 1.2073,
+          "speed": 0.31603
+        },
+        {
+          "fromNoteId": "he-0586",
+          "toNoteId": "he-0587",
+          "mode": "key-poses",
+          "distance": 0.18864,
+          "seconds": 0.3691,
+          "speed": 0.51108
+        },
+        {
+          "fromNoteId": "he-0587",
+          "toNoteId": "he-0588",
+          "mode": "key-poses",
+          "distance": 0.24621,
+          "seconds": 0.5687,
+          "speed": 0.43294
+        },
+        {
+          "fromNoteId": "he-0588",
+          "toNoteId": "he-0590",
+          "mode": "key-poses",
+          "distance": 0.26019,
+          "seconds": 0.8282,
+          "speed": 0.31417
+        }
+      ],
+      "gestureLabel": "跨屏斜挑、长扫",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 8
+      }
+    },
+    {
+      "id": "hedwig-p39",
+      "section": "加速交锋",
+      "phase": "climax",
+      "gesture": "hw-high-02",
+      "start": 258.8469,
+      "end": 263.9753,
+      "noteIds": [
+        "he-0591",
+        "he-0593",
+        "he-0595",
+        "he-0597",
+        "he-0599",
+        "he-0600",
+        "he-0602",
+        "he-0603",
+        "he-0604",
+        "he-0606"
+      ],
+      "coverage": {
+        "width": 0.5152,
+        "height": 0.4354
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0591",
+          "toNoteId": "he-0593",
+          "mode": "key-poses",
+          "distance": 0.26003,
+          "seconds": 0.4091,
+          "speed": 0.63562
+        },
+        {
+          "fromNoteId": "he-0593",
+          "toNoteId": "he-0595",
+          "mode": "key-poses",
+          "distance": 0.46921,
+          "seconds": 0.5887,
+          "speed": 0.79703
+        },
+        {
+          "fromNoteId": "he-0595",
+          "toNoteId": "he-0597",
+          "mode": "key-poses",
+          "distance": 0.32593,
+          "seconds": 0.5787,
+          "speed": 0.56322
+        },
+        {
+          "fromNoteId": "he-0597",
+          "toNoteId": "he-0599",
+          "mode": "key-poses",
+          "distance": 0.88301,
+          "seconds": 0.6884,
+          "speed": 1.2827
+        },
+        {
+          "fromNoteId": "he-0599",
+          "toNoteId": "he-0600",
+          "mode": "key-poses",
+          "distance": 0.25423,
+          "seconds": 0.4989,
+          "speed": 0.50958
+        },
+        {
+          "fromNoteId": "he-0600",
+          "toNoteId": "he-0602",
+          "mode": "key-poses",
+          "distance": 0.79789,
+          "seconds": 0.6285,
+          "speed": 1.26951
+        },
+        {
+          "fromNoteId": "he-0602",
+          "toNoteId": "he-0603",
+          "mode": "key-poses",
+          "distance": 0.23217,
+          "seconds": 0.449,
+          "speed": 0.51708
+        },
+        {
+          "fromNoteId": "he-0603",
+          "toNoteId": "he-0604",
+          "mode": "key-poses",
+          "distance": 0.2764,
+          "seconds": 0.3991,
+          "speed": 0.69257
+        },
+        {
+          "fromNoteId": "he-0604",
+          "toNoteId": "he-0606",
+          "mode": "key-poses",
+          "distance": 0.50121,
+          "seconds": 0.888,
+          "speed": 0.56443
+        }
+      ],
+      "gestureLabel": "长扫转快速横斩",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 9,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "hedwig-p40",
+      "section": "最终齐奏",
+      "phase": "climax",
+      "gesture": "hw-high-03",
+      "start": 264.2048,
+      "end": 269.1136,
+      "noteIds": [
+        "he-0607",
+        "he-0608",
+        "he-0610",
+        "he-0611",
+        "he-0613",
+        "he-0614",
+        "he-0615",
+        "he-0617",
+        "he-0619",
+        "he-0621",
+        "he-0623"
+      ],
+      "coverage": {
+        "width": 0.5276,
+        "height": 0.4499
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0607",
+          "toNoteId": "he-0608",
+          "mode": "key-poses",
+          "distance": 0.2176,
+          "seconds": 0.3791,
+          "speed": 0.57398
+        },
+        {
+          "fromNoteId": "he-0608",
+          "toNoteId": "he-0610",
+          "mode": "key-poses",
+          "distance": 0.45931,
+          "seconds": 0.5388,
+          "speed": 0.85247
+        },
+        {
+          "fromNoteId": "he-0610",
+          "toNoteId": "he-0611",
+          "mode": "key-poses",
+          "distance": 0.24717,
+          "seconds": 0.3791,
+          "speed": 0.652
+        },
+        {
+          "fromNoteId": "he-0611",
+          "toNoteId": "he-0613",
+          "mode": "key-poses",
+          "distance": 0.24209,
+          "seconds": 0.439,
+          "speed": 0.55145
+        },
+        {
+          "fromNoteId": "he-0613",
+          "toNoteId": "he-0614",
+          "mode": "key-poses",
+          "distance": 0.48788,
+          "seconds": 0.4789,
+          "speed": 1.01874
+        },
+        {
+          "fromNoteId": "he-0614",
+          "toNoteId": "he-0615",
+          "mode": "key-poses",
+          "distance": 0.20537,
+          "seconds": 0.6086,
+          "speed": 0.33744
+        },
+        {
+          "fromNoteId": "he-0615",
+          "toNoteId": "he-0617",
+          "mode": "key-poses",
+          "distance": 0.51993,
+          "seconds": 0.5288,
+          "speed": 0.98323
+        },
+        {
+          "fromNoteId": "he-0617",
+          "toNoteId": "he-0619",
+          "mode": "key-poses",
+          "distance": 0.24383,
+          "seconds": 0.5688,
+          "speed": 0.42867
+        },
+        {
+          "fromNoteId": "he-0619",
+          "toNoteId": "he-0621",
+          "mode": "key-poses",
+          "distance": 0.46196,
+          "seconds": 0.4689,
+          "speed": 0.9852
+        },
+        {
+          "fromNoteId": "he-0621",
+          "toNoteId": "he-0623",
+          "mode": "key-poses",
+          "distance": 0.42253,
+          "seconds": 0.5188,
+          "speed": 0.81445
+        }
+      ],
+      "gestureLabel": "上挑接跨区甩击",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 10,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "hedwig-p41",
+      "section": "最终齐奏",
+      "phase": "climax",
+      "gesture": "hw-high-04",
+      "start": 270.0315,
+      "end": 274.8905,
+      "noteIds": [
+        "he-0624",
+        "he-0626",
+        "he-0627",
+        "he-0629",
+        "he-0631",
+        "he-0633",
+        "he-0635",
+        "he-0636",
+        "he-0638",
+        "he-0640"
+      ],
+      "coverage": {
+        "width": 0.6168,
+        "height": 0.3569
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0624",
+          "toNoteId": "he-0626",
+          "mode": "key-poses",
+          "distance": 0.42426,
+          "seconds": 0.5687,
+          "speed": 0.74602
+        },
+        {
+          "fromNoteId": "he-0626",
+          "toNoteId": "he-0627",
+          "mode": "key-poses",
+          "distance": 0.27547,
+          "seconds": 0.3293,
+          "speed": 0.83654
+        },
+        {
+          "fromNoteId": "he-0627",
+          "toNoteId": "he-0629",
+          "mode": "key-poses",
+          "distance": 0.35765,
+          "seconds": 0.4889,
+          "speed": 0.73155
+        },
+        {
+          "fromNoteId": "he-0629",
+          "toNoteId": "he-0631",
+          "mode": "key-poses",
+          "distance": 0.37914,
+          "seconds": 0.409,
+          "speed": 0.92699
+        },
+        {
+          "fromNoteId": "he-0631",
+          "toNoteId": "he-0633",
+          "mode": "key-poses",
+          "distance": 0.34646,
+          "seconds": 0.6386,
+          "speed": 0.54253
+        },
+        {
+          "fromNoteId": "he-0633",
+          "toNoteId": "he-0635",
+          "mode": "key-poses",
+          "distance": 0.46862,
+          "seconds": 0.6186,
+          "speed": 0.75755
+        },
+        {
+          "fromNoteId": "he-0635",
+          "toNoteId": "he-0636",
+          "mode": "key-poses",
+          "distance": 0.37789,
+          "seconds": 0.6286,
+          "speed": 0.60116
+        },
+        {
+          "fromNoteId": "he-0636",
+          "toNoteId": "he-0638",
+          "mode": "key-poses",
+          "distance": 0.46235,
+          "seconds": 0.6186,
+          "speed": 0.74742
+        },
+        {
+          "fromNoteId": "he-0638",
+          "toNoteId": "he-0640",
+          "mode": "key-poses",
+          "distance": 0.33143,
+          "seconds": 0.5587,
+          "speed": 0.59322
+        }
+      ],
+      "gestureLabel": "低位横扫、向上折返",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 10
+      }
+    },
+    {
+      "id": "hedwig-p42",
+      "section": "最终齐奏",
+      "phase": "climax",
+      "gesture": "hw-high-05",
+      "start": 275.5689,
+      "end": 280.6773,
+      "noteIds": [
+        "he-0641",
+        "he-0642",
+        "he-0644",
+        "he-0645",
+        "he-0646",
+        "he-0647",
+        "he-0648",
+        "he-0650",
+        "he-0652",
+        "he-0655"
+      ],
+      "coverage": {
+        "width": 0.6406,
+        "height": 0.4739
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0641",
+          "toNoteId": "he-0642",
+          "mode": "key-poses",
+          "distance": 0.18809,
+          "seconds": 0.2495,
+          "speed": 0.75386
+        },
+        {
+          "fromNoteId": "he-0642",
+          "toNoteId": "he-0644",
+          "mode": "key-poses",
+          "distance": 0.58664,
+          "seconds": 0.6385,
+          "speed": 0.91878
+        },
+        {
+          "fromNoteId": "he-0644",
+          "toNoteId": "he-0645",
+          "mode": "key-poses",
+          "distance": 0.36465,
+          "seconds": 0.4889,
+          "speed": 0.74585
+        },
+        {
+          "fromNoteId": "he-0645",
+          "toNoteId": "he-0646",
+          "mode": "key-poses",
+          "distance": 0.24921,
+          "seconds": 0.3592,
+          "speed": 0.69379
+        },
+        {
+          "fromNoteId": "he-0646",
+          "toNoteId": "he-0647",
+          "mode": "key-poses",
+          "distance": 0.32937,
+          "seconds": 0.3991,
+          "speed": 0.82527
+        },
+        {
+          "fromNoteId": "he-0647",
+          "toNoteId": "he-0648",
+          "mode": "key-poses",
+          "distance": 0.36617,
+          "seconds": 0.6086,
+          "speed": 0.60167
+        },
+        {
+          "fromNoteId": "he-0648",
+          "toNoteId": "he-0650",
+          "mode": "key-poses",
+          "distance": 0.30689,
+          "seconds": 0.6086,
+          "speed": 0.50426
+        },
+        {
+          "fromNoteId": "he-0650",
+          "toNoteId": "he-0652",
+          "mode": "key-poses",
+          "distance": 0.47599,
+          "seconds": 0.868,
+          "speed": 0.54838
+        },
+        {
+          "fromNoteId": "he-0652",
+          "toNoteId": "he-0655",
+          "mode": "key-poses",
+          "distance": 0.44521,
+          "seconds": 0.888,
+          "speed": 0.50136
+        }
+      ],
+      "gestureLabel": "斜挑收势",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 9,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "hedwig-p43",
+      "section": "最终齐奏",
+      "phase": "climax",
+      "gesture": "hw-calm-01",
+      "start": 281.5853,
+      "end": 286.9331,
+      "noteIds": [
+        "he-0656",
+        "he-0658",
+        "he-0660",
+        "he-0661",
+        "he-0662",
+        "he-0663",
+        "he-0665",
+        "he-0667",
+        "he-0670"
+      ],
+      "coverage": {
+        "width": 0.6777,
+        "height": 0.4031
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0656",
+          "toNoteId": "he-0658",
+          "mode": "key-poses",
+          "distance": 0.49852,
+          "seconds": 1.1573,
+          "speed": 0.43076
+        },
+        {
+          "fromNoteId": "he-0658",
+          "toNoteId": "he-0660",
+          "mode": "key-poses",
+          "distance": 0.29275,
+          "seconds": 0.469,
+          "speed": 0.6242
+        },
+        {
+          "fromNoteId": "he-0660",
+          "toNoteId": "he-0661",
+          "mode": "key-poses",
+          "distance": 0.26286,
+          "seconds": 0.4589,
+          "speed": 0.57281
+        },
+        {
+          "fromNoteId": "he-0661",
+          "toNoteId": "he-0662",
+          "mode": "key-poses",
+          "distance": 0.24074,
+          "seconds": 0.4191,
+          "speed": 0.57443
+        },
+        {
+          "fromNoteId": "he-0662",
+          "toNoteId": "he-0663",
+          "mode": "key-poses",
+          "distance": 0.21143,
+          "seconds": 0.3392,
+          "speed": 0.62331
+        },
+        {
+          "fromNoteId": "he-0663",
+          "toNoteId": "he-0665",
+          "mode": "key-poses",
+          "distance": 0.56307,
+          "seconds": 1.1973,
+          "speed": 0.47028
+        },
+        {
+          "fromNoteId": "he-0665",
+          "toNoteId": "he-0667",
+          "mode": "key-poses",
+          "distance": 0.27865,
+          "seconds": 0.4689,
+          "speed": 0.59427
+        },
+        {
+          "fromNoteId": "he-0667",
+          "toNoteId": "he-0670",
+          "mode": "key-poses",
+          "distance": 0.41824,
+          "seconds": 0.8381,
+          "speed": 0.49903
+        }
+      ],
+      "gestureLabel": "横扫接斜挑",
+      "distribution": "key-poses",
+      "releaseMode": "per-note",
+      "spellCounts": {
+        "RuneBeam": 8,
+        "FireZone": 1
+      }
+    },
+    {
+      "id": "hedwig-p44",
+      "section": "终章封印",
+      "phase": "calm",
+      "gesture": "arc",
+      "start": 289.9064,
+      "end": 292.8098,
+      "noteIds": [
+        "he-0671",
+        "he-0672",
+        "he-0673",
+        "he-0674",
+        "he-0675",
+        "he-0676",
+        "he-0677",
+        "he-0678",
+        "he-0679",
+        "he-0680",
+        "he-0681"
+      ],
+      "coverage": {
+        "width": 0.4025,
+        "height": 0.3971
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0671",
+          "toNoteId": "he-0672",
+          "mode": "trace",
+          "distance": 0.11498,
+          "seconds": 0.2494,
+          "speed": 0.46102
+        },
+        {
+          "fromNoteId": "he-0672",
+          "toNoteId": "he-0673",
+          "mode": "trace",
+          "distance": 0.11702,
+          "seconds": 0.2694,
+          "speed": 0.43436
+        },
+        {
+          "fromNoteId": "he-0673",
+          "toNoteId": "he-0674",
+          "mode": "trace",
+          "distance": 0.12031,
+          "seconds": 0.2893,
+          "speed": 0.41586
+        },
+        {
+          "fromNoteId": "he-0674",
+          "toNoteId": "he-0675",
+          "mode": "trace",
+          "distance": 0.19735,
+          "seconds": 0.3692,
+          "speed": 0.53455
+        },
+        {
+          "fromNoteId": "he-0675",
+          "toNoteId": "he-0676",
+          "mode": "trace",
+          "distance": 0.31828,
+          "seconds": 0.2195,
+          "speed": 1.45
+        },
+        {
+          "fromNoteId": "he-0676",
+          "toNoteId": "he-0677",
+          "mode": "trace",
+          "distance": 0.11897,
+          "seconds": 0.2793,
+          "speed": 0.42595
+        },
+        {
+          "fromNoteId": "he-0677",
+          "toNoteId": "he-0678",
+          "mode": "trace",
+          "distance": 0.06776,
+          "seconds": 0.1996,
+          "speed": 0.33947
+        },
+        {
+          "fromNoteId": "he-0678",
+          "toNoteId": "he-0679",
+          "mode": "trace",
+          "distance": 0.13674,
+          "seconds": 0.429,
+          "speed": 0.31875
+        },
+        {
+          "fromNoteId": "he-0679",
+          "toNoteId": "he-0680",
+          "mode": "trace",
+          "distance": 0.1179,
+          "seconds": 0.2694,
+          "speed": 0.43762
+        },
+        {
+          "fromNoteId": "he-0680",
+          "toNoteId": "he-0681",
+          "mode": "trace",
+          "distance": 0.12571,
+          "seconds": 0.3293,
+          "speed": 0.38174
+        }
+      ],
+      "distribution": "continuous",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0681",
+      "spell": "FireZone"
+    },
+    {
+      "id": "hedwig-p45",
+      "section": "终章封印",
+      "phase": "calm",
+      "gesture": "hw-high-01",
+      "start": 293.4184,
+      "end": 298.437,
+      "noteIds": [
+        "he-0682",
+        "he-0684",
+        "he-0685",
+        "he-0687",
+        "he-0689",
+        "he-0690",
+        "he-0692",
+        "he-0694",
+        "he-0696",
+        "he-0697"
+      ],
+      "coverage": {
+        "width": 0.646,
+        "height": 0.3953
+      },
+      "links": [
+        {
+          "fromNoteId": "he-0682",
+          "toNoteId": "he-0684",
+          "mode": "key-poses",
+          "distance": 0.30002,
+          "seconds": 0.5188,
+          "speed": 0.57831
+        },
+        {
+          "fromNoteId": "he-0684",
+          "toNoteId": "he-0685",
+          "mode": "key-poses",
+          "distance": 0.30898,
+          "seconds": 0.429,
+          "speed": 0.72024
+        },
+        {
+          "fromNoteId": "he-0685",
+          "toNoteId": "he-0687",
+          "mode": "key-poses",
+          "distance": 0.32075,
+          "seconds": 0.5388,
+          "speed": 0.5953
+        },
+        {
+          "fromNoteId": "he-0687",
+          "toNoteId": "he-0689",
+          "mode": "key-poses",
+          "distance": 0.30003,
+          "seconds": 0.5787,
+          "speed": 0.51846
+        },
+        {
+          "fromNoteId": "he-0689",
+          "toNoteId": "he-0690",
+          "mode": "key-poses",
+          "distance": 0.36316,
+          "seconds": 0.7483,
+          "speed": 0.48531
+        },
+        {
+          "fromNoteId": "he-0690",
+          "toNoteId": "he-0692",
+          "mode": "key-poses",
+          "distance": 0.43593,
+          "seconds": 0.7583,
+          "speed": 0.57488
+        },
+        {
+          "fromNoteId": "he-0692",
+          "toNoteId": "he-0694",
+          "mode": "key-poses",
+          "distance": 0.4787,
+          "seconds": 0.6485,
+          "speed": 0.73817
+        },
+        {
+          "fromNoteId": "he-0694",
+          "toNoteId": "he-0696",
+          "mode": "key-poses",
+          "distance": 0.19235,
+          "seconds": 0.439,
+          "speed": 0.43815
+        },
+        {
+          "fromNoteId": "he-0696",
+          "toNoteId": "he-0697",
+          "mode": "key-poses",
+          "distance": 0.36998,
+          "seconds": 0.3592,
+          "speed": 1.03002
+        }
+      ],
+      "gestureLabel": "跨屏斜挑、长扫",
+      "distribution": "key-poses",
+      "releaseMode": "phrase-cast",
+      "releaseNoteId": "he-0697",
+      "spell": "FireZone"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": 3,
+  "bpm": 158,
+  "firstBeat": 1.7812,
+  "subdivision": 2,
+  "snap": false,
+  "approach": 1.6,
+  "radius": 0.066,
+  "newNoteKind": 0,
+  "showSpectrum": true,
+  "positionSnap": true,
+  "positionGrid": true,
+  "positionDivisions": 8,
+  "positionSnapPixels": 8,
+  "positionReferenceId": ""
+}

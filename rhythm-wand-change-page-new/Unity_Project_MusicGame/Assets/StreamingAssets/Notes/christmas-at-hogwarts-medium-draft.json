@@ -1,0 +1,2422 @@
+{
+  "title": "霍格沃茨的圣诞节 · 烛光咒环（中阶草稿）",
+  "musicResource": "NoteMusic/christmas-at-hogwarts",
+  "style": {
+    "targetColor": {
+      "r": 0.95,
+      "g": 0.77,
+      "b": 0.38,
+      "a": 1
+    },
+    "approachColor": {
+      "r": 0.67,
+      "g": 0.49,
+      "b": 1,
+      "a": 1
+    },
+    "hitColor": {
+      "r": 0.29,
+      "g": 0.91,
+      "b": 1,
+      "a": 1
+    },
+    "missColor": {
+      "r": 0.78,
+      "g": 0.32,
+      "b": 0.43,
+      "a": 1
+    },
+    "castColor": {
+      "r": 0.95,
+      "g": 0.55,
+      "b": 0.91,
+      "a": 1
+    },
+    "radiusScale": 2.0,
+    "positionSpread": 1.1,
+    "approachScale": 1.825,
+    "lineWidth": 1.1,
+    "feedbackSeconds": 0.35,
+    "showRunes": true
+  },
+  "rules": {
+    "normalPerfectSeconds": 0.15,
+    "normalGreatSeconds": 0.25,
+    "normalWindowSeconds": 0.45,
+    "castPerfectSeconds": 0.15,
+    "castGreatSeconds": 0.25,
+    "castWindowSeconds": 0.45,
+    "normalHitFromAppearance": true
+  },
+  "spellSections": [
+    {
+      "startTime": 0,
+      "phase": "calm"
+    },
+    {
+      "startTime": 93.7,
+      "phase": "climax"
+    },
+    {
+      "startTime": 106.5,
+      "phase": "calm"
+    },
+    {
+      "startTime": 113.15,
+      "phase": "climax"
+    },
+    {
+      "startTime": 119.5,
+      "phase": "calm"
+    }
+  ],
+  "boss": {
+    "damagedScoreRatio": 0.3
+  },
+  "notes": [
+    {
+      "id": "ch-0001",
+      "appearTime": 0.5825,
+      "hitTime": 1.1825,
+      "x": 0.15,
+      "y": 0.3697,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p01"
+    },
+    {
+      "id": "ch-0002",
+      "appearTime": 1.0415,
+      "hitTime": 1.6415,
+      "x": 0.27018,
+      "y": 0.45915,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p01"
+    },
+    {
+      "id": "ch-0003",
+      "appearTime": 1.4705,
+      "hitTime": 2.0705,
+      "x": 0.40031,
+      "y": 0.55221,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p01"
+    },
+    {
+      "id": "ch-0005",
+      "appearTime": 2.1191,
+      "hitTime": 2.7191,
+      "x": 0.60381,
+      "y": 0.67719,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p01"
+    },
+    {
+      "id": "ch-0006",
+      "appearTime": 2.7376,
+      "hitTime": 3.3376,
+      "x": 0.77749,
+      "y": 0.63242,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p01"
+    },
+    {
+      "id": "ch-0007",
+      "appearTime": 3.1866,
+      "hitTime": 3.7866,
+      "x": 0.80468,
+      "y": 0.40358,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p01"
+    },
+    {
+      "id": "ch-0008",
+      "appearTime": 3.6356,
+      "hitTime": 4.2356,
+      "x": 0.60222,
+      "y": 0.3984,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p01"
+    },
+    {
+      "id": "ch-0009",
+      "appearTime": 4.0946,
+      "hitTime": 4.6946,
+      "x": 0.37827,
+      "y": 0.5501,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p01"
+    },
+    {
+      "id": "ch-0010",
+      "appearTime": 4.5336,
+      "hitTime": 5.1336,
+      "x": 0.22081,
+      "y": 0.66145,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p01"
+    },
+    {
+      "id": "ch-0011",
+      "appearTime": 4.9825,
+      "hitTime": 5.5825,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p01",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0012",
+      "appearTime": 5.8905,
+      "hitTime": 6.4905,
+      "x": 0.19513,
+      "y": 0.73942,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p02"
+    },
+    {
+      "id": "ch-0013",
+      "appearTime": 6.3195,
+      "hitTime": 6.9195,
+      "x": 0.29087,
+      "y": 0.58851,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p02"
+    },
+    {
+      "id": "ch-0015",
+      "appearTime": 8.1254,
+      "hitTime": 8.7254,
+      "x": 0.62455,
+      "y": 0.36515,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p02"
+    },
+    {
+      "id": "ch-0017",
+      "appearTime": 8.5744,
+      "hitTime": 9.1744,
+      "x": 0.71733,
+      "y": 0.2549,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p02"
+    },
+    {
+      "id": "ch-0018",
+      "appearTime": 9.0034,
+      "hitTime": 9.6034,
+      "x": 0.79946,
+      "y": 0.3704,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p02"
+    },
+    {
+      "id": "ch-0019",
+      "appearTime": 9.4624,
+      "hitTime": 10.0624,
+      "x": 0.71753,
+      "y": 0.49261,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p02"
+    },
+    {
+      "id": "ch-0020",
+      "appearTime": 9.9113,
+      "hitTime": 10.5113,
+      "x": 0.61501,
+      "y": 0.39139,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p02"
+    },
+    {
+      "id": "ch-0021",
+      "appearTime": 10.3404,
+      "hitTime": 10.9404,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p02",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0022",
+      "appearTime": 11.2882,
+      "hitTime": 11.8882,
+      "x": 0.1516,
+      "y": 0.73391,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p03"
+    },
+    {
+      "id": "ch-0023",
+      "appearTime": 11.7272,
+      "hitTime": 12.3272,
+      "x": 0.2797,
+      "y": 0.70537,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p03"
+    },
+    {
+      "id": "ch-0024",
+      "appearTime": 12.1662,
+      "hitTime": 12.7662,
+      "x": 0.37987,
+      "y": 0.60963,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p03"
+    },
+    {
+      "id": "ch-0025",
+      "appearTime": 12.6152,
+      "hitTime": 13.2152,
+      "x": 0.48807,
+      "y": 0.51857,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p03"
+    },
+    {
+      "id": "ch-0026",
+      "appearTime": 13.0642,
+      "hitTime": 13.6642,
+      "x": 0.59169,
+      "y": 0.42819,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p03"
+    },
+    {
+      "id": "ch-0027",
+      "appearTime": 13.7426,
+      "hitTime": 14.3426,
+      "x": 0.74466,
+      "y": 0.24902,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p03"
+    },
+    {
+      "id": "ch-0029",
+      "appearTime": 14.4311,
+      "hitTime": 15.0311,
+      "x": 0.80119,
+      "y": 0.45556,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p03"
+    },
+    {
+      "id": "ch-0030",
+      "appearTime": 14.9299,
+      "hitTime": 15.5299,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p03",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0031",
+      "appearTime": 17.4043,
+      "hitTime": 18.0043,
+      "x": 0.2279,
+      "y": 0.37431,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p04"
+    },
+    {
+      "id": "ch-0033",
+      "appearTime": 18.2624,
+      "hitTime": 18.8624,
+      "x": 0.49938,
+      "y": 0.30768,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p04"
+    },
+    {
+      "id": "ch-0034",
+      "appearTime": 18.8011,
+      "hitTime": 19.4011,
+      "x": 0.6824,
+      "y": 0.40932,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p04"
+    },
+    {
+      "id": "ch-0035",
+      "appearTime": 20.198,
+      "hitTime": 20.798,
+      "x": 0.68682,
+      "y": 0.7004,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p04"
+    },
+    {
+      "id": "ch-0036",
+      "appearTime": 20.8365,
+      "hitTime": 21.4365,
+      "x": 0.36647,
+      "y": 0.4297,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p04"
+    },
+    {
+      "id": "ch-0037",
+      "appearTime": 21.2157,
+      "hitTime": 21.8157,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p04",
+      "spell": "FireZone"
+    },
+    {
+      "id": "ch-0038",
+      "appearTime": 24.0891,
+      "hitTime": 24.6891,
+      "x": 0.7188,
+      "y": 0.50185,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p05"
+    },
+    {
+      "id": "ch-0039",
+      "appearTime": 24.588,
+      "hitTime": 25.188,
+      "x": 0.64086,
+      "y": 0.54699,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p05"
+    },
+    {
+      "id": "ch-0040",
+      "appearTime": 24.8374,
+      "hitTime": 25.4374,
+      "x": 0.57679,
+      "y": 0.53439,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p05"
+    },
+    {
+      "id": "ch-0041",
+      "appearTime": 25.1966,
+      "hitTime": 25.7966,
+      "x": 0.50992,
+      "y": 0.47871,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p05"
+    },
+    {
+      "id": "ch-0042",
+      "appearTime": 26.1444,
+      "hitTime": 26.7444,
+      "x": 0.42992,
+      "y": 0.52107,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p05"
+    },
+    {
+      "id": "ch-0043",
+      "appearTime": 26.4238,
+      "hitTime": 27.0238,
+      "x": 0.36761,
+      "y": 0.55588,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p05"
+    },
+    {
+      "id": "ch-0044",
+      "appearTime": 26.763,
+      "hitTime": 27.363,
+      "x": 0.29774,
+      "y": 0.52217,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p05"
+    },
+    {
+      "id": "ch-0045",
+      "appearTime": 27.0923,
+      "hitTime": 27.6923,
+      "x": 0.32692,
+      "y": 0.49422,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p05"
+    },
+    {
+      "id": "ch-0046",
+      "appearTime": 27.6311,
+      "hitTime": 28.2311,
+      "x": 0.41103,
+      "y": 0.49636,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p05"
+    },
+    {
+      "id": "ch-0047",
+      "appearTime": 28.3295,
+      "hitTime": 28.9295,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p05",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0048",
+      "appearTime": 30.7141,
+      "hitTime": 31.3141,
+      "x": 0.15126,
+      "y": 0.69212,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p06"
+    },
+    {
+      "id": "ch-0050",
+      "appearTime": 31.3127,
+      "hitTime": 31.9127,
+      "x": 0.32281,
+      "y": 0.5992,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p06"
+    },
+    {
+      "id": "ch-0052",
+      "appearTime": 32.2406,
+      "hitTime": 32.8406,
+      "x": 0.59003,
+      "y": 0.3041,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p06"
+    },
+    {
+      "id": "ch-0054",
+      "appearTime": 33.1386,
+      "hitTime": 33.7386,
+      "x": 0.80667,
+      "y": 0.37062,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p06"
+    },
+    {
+      "id": "ch-0055",
+      "appearTime": 33.6973,
+      "hitTime": 34.2973,
+      "x": 0.64829,
+      "y": 0.67069,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p06"
+    },
+    {
+      "id": "ch-0057",
+      "appearTime": 34.5154,
+      "hitTime": 35.1154,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p06",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0058",
+      "appearTime": 36.89,
+      "hitTime": 37.49,
+      "x": 0.16132,
+      "y": 0.72728,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p07"
+    },
+    {
+      "id": "ch-0059",
+      "appearTime": 37.5984,
+      "hitTime": 38.1984,
+      "x": 0.30387,
+      "y": 0.59928,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p07"
+    },
+    {
+      "id": "ch-0060",
+      "appearTime": 38.1871,
+      "hitTime": 38.7871,
+      "x": 0.43084,
+      "y": 0.47352,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p07"
+    },
+    {
+      "id": "ch-0062",
+      "appearTime": 38.7059,
+      "hitTime": 39.3059,
+      "x": 0.55158,
+      "y": 0.35827,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p07"
+    },
+    {
+      "id": "ch-0064",
+      "appearTime": 39.3544,
+      "hitTime": 39.9544,
+      "x": 0.71748,
+      "y": 0.36896,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p07"
+    },
+    {
+      "id": "ch-0065",
+      "appearTime": 40.6714,
+      "hitTime": 41.2714,
+      "x": 0.66234,
+      "y": 0.73102,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p07"
+    },
+    {
+      "id": "ch-0067",
+      "appearTime": 41.5694,
+      "hitTime": 42.1694,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p07",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0068",
+      "appearTime": 43.6547,
+      "hitTime": 44.2547,
+      "x": 0.81632,
+      "y": 0.34045,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p08"
+    },
+    {
+      "id": "ch-0070",
+      "appearTime": 44.2333,
+      "hitTime": 44.8333,
+      "x": 0.67757,
+      "y": 0.45115,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p08"
+    },
+    {
+      "id": "ch-0071",
+      "appearTime": 45.5204,
+      "hitTime": 46.1204,
+      "x": 0.43462,
+      "y": 0.66029,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p08"
+    },
+    {
+      "id": "ch-0072",
+      "appearTime": 46.2787,
+      "hitTime": 46.8787,
+      "x": 0.2626,
+      "y": 0.70462,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p08"
+    },
+    {
+      "id": "ch-0073",
+      "appearTime": 46.8674,
+      "hitTime": 47.4674,
+      "x": 0.15254,
+      "y": 0.54933,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p08"
+    },
+    {
+      "id": "ch-0075",
+      "appearTime": 47.7354,
+      "hitTime": 48.3354,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p08",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0076",
+      "appearTime": 49.0823,
+      "hitTime": 49.6823,
+      "x": 0.83542,
+      "y": 0.30642,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p09"
+    },
+    {
+      "id": "ch-0077",
+      "appearTime": 49.5912,
+      "hitTime": 50.1912,
+      "x": 0.7054,
+      "y": 0.34106,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p09"
+    },
+    {
+      "id": "ch-0078",
+      "appearTime": 50.0002,
+      "hitTime": 50.6002,
+      "x": 0.67503,
+      "y": 0.50964,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p09"
+    },
+    {
+      "id": "ch-0079",
+      "appearTime": 50.5989,
+      "hitTime": 51.1989,
+      "x": 0.5364,
+      "y": 0.52127,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p09"
+    },
+    {
+      "id": "ch-0080",
+      "appearTime": 51.0878,
+      "hitTime": 51.6878,
+      "x": 0.43831,
+      "y": 0.66954,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p09"
+    },
+    {
+      "id": "ch-0082",
+      "appearTime": 52.0556,
+      "hitTime": 52.6556,
+      "x": 0.27633,
+      "y": 0.74072,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p09"
+    },
+    {
+      "id": "ch-0083",
+      "appearTime": 52.5644,
+      "hitTime": 53.1644,
+      "x": 0.18294,
+      "y": 0.64189,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p09"
+    },
+    {
+      "id": "ch-0085",
+      "appearTime": 53.3825,
+      "hitTime": 53.9825,
+      "x": 0.36926,
+      "y": 0.60888,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p09"
+    },
+    {
+      "id": "ch-0086",
+      "appearTime": 54.4501,
+      "hitTime": 55.0501,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p09",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0087",
+      "appearTime": 55.8469,
+      "hitTime": 56.4469,
+      "x": 0.84976,
+      "y": 0.73254,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p10"
+    },
+    {
+      "id": "ch-0088",
+      "appearTime": 56.5154,
+      "hitTime": 57.1154,
+      "x": 0.70912,
+      "y": 0.69366,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p10"
+    },
+    {
+      "id": "ch-0090",
+      "appearTime": 57.164,
+      "hitTime": 57.764,
+      "x": 0.61291,
+      "y": 0.58518,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p10"
+    },
+    {
+      "id": "ch-0091",
+      "appearTime": 58.0819,
+      "hitTime": 58.6819,
+      "x": 0.46004,
+      "y": 0.54039,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p10"
+    },
+    {
+      "id": "ch-0092",
+      "appearTime": 58.6406,
+      "hitTime": 59.2406,
+      "x": 0.40715,
+      "y": 0.3491,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p10"
+    },
+    {
+      "id": "ch-0093",
+      "appearTime": 59.0796,
+      "hitTime": 59.6796,
+      "x": 0.3199,
+      "y": 0.46259,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p10"
+    },
+    {
+      "id": "ch-0095",
+      "appearTime": 59.7082,
+      "hitTime": 60.3082,
+      "x": 0.22904,
+      "y": 0.25086,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p10"
+    },
+    {
+      "id": "ch-0096",
+      "appearTime": 60.5862,
+      "hitTime": 61.1862,
+      "x": 0.14913,
+      "y": 0.49374,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p10"
+    },
+    {
+      "id": "ch-0097",
+      "appearTime": 61.3444,
+      "hitTime": 61.9444,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p10",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0098",
+      "appearTime": 62.861,
+      "hitTime": 63.461,
+      "x": 0.80598,
+      "y": 0.61407,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p11"
+    },
+    {
+      "id": "ch-0099",
+      "appearTime": 63.7689,
+      "hitTime": 64.3689,
+      "x": 0.62753,
+      "y": 0.70254,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p11"
+    },
+    {
+      "id": "ch-0100",
+      "appearTime": 64.2578,
+      "hitTime": 64.8578,
+      "x": 0.49547,
+      "y": 0.69662,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p11"
+    },
+    {
+      "id": "ch-0101",
+      "appearTime": 65.0061,
+      "hitTime": 65.6061,
+      "x": 0.37191,
+      "y": 0.544,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p11"
+    },
+    {
+      "id": "ch-0103",
+      "appearTime": 65.954,
+      "hitTime": 66.554,
+      "x": 0.24431,
+      "y": 0.36393,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p11"
+    },
+    {
+      "id": "ch-0104",
+      "appearTime": 66.6424,
+      "hitTime": 67.2424,
+      "x": 0.15172,
+      "y": 0.27026,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p11"
+    },
+    {
+      "id": "ch-0105",
+      "appearTime": 67.4306,
+      "hitTime": 68.0306,
+      "x": 0.41546,
+      "y": 0.33957,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p11"
+    },
+    {
+      "id": "ch-0106",
+      "appearTime": 68.139,
+      "hitTime": 68.739,
+      "x": 0.69536,
+      "y": 0.59023,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p11"
+    },
+    {
+      "id": "ch-0107",
+      "appearTime": 68.8973,
+      "hitTime": 69.4973,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p11",
+      "spell": "FireZone"
+    },
+    {
+      "id": "ch-0108",
+      "appearTime": 69.5957,
+      "hitTime": 70.1957,
+      "x": 0.15,
+      "y": 0.28696,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p12"
+    },
+    {
+      "id": "ch-0110",
+      "appearTime": 70.1943,
+      "hitTime": 70.7943,
+      "x": 0.26165,
+      "y": 0.36955,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p12"
+    },
+    {
+      "id": "ch-0112",
+      "appearTime": 70.9127,
+      "hitTime": 71.5127,
+      "x": 0.39641,
+      "y": 0.33614,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p12"
+    },
+    {
+      "id": "ch-0114",
+      "appearTime": 72.7485,
+      "hitTime": 73.3485,
+      "x": 0.6505,
+      "y": 0.60822,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p12"
+    },
+    {
+      "id": "ch-0115",
+      "appearTime": 73.5168,
+      "hitTime": 74.1168,
+      "x": 0.78873,
+      "y": 0.73234,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p12"
+    },
+    {
+      "id": "ch-0116",
+      "appearTime": 74.2551,
+      "hitTime": 74.8551,
+      "x": 0.59226,
+      "y": 0.68583,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p12"
+    },
+    {
+      "id": "ch-0117",
+      "appearTime": 74.9835,
+      "hitTime": 75.5835,
+      "x": 0.44459,
+      "y": 0.5921,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p12"
+    },
+    {
+      "id": "ch-0118",
+      "appearTime": 75.7617,
+      "hitTime": 76.3617,
+      "x": 0.28163,
+      "y": 0.4347,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p12"
+    },
+    {
+      "id": "ch-0119",
+      "appearTime": 76.3104,
+      "hitTime": 76.9104,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p12",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0120",
+      "appearTime": 76.9091,
+      "hitTime": 77.5091,
+      "x": 0.85,
+      "y": 0.31734,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p13"
+    },
+    {
+      "id": "ch-0121",
+      "appearTime": 77.5776,
+      "hitTime": 78.1776,
+      "x": 0.71133,
+      "y": 0.38013,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p13"
+    },
+    {
+      "id": "ch-0123",
+      "appearTime": 78.256,
+      "hitTime": 78.856,
+      "x": 0.55101,
+      "y": 0.53569,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p13"
+    },
+    {
+      "id": "ch-0125",
+      "appearTime": 78.8746,
+      "hitTime": 79.4746,
+      "x": 0.41138,
+      "y": 0.72816,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p13"
+    },
+    {
+      "id": "ch-0126",
+      "appearTime": 80.1916,
+      "hitTime": 80.7916,
+      "x": 0.24849,
+      "y": 0.51039,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p13"
+    },
+    {
+      "id": "ch-0127",
+      "appearTime": 80.5608,
+      "hitTime": 81.1608,
+      "x": 0.37064,
+      "y": 0.36503,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p13"
+    },
+    {
+      "id": "ch-0128",
+      "appearTime": 81.0896,
+      "hitTime": 81.6896,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p13",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0129",
+      "appearTime": 82.2669,
+      "hitTime": 82.8669,
+      "x": 0.34425,
+      "y": 0.71959,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p14"
+    },
+    {
+      "id": "ch-0130",
+      "appearTime": 82.7658,
+      "hitTime": 83.3658,
+      "x": 0.39142,
+      "y": 0.64609,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p14"
+    },
+    {
+      "id": "ch-0131",
+      "appearTime": 83.0651,
+      "hitTime": 83.6651,
+      "x": 0.43173,
+      "y": 0.58417,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p14"
+    },
+    {
+      "id": "ch-0132",
+      "appearTime": 83.3544,
+      "hitTime": 83.9544,
+      "x": 0.47186,
+      "y": 0.52349,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p14"
+    },
+    {
+      "id": "ch-0133",
+      "appearTime": 84.0628,
+      "hitTime": 84.6628,
+      "x": 0.52447,
+      "y": 0.44685,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p14"
+    },
+    {
+      "id": "ch-0134",
+      "appearTime": 85.0805,
+      "hitTime": 85.6805,
+      "x": 0.57903,
+      "y": 0.37463,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p14"
+    },
+    {
+      "id": "ch-0135",
+      "appearTime": 85.4497,
+      "hitTime": 86.0497,
+      "x": 0.58615,
+      "y": 0.37968,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p14"
+    },
+    {
+      "id": "ch-0136",
+      "appearTime": 85.729,
+      "hitTime": 86.329,
+      "x": 0.54518,
+      "y": 0.4369,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p14"
+    },
+    {
+      "id": "ch-0137",
+      "appearTime": 86.1082,
+      "hitTime": 86.7082,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p14",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0138",
+      "appearTime": 87.5549,
+      "hitTime": 88.1549,
+      "x": 0.71973,
+      "y": 0.4892,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p15"
+    },
+    {
+      "id": "ch-0139",
+      "appearTime": 88.4429,
+      "hitTime": 89.0429,
+      "x": 0.62527,
+      "y": 0.48575,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p15"
+    },
+    {
+      "id": "ch-0140",
+      "appearTime": 88.7322,
+      "hitTime": 89.3322,
+      "x": 0.5521,
+      "y": 0.48456,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p15"
+    },
+    {
+      "id": "ch-0141",
+      "appearTime": 89.1712,
+      "hitTime": 89.7712,
+      "x": 0.46848,
+      "y": 0.48533,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p15"
+    },
+    {
+      "id": "ch-0142",
+      "appearTime": 89.6102,
+      "hitTime": 90.2102,
+      "x": 0.38499,
+      "y": 0.4934,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p15"
+    },
+    {
+      "id": "ch-0143",
+      "appearTime": 90.9372,
+      "hitTime": 91.5372,
+      "x": 0.29085,
+      "y": 0.50744,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p15"
+    },
+    {
+      "id": "ch-0144",
+      "appearTime": 91.466,
+      "hitTime": 92.066,
+      "x": 0.3571,
+      "y": 0.50813,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p15"
+    },
+    {
+      "id": "ch-0145",
+      "appearTime": 91.7154,
+      "hitTime": 92.3154,
+      "x": 0.42685,
+      "y": 0.5042,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p15"
+    },
+    {
+      "id": "ch-0146",
+      "appearTime": 92.0048,
+      "hitTime": 92.6048,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p15",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0147",
+      "appearTime": 93.1522,
+      "hitTime": 93.7522,
+      "x": 0.2403,
+      "y": 0.34503,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p16",
+      "spell": "FireZone"
+    },
+    {
+      "id": "ch-0149",
+      "appearTime": 93.7807,
+      "hitTime": 94.3807,
+      "x": 0.4097,
+      "y": 0.49742,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p16",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0151",
+      "appearTime": 94.4392,
+      "hitTime": 95.0392,
+      "x": 0.65094,
+      "y": 0.69191,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p16",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0152",
+      "appearTime": 94.968,
+      "hitTime": 95.568,
+      "x": 0.84984,
+      "y": 0.73962,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p16",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0154",
+      "appearTime": 95.5866,
+      "hitTime": 96.1866,
+      "x": 0.65661,
+      "y": 0.64552,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p16",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0155",
+      "appearTime": 96.0157,
+      "hitTime": 96.6157,
+      "x": 0.69073,
+      "y": 0.39929,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p16",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0157",
+      "appearTime": 96.5145,
+      "hitTime": 97.1145,
+      "x": 0.84617,
+      "y": 0.28951,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p16",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0158",
+      "appearTime": 97.163,
+      "hitTime": 97.763,
+      "x": 0.71545,
+      "y": 0.31765,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p16",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0159",
+      "appearTime": 97.9413,
+      "hitTime": 98.5413,
+      "x": 0.52613,
+      "y": 0.46543,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p16",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0162",
+      "appearTime": 98.929,
+      "hitTime": 99.529,
+      "x": 0.26063,
+      "y": 0.64699,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p16",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0163",
+      "appearTime": 99.4179,
+      "hitTime": 100.0179,
+      "x": 0.15,
+      "y": 0.33718,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p17",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0165",
+      "appearTime": 100.3558,
+      "hitTime": 100.9558,
+      "x": 0.3714,
+      "y": 0.4913,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p17",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0166",
+      "appearTime": 100.7249,
+      "hitTime": 101.3249,
+      "x": 0.48029,
+      "y": 0.58344,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p17",
+      "spell": "FireZone"
+    },
+    {
+      "id": "ch-0167",
+      "appearTime": 101.4932,
+      "hitTime": 102.0932,
+      "x": 0.66225,
+      "y": 0.73146,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p17",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0169",
+      "appearTime": 102.0619,
+      "hitTime": 102.6619,
+      "x": 0.82952,
+      "y": 0.68964,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p17",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0171",
+      "appearTime": 102.7204,
+      "hitTime": 103.3204,
+      "x": 0.84818,
+      "y": 0.36967,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p17",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0173",
+      "appearTime": 103.6483,
+      "hitTime": 104.2483,
+      "x": 0.63058,
+      "y": 0.36853,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p17",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0175",
+      "appearTime": 104.5263,
+      "hitTime": 105.1263,
+      "x": 0.43034,
+      "y": 0.56843,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p17",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0176",
+      "appearTime": 104.9853,
+      "hitTime": 105.5853,
+      "x": 0.31487,
+      "y": 0.66519,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p17",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0178",
+      "appearTime": 105.6637,
+      "hitTime": 106.2637,
+      "x": 0.15306,
+      "y": 0.73316,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p17",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0179",
+      "appearTime": 106.9907,
+      "hitTime": 107.5907,
+      "x": 0.22658,
+      "y": 0.57813,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p18"
+    },
+    {
+      "id": "ch-0180",
+      "appearTime": 107.6791,
+      "hitTime": 108.2791,
+      "x": 0.41772,
+      "y": 0.67772,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p18"
+    },
+    {
+      "id": "ch-0182",
+      "appearTime": 108.3776,
+      "hitTime": 108.9776,
+      "x": 0.62715,
+      "y": 0.55089,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p18"
+    },
+    {
+      "id": "ch-0183",
+      "appearTime": 109.056,
+      "hitTime": 109.656,
+      "x": 0.81387,
+      "y": 0.34833,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p18"
+    },
+    {
+      "id": "ch-0185",
+      "appearTime": 109.8043,
+      "hitTime": 110.4043,
+      "x": 0.65094,
+      "y": 0.28763,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p18"
+    },
+    {
+      "id": "ch-0186",
+      "appearTime": 110.4927,
+      "hitTime": 111.0927,
+      "x": 0.32132,
+      "y": 0.569,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p18"
+    },
+    {
+      "id": "ch-0187",
+      "appearTime": 112.2986,
+      "hitTime": 112.8986,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p18",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0188",
+      "appearTime": 112.598,
+      "hitTime": 113.198,
+      "x": 0.72324,
+      "y": 0.61158,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p19",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0190",
+      "appearTime": 113.1567,
+      "hitTime": 113.7567,
+      "x": 0.61776,
+      "y": 0.72801,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p19",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0192",
+      "appearTime": 113.6755,
+      "hitTime": 114.2755,
+      "x": 0.46864,
+      "y": 0.53035,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p19",
+      "spell": "FireZone"
+    },
+    {
+      "id": "ch-0194",
+      "appearTime": 114.354,
+      "hitTime": 114.954,
+      "x": 0.21234,
+      "y": 0.32223,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p19",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0196",
+      "appearTime": 115.5812,
+      "hitTime": 116.1812,
+      "x": 0.71352,
+      "y": 0.60506,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p19",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0197",
+      "appearTime": 116.0302,
+      "hitTime": 116.6302,
+      "x": 0.62913,
+      "y": 0.43341,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p19",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0199",
+      "appearTime": 116.539,
+      "hitTime": 117.139,
+      "x": 0.4351,
+      "y": 0.65929,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p19",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0201",
+      "appearTime": 117.0678,
+      "hitTime": 117.6678,
+      "x": 0.19331,
+      "y": 0.71116,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p19",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0203",
+      "appearTime": 117.7263,
+      "hitTime": 118.3263,
+      "x": 0.41918,
+      "y": 0.5079,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p19",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0205",
+      "appearTime": 118.764,
+      "hitTime": 119.364,
+      "x": 0.75775,
+      "y": 0.2886,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p19",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0206",
+      "appearTime": 119.4624,
+      "hitTime": 120.0624,
+      "x": 0.22451,
+      "y": 0.25748,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p20"
+    },
+    {
+      "id": "ch-0208",
+      "appearTime": 120.1807,
+      "hitTime": 120.7807,
+      "x": 0.27594,
+      "y": 0.39773,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p20"
+    },
+    {
+      "id": "ch-0209",
+      "appearTime": 120.8492,
+      "hitTime": 121.4492,
+      "x": 0.40254,
+      "y": 0.36365,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p20"
+    },
+    {
+      "id": "ch-0211",
+      "appearTime": 121.5177,
+      "hitTime": 122.1177,
+      "x": 0.51803,
+      "y": 0.53646,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p20"
+    },
+    {
+      "id": "ch-0213",
+      "appearTime": 122.2361,
+      "hitTime": 122.8361,
+      "x": 0.65735,
+      "y": 0.69697,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p20"
+    },
+    {
+      "id": "ch-0214",
+      "appearTime": 123.8025,
+      "hitTime": 124.4025,
+      "x": 0.84876,
+      "y": 0.61203,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p20"
+    },
+    {
+      "id": "ch-0215",
+      "appearTime": 124.2215,
+      "hitTime": 124.8215,
+      "x": 0.74991,
+      "y": 0.49049,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p20"
+    },
+    {
+      "id": "ch-0217",
+      "appearTime": 124.6805,
+      "hitTime": 125.2805,
+      "x": 0.65633,
+      "y": 0.2831,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p20"
+    },
+    {
+      "id": "ch-0219",
+      "appearTime": 125.339,
+      "hitTime": 125.939,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p20",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0220",
+      "appearTime": 125.8678,
+      "hitTime": 126.4678,
+      "x": 0.19041,
+      "y": 0.25176,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p21"
+    },
+    {
+      "id": "ch-0221",
+      "appearTime": 126.4864,
+      "hitTime": 127.0864,
+      "x": 0.38041,
+      "y": 0.45161,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p21"
+    },
+    {
+      "id": "ch-0222",
+      "appearTime": 126.9254,
+      "hitTime": 127.5254,
+      "x": 0.52797,
+      "y": 0.60775,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p21"
+    },
+    {
+      "id": "ch-0224",
+      "appearTime": 127.6937,
+      "hitTime": 128.2937,
+      "x": 0.75091,
+      "y": 0.48453,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p21"
+    },
+    {
+      "id": "ch-0225",
+      "appearTime": 128.1327,
+      "hitTime": 128.7327,
+      "x": 0.6326,
+      "y": 0.28425,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p21"
+    },
+    {
+      "id": "ch-0226",
+      "appearTime": 128.6615,
+      "hitTime": 129.2615,
+      "x": 0.60153,
+      "y": 0.73583,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p21"
+    },
+    {
+      "id": "ch-0228",
+      "appearTime": 129.3998,
+      "hitTime": 129.9998,
+      "x": 0.59952,
+      "y": 0.39964,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p21"
+    },
+    {
+      "id": "ch-0229",
+      "appearTime": 130.1281,
+      "hitTime": 130.7281,
+      "x": 0.29227,
+      "y": 0.60605,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p21"
+    },
+    {
+      "id": "ch-0230",
+      "appearTime": 130.5272,
+      "hitTime": 131.1272,
+      "x": 0.15,
+      "y": 0.755,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p21"
+    },
+    {
+      "id": "ch-0232",
+      "appearTime": 131.485,
+      "hitTime": 132.085,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p21",
+      "spell": "FireZone"
+    },
+    {
+      "id": "ch-0233",
+      "appearTime": 132.2333,
+      "hitTime": 132.8333,
+      "x": 0.2815,
+      "y": 0.62934,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p22"
+    },
+    {
+      "id": "ch-0234",
+      "appearTime": 134.0392,
+      "hitTime": 134.6392,
+      "x": 0.34827,
+      "y": 0.66801,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p22"
+    },
+    {
+      "id": "ch-0235",
+      "appearTime": 134.4483,
+      "hitTime": 135.0483,
+      "x": 0.40653,
+      "y": 0.64917,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p22"
+    },
+    {
+      "id": "ch-0236",
+      "appearTime": 134.6878,
+      "hitTime": 135.2878,
+      "x": 0.44808,
+      "y": 0.59595,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p22"
+    },
+    {
+      "id": "ch-0237",
+      "appearTime": 135.5857,
+      "hitTime": 136.1857,
+      "x": 0.49744,
+      "y": 0.50795,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p22"
+    },
+    {
+      "id": "ch-0238",
+      "appearTime": 136.0347,
+      "hitTime": 136.6347,
+      "x": 0.53827,
+      "y": 0.42471,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p22"
+    },
+    {
+      "id": "ch-0239",
+      "appearTime": 136.344,
+      "hitTime": 136.944,
+      "x": 0.71041,
+      "y": 0.3457,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p22"
+    },
+    {
+      "id": "ch-0240",
+      "appearTime": 137.0125,
+      "hitTime": 137.6125,
+      "x": 0.67316,
+      "y": 0.40463,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p22"
+    },
+    {
+      "id": "ch-0241",
+      "appearTime": 137.4215,
+      "hitTime": 138.0215,
+      "x": 0.61527,
+      "y": 0.43789,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p22"
+    },
+    {
+      "id": "ch-0242",
+      "appearTime": 137.8805,
+      "hitTime": 138.4805,
+      "x": 0.55483,
+      "y": 0.47034,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p22"
+    },
+    {
+      "id": "ch-0243",
+      "appearTime": 138.2197,
+      "hitTime": 138.8197,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p22",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0244",
+      "appearTime": 139.5467,
+      "hitTime": 140.1467,
+      "x": 0.80889,
+      "y": 0.73533,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p23"
+    },
+    {
+      "id": "ch-0246",
+      "appearTime": 140.1254,
+      "hitTime": 140.7254,
+      "x": 0.6908,
+      "y": 0.65507,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p23"
+    },
+    {
+      "id": "ch-0247",
+      "appearTime": 140.7839,
+      "hitTime": 141.3839,
+      "x": 0.59223,
+      "y": 0.55538,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p23"
+    },
+    {
+      "id": "ch-0249",
+      "appearTime": 142.7993,
+      "hitTime": 143.3993,
+      "x": 0.31067,
+      "y": 0.31824,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p23"
+    },
+    {
+      "id": "ch-0250",
+      "appearTime": 144.2361,
+      "hitTime": 144.8361,
+      "x": 0.24384,
+      "y": 0.41967,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p23"
+    },
+    {
+      "id": "ch-0252",
+      "appearTime": 144.7249,
+      "hitTime": 145.3249,
+      "x": 0.37559,
+      "y": 0.43679,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p23"
+    },
+    {
+      "id": "ch-0253",
+      "appearTime": 145.0941,
+      "hitTime": 145.6941,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p23",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0254",
+      "appearTime": 145.7825,
+      "hitTime": 146.3825,
+      "x": 0.83785,
+      "y": 0.25908,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p24"
+    },
+    {
+      "id": "ch-0255",
+      "appearTime": 146.2415,
+      "hitTime": 146.8415,
+      "x": 0.80173,
+      "y": 0.42919,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p24"
+    },
+    {
+      "id": "ch-0256",
+      "appearTime": 146.7204,
+      "hitTime": 147.3204,
+      "x": 0.71643,
+      "y": 0.28963,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p24"
+    },
+    {
+      "id": "ch-0258",
+      "appearTime": 147.1993,
+      "hitTime": 147.7993,
+      "x": 0.6922,
+      "y": 0.49799,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p24"
+    },
+    {
+      "id": "ch-0259",
+      "appearTime": 147.768,
+      "hitTime": 148.368,
+      "x": 0.55349,
+      "y": 0.46511,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p24"
+    },
+    {
+      "id": "ch-0261",
+      "appearTime": 148.8256,
+      "hitTime": 149.4256,
+      "x": 0.41252,
+      "y": 0.64838,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p24"
+    },
+    {
+      "id": "ch-0262",
+      "appearTime": 149.8633,
+      "hitTime": 150.4633,
+      "x": 0.27956,
+      "y": 0.73254,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p24"
+    },
+    {
+      "id": "ch-0264",
+      "appearTime": 150.5318,
+      "hitTime": 151.1318,
+      "x": 0.15831,
+      "y": 0.61941,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p24"
+    },
+    {
+      "id": "ch-0265",
+      "appearTime": 151.5893,
+      "hitTime": 152.1893,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p24",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0266",
+      "appearTime": 152.3576,
+      "hitTime": 152.9576,
+      "x": 0.81799,
+      "y": 0.3773,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p25"
+    },
+    {
+      "id": "ch-0267",
+      "appearTime": 153.1358,
+      "hitTime": 153.7358,
+      "x": 0.65398,
+      "y": 0.24827,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p25"
+    },
+    {
+      "id": "ch-0268",
+      "appearTime": 153.5549,
+      "hitTime": 154.1549,
+      "x": 0.54339,
+      "y": 0.31362,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p25"
+    },
+    {
+      "id": "ch-0270",
+      "appearTime": 154.3531,
+      "hitTime": 154.9531,
+      "x": 0.36659,
+      "y": 0.43808,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p25"
+    },
+    {
+      "id": "ch-0271",
+      "appearTime": 154.7921,
+      "hitTime": 155.3921,
+      "x": 0.28769,
+      "y": 0.57765,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p25"
+    },
+    {
+      "id": "ch-0273",
+      "appearTime": 155.4506,
+      "hitTime": 156.0506,
+      "x": 0.15592,
+      "y": 0.73964,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p25"
+    },
+    {
+      "id": "ch-0274",
+      "appearTime": 155.8596,
+      "hitTime": 156.4596,
+      "x": 0.28971,
+      "y": 0.69247,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p25"
+    },
+    {
+      "id": "ch-0276",
+      "appearTime": 156.9073,
+      "hitTime": 157.5073,
+      "x": 0.72448,
+      "y": 0.39553,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p25"
+    },
+    {
+      "id": "ch-0278",
+      "appearTime": 158.0447,
+      "hitTime": 158.6447,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p25",
+      "spell": "FireZone"
+    },
+    {
+      "id": "ch-0279",
+      "appearTime": 159.9005,
+      "hitTime": 160.5005,
+      "x": 0.17992,
+      "y": 0.755,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p26"
+    },
+    {
+      "id": "ch-0280",
+      "appearTime": 160.3095,
+      "hitTime": 160.9095,
+      "x": 0.34195,
+      "y": 0.71654,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p26"
+    },
+    {
+      "id": "ch-0282",
+      "appearTime": 160.8084,
+      "hitTime": 161.4084,
+      "x": 0.5408,
+      "y": 0.61855,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p26"
+    },
+    {
+      "id": "ch-0283",
+      "appearTime": 161.7562,
+      "hitTime": 162.3562,
+      "x": 0.65097,
+      "y": 0.37028,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p26"
+    },
+    {
+      "id": "ch-0284",
+      "appearTime": 162.4247,
+      "hitTime": 163.0247,
+      "x": 0.34821,
+      "y": 0.61544,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p26"
+    },
+    {
+      "id": "ch-0286",
+      "appearTime": 165.0388,
+      "hitTime": 165.6388,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p26",
+      "spell": "RuneBeam"
+    },
+    {
+      "id": "ch-0287",
+      "appearTime": 165.6175,
+      "hitTime": 166.2175,
+      "x": 0.81402,
+      "y": 0.69493,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p27"
+    },
+    {
+      "id": "ch-0289",
+      "appearTime": 166.4755,
+      "hitTime": 167.0755,
+      "x": 0.6749,
+      "y": 0.73801,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p27"
+    },
+    {
+      "id": "ch-0290",
+      "appearTime": 166.8746,
+      "hitTime": 167.4746,
+      "x": 0.65593,
+      "y": 0.57543,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p27"
+    },
+    {
+      "id": "ch-0291",
+      "appearTime": 167.7426,
+      "hitTime": 168.3426,
+      "x": 0.50216,
+      "y": 0.5221,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p27"
+    },
+    {
+      "id": "ch-0293",
+      "appearTime": 168.5209,
+      "hitTime": 169.1209,
+      "x": 0.37702,
+      "y": 0.3626,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p27"
+    },
+    {
+      "id": "ch-0294",
+      "appearTime": 169.339,
+      "hitTime": 169.939,
+      "x": 0.25407,
+      "y": 0.24355,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p27"
+    },
+    {
+      "id": "ch-0296",
+      "appearTime": 170.6261,
+      "hitTime": 171.2261,
+      "x": 0.22655,
+      "y": 0.55678,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p27"
+    },
+    {
+      "id": "ch-0298",
+      "appearTime": 171.1449,
+      "hitTime": 171.7449,
+      "x": 0.37909,
+      "y": 0.69936,
+      "radius": 0.034,
+      "kind": 0,
+      "phraseId": "christmas-p27"
+    },
+    {
+      "id": "ch-0299",
+      "appearTime": 171.6238,
+      "hitTime": 172.2238,
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.034,
+      "kind": 1,
+      "phraseId": "christmas-p27",
+      "spell": "RuneBeam"
+    }
+  ]
+}

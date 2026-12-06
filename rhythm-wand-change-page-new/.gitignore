@@ -1,0 +1,57 @@
+unity/[Ll]ibrary/
+unity/[Tt]emp/
+unity/[Ll]ogs/
+unity/[Oo]bj/
+unity/[Bb]uild/
+unity/[Bb]uilds/
+unity/[Uu]serSettings/
+*.csproj
+*.sln
+*.slnx
+
+# Unity generated files for the actual course project
+Unity_Project_MusicGame/[Ll]ibrary/
+Unity_Project_MusicGame/[Tt]emp/
+Unity_Project_MusicGame/[Ll]ogs/
+Unity_Project_MusicGame/[Oo]bj/
+Unity_Project_MusicGame/[Bb]uild/
+Unity_Project_MusicGame/[Bb]uilds/
+Unity_Project_MusicGame/[Uu]serSettings/
+Unity_Project_MusicGame/.vs/
+Unity_Project_MusicGame/*.csproj
+Unity_Project_MusicGame/*.sln
+*.slnx
+
+# Local HTTPS credentials
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Local project snapshots
+backup/
+
+# Local Unity verification outputs
+tools/.motion-demo-check/
+tools/motion-demo-check/
+
+# Browser control local dependencies and runtime output
+browser/bin/*
+!browser/bin/cloudflared.exe
+!browser/bin/cloudflared-LICENSE.txt
+!browser/bin/README.md
+browser/vendor/
+browser/runtime/
+browser/__pycache__/
+Build/
+/runtime/python/
+
+# Local-only snapshots, traces and generated packages
+/local-backups/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+/dist/
+/releases/
+*.zip
